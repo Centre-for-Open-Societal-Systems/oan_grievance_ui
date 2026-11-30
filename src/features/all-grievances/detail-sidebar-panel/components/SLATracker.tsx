@@ -34,7 +34,8 @@ export function SLATracker({
   const statusOptions = useAppSelector((state) => state.metadata?.grievanceOptions?.statuses);
   const slaData = timelineData?.sla;
   const activeDeferral = slaData?.active_deferral_request;
-  const isApprover = !!activeDeferral && activeDeferral.pending_with_id === user?.user_id;
+  // Both are the backend User id. Require user_id so two missing ids never count as a match.
+  const isApprover = !!activeDeferral && !!user?.user_id && activeDeferral.pending_with_id === user.user_id;
   const canDefer = canManageCase || isApprover;
 
   const currentStatus = timelineData?.status || timelineData?.current_status || grievance.status || '';

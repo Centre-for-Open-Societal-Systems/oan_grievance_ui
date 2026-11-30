@@ -54,7 +54,8 @@ export function CaseManagement({
   const currentDepartment = timelineData?.assignment?.department || '';
   const activeReassignment = timelineData?.assignment?.active_reassignment_request;
   const user = useAppSelector((state) => state.auth?.user);
-  const isApprover = !!activeReassignment && activeReassignment.pending_with_id === user?.user_id;
+  // Both are the backend User id. Require user_id so two missing ids never count as a match.
+  const isApprover = !!activeReassignment && !!user?.user_id && activeReassignment.pending_with_id === user.user_id;
 
   const currentStatus = timelineData?.status || timelineData?.current_status || '';
   const resolvedIsTerminal =
