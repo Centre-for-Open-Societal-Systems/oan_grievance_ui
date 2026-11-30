@@ -223,7 +223,8 @@
       "anonymousLabel": "Maqaa koo osoo hin ibsin dhiyeessi — maqaa fi odeeffannoo quunnamtii koo ogeessota komii kana qabatan irraa dhoksi.",
       "canRequestMoreInfoLabel": "Ogeessonni komii kanaan wal-qabatee odeeffannoo dabalataa argachuuf na quunnamuu danda'u.",
       "canRequestMoreInfoWarning": "Odeeffannoon quunnamtii keessanii hin kuufamu. Ogeessonni isin quunnamuu hin danda'an, komii kanaan wal-qabatee beeksisni isiniif hin dhufu.",
-      "voiceDescription": "Waraabbiin sagalee waliin hidhameera"
+      "voiceDescription": "Waraabbiin sagalee waliin hidhameera",
+      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further."
     },
     "identityStep": {
       "readOnlyNote": "Odeeffannoon kun akaawuntii keessan irraa fudhatame; as keessatti jijjiiruun hin danda’amu.",
@@ -553,7 +554,6 @@
       "saved": "Imaammanni SLA waliigalaa olkaa’ameera.",
       "saveFailed": "Imaammanni olkaa’amuu hin dandeenye. Maaloo irra deebi’ii yaali.",
       "deferralDaysInvalid": "Dheerinni ol’aanaan guyyaa guutuu 1 ykn isaa ol ta’uu qaba.",
-      "thresholdInvalid": "Daangaan dhibbeentaa guutuu 1 hanga 100 ta’uu qaba.",
       "authError": "Daqiiqaan kee dhumeera. Maaloo irra deebi'ii seeni.",
       "forbiddenError": "Herregni kee imaammata SLA jijjiiruuf hin eyyamamne.",
       "connectionError": "Sarvariitti dhaqqabuu hin dandeenye. Maaloo yeroo muraasa booda irra deebi'aa yaalaa.",
@@ -561,8 +561,6 @@
       "description": "Durtiiwwan gosoota komii hunda irratti hojiirra oolan, yoo hin jijjiiramin.",
       "maxDeferralLabel": "Dheeressuu SLA Olaanaa (guyyoota)",
       "maxDeferralHint": "Guyyoota guddaa gaaffiin dheeressuu tokko sa'aatii SLA irratti dabaluu danda'u.",
-      "thresholdLabel": "Daangaa Ol-guddisuu Ofumaan (%)",
-      "thresholdHint": "Yeroo SLA dhibbeentaa kanaan fayyadamu ol-guddisi (100% = guyyaa dhumaa irratti).",
       "deferralPolicyLabel": "Imaammata Mirkaneessa Dheeressuu",
       "l2ApprovalLabel": "Mirkaneessa Qondaala Olaanaa L2 barbaachisa",
       "l1SelfApproveLabel": "Qondaalli L1 mataa isaa mirkaneessuu (hin gorfamu)",
@@ -629,11 +627,23 @@
       "loadFailed": "Could not load SLA rules.",
       "retry": "Retry",
       "empty": "No SLA rules match.",
+      "pageOf": "Page {page} of {pages} ({total} rules)",
+      "previous": "Previous",
+      "next": "Next",
       "serviceCategory": "Service Category",
       "ruleLabel": "Label",
       "roleLevel": "Role Level",
       "grievanceType": "Grievance Type",
+      "grievanceTypes": "Grievance Types",
+      "grievanceTypesHint": "Tick one or more; one rule is kept for each. None ticked applies to every type.",
+      "noTypes": "Choose a category to pick its types",
       "administrativeArea": "Area",
+      "areaHint": "Pick down to the narrowest area the rule is for; it covers the areas inside it. Leave blank for everywhere.",
+      "anyArea": "Any",
+      "areaRegion": "Region",
+      "areaZone": "Zone",
+      "areaWoreda": "Woreda",
+      "areaKebele": "Kebele",
       "window": "Season",
       "slaDays": "SLA Days",
       "urgent": "Urgent",
@@ -663,7 +673,10 @@
       "daysInvalid": "SLA days must be a whole number, 1 or more",
       "windowInvalid": "Give all four season fields as whole numbers, or leave them all blank",
       "saveFailed": "The rule could not be saved. Please try again.",
-      "deleteFailed": "The rule could not be deleted."
+      "deleteFailed": "The rule could not be deleted.",
+      "areaLoadFailed": "Could not load this list.",
+      "areaTruncated": "Showing the first {count}.",
+      "areaLookupFailed": "This rule's area ({area}) could not be shown. It is kept unless you pick another."
     }
   },
   "supportingDocuments": {
@@ -941,6 +954,10 @@
       "userRequired": "Fayyadamaa filadhu.",
       "designation": "Ramaddii hojii",
       "designationPlaceholder": "Ramaddii hojii filadhu",
+      "department": "Kutaa",
+      "departmentPlaceholder": "Kutaan hin jiru",
+      "departmentOptionalHint": "Kutaan osoo hin filatamin, ogeessichi ramaddii kutaa tokkoof hin ta'iniitti ramadama.",
+      "departmentCategoriesHint": "Ramaddiin kutaan kun uwwisu qofa dhiyaata.",
       "areaRegion": "Naannoo",
       "areaZone": "Godina",
       "areaWoreda": "Aanaa",
@@ -1002,5 +1019,44 @@
       "areaListCut": "Bu'aawwan jalqabaa qofa agarsiisaa jira. Gabaabsuuf barreessi.",
       "noDesignations": "Ramaddiin hojii sadarkaa kanaaf ammaaf hin ibsamne"
     }
+  },
+  "guestAccess": {
+    "pin": {
+      "title": "View your grievance",
+      "ticket": "Grievance {ticket}",
+      "pinLabel": "PIN",
+      "pinHint": "Enter the PIN from the SMS or email you received.",
+      "submit": "View grievance",
+      "verifying": "Checking…",
+      "invalid": "Check the SMS/Email for the correct PIN.",
+      "locked": "Too many wrong PINs. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+      "closed": "This grievance is closed, so this link no longer works.",
+      "noLink": "This link is incomplete. Open the link from your SMS or email again.",
+      "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+      "unavailable": "Viewing a grievance by link is not available right now. Try again later.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "unknown": "Something went wrong. Try again.",
+      "signedOut": "You have left your grievance. Enter your PIN to open it again."
+    },
+    "case": {
+      "title": "Grievance {ticket}",
+      "expectedBy": "Expected response by {date}",
+      "refresh": "Refresh",
+      "refreshFailed": "Could not refresh. Check your connection and try again.",
+      "done": "Done",
+      "files": "Files",
+      "noFiles": "No files on this grievance.",
+      "filesNote": "Files are listed here but cannot be opened from this link.",
+      "readOnlyNote": "This grievance can be viewed here but not edited."
+    }
+  },
+  "guestLinkToast": {
+    "title": "Your grievance link and PIN",
+    "linkLabel": "Link",
+    "pinLabel": "PIN",
+    "copyLink": "Copy link",
+    "copyPin": "Copy PIN",
+    "close": "Close",
+    "warning": "Save both now: they are not shown again. Anyone with the link and PIN can view this grievance, so keep them private."
   }
 }

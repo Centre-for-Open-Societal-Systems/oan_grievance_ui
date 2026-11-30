@@ -223,7 +223,8 @@
       "anonymousLabel": "Submit anonymously — hide my name and contact details from the officers handling this grievance.",
       "canRequestMoreInfoLabel": "Officers may contact me for more information about this grievance.",
       "canRequestMoreInfoWarning": "Your contact details will not be saved. Officers cannot reach you and you will not receive notifications about this case.",
-      "voiceDescription": "Voice recording attached"
+      "voiceDescription": "Voice recording attached",
+      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further."
     },
     "identityStep": {
       "readOnlyNote": "These details come from your account and cannot be changed here.",
@@ -553,7 +554,6 @@
       "saved": "Global SLA policy saved.",
       "saveFailed": "The policy could not be saved. Please try again.",
       "deferralDaysInvalid": "Max deferral must be a whole number of days, 1 or more.",
-      "thresholdInvalid": "Threshold must be a whole percentage from 1 to 100.",
       "authError": "Your session has expired. Please sign in again.",
       "forbiddenError": "Your account is not permitted to change the SLA policy.",
       "connectionError": "We could not reach the server. Please try again in a moment.",
@@ -561,8 +561,6 @@
       "description": "System-wide defaults applied across all grievance categories unless overridden.",
       "maxDeferralLabel": "Max SLA Deferral (days)",
       "maxDeferralHint": "Maximum days any single deferral request may add to the SLA clock.",
-      "thresholdLabel": "Auto-escalate Threshold (%)",
-      "thresholdHint": "Escalate when SLA is consumed by this percentage (100% = at deadline).",
       "deferralPolicyLabel": "Deferral Approval Policy",
       "l2ApprovalLabel": "Require L2 Senior Officer approval",
       "l1SelfApproveLabel": "L1 officer self-approve (not recommended)",
@@ -629,11 +627,23 @@
       "loadFailed": "Could not load SLA rules.",
       "retry": "Retry",
       "empty": "No SLA rules match.",
+      "pageOf": "Page {page} of {pages} ({total} rules)",
+      "previous": "Previous",
+      "next": "Next",
       "serviceCategory": "Service Category",
       "ruleLabel": "Label",
       "roleLevel": "Role Level",
       "grievanceType": "Grievance Type",
+      "grievanceTypes": "Grievance Types",
+      "grievanceTypesHint": "Tick one or more; one rule is kept for each. None ticked applies to every type.",
+      "noTypes": "Choose a category to pick its types",
       "administrativeArea": "Area",
+      "areaHint": "Pick down to the narrowest area the rule is for; it covers the areas inside it. Leave blank for everywhere.",
+      "anyArea": "Any",
+      "areaRegion": "Region",
+      "areaZone": "Zone",
+      "areaWoreda": "Woreda",
+      "areaKebele": "Kebele",
       "window": "Season",
       "slaDays": "SLA Days",
       "urgent": "Urgent",
@@ -663,7 +673,10 @@
       "daysInvalid": "SLA days must be a whole number, 1 or more",
       "windowInvalid": "Give all four season fields as whole numbers, or leave them all blank",
       "saveFailed": "The rule could not be saved. Please try again.",
-      "deleteFailed": "The rule could not be deleted."
+      "deleteFailed": "The rule could not be deleted.",
+      "areaLoadFailed": "Could not load this list.",
+      "areaTruncated": "Showing the first {count}.",
+      "areaLookupFailed": "This rule's area ({area}) could not be shown. It is kept unless you pick another."
     }
   },
   "supportingDocuments": {
@@ -941,6 +954,10 @@
       "userRequired": "Select a user.",
       "designation": "Designation",
       "designationPlaceholder": "Select designation",
+      "department": "Department",
+      "departmentPlaceholder": "No department",
+      "departmentOptionalHint": "Without a department the officer sits on the categories that belong to none.",
+      "departmentCategoriesHint": "Only the categories this department covers are offered.",
       "areaRegion": "Region",
       "areaZone": "Zone",
       "areaWoreda": "Woreda",
@@ -1002,5 +1019,44 @@
       "areaListCut": "Showing the first matches. Type to narrow the list.",
       "noDesignations": "No designations are defined for this level yet"
     }
+  },
+  "guestAccess": {
+    "pin": {
+      "title": "View your grievance",
+      "ticket": "Grievance {ticket}",
+      "pinLabel": "PIN",
+      "pinHint": "Enter the PIN from the SMS or email you received.",
+      "submit": "View grievance",
+      "verifying": "Checking…",
+      "invalid": "Check the SMS/Email for the correct PIN.",
+      "locked": "Too many wrong PINs. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+      "closed": "This grievance is closed, so this link no longer works.",
+      "noLink": "This link is incomplete. Open the link from your SMS or email again.",
+      "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+      "unavailable": "Viewing a grievance by link is not available right now. Try again later.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "unknown": "Something went wrong. Try again.",
+      "signedOut": "You have left your grievance. Enter your PIN to open it again."
+    },
+    "case": {
+      "title": "Grievance {ticket}",
+      "expectedBy": "Expected response by {date}",
+      "refresh": "Refresh",
+      "refreshFailed": "Could not refresh. Check your connection and try again.",
+      "done": "Done",
+      "files": "Files",
+      "noFiles": "No files on this grievance.",
+      "filesNote": "Files are listed here but cannot be opened from this link.",
+      "readOnlyNote": "This grievance can be viewed here but not edited."
+    }
+  },
+  "guestLinkToast": {
+    "title": "Your grievance link and PIN",
+    "linkLabel": "Link",
+    "pinLabel": "PIN",
+    "copyLink": "Copy link",
+    "copyPin": "Copy PIN",
+    "close": "Close",
+    "warning": "Save both now: they are not shown again. Anyone with the link and PIN can view this grievance, so keep them private."
   }
 }

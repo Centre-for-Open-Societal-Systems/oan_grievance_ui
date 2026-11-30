@@ -223,7 +223,8 @@
       "anonymousLabel": "ማንነቴ ሳይታወቅ አስገባ — ስሜንና የመገኛ መረጃዬን ይህን ቅሬታ ከሚያስተናግዱ ኃላፊዎች ደብቅ።",
       "canRequestMoreInfoLabel": "ኃላፊዎች ስለዚህ ቅሬታ ተጨማሪ መረጃ ለማግኘት ሊያነጋግሩኝ ይችላሉ።",
       "canRequestMoreInfoWarning": "የመገኛ መረጃዎ አይቀመጥም። ኃላፊዎች ሊያገኙዎት አይችሉም፣ ስለዚህ ጉዳይም ማሳወቂያ አይደርስዎትም።",
-      "voiceDescription": "የድምፅ ቅጂ ተያይዟል"
+      "voiceDescription": "የድምፅ ቅጂ ተያይዟል",
+      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further."
     },
     "identityStep": {
       "readOnlyNote": "እነዚህ ዝርዝሮች ከመለያዎ የተወሰዱ ናቸው፤ እዚህ መቀየር አይቻልም።",
@@ -553,7 +554,6 @@
       "saved": "አጠቃላይ የSLA ፖሊሲ ተቀምጧል።",
       "saveFailed": "ፖሊሲውን ማስቀመጥ አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
       "deferralDaysInvalid": "ከፍተኛው የማራዘሚያ ጊዜ 1 ወይም ከዚያ በላይ ሙሉ የቀናት ቁጥር መሆን አለበት።",
-      "thresholdInvalid": "ገደቡ ከ1 እስከ 100 ያለ ሙሉ በመቶ መሆን አለበት።",
       "authError": "ክፍለ ጊዜዎ አልቋል። እባክዎ እንደገና ይግቡ።",
       "forbiddenError": "መለያዎ የ SLA ፖሊሲን እንዲቀይር አልተፈቀደለትም።",
       "connectionError": "አገልጋዩን ማግኘት አልተቻለም። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
@@ -561,8 +561,6 @@
       "description": "በሁሉም የቅሬታ ምድቦች ላይ የሚተገበሩ ነባሪ ቅንብሮች፣ ካልተሻሻሉ በስተቀር።",
       "maxDeferralLabel": "ከፍተኛ የ SLA ማዘግያ (ቀናት)",
       "maxDeferralHint": "አንድ የማዘግያ ጥያቄ ወደ SLA ሰዓት ቆጣሪ ሊጨምር የሚችለው ከፍተኛ የቀናት ብዛት።",
-      "thresholdLabel": "በራስ-ሰር የማሳደግ ገደብ (%)",
-      "thresholdHint": "SLA በዚህ መቶኛ ሲበላ ያሳድጉ (100% = በመጨረሻው ቀን)።",
       "deferralPolicyLabel": "የማዘግያ ማጽደቅ ፖሊሲ",
       "l2ApprovalLabel": "የ L2 ከፍተኛ ኃላፊ ማጽደቅ ይጠየቃል",
       "l1SelfApproveLabel": "L1 ኃላፊ በራሱ ያጽድቅ (አይመከርም)",
@@ -629,11 +627,23 @@
       "loadFailed": "Could not load SLA rules.",
       "retry": "Retry",
       "empty": "No SLA rules match.",
+      "pageOf": "Page {page} of {pages} ({total} rules)",
+      "previous": "Previous",
+      "next": "Next",
       "serviceCategory": "Service Category",
       "ruleLabel": "Label",
       "roleLevel": "Role Level",
       "grievanceType": "Grievance Type",
+      "grievanceTypes": "Grievance Types",
+      "grievanceTypesHint": "Tick one or more; one rule is kept for each. None ticked applies to every type.",
+      "noTypes": "Choose a category to pick its types",
       "administrativeArea": "Area",
+      "areaHint": "Pick down to the narrowest area the rule is for; it covers the areas inside it. Leave blank for everywhere.",
+      "anyArea": "Any",
+      "areaRegion": "Region",
+      "areaZone": "Zone",
+      "areaWoreda": "Woreda",
+      "areaKebele": "Kebele",
       "window": "Season",
       "slaDays": "SLA Days",
       "urgent": "Urgent",
@@ -663,7 +673,10 @@
       "daysInvalid": "SLA days must be a whole number, 1 or more",
       "windowInvalid": "Give all four season fields as whole numbers, or leave them all blank",
       "saveFailed": "The rule could not be saved. Please try again.",
-      "deleteFailed": "The rule could not be deleted."
+      "deleteFailed": "The rule could not be deleted.",
+      "areaLoadFailed": "Could not load this list.",
+      "areaTruncated": "Showing the first {count}.",
+      "areaLookupFailed": "This rule's area ({area}) could not be shown. It is kept unless you pick another."
     }
   },
   "supportingDocuments": {
@@ -941,6 +954,10 @@
       "userRequired": "ተጠቃሚ ይምረጡ።",
       "designation": "የሥራ ድርሻ",
       "designationPlaceholder": "የሥራ ድርሻ ይምረጡ",
+      "department": "ክፍል",
+      "departmentPlaceholder": "ክፍል የለም",
+      "departmentOptionalHint": "ክፍል ካልተመረጠ፣ ባለሙያው የየትኛውም ክፍል ያልሆኑ ምድቦች ላይ ይመደባል።",
+      "departmentCategoriesHint": "ይህ ክፍል የሚሸፍናቸው ምድቦች ብቻ ይቀርባሉ።",
       "areaRegion": "ክልል",
       "areaZone": "ዞን",
       "areaWoreda": "ወረዳ",
@@ -1002,5 +1019,44 @@
       "areaListCut": "የመጀመሪያዎቹ ውጤቶች ብቻ ናቸው። ለማጥበብ ይተይቡ።",
       "noDesignations": "ለዚህ ደረጃ እስካሁን ምንም የሥራ ድርሻ አልተገለጸም"
     }
+  },
+  "guestAccess": {
+    "pin": {
+      "title": "View your grievance",
+      "ticket": "Grievance {ticket}",
+      "pinLabel": "PIN",
+      "pinHint": "Enter the PIN from the SMS or email you received.",
+      "submit": "View grievance",
+      "verifying": "Checking…",
+      "invalid": "Check the SMS/Email for the correct PIN.",
+      "locked": "Too many wrong PINs. Try again in {minutes, plural, one {# minute} other {# minutes}}.",
+      "closed": "This grievance is closed, so this link no longer works.",
+      "noLink": "This link is incomplete. Open the link from your SMS or email again.",
+      "rateLimited": "Too many attempts. Wait a few minutes and try again.",
+      "unavailable": "Viewing a grievance by link is not available right now. Try again later.",
+      "network": "Could not reach the server. Check your connection and try again.",
+      "unknown": "Something went wrong. Try again.",
+      "signedOut": "You have left your grievance. Enter your PIN to open it again."
+    },
+    "case": {
+      "title": "Grievance {ticket}",
+      "expectedBy": "Expected response by {date}",
+      "refresh": "Refresh",
+      "refreshFailed": "Could not refresh. Check your connection and try again.",
+      "done": "Done",
+      "files": "Files",
+      "noFiles": "No files on this grievance.",
+      "filesNote": "Files are listed here but cannot be opened from this link.",
+      "readOnlyNote": "This grievance can be viewed here but not edited."
+    }
+  },
+  "guestLinkToast": {
+    "title": "Your grievance link and PIN",
+    "linkLabel": "Link",
+    "pinLabel": "PIN",
+    "copyLink": "Copy link",
+    "copyPin": "Copy PIN",
+    "close": "Close",
+    "warning": "Save both now: they are not shown again. Anyone with the link and PIN can view this grievance, so keep them private."
   }
 }
