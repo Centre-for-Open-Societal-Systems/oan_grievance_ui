@@ -45,7 +45,7 @@ const mockCategories = [
   { category_name: 'Market Access' },
 ] as unknown as NonNullable<MetadataState['grievanceOptions']>['service_categories'];
 
-function renderWithStore(ui: React.ReactElement, categories = mockCategories) {
+function renderWithStore(ui: React.ReactElement, categories = mockCategories, user: object | null = null) {
   const initialMetadataState: MetadataState = {
     submitterOptions: null,
     submitterOptionsStatus: 'idle',
@@ -65,6 +65,7 @@ function renderWithStore(ui: React.ReactElement, categories = mockCategories) {
   const store = configureStore({
     reducer: {
       metadata: metadataReducer,
+      auth: (state: { user: object | null } = { user }) => state,
     },
     preloadedState: {
       metadata: initialMetadataState,
@@ -190,5 +191,54 @@ describe('CaseManagement', () => {
     expect(screen.getByText(/cannot be reassigned/i)).toBeInTheDocument();
     expect(screen.queryByRole('combobox', { name: 'Category' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save Changes/i })).not.toBeInTheDocument();
+  });
+
+  describe('pending reassignment approver', () => {
+    const withRequest = (pending_with_id?: string | null): GrievanceTimelineData => ({
+      ...mockTimelineData,
+      assignment: {
+        ...mockTimelineData.assignment,
+        active_reassignment_request: {
+          name: 'GR-CHG-00091',
+          ticket_number: 'ET14IN000012026',
+          subject: 'Reassignment',
+          status: 'Pending',
+          requested_by: 'Abebe Kebede',
+          pending_with: 'Kaleb Tola',
+          pending_with_id,
+          changes: [],
+          trail: [],
+        },
+      },
+    });
+    // The login email differs from the account id, as it does for officers with a login address.
+    const officer = { email: 'kaleb.tola@moa.gov.et', user_id: 'kaleb@iam.internal' };
+
+    it('offers review when pending_with_id matches the account id, not the login email', () => {
+      renderWithStore(
+        <CaseManagement canManageCase={true} timelineData={withRequest('kaleb@iam.internal')} />,
+        mockCategories,
+        officer,
+      );
+      expect(screen.getByRole('button', { name: 'Review Request' })).toBeInTheDocument();
+    });
+
+    it('offers view only when the request is pending with someone else', () => {
+      renderWithStore(
+        <CaseManagement canManageCase={true} timelineData={withRequest('someone@iam.internal')} />,
+        mockCategories,
+        officer,
+      );
+      expect(screen.getByRole('button', { name: 'View Request' })).toBeInTheDocument();
+    });
+
+    it('offers view only when the user has no account id, even if pending_with_id is also missing', () => {
+      renderWithStore(
+        <CaseManagement canManageCase={true} timelineData={withRequest(undefined)} />,
+        mockCategories,
+        { email: 'kaleb.tola@moa.gov.et' },
+      );
+      expect(screen.getByRole('button', { name: 'View Request' })).toBeInTheDocument();
+    });
   });
 });

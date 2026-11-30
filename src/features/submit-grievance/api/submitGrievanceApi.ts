@@ -105,6 +105,11 @@ export function submitErrorMessage(error: unknown): string {
     case ApiErrorCode.Connection:
       return 'We could not reach the server. Please try again in a moment.';
     default:
+      // A farmer is not asked for a place on the one-page form; the service needs one on the web channel, so a
+      // profile without a location cannot file yet. Say so, rather than show the service's field-level wording.
+      if (error instanceof Error && /administrative area/i.test(error.message)) {
+        return 'Your account has no location on record, so this grievance cannot be filed yet. Please ask your administrator to add your location to your profile.';
+      }
       return error instanceof Error && error.message
         ? error.message
         : 'We could not submit your grievance. Please try again.';

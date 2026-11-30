@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { FileText, Info, ArrowRight, ArrowLeft, Eye, Trash2, X, Loader2, AlertTriangle } from "lucide-react";
+import { isVoiceRecordingSupported } from "@/lib/voiceRecording";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
 import { FileDropzone, FileRow } from "@/components/ui/FileDropzone";
 import { errorIdFor, FieldError, INVALID_INPUT_STYLES } from "@/components/ui/FieldError";
@@ -33,6 +34,7 @@ import { VoiceRecorder } from "./VoiceRecorder";
 import { ServiceProviderCombobox } from "./ServiceProviderCombobox";
 import type { ServiceProviderRef } from "../api/serviceProviderApi";
 import {
+  FARMER_LOCKED_CATEGORY,
   FARMER_LOCKED_LOCATION,
   getDescriptionError,
   getDetailsErrors,
@@ -57,9 +59,14 @@ function findAreaRef(areas: AdministrativeArea[], id: string): AreaRef | null {
   return area ? toAreaRef(area) : null;
 }
 
+const subscribeNever = () => () => {};
+
 interface GrievanceDetailsCardProps {
   onNext: () => void;
   onBack: () => void;
+  /** One-page filing (an individual farmer): no Back / Continue, no step badge; the page validates through `validateRef` and files from its own button. */
+  singlePage?: boolean;
+  validateRef?: React.MutableRefObject<(() => boolean) | null>;
   serviceCategory: string;
   setServiceCategory: (value: string) => void;
   grievanceType: string;
@@ -80,6 +87,8 @@ interface GrievanceDetailsCardProps {
   /** The store, cooperative, bank or market the grievance is about — optional. Chosen from the directory; its ID is sent as `associated_service_provider`. */
   serviceProvider: ServiceProviderRef | null;
   setServiceProvider: (value: ServiceProviderRef | null) => void;
+  /** An individual farmer: the case is filed under "Other", so category and type are read-only and not required. */
+  isFarmer?: boolean;
   /** The location came from the account's own profile, so the location fields are read-only and not required. */
   locationLocked?: boolean;
   // The staged attachment list — owned by page.tsx, not local state here, so
@@ -103,6 +112,8 @@ const DETAILS_FIELD_ORDER: ReadonlyArray<{ key: DetailsField; id: string }> = [
 export function GrievanceDetailsCard({
   onNext,
   onBack,
+  singlePage = false,
+  validateRef,
   serviceCategory,
   setServiceCategory,
   grievanceType,
@@ -121,6 +132,7 @@ export function GrievanceDetailsCard({
   setDesiredOutcome,
   serviceProvider,
   setServiceProvider,
+  isFarmer = false,
   locationLocked = false,
   attachments,
   setAttachments,
@@ -206,23 +218,41 @@ export function GrievanceDetailsCard({
   const descriptionErrorFor = (value: string): string | null =>
     hasVoiceNote ? null : getDescriptionError(value, detailsMessages);
 
-  const handleNext = () => {
+  // One-page filing is by voice, but only where the browser can record: elsewhere the typed description is the
+  // way to describe the grievance, so it stays shown and required (the server snapshot is false, as in VoiceRecorder).
+  const voiceSupported = useSyncExternalStore(subscribeNever, isVoiceRecordingSupported, () => false);
+  const voiceOnly = singlePage && voiceSupported;
+
+  const validate = (): boolean => {
     const errors: FieldErrors<DetailsField> = getDetailsErrors(
       { serviceCategory, grievanceType, region, zone, woreda, description },
       detailsMessages,
       hasVoiceNote,
-      locationLocked ? FARMER_LOCKED_LOCATION : []
+      [...(isFarmer ? FARMER_LOCKED_CATEGORY : []), ...(locationLocked || singlePage ? FARMER_LOCKED_LOCATION : [])]
     );
 
+    // By voice the recording is the grievance, so it is what is required (no typed text).
+    if (voiceOnly && !hasVoiceNote) errors.description = t("voiceRequired");
     fieldErrors.setAll(errors);
     if (Object.keys(errors).length > 0) {
       setError(null);
       focusFirstError(DETAILS_FIELD_ORDER, errors);
-      return;
+      return false;
     }
     setError(null);
-    onNext();
+    return true;
   };
+  const handleNext = () => {
+    if (validate()) onNext();
+  };
+  // The page reads the latest closure when it files, so the errors it shows are the current ones.
+  useEffect(() => {
+    if (!validateRef) return;
+    validateRef.current = validate;
+    return () => {
+      validateRef.current = null;
+    };
+  });
 
   const handleFiles = (picked: File[]) => {
     if (picked.length === 0) return;
@@ -277,6 +307,13 @@ export function GrievanceDetailsCard({
   // (a recording can finish before they do), then this is cleared.
   const wantsOtherFill = useRef(false);
   const otherType = otherTypes.find((o) => o.label.toLowerCase() === "other")?.value;
+
+  // A farmer's grievance is always filed under the catch-all "Other" category and type, which routes to manual triage.
+  useEffect(() => {
+    if (!isFarmer || !otherCategory || !otherType) return;
+    if (serviceCategory !== otherCategory) setServiceCategory(otherCategory);
+    if (grievanceType !== otherType) setGrievanceType(otherType);
+  }, [isFarmer, otherCategory, otherType, serviceCategory, grievanceType, setServiceCategory, setGrievanceType]);
 
   const fillOther = () => {
     if (!otherCategory || !otherType) return;
@@ -357,11 +394,13 @@ export function GrievanceDetailsCard({
               <p className="text-sm text-gray-500 mt-0">Provide essential details about your grievance</p>
             </div>
           </div>
+          {!singlePage && (
           <div className="flex-shrink-0">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-[#0b8535] border border-green-200">
               Step 2 of 3
             </span>
           </div>
+          )}
         </div>
 
         {/* Card Body - Form Fields */}
@@ -370,12 +409,14 @@ export function GrievanceDetailsCard({
             {/* Service Category */}
             <div>
               <label htmlFor="service-category" className="block text-sm font-semibold text-gray-800 mb-2">
-                Service Category <span className="text-red-500">*</span>
+                Service Category {!isFarmer && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="service-category"
                 options={dynamicServiceCategories}
                 placeholder="Select category"
+                disabled={isFarmer}
+                clearable={!isFarmer}
                 value={serviceCategory}
                 onChange={(cat) => {
                   setServiceCategory(cat);
@@ -393,13 +434,14 @@ export function GrievanceDetailsCard({
             {/* Grievance Type */}
             <div>
               <label htmlFor="grievance-type" className="block text-sm font-semibold text-gray-800 mb-2">
-                Grievance Type <span className="text-red-500">*</span>
+                Grievance Type {!isFarmer && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-type"
                 options={dynamicGrievanceTypes}
                 placeholder={serviceCategory ? "Select grievance type" : t("selectCategoryFirst")}
-                disabled={!serviceCategory}
+                disabled={isFarmer || !serviceCategory}
+                clearable={!isFarmer}
                 value={grievanceType}
                 onChange={(type) => {
                   setGrievanceType(type);
@@ -413,6 +455,8 @@ export function GrievanceDetailsCard({
               )}
             </div>
 
+            {/* One-page filing never asks for the place: the farmer's profile supplies it, or the backend answers. */}
+            {!singlePage && (<>
             {/* Region */}
             <div>
               <label htmlFor="grievance-region" className="block text-sm font-semibold text-gray-800 mb-2">
@@ -530,8 +574,10 @@ export function GrievanceDetailsCard({
                 clearable={!locationLocked}
               />
             </div>
+            </>)}
           </div>
 
+          {!singlePage && (<>
           {/* Service Provider / Branch / Office Name */}
           <div>
             <label htmlFor="grievance-service-provider" className="block text-sm font-semibold text-gray-800 mb-2">
@@ -539,14 +585,15 @@ export function GrievanceDetailsCard({
             </label>
             <ServiceProviderCombobox id="grievance-service-provider" value={serviceProvider} onChange={setServiceProvider} />
           </div>
+          </>)}
 
           {/* Description */}
           <div>
             <label htmlFor="grievance-description" className="block text-sm font-semibold text-gray-800">
-              {t("descriptionLabel")} {!hasVoiceNote && <span className="text-red-500">*</span>}
+              {voiceOnly ? t("voiceOnlyLabel") : t("descriptionLabel")} {(voiceOnly || !hasVoiceNote) && <span className="text-red-500">*</span>}
             </label>
             <p id="grievance-description-help" className="mt-0.5 mb-2 text-[13px] text-gray-500">
-              {t("descriptionHelp")}
+              {voiceOnly ? t("voiceOnlyHelp") : t("descriptionHelp")}
             </p>
             <VoiceRecorder
               recording={voiceNote?.file ?? null}
@@ -555,7 +602,7 @@ export function GrievanceDetailsCard({
               disabled={voiceBlockedByLimit}
               disabledReason={tVoice("attachmentLimit", { max: MAX_ATTACHMENTS_PER_CASE })}
             >
-              <>
+              {voiceOnly ? null : (<>
                 <textarea
                   id="grievance-description"
                   rows={4}
@@ -584,7 +631,7 @@ export function GrievanceDetailsCard({
                   max={DESCRIPTION_MAX_LENGTH}
                   className="mt-1 text-right"
                 />
-              </>
+              </>)}
             </VoiceRecorder>
             {fieldErrors.errors.description && (
               <FieldError id={errorIdFor("grievance-description")}>{fieldErrors.errors.description}</FieldError>
@@ -592,7 +639,7 @@ export function GrievanceDetailsCard({
           </div>
 
           {/* Desired Outcome */}
-          <div>
+          {!singlePage && (<div>
             <label htmlFor="grievance-desired-outcome" className="flex items-center gap-2 text-sm font-semibold text-gray-800">
               {t("desiredOutcomeLabel")}
               <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-500">{t("optional")}</span>
@@ -616,7 +663,7 @@ export function GrievanceDetailsCard({
               max={DESIRED_OUTCOME_MAX_LENGTH}
               className="mt-1 text-right"
             />
-          </div>
+          </div>)}
 
           {/* Supporting Documents / Evidence */}
           <div>
@@ -682,17 +729,17 @@ export function GrievanceDetailsCard({
           )}
           <div className="flex items-center justify-between">
             <div className="flex items-center text-sm text-gray-600">
-              <button
+              {!singlePage && (<button
                 onClick={onBack}
                 className="flex items-center gap-2 px-5 py-3 mr-4 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
               >
                 <ArrowLeft className="w-4 h-4 text-gray-600" />
                 Back
-              </button>
+              </button>)}
               <Info className="w-4 h-4 text-blue-600 mr-1.5" />
               <span>All fields marked <span className="text-red-500">*</span> are required</span>
             </div>
-            <div className="flex items-center gap-3">
+            {!singlePage && (<div className="flex items-center gap-3">
               <button
                 onClick={handleNext}
                 className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50 disabled:opacity-50 disabled:cursor-not-allowed"
@@ -700,7 +747,7 @@ export function GrievanceDetailsCard({
                 Save & Continue
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </div>
+            </div>)}
           </div>
         </div>
       </div>

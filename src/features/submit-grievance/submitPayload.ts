@@ -16,6 +16,8 @@ export interface SubmitFields {
   country_code?: string;
   phone_number?: string;
   contact_email?: string;
+  /** Development Agent filing only: the farmer's Fayda ID, which the backend links the case to the farmer's profile by. */
+  fayda_id?: string;
   /** `area_id` or `path_code` of the woreda or kebele filed against — never a display name (the wizard holds areas as `AreaRef`s). */
   administrative_area?: string;
   administrative_unit?: string;
@@ -147,6 +149,12 @@ export function resolveDescription(typed: string | undefined, hasVoiceNote: bool
  * blank or not; `administrative_area` is omitted until an area is selected.
  */
 export function buildSubmitFields(input: BuildSubmitFieldsInput): SubmitFields {
+  // Filed for a farmer: without their Fayda ID the case carries only a typed name and phone, belongs to no
+  // submitter profile, and never reaches the farmer's own list.
+  let farmerFaydaId: string | undefined;
+  if (submitsOnBehalfOfOthers(input.submitterType ?? "")) {
+    farmerFaydaId = input.identityValues.faydaId?.replace(/\s/g, "");
+  }
   return {
     client_submission_uuid: input.clientSubmissionUuid,
     submission_channel: input.submissionChannelLabel ?? "",
@@ -154,6 +162,7 @@ export function buildSubmitFields(input: BuildSubmitFieldsInput): SubmitFields {
     submitter_name: resolveSubmitterName(input),
     ...resolveContactPhone(input),
     contact_email: resolveContactEmail(input),
+    fayda_id: farmerFaydaId || undefined,
     administrative_area: input.administrativeAreaId || undefined,
     administrative_unit: input.kebele?.trim() ?? "",
     service_category: input.serviceCategoryLabel ?? "",

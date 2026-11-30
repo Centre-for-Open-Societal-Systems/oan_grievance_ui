@@ -1,6 +1,7 @@
 "use client";
 
-import { X, Maximize, Minimize } from 'lucide-react';
+import { X, Maximize, Minimize, ShieldAlert, Flame } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { ExportMenu } from './ExportMenu';
 import { audioAttachments } from './VoiceNotePlayer';
 import { deriveTitle } from '../../utils/mapGrievance';
@@ -19,6 +20,7 @@ interface SidebarHeaderProps {
 }
 
 export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, canExport = false, isFullscreen, onToggleFullscreen }: SidebarHeaderProps) {
+  const t = useTranslations('grievanceList');
   const displayTicket =
     timelineData?.ticket_number_display ||
     timelineData?.ticket_number ||
@@ -35,6 +37,12 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
     timelineData?.escalated !== undefined
       ? Boolean(timelineData.escalated)
       : Boolean(grievance?.escalated);
+
+  // Staff-only classification: the timeline carries it once loaded; the list row covers the wait.
+  const isSensitive = timelineData?.is_sensitive !== undefined ? Boolean(timelineData.is_sensitive) : Boolean(grievance?.isSensitive);
+  const isUrgent = timelineData?.handling_class !== undefined
+    ? timelineData.handling_class === 'Urgent'
+    : Boolean(grievance?.isUrgent);
 
   // A recording on the case marks it as a voice grievance; the list title (same
   // rule, from the channel) is used when the timeline hasn't loaded yet.
@@ -62,6 +70,18 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
           {isEscalated && (
             <span className="px-2.5 py-1 bg-orange-50 text-orange-700 border border-orange-200/60 text-xs font-bold rounded-full">
               Escalated
+            </span>
+          )}
+          {isSensitive && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">
+              <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {t('sensitiveChip')}
+            </span>
+          )}
+          {isUrgent && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-700">
+              <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              {t('urgentChip')}
             </span>
           )}
         </div>

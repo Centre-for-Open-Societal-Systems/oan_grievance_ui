@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { Mic, Square, Trash2, Loader2 } from "lucide-react";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
@@ -34,6 +34,8 @@ function startErrorKey(error: unknown): "permissionDenied" | "noMicrophone" | "s
   return "startFailed";
 }
 
+const subscribeNever = () => () => {};
+
 export function VoiceRecorder({
   children,
   recording,
@@ -47,7 +49,9 @@ export function VoiceRecorder({
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [playbackUrl, setPlaybackUrl] = useState<string | null>(null);
-  const [supported] = useState(() => isVoiceRecordingSupported());
+  // The server cannot know what the browser can record, so it renders as unsupported and the client then
+  // switches: reading it in a state initialiser made the first client render differ from the server HTML.
+  const supported = useSyncExternalStore(subscribeNever, isVoiceRecordingSupported, () => false);
 
   const recorderRef = useRef<MediaRecorder | null>(null);
   const streamRef = useRef<MediaStream | null>(null);

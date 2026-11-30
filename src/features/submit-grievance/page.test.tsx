@@ -9,6 +9,12 @@ import { loginThunk, type User } from '@/features/auth/store/authSlice';
 import SubmitGrievancePage from './page';
 import { makeStore } from './testFixtures';
 
+const { fetchAncestors } = vi.hoisted(() => ({ fetchAncestors: vi.fn() }));
+vi.mock('@/features/metadata/api/metadataApi', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/metadata/api/metadataApi')>()),
+  fetchAdministrativeAreaAncestors: fetchAncestors,
+}));
+
 const pushMock = vi.fn();
 const replaceMock = vi.fn();
 let currentSearch = '';
@@ -37,6 +43,9 @@ const mockUser: User = {
   type: 'Individual Farmer',
 };
 
+// A phone number the backend would refuse keeps an individual farmer on Step 1; with a complete profile they file from one page.
+const incompleteFarmer: User = { ...mockUser, mobile_no: '+251123' };
+
 function renderPage(preloadedUser: User = mockUser) {
   const store = makeStore();
   store.dispatch({
@@ -56,7 +65,7 @@ function renderPage(preloadedUser: User = mockUser) {
 describe('SubmitGrievancePage URL step filter', () => {
   it('renders Step 1 by default when no step parameter is present', async () => {
     currentSearch = '';
-    renderPage();
+    renderPage(incompleteFarmer);
 
     await waitFor(() => {
       expect(screen.getByText('Submitter Identity', { selector: 'h3' })).toBeInTheDocument();
@@ -89,27 +98,36 @@ describe('SubmitGrievancePage URL step filter', () => {
       expect(replaceMock).toHaveBeenCalledWith('/submit-grievance?step=2', { scroll: false });
     });
   });
+});
 
-  it('pushes the new step to the URL when Next is clicked', async () => {
-    currentSearch = 'step=1';
-    renderPage();
+describe('SubmitGrievancePage for an individual farmer with a complete profile', () => {
+  const area = (area_id: string, level_name: string) => ({ area_id, area_name: level_name, level_name, path_code: area_id });
 
-    const nextBtn = await screen.findByRole('button', { name: /Save & Continue/i });
-    fireEvent.click(nextBtn);
+  it('files from one page once the profile location is in: no stepper, category and type locked, consent and Submit below', async () => {
+    currentSearch = '';
+    fetchAncestors.mockResolvedValue({
+      current: area('W1', 'Woreda'),
+      breadcrumbs: [area('R1', 'Region'), area('Z1', 'Zone')],
+    });
+    renderPage({ ...mockUser, administrative_area: 'W1' });
 
-    expect(pushMock).toHaveBeenCalledWith('/submit-grievance?step=2', { scroll: false });
+    expect(await screen.findByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
+    expect(screen.queryByText('Submitter Identity', { selector: 'h3' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Progress' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Save & Continue/i })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Submit/i })).toBeInTheDocument();
+    // The profile supplied the place, so the pickers are not asked for.
+    await waitFor(() => expect(document.getElementById('grievance-region')).toBeNull());
   });
 
-  it('pushes the previous step to the URL when Back is clicked', async () => {
-    currentSearch = 'step=2';
+  it('files from one page for a farmer whose profile has no location, and does not ask for the place', async () => {
+    currentSearch = '';
     renderPage();
 
-    const backButtons = await screen.findAllByRole('button', { name: /Back/i });
-    if (backButtons[0]) {
-      fireEvent.click(backButtons[0]);
-    }
-
-    expect(pushMock).toHaveBeenCalledWith('/submit-grievance?step=1', { scroll: false });
+    expect(await screen.findByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Progress' })).not.toBeInTheDocument();
+    expect(document.getElementById('grievance-region')).toBeNull();
+    expect(screen.getByRole('button', { name: /Submit/i })).toBeInTheDocument();
   });
 });
 
@@ -175,7 +193,7 @@ describe('SubmitGrievancePage for a registered NGO', () => {
   });
 
   it('shows no such notice, and fixes the type and channel, for an individual farmer', async () => {
-    renderPage();
+    renderPage(incompleteFarmer);
     await screen.findByText('Submitter Identity', { selector: 'h3' });
     expect(screen.queryByText('Your organisation is awaiting verification')).not.toBeInTheDocument();
     expect(screen.queryByText('Register your organisation first')).not.toBeInTheDocument();
@@ -215,7 +233,7 @@ describe('SubmitGrievancePage Step 1 prefill from /auth/me', () => {
   it('shows the type and Fayda ID the account was registered with, on the web portal, with nothing in localStorage', async () => {
     localStorage.clear();
     renderWithUser({
-      ...mockUser,
+      ...incompleteFarmer,
       fayda_id: '6557092147530500',
       submitter_type: 'Individual Farmer',
       submission_channel: 'IVR Helpline',
@@ -227,7 +245,7 @@ describe('SubmitGrievancePage Step 1 prefill from /auth/me', () => {
   });
 
   it('falls back to Web Portal when the account has no channel, and leaves a missing Fayda ID editable', async () => {
-    renderWithUser({ ...mockUser, fayda_id: undefined, submitter_type: 'Individual Farmer', submission_channel: undefined });
+    renderWithUser({ ...incompleteFarmer, fayda_id: undefined, submitter_type: 'Individual Farmer', submission_channel: undefined });
 
     await waitFor(() => expect(field('submission-channel')).toHaveValue('Web Portal'));
     expect(field('si-faydaId')).toHaveValue('');
@@ -239,7 +257,7 @@ describe('SubmitGrievancePage Step 1 prefill from /auth/me', () => {
 
   it('makes the details the profile supplied read-only for an individual farmer, and leaves a missing one editable and required', async () => {
     renderWithUser({
-      ...mockUser,
+      ...incompleteFarmer,
       email: 'tigist@example.com',
       fayda_id: undefined,
       submitter_type: 'Individual Farmer',
@@ -274,7 +292,7 @@ describe('SubmitGrievancePage Step 1 prefill from /auth/me', () => {
   });
 
   it('locks the channel to the web portal for an individual farmer', async () => {
-    renderWithUser({ ...mockUser, submission_channel: 'Web Portal' });
+    renderWithUser({ ...incompleteFarmer, submission_channel: 'Web Portal' });
     await waitFor(() => expect(field('submission-channel')).toHaveValue('Web Portal'));
 
     expect(screen.getByRole('combobox', { name: /Submission Channel/ })).toBeDisabled();
