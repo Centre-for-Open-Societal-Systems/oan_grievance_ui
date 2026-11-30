@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../../messages/en.json';
+import { fetchResponseTemplates } from '../../api/grievanceApi';
 import { ResponseForm } from './ResponseForm';
 
 vi.mock('../../api/grievanceApi', () => ({
@@ -131,5 +132,45 @@ describe('ResponseForm', () => {
     expect(screen.getByText('Case Closed')).toBeInTheDocument();
     expect(screen.getByText(/This grievance is closed\. No further responses can be submitted\./i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Select Action/i })).not.toBeInTheDocument();
+  });
+});
+
+describe('ResponseForm — changing the response type', () => {
+  afterEach(cleanup);
+
+  // The Response Type dropdown is the first button of the form; its options follow it.
+  const pickAction = (label: string) => {
+    const trigger = screen.getAllByRole('button').find((b) => b.getAttribute('type') === 'button' && b.className.includes('justify-between'))!;
+    fireEvent.click(trigger);
+    // 'Submit Response' is also the form's button (last in the page), so take the first match: the option.
+    fireEvent.click(screen.getAllByRole('button', { name: label })[0]!);
+  };
+
+  it('keeps text the officer typed by hand', () => {
+    renderForm();
+    pickAction('Submit Response');
+    fireEvent.change(screen.getByPlaceholderText(/Summarize the outcome/), { target: { value: 'My own wording for the submitter.' } });
+
+    pickAction('Reject');
+
+    expect(screen.getByPlaceholderText(/Summarize the outcome/)).toHaveValue('My own wording for the submitter.');
+  });
+
+  it('clears the text a template wrote, since it was written for the previous type', async () => {
+    vi.mocked(fetchResponseTemplates).mockResolvedValueOnce({
+      items: [{ template: 'TPL-1', title: 'Standard reply', action: 'Submit Response', reason: 'Not eligible under the programme rules.' }],
+    } as never);
+    renderForm();
+    pickAction('Submit Response');
+    // The Template dropdown is the form's second one, enabled once the case's templates have loaded.
+    const templateTrigger = () => screen.getAllByRole('button').filter((b) => b.className.includes('justify-between'))[1]!;
+    await waitFor(() => expect(templateTrigger()).toBeEnabled());
+    fireEvent.click(templateTrigger());
+    fireEvent.click(screen.getByRole('button', { name: 'Standard reply' }));
+    expect(screen.getByPlaceholderText(/Summarize the outcome/)).toHaveValue('Not eligible under the programme rules.');
+
+    pickAction('Reject');
+
+    expect(screen.getByPlaceholderText(/Summarize the outcome/)).toHaveValue('');
   });
 });

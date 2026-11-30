@@ -147,6 +147,8 @@ export function ResponseForm({
 
   const [action, setAction] = useState('');
   const [template, setTemplate] = useState('');
+  // What the picked template wrote into the two boxes, to tell it from text the officer has since typed.
+  const templateFill = useRef<{ actionTaken: string; resolutionSummary: string } | null>(null);
   const [actionTaken, setActionTaken] = useState('');
   const [resolutionSummary, setResolutionSummary] = useState('');
   const [internalNotesResponse, setInternalNotesResponse] = useState('');
@@ -190,6 +192,14 @@ export function ResponseForm({
     if (value === action) return;
     setAction(value);
     setTemplate('');
+    // Text still exactly as the previous type's template wrote it does not belong to the new type; text the officer
+    // typed or edited is theirs and stays.
+    const fill = templateFill.current;
+    if (fill && actionTaken === fill.actionTaken && resolutionSummary === fill.resolutionSummary) {
+      setActionTaken('');
+      setResolutionSummary('');
+    }
+    templateFill.current = null;
   };
 
   // A template is authored in the same two parts the officer fills, and the
@@ -199,9 +209,12 @@ export function ResponseForm({
     const selected = templateItems.find((item) => item.template === value);
     if (!selected) return;
     const parts = selected.reason_parts ?? splitResponseParts(selected.reason);
+    const filledActionTaken = (parts.action_taken || '').slice(0, ACTION_TAKEN_MAX_LENGTH);
+    const filledSummary = (parts.resolution_summary || selected.reason).slice(0, RESPONSE_TEXT_MAX_LENGTH);
+    templateFill.current = { actionTaken: filledActionTaken, resolutionSummary: filledSummary };
     setTemplate(value);
-    setActionTaken((parts.action_taken || '').slice(0, ACTION_TAKEN_MAX_LENGTH));
-    setResolutionSummary((parts.resolution_summary || selected.reason).slice(0, RESPONSE_TEXT_MAX_LENGTH));
+    setActionTaken(filledActionTaken);
+    setResolutionSummary(filledSummary);
   };
 
   const getErrorMessage = (err: unknown, fallback: string) =>

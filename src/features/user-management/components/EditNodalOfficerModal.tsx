@@ -164,7 +164,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-nodal-officer-title"
-        className="bg-white rounded-xl shadow-xl w-full max-w-3xl overflow-visible flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
+        className="bg-white rounded-xl shadow-xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
       >
         <div className="px-6 py-5 border-b border-gray-200 flex justify-between items-center">
           <h2 id="edit-nodal-officer-title" className="text-xl font-bold text-gray-900">{t('editTitle', { tab: tabLabel ?? t('officerFallback') })}</h2>
@@ -175,7 +175,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
 
         {/* noValidate: the browser's own required/email bubbles would pre-empt the inline messages below. */}
         <form className="contents" onSubmit={(e) => { e.preventDefault(); void handleSave(); }} noValidate>
-          <div className="p-8 overflow-visible flex flex-col gap-6">
+          <div className="p-8 overflow-y-auto min-h-0 flex-1 flex flex-col gap-6">
             {formError && (
               <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{formError}</div>
             )}

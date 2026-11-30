@@ -68,6 +68,7 @@ export default function ResponseTemplatesPage() {
     }, [selectedCategory, reloadKey, t]);
 
     const actions: SelectOption[] = useMemo(() => [
+        { value: 'In Progress', label: 'In Progress' },
         { value: 'Resolve', label: 'Resolve' },
         { value: 'Partially Resolve', label: 'Partially Resolve' },
         { value: 'Request More Info', label: 'Request More Info' },

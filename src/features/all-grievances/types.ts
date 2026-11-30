@@ -332,6 +332,9 @@ export interface GrievanceTimelineData {
   status: string;
   current_status?: string;
   escalated?: boolean;
+  /** Staff only: absent for a submitter. */
+  is_sensitive?: boolean | number | null;
+  handling_class?: string | null;
   submitter_name?: string | null;
   service_category?: string | null;
   grievance_type?: string | null;
