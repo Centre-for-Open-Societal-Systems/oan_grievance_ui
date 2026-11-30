@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
 import { FileText, Info, ArrowRight, ArrowLeft, Eye, Trash2, X, Loader2, AlertTriangle } from "lucide-react";
+import { isVoiceRecordingSupported } from "@/lib/voiceRecording";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
 import { FileDropzone, FileRow } from "@/components/ui/FileDropzone";
 import { errorIdFor, FieldError, INVALID_INPUT_STYLES } from "@/components/ui/FieldError";
@@ -57,6 +58,8 @@ function findAreaRef(areas: AdministrativeArea[], id: string): AreaRef | null {
   const area = areas.find((a) => a.area_id === id);
   return area ? toAreaRef(area) : null;
 }
+
+const subscribeNever = () => () => {};
 
 interface GrievanceDetailsCardProps {
   onNext: () => void;
@@ -215,16 +218,21 @@ export function GrievanceDetailsCard({
   const descriptionErrorFor = (value: string): string | null =>
     hasVoiceNote ? null : getDescriptionError(value, detailsMessages);
 
+  // One-page filing is by voice, but only where the browser can record: elsewhere the typed description is the
+  // way to describe the grievance, so it stays shown and required (the server snapshot is false, as in VoiceRecorder).
+  const voiceSupported = useSyncExternalStore(subscribeNever, isVoiceRecordingSupported, () => false);
+  const voiceOnly = singlePage && voiceSupported;
+
   const validate = (): boolean => {
     const errors: FieldErrors<DetailsField> = getDetailsErrors(
       { serviceCategory, grievanceType, region, zone, woreda, description },
       detailsMessages,
       hasVoiceNote,
-      [...(isFarmer ? FARMER_LOCKED_CATEGORY : []), ...(locationLocked || singlePage ? FARMER_LOCKED_LOCATION : [])]
+      [...(isFarmer ? FARMER_LOCKED_CATEGORY : []), ...(locationLocked ? FARMER_LOCKED_LOCATION : [])]
     );
 
-    // One-page filing is by voice: the recording is the grievance, so it is what is required (no typed text).
-    if (singlePage && !hasVoiceNote) errors.description = t("voiceRequired");
+    // By voice the recording is the grievance, so it is what is required (no typed text).
+    if (voiceOnly && !hasVoiceNote) errors.description = t("voiceRequired");
     fieldErrors.setAll(errors);
     if (Object.keys(errors).length > 0) {
       setError(null);
@@ -581,10 +589,10 @@ export function GrievanceDetailsCard({
           {/* Description */}
           <div>
             <label htmlFor="grievance-description" className="block text-sm font-semibold text-gray-800">
-              {singlePage ? t("voiceOnlyLabel") : t("descriptionLabel")} {(singlePage || !hasVoiceNote) && <span className="text-red-500">*</span>}
+              {voiceOnly ? t("voiceOnlyLabel") : t("descriptionLabel")} {(voiceOnly || !hasVoiceNote) && <span className="text-red-500">*</span>}
             </label>
             <p id="grievance-description-help" className="mt-0.5 mb-2 text-[13px] text-gray-500">
-              {singlePage ? t("voiceOnlyHelp") : t("descriptionHelp")}
+              {voiceOnly ? t("voiceOnlyHelp") : t("descriptionHelp")}
             </p>
             <VoiceRecorder
               recording={voiceNote?.file ?? null}
@@ -593,7 +601,7 @@ export function GrievanceDetailsCard({
               disabled={voiceBlockedByLimit}
               disabledReason={tVoice("attachmentLimit", { max: MAX_ATTACHMENTS_PER_CASE })}
             >
-              {singlePage ? null : (<>
+              {voiceOnly ? null : (<>
                 <textarea
                   id="grievance-description"
                   rows={4}

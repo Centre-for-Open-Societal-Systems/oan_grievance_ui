@@ -9,6 +9,12 @@ import { loginThunk, type User } from '@/features/auth/store/authSlice';
 import SubmitGrievancePage from './page';
 import { makeStore } from './testFixtures';
 
+const { fetchAncestors } = vi.hoisted(() => ({ fetchAncestors: vi.fn() }));
+vi.mock('@/features/metadata/api/metadataApi', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/features/metadata/api/metadataApi')>()),
+  fetchAdministrativeAreaAncestors: fetchAncestors,
+}));
+
 const pushMock = vi.fn();
 const replaceMock = vi.fn();
 let currentSearch = '';
@@ -95,15 +101,30 @@ describe('SubmitGrievancePage URL step filter', () => {
 });
 
 describe('SubmitGrievancePage for an individual farmer with a complete profile', () => {
-  it('files from one page: no stepper, category and type locked, consent and Submit below', async () => {
+  const area = (area_id: string, level_name: string) => ({ area_id, area_name: level_name, level_name, path_code: area_id });
+
+  it('files from one page once the profile location is in: no stepper, category and type locked, consent and Submit below', async () => {
     currentSearch = '';
-    renderPage();
+    fetchAncestors.mockResolvedValue({
+      current: area('W1', 'Woreda'),
+      breadcrumbs: [area('R1', 'Region'), area('Z1', 'Zone')],
+    });
+    renderPage({ ...mockUser, administrative_area: 'W1' });
 
     expect(await screen.findByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
     expect(screen.queryByText('Submitter Identity', { selector: 'h3' })).not.toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Progress' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save & Continue/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Submit/i })).toBeInTheDocument();
+  });
+
+  it('keeps the wizard, with its location pickers, for a farmer whose profile has no location', async () => {
+    currentSearch = '';
+    renderPage();
+
+    await screen.findByText('Submitter Identity', { selector: 'h3' });
+    expect(screen.getByRole('navigation', { name: 'Progress' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Save & Continue/i })).toBeInTheDocument();
   });
 });
 

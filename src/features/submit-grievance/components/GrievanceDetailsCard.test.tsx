@@ -41,6 +41,9 @@ vi.mock('./VoiceRecorder', () => ({
   ),
 }));
 
+const { voiceSupported } = vi.hoisted(() => ({ voiceSupported: { value: true } }));
+vi.mock('@/lib/voiceRecording', () => ({ isVoiceRecordingSupported: () => voiceSupported.value }));
+
 const { searchServiceProviders } = vi.hoisted(() => ({ searchServiceProviders: vi.fn() }));
 vi.mock('../api/serviceProviderApi', () => ({ searchServiceProviders }));
 
@@ -62,6 +65,8 @@ interface Initial {
   isFarmer?: boolean;
   /** The farmer's profile supplied the location, so it is read-only too. */
   locationLocked?: boolean;
+  /** One-page filing (an individual farmer with a saved location). */
+  singlePage?: boolean;
   attachmentFileName?: string;
   /** This many extra image attachments (to fill the case up to its limit). */
   extraAttachments?: number;
@@ -128,6 +133,7 @@ function Harness({ initial, onNext }: { initial: Initial; onNext: () => void }) 
       setDesiredOutcome={setDesiredOutcome}
       serviceProvider={serviceProvider}
       setServiceProvider={setServiceProvider}
+      singlePage={initial.singlePage}
       isFarmer={initial.isFarmer}
       locationLocked={initial.locationLocked}
       attachments={attachments}
@@ -555,5 +561,28 @@ describe('Step 2 — rejected-file notes', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Remove evidence.pdf' }));
 
     expect(screen.getByText(/Not attached: notes\.exe/)).toBeInTheDocument();
+  });
+});
+
+describe('Step 2 — one-page filing by voice', () => {
+  beforeEach(() => {
+    voiceSupported.value = true;
+    global.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ data: { areas: [], count: 0 } }) } as Response);
+  });
+  afterEach(() => {
+    voiceSupported.value = true;
+  });
+
+  it('replaces the typed description with the recording where the browser can record', () => {
+    renderStep({ ...COMPLETE, isFarmer: true, locationLocked: true, singlePage: true, description: '' });
+    expect(screen.getByText('Record your grievance')).toBeInTheDocument();
+    expect(document.getElementById('grievance-description')).toBeNull();
+  });
+
+  it('keeps the typed description where the browser cannot record, so the form can still be filled', () => {
+    voiceSupported.value = false;
+    renderStep({ ...COMPLETE, isFarmer: true, locationLocked: true, singlePage: true, description: '' });
+    expect(screen.getByText('Describe your grievance')).toBeInTheDocument();
+    expect(document.getElementById('grievance-description')).toBeInTheDocument();
   });
 });
