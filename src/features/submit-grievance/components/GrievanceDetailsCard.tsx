@@ -228,7 +228,7 @@ export function GrievanceDetailsCard({
       { serviceCategory, grievanceType, region, zone, woreda, description },
       detailsMessages,
       hasVoiceNote,
-      [...(isFarmer ? FARMER_LOCKED_CATEGORY : []), ...(locationLocked ? FARMER_LOCKED_LOCATION : [])]
+      [...(isFarmer ? FARMER_LOCKED_CATEGORY : []), ...(locationLocked || singlePage ? FARMER_LOCKED_LOCATION : [])]
     );
 
     // By voice the recording is the grievance, so it is what is required (no typed text).
@@ -455,6 +455,7 @@ export function GrievanceDetailsCard({
               )}
             </div>
 
+            {/* One-page filing never asks for the place: the farmer's profile supplies it, or the backend answers. */}
             {!singlePage && (<>
             {/* Region */}
             <div>
