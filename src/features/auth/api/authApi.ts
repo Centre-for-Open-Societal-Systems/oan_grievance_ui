@@ -331,6 +331,7 @@ export function mapMeToUser(d: BackendAuthMeData): User {
   const type = grievanceProfile?.type || d.roles?.[0] || 'Grievance Submitter';
 
   return {
+    user_id: d.user || undefined,
     email,
     roles: d.roles || [],
     full_name: fullName,
