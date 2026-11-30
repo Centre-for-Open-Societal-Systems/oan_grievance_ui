@@ -1053,7 +1053,8 @@
   "guestLinkToast": {
     "title": "Your grievance link and PIN",
     "linkLabel": "Link",
-    "pinLabel": "PIN",
+    "linkHint": "Replace {placeholder} with the portal address, for example {example}. The copy button copies the full link for this portal.",
+    "pinLabel": "PIN for this link",
     "copyLink": "Copy link",
     "copyPin": "Copy PIN",
     "close": "Close",

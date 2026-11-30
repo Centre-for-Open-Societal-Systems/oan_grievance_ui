@@ -25,10 +25,30 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
+/** Shown in place of the portal address, which differs per environment. Not translated: it is a token. */
+export const BASE_URL_PLACEHOLDER = '{base_url}';
+
+/**
+ * The link split into its portal address (`http://localhost:3000`, from the backend's
+ * `guest_access_base_url`) and the rest (`/g/<ticket>#k=<token>`), so the toast can show which part
+ * changes between environments. A link that is not an absolute URL has no address part.
+ */
+export function splitLink(link: string): { origin: string; host: string; rest: string } {
+  try {
+    const url = new URL(link);
+    return { origin: url.origin, host: url.host, rest: `${url.pathname}${url.search}${url.hash}` };
+  } catch {
+    return { origin: '', host: '', rest: link };
+  }
+}
+
 /**
  * TEMPORARY (STG-518), while SMS and email are not delivering: the link and PIN of the sensitive
  * anonymous case just filed, shown once to the submitter who filed it. The backend sends them only
  * while `guest_access_show_on_submit` is on, so switching that off removes this toast too.
+ *
+ * The link is shown as `https://{base_url}/g/<ticket>#k=<token>`, so it is plain which part is the
+ * portal address; the copy button copies the real link for this portal.
  *
  * It stays until closed: it holds the only copy the submitter gets, so it must not vanish on a timer.
  * Nothing here is stored; leaving the page loses it.
@@ -37,6 +57,7 @@ export function GuestLinkToast({ link, pin }: GuestLinkToastProps) {
   const t = useTranslations('guestLinkToast');
   const [open, setOpen] = useState(true);
   if (!open) return null;
+  const { origin, host, rest } = splitLink(link);
 
   return (
     <div
@@ -64,10 +85,20 @@ export function GuestLinkToast({ link, pin }: GuestLinkToastProps) {
           <dt className="text-[11px] font-semibold uppercase tracking-widest text-gray-500">{t('linkLabel')}</dt>
           <dd className="mt-1 flex items-center gap-2">
             <span className="min-w-0 flex-1 break-all rounded-md bg-gray-50 px-2 py-1.5 font-mono text-xs text-gray-800">
-              {link}
+              {origin ? (
+                <>
+                  https://<strong className="font-bold text-gray-900">{BASE_URL_PLACEHOLDER}</strong>
+                </>
+              ) : null}
+              {rest}
             </span>
             <CopyButton text={link} label={t('copyLink')} />
           </dd>
+          {origin ? (
+            <p className="mt-1 text-xs text-gray-500">
+              {t('linkHint', { placeholder: BASE_URL_PLACEHOLDER, example: host })}
+            </p>
+          ) : null}
         </div>
         <div>
           <dt className="text-[11px] font-semibold uppercase tracking-widest text-gray-500">{t('pinLabel')}</dt>
