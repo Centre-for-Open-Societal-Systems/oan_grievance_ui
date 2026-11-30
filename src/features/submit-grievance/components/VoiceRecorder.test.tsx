@@ -52,6 +52,7 @@ function renderRecorder(props: Partial<React.ComponentProps<typeof VoiceRecorder
 
 beforeEach(() => {
   recorderBehaviour = 'ok';
+  vi.mocked(isVoiceRecordingSupported).mockReturnValue(true);
   getUserMedia.mockReset();
   vi.stubGlobal('MediaRecorder', FakeMediaRecorder);
   Object.defineProperty(navigator, 'mediaDevices', { value: { getUserMedia }, configurable: true });
@@ -159,7 +160,7 @@ describe('VoiceRecorder — microphone handling', () => {
   });
 
   it('still shows the description box, with a note instead of a mic, where recording is not supported', () => {
-    vi.mocked(isVoiceRecordingSupported).mockReturnValueOnce(false);
+    vi.mocked(isVoiceRecordingSupported).mockReturnValue(false);
     renderRecorder();
 
     expect(screen.getByLabelText('Description')).toBeInTheDocument();

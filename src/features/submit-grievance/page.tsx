@@ -22,7 +22,7 @@ import {
 } from "./initialIdentity";
 import { buildSubmitFields } from "./submitPayload";
 import { getFieldError, SI_FIELDS_BY_TYPE } from "@/components/submitter-identity/fields";
-import { FARMER_LOCKED_LOCATION, firstIncompleteStep, type WizardStep } from "./wizardSteps";
+import { FARMER_LOCKED_CATEGORY, FARMER_LOCKED_LOCATION, firstIncompleteStep, type WizardStep } from "./wizardSteps";
 import { loadSubmitterProfile } from "@/lib/submitterProfile";
 import { organisationKindOf } from "@/lib/organisationKind";
 import type { WizardAttachment } from "@/lib/attachments";
@@ -195,20 +195,24 @@ export default function SubmitGrievancePage() {
   // location while leaving it incomplete, and the farmer could not fix it.
   const locationLocked = isFarmer && Boolean(profileArea) && Boolean(region && zone && woreda);
   const lockedDetailsFields = isFarmer
-    ? [...(locationLocked ? FARMER_LOCKED_LOCATION : [])]
+    ? [...FARMER_LOCKED_CATEGORY, ...(locationLocked ? FARMER_LOCKED_LOCATION : [])]
     : undefined;
 
   // The step shown is the URL's, clamped to the furthest one the wizard's
   // data allows — opening `?step=3` directly, or reloading it once the
   // in-memory data is gone, lands on the first step that still needs work.
-  const currentStep = Math.min(
-    requestedStep,
-    firstIncompleteStep({
-      submitterType, submissionChannel, identityValues,
-      serviceCategory, grievanceType, region, zone, woreda, description, hasVoiceNote,
-      readOnlyIdentityFields, lockedDetailsFields,
-    })
-  ) as WizardStep;
+  const furthestStep = firstIncompleteStep({
+    submitterType, submissionChannel, identityValues,
+    serviceCategory, grievanceType, region, zone, woreda, description, hasVoiceNote,
+    readOnlyIdentityFields, lockedDetailsFields,
+  });
+  const currentStep = Math.min(requestedStep, furthestStep) as WizardStep;
+
+  // An individual farmer whose profile already gives a complete identity files from one page: category and type
+  // (locked to "Other"), the recording or description, the desired outcome, consent and Submit. One whose
+  // profile leaves the identity incomplete still goes through Step 1 first.
+  const onePage = isFarmer && furthestStep >= 2;
+  const validateDetailsRef = useRef<(() => boolean) | null>(null);
 
   // Keeps the URL in step with the clamp above, so Back and reload agree with what's shown.
   useEffect(() => {
@@ -308,7 +312,7 @@ export default function SubmitGrievancePage() {
   return (
     <div className="flex flex-col gap-6 font-sans pb-2">
       {/* Back Button */}
-      {currentStep > 1 && (
+      {!onePage && currentStep > 1 && (
         <div className="flex items-center -mb-2">
           <button
             onClick={handleBack}
@@ -326,11 +330,63 @@ export default function SubmitGrievancePage() {
       <OrganisationVerificationNotice organisation={user?.organisation} unregisteredKind={unregisteredKind} />
 
       {/* Stepper */}
-      <Stepper currentStep={currentStep} onStepClick={(step) => goToStep(step)} />
+      {!onePage && <Stepper currentStep={currentStep} onStepClick={(step) => goToStep(step)} />}
 
       {/* Main Content Area */}
       <div className="space-y-6">
-        {currentStep === 1 && (
+        {onePage && (
+          <>
+            <GrievanceDetailsCard
+              onNext={handleNext}
+              onBack={handleBack}
+              singlePage
+              validateRef={validateDetailsRef}
+              serviceCategory={serviceCategory}
+              setServiceCategory={setServiceCategory}
+              grievanceType={grievanceType}
+              setGrievanceType={setGrievanceType}
+              region={region}
+              setRegion={setRegion}
+              zone={zone}
+              setZone={setZone}
+              woreda={woreda}
+              setWoreda={setWoreda}
+              kebele={kebele}
+              setKebele={setKebele}
+              description={description}
+              setDescription={setDescription}
+              desiredOutcome={desiredOutcome}
+              setDesiredOutcome={setDesiredOutcome}
+              serviceProvider={serviceProvider}
+              setServiceProvider={setServiceProvider}
+              isFarmer={isFarmer}
+              locationLocked={locationLocked}
+              attachments={attachments}
+              setAttachments={setAttachments}
+            />
+            <ReviewAndSubmitCard
+              compact
+              beforeSubmit={() => validateDetailsRef.current?.() ?? true}
+              onSubmitted={handleSubmitted}
+              submitFields={submitFields}
+              submitterType={submitterType}
+              submissionChannel={submissionChannel}
+              identityValues={identityValues}
+              serviceCategory={serviceCategory}
+              grievanceType={grievanceType}
+              region={region}
+              zone={zone}
+              woreda={woreda}
+              kebele={kebele}
+              description={description}
+              desiredOutcome={desiredOutcome}
+              serviceProvider={serviceProvider?.name}
+              attachments={attachments}
+              submissionBlockedMessage={submissionBlockedMessage}
+            />
+          </>
+        )}
+        {!onePage && currentStep === 1 && (
           <SubmitterIdentityCard
             onNext={handleNext}
             submitterType={submitterType}
@@ -347,7 +403,7 @@ export default function SubmitGrievancePage() {
             onFarmerAreas={applyFarmerAreas}
           />
         )}
-        {currentStep === 2 && (
+        {!onePage && currentStep === 2 && (
           <GrievanceDetailsCard
             onNext={handleNext}
             onBack={handleBack}
@@ -369,12 +425,13 @@ export default function SubmitGrievancePage() {
             setDesiredOutcome={setDesiredOutcome}
             serviceProvider={serviceProvider}
             setServiceProvider={setServiceProvider}
+            isFarmer={isFarmer}
             locationLocked={locationLocked}
             attachments={attachments}
             setAttachments={setAttachments}
           />
         )}
-        {currentStep === 3 && (
+        {!onePage && currentStep === 3 && (
           <ReviewAndSubmitCard
             onBack={handleBack}
             onSubmitted={handleSubmitted}

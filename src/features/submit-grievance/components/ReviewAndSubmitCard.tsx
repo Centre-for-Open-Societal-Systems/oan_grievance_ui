@@ -42,7 +42,11 @@ function VoiceNotePreview({ file, label }: { file: File; label: string }) {
 }
 
 interface ReviewAndSubmitCardProps {
-  onBack: () => void;
+  onBack?: () => void;
+  /** Consent and Submit only: the details were just filled in on the same page, so the review summary and Previous are left out. */
+  compact?: boolean;
+  /** Compact mode: runs before filing; returning false (the details have errors, now shown) stops it. */
+  beforeSubmit?: () => boolean;
   /** Called once the backend has accepted the grievance (or recognised a retry of one it already has). */
   onSubmitted: (result: SubmitGrievanceResult) => void;
   /** Already shaped for `POST /api/v1/grievances` (this card adds `consent_given`) — see page.tsx's `submitFields`. */
@@ -97,6 +101,8 @@ function formatPhoneForDisplay(phoneNumber: string | undefined, phoneCode: strin
 
 export function ReviewAndSubmitCard({
   onBack,
+  compact = false,
+  beforeSubmit,
   onSubmitted,
   submitFields,
   submitterType,
@@ -151,6 +157,7 @@ export function ReviewAndSubmitCard({
     // The button is already disabled without consent or mid-request; this
     // covers a second click landing before React has re-rendered it disabled.
     if (!consentChecked || isSubmitting || submissionBlockedMessage) return;
+    if (beforeSubmit && !beforeSubmit()) return;
 
     setIsSubmitting(true);
     setSubmitError(null);
@@ -189,6 +196,7 @@ export function ReviewAndSubmitCard({
 
 
       {/* Top Card - Review Header */}
+      {!compact && (
       <div className="p-6 pb-4 border-b border-gray-200 flex items-start justify-between">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#078930]/10 flex items-center justify-center border border-[#078930]/20 flex-shrink-0">
@@ -205,12 +213,11 @@ export function ReviewAndSubmitCard({
           </span>
         </div>
       </div>
-
-
-
+      )}
 
       {/* Main Content Card */}
       <div className="p-6 pb-8 space-y-6">
+          {!compact && (<>
           {/* Ticket Number Alert */}
           <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex items-start gap-4">
             <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
@@ -308,6 +315,9 @@ export function ReviewAndSubmitCard({
             </div>
           </div>
 
+          </>)}
+
+          {!compact && (<>
           {/* Anonymity */}
           <div className="mt-4">
             <label htmlFor="submit-anonymously" className="flex items-start gap-3 cursor-pointer">
@@ -351,6 +361,8 @@ export function ReviewAndSubmitCard({
             )}
           </div>
 
+          </>)}
+
           {/* Consent Checkbox */}
           <div 
             className="flex items-start gap-3 mt-4 cursor-pointer group"
@@ -383,14 +395,14 @@ export function ReviewAndSubmitCard({
         )}
         <div className="flex items-center justify-between">
           <div className="flex items-center text-sm text-gray-600">
-            <button
+            {!compact && onBack && (<button
               onClick={onBack}
               disabled={isSubmitting}
               className="flex items-center gap-2 px-5 py-3 mr-4 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ArrowLeft className="w-4 h-4 text-gray-600" />
               Previous
-            </button>
+            </button>)}
           </div>
           <div className="flex items-center gap-3">
             <button

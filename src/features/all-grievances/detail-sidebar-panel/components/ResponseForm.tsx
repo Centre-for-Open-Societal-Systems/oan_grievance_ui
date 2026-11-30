@@ -190,6 +190,9 @@ export function ResponseForm({
     if (value === action) return;
     setAction(value);
     setTemplate('');
+    // The text came from the previous type's template (or was written for it), so start clean.
+    setActionTaken('');
+    setResolutionSummary('');
   };
 
   // A template is authored in the same two parts the officer fills, and the
