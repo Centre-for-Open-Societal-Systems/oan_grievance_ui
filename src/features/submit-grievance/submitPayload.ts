@@ -151,7 +151,10 @@ export function resolveDescription(typed: string | undefined, hasVoiceNote: bool
 export function buildSubmitFields(input: BuildSubmitFieldsInput): SubmitFields {
   // Filed for a farmer: without their Fayda ID the case carries only a typed name and phone, belongs to no
   // submitter profile, and never reaches the farmer's own list.
-  const farmerFaydaId = submitsOnBehalfOfOthers(input.submitterType ?? "") ? input.identityValues.faydaId?.replace(/\s/g, "") : "";
+  let farmerFaydaId: string | undefined;
+  if (submitsOnBehalfOfOthers(input.submitterType ?? "")) {
+    farmerFaydaId = input.identityValues.faydaId?.replace(/\s/g, "");
+  }
   return {
     client_submission_uuid: input.clientSubmissionUuid,
     submission_channel: input.submissionChannelLabel ?? "",
