@@ -8,6 +8,8 @@ import { formatDate } from '../../utils/mapGrievance';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
 
+const REJECTION_COMMENT_MIN_LENGTH = 20;
+
 interface ReviewDeferralPopupProps {
   request: ChangeRequestData;
   timelineData: GrievanceTimelineData | null;
@@ -34,7 +36,10 @@ export function ReviewDeferralPopup({
     setTimeout(onClose, 300);
   };
 
-  const isRejectingValid = comments.trim().length >= 20;
+  const commentLength = comments.trim().length;
+  const isRejectingValid = commentLength >= REJECTION_COMMENT_MIN_LENGTH;
+  // Reject stays off until the comment is long enough; say so once they start typing, rather than leave a dead button.
+  const showRejectHint = commentLength > 0 && !isRejectingValid;
 
   const handleDecide = async (decision: 'Approved' | 'Rejected') => {
     if (decision === 'Rejected' && !isRejectingValid) return;
@@ -154,11 +159,16 @@ export function ReviewDeferralPopup({
                 rows={3}
                 value={comments}
                 maxLength={REASON_MAX_LENGTH}
-                aria-describedby="review-deferral-comments-count"
+                aria-describedby={showRejectHint ? "review-deferral-comments-count review-deferral-reject-hint" : "review-deferral-comments-count"}
                 onChange={(e) => setComments(e.target.value)}
                 placeholder="e.g. Approved given the lab dependency — please attach results once received. Or, if rejecting: explain what the officer should do instead..."
                 className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 bg-white resize-none"
               />
+              {showRejectHint && (
+                <p id="review-deferral-reject-hint" role="status" className="text-xs font-medium text-amber-700">
+                  {t('rejectMinHint', { min: REJECTION_COMMENT_MIN_LENGTH, count: commentLength })}
+                </p>
+              )}
               <div className="flex items-start justify-between gap-2">
                 <div className="text-[11px] text-gray-400">{t('optionalApproving')}</div>
                 <CharacterCounter id="review-deferral-comments-count" count={comments.length} max={REASON_MAX_LENGTH} />
@@ -194,6 +204,7 @@ export function ReviewDeferralPopup({
               type="button"
               onClick={() => handleDecide('Rejected')}
               disabled={!isRejectingValid || isSubmitting}
+              title={!isRejectingValid ? t('rejectMinHint', { min: REJECTION_COMMENT_MIN_LENGTH, count: commentLength }) : undefined}
               className="flex-1 py-2.5 bg-white border border-red-500 text-red-600 font-bold rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <XCircle className="h-4 w-4" /> {t('reject')}
