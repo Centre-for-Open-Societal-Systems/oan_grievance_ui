@@ -54,7 +54,7 @@ export function CaseManagement({
   const currentDepartment = timelineData?.assignment?.department || '';
   const activeReassignment = timelineData?.assignment?.active_reassignment_request;
   const user = useAppSelector((state) => state.auth?.user);
-  const isApprover = !!activeReassignment && activeReassignment.pending_with_id === user?.email;
+  const isApprover = !!activeReassignment && activeReassignment.pending_with_id === user?.user_id;
 
   const currentStatus = timelineData?.status || timelineData?.current_status || '';
   const resolvedIsTerminal =

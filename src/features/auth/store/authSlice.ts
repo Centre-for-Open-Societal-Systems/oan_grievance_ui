@@ -27,6 +27,8 @@ export interface UserOrganisation {
 }
 
 export interface User {
+  /** The backend account id (`/auth/me`'s `user`). It can differ from `email`, which prefers the login address. */
+  user_id?: string;
   email: string;
   roles: string[];
   full_name?: string;
