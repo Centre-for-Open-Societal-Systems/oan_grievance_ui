@@ -84,6 +84,27 @@ describe("buildSubmitFields", () => {
     expect(payload.administrative_area).toBeUndefined();
     expect("administrative_area" in payload).toBe(true); // present as a key, just undefined — JSON.stringify drops it
   });
+
+  it("sends the farmer's Fayda ID, without spaces, when a Development Agent files for them", () => {
+    const payload = buildSubmitFields({
+      clientSubmissionUuid: "uuid-1",
+      submitterType: "development_agent",
+      identityValues: { faydaId: "1234 5678 9012 3456" },
+    });
+    expect(payload.fayda_id).toBe("1234567890123456");
+  });
+
+  it("sends no fayda_id when a Development Agent has not entered one", () => {
+    const payload = buildSubmitFields({ clientSubmissionUuid: "uuid-1", submitterType: "development_agent", identityValues: {} });
+    expect(payload.fayda_id).toBeUndefined();
+  });
+
+  it("never sends fayda_id for a submitter filing for themselves", () => {
+    for (const submitterType of ["individual", "ngo", "cooperative"]) {
+      const payload = buildSubmitFields({ clientSubmissionUuid: "uuid-1", submitterType, identityValues: { faydaId: "123456789012" } });
+      expect(payload.fayda_id).toBeUndefined();
+    }
+  });
 });
 
 describe('description with a voice recording', () => {
