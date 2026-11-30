@@ -708,7 +708,6 @@
     "yourComments": "Your Comments",
     "requiredRejecting": "(required if rejecting, min. 20 characters)",
     "optionalApproving": "Optional when approving.",
-    "rejectMinHint": "ውድቅ ለማድረግ ቢያንስ {min} ቁምፊዎች ያለው አስተያየት ያስፈልጋል ({count} እስካሁን)።",
     "auditWarning": "Your decision is logged in the audit trail. The officer will be notified immediately.",
     "reject": "Reject",
     "approve": "Approve",
