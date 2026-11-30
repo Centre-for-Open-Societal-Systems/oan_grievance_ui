@@ -455,7 +455,8 @@ export function GrievanceDetailsCard({
               )}
             </div>
 
-            {!singlePage && (<>
+            {/* One-page filing hides the place only when the profile supplied it; the backend needs one. */}
+            {(!singlePage || !locationLocked) && (<>
             {/* Region */}
             <div>
               <label htmlFor="grievance-region" className="block text-sm font-semibold text-gray-800 mb-2">

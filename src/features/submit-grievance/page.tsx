@@ -208,11 +208,11 @@ export default function SubmitGrievancePage() {
   });
   const currentStep = Math.min(requestedStep, furthestStep) as WizardStep;
 
-  // An individual farmer whose profile already gives a complete identity and a location files from one page:
-  // category and type (locked to "Other"), the recording, consent and Submit. The backend needs an administrative
-  // area on the web channel and the one-page form has no location pickers, so one whose profile has none (or an
-  // incomplete identity) keeps the wizard, which shows them.
-  const onePage = isFarmer && locationLocked && furthestStep >= 2;
+  // An individual farmer whose profile already gives a complete identity files from one page: category and type
+  // (locked to "Other"), the recording, consent and Submit. The backend needs an administrative area on the web
+  // channel, so where the profile has none the page also shows the location pickers (see `locationLocked`).
+  // One whose profile leaves the identity incomplete still goes through Step 1 first.
+  const onePage = isFarmer && furthestStep >= 2;
   const validateDetailsRef = useRef<(() => boolean) | null>(null);
 
   // Keeps the URL in step with the clamp above, so Back and reload agree with what's shown.

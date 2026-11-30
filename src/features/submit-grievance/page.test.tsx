@@ -116,15 +116,18 @@ describe('SubmitGrievancePage for an individual farmer with a complete profile',
     expect(screen.queryByRole('navigation', { name: 'Progress' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Save & Continue/i })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Submit/i })).toBeInTheDocument();
+    // The profile supplied the place, so the pickers are not asked for.
+    await waitFor(() => expect(document.getElementById('grievance-region')).toBeNull());
   });
 
-  it('keeps the wizard, with its location pickers, for a farmer whose profile has no location', async () => {
+  it('still files from one page for a farmer whose profile has no location, asking for the place', async () => {
     currentSearch = '';
     renderPage();
 
-    await screen.findByText('Submitter Identity', { selector: 'h3' });
-    expect(screen.getByRole('navigation', { name: 'Progress' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Save & Continue/i })).toBeInTheDocument();
+    expect(await screen.findByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Progress' })).not.toBeInTheDocument();
+    expect(document.getElementById('grievance-region')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Submit/i })).toBeInTheDocument();
   });
 });
 
