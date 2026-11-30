@@ -120,13 +120,13 @@ describe('SubmitGrievancePage for an individual farmer with a complete profile',
     await waitFor(() => expect(document.getElementById('grievance-region')).toBeNull());
   });
 
-  it('still files from one page for a farmer whose profile has no location, asking for the place', async () => {
+  it('files from one page for a farmer whose profile has no location, and does not ask for the place', async () => {
     currentSearch = '';
     renderPage();
 
     expect(await screen.findByText('Grievance Details', { selector: 'h3' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation', { name: 'Progress' })).not.toBeInTheDocument();
-    expect(document.getElementById('grievance-region')).toBeInTheDocument();
+    expect(document.getElementById('grievance-region')).toBeNull();
     expect(screen.getByRole('button', { name: /Submit/i })).toBeInTheDocument();
   });
 });

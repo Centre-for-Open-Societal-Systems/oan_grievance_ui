@@ -161,6 +161,12 @@ describe('submitErrorMessage', () => {
     );
   });
 
+  it('explains a missing place in plain words, since the one-page form does not ask for it', () => {
+    expect(
+      submitErrorMessage(new ApiError('Error: Value missing for Grievance: Grievance Administrative Area', null, 400))
+    ).toMatch(/no location on record/i);
+  });
+
   it('replaces the bare sentinel codes with readable copy', () => {
     expect(submitErrorMessage(new Error('UNAUTHORIZED'))).toMatch(/session has expired/i);
     expect(submitErrorMessage(new Error('FORBIDDEN'))).toMatch(/not permitted/i);
