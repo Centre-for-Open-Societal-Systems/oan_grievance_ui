@@ -315,7 +315,8 @@
     "selectGrievanceType": "የቅሬታ ዓይነት ይምረጡ",
     "loadingTypes": "ዓይነቶችን በመጫን ላይ...",
     "chooseGrievanceType": "ለ{category} የቅሬታ ዓይነት ይምረጡ",
-    "assignedOfficer": "የተመደበ ኦፊሰር"
+    "assignedOfficer": "የተመደበ ኦፊሰር",
+    "guestLinkSent": "ቅሬታ አቅራቢው ይህን ቅሬታ እንዲከታተል ሊንክ እና ፒን ተልኮለታል።"
   },
   "caseExport": {
     "title": "ላክ",

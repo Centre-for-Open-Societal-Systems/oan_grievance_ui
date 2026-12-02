@@ -315,7 +315,8 @@
     "selectGrievanceType": "Gosa Mareeffamaa Filadhu",
     "loadingTypes": "Gosoota fe'aa jira...",
     "chooseGrievanceType": "{category}f gosa mareeffamaa filadhu",
-    "assignedOfficer": "Ajajaan ramadame"
+    "assignedOfficer": "Ajajaan ramadame",
+    "guestLinkSent": "Dhiyeessaan mareeffamaa kana hordofuuf liinkii fi PIN ergameefii jira."
   },
   "caseExport": {
     "title": "Ergi",
