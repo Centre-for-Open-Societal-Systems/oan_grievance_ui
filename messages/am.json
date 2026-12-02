@@ -974,6 +974,8 @@
       "reportsToPlaceholder": "አማራጭ — በዚህ አካባቢ ያሉ ኃላፊዎች",
       "reportsToWaiting": "መጀመሪያ አካባቢውን ይምረጡ",
       "reportsToNeedsCategories": "መጀመሪያ የአገልግሎት ምድብ ይጨምሩ",
+      "reportsToLoading": "ኃላፊዎች በመጫን ላይ…",
+      "reportsToNone": "ይህንን አካባቢ እና እነዚህን ምድቦች የሚሸፍን {supervisor} የለም",
       "addTitle": "{tab} ጨምር",
       "cancel": "ሰርዝ",
       "add": "ጨምር",

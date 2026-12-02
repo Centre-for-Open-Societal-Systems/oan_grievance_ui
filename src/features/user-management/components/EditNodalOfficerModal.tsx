@@ -58,7 +58,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
   // The officer's categories as they stand; their grievance types are not kept by the service, so each covers all of its types.
   const [coverage, setCoverage] = useState<CategoryCoverage[]>(() => (officer?.tags ?? []).map((category) => ({ category, types: [] })));
   const [hasPendingCategory, setHasPendingCategory] = useState(false);
-  const { options: supervisorOptions } = useL2OfficerOptions(
+  const { options: supervisorOptions, isLoading: isSupervisorsLoading } = useL2OfficerOptions(
     isOpen && !!supervisorLevel,
     supervisorLevel,
     location?.parentPath ?? undefined,
@@ -238,12 +238,17 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
                     options={supervisorOptions}
                     value={supervisorOptions.some((option) => option.value === reportsTo) ? reportsTo : ''}
                     onChange={setReportsTo}
+                    disabled={supervisorOptions.length === 0}
                     placeholder={
                       !location?.area
                         ? t('reportsToKeep', { current: officer.reportsToName || officer.reportsTo || '' })
                         : coverage.length === 0
                           ? t('reportsToNeedsCategories')
-                          : t('reportsToPlaceholder')
+                          : isSupervisorsLoading
+                            ? t('reportsToLoading')
+                            : supervisorOptions.length === 0
+                              ? t('reportsToNone', { supervisor: supervisorLabel ?? '' })
+                              : t('reportsToPlaceholder')
                     }
                   />
                 </div>

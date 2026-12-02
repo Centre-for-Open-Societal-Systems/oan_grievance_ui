@@ -974,6 +974,8 @@
       "reportsToPlaceholder": "Filannoo — qondaaltota naannoo kana keessa jiran",
       "reportsToWaiting": "Duraan bakka filadhu",
       "reportsToNeedsCategories": "Dura ramaddii tajaajilaa dabali",
+      "reportsToLoading": "Qondaaltonni fe'amaa jiru…",
+      "reportsToNone": "{supervisor} iddoo fi ramaddiiwwan kana uwwisu hin jiru",
       "addTitle": "{tab} dabali",
       "cancel": "Haqi",
       "add": "Dabali",

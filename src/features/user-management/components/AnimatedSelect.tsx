@@ -16,6 +16,8 @@ interface AnimatedSelectProps {
   placeholder: string;
   /** Associates the trigger with an external `<label>` — same role `id`/`htmlFor` plays on a native input. */
   id?: string;
+  /** Nothing to choose yet: the trigger cannot be opened, and the placeholder says why. */
+  disabled?: boolean;
 }
 
 function normalize(option: string | SelectOption): SelectOption {
@@ -28,8 +30,10 @@ function normalize(option: string | SelectOption): SelectOption {
  * focusable and operable by Enter/Space natively, unlike a clickable `<div>`/`<li>`), plus
  * Escape-to-close and returning focus to the trigger, which `PhoneField` doesn't have either.
  */
-export function AnimatedSelect({ options, value, onChange, placeholder, id }: AnimatedSelectProps) {
-  const [isOpen, setIsOpen] = useState(false);
+export function AnimatedSelect({ options, value, onChange, placeholder, id, disabled = false }: AnimatedSelectProps) {
+  const [openRequested, setIsOpen] = useState(false);
+  // A list that empties while open (its options are being reloaded) closes with it.
+  const isOpen = openRequested && !disabled;
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -66,8 +70,9 @@ export function AnimatedSelect({ options, value, onChange, placeholder, id }: An
         aria-haspopup="listbox"
         aria-expanded={isOpen}
         aria-controls={listboxId}
+        disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full border rounded-lg px-4 py-2.5 text-sm text-left transition-all duration-200 cursor-pointer flex justify-between items-center focus:outline-none focus:ring-1 ${isOpen ? 'border-[#16A34A] ring-1 ring-[#16A34A]' : 'border-gray-200 hover:border-gray-300 focus:border-[#16A34A] focus:ring-[#16A34A]'
+        className={`w-full border rounded-lg px-4 py-2.5 text-sm text-left transition-all duration-200 cursor-pointer flex justify-between items-center focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-gray-50 ${isOpen ? 'border-[#16A34A] ring-1 ring-[#16A34A]' : 'border-gray-200 hover:border-gray-300 focus:border-[#16A34A] focus:ring-[#16A34A]'
           }`}
       >
         <span className={selectedLabel ? 'text-gray-700' : 'text-gray-400'}>{selectedLabel || placeholder}</span>

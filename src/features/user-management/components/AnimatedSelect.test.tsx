@@ -49,6 +49,16 @@ describe('AnimatedSelect', () => {
     expect(trigger).toHaveFocus();
   });
 
+  it('cannot be opened while disabled, and shows the placeholder that says why', () => {
+    render(<AnimatedSelect options={[]} value="" onChange={vi.fn()} placeholder="Add a service category first" disabled />);
+
+    const trigger = screen.getByRole('button');
+    expect(trigger).toHaveTextContent('Add a service category first');
+    expect(trigger).toBeDisabled();
+    fireEvent.click(trigger);
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
   it('accepts `{ value, label }` options alongside plain strings', () => {
     render(
       <AnimatedSelect

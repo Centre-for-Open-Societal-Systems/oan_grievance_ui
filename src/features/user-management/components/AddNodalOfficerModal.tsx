@@ -81,7 +81,7 @@ export function AddNodalOfficerModal({
 
   const needsLocation = !isReviewer && !!areaLevel;
   const { designations } = useDesignations(isOpen && !!user && !isReviewer, level);
-  const { options: supervisorOptions } = useL2OfficerOptions(
+  const { options: supervisorOptions, isLoading: isSupervisorsLoading } = useL2OfficerOptions(
     isOpen && !!user && !!supervisorLevel,
     supervisorLevel,
     location.parentPath ?? undefined,
@@ -318,12 +318,17 @@ export function AddNodalOfficerModal({
                       options={supervisorOptions}
                       value={supervisorOptions.some((option) => option.value === reportsTo) ? reportsTo : ''}
                       onChange={setReportsTo}
+                      disabled={supervisorOptions.length === 0}
                       placeholder={
                         !location.area
                           ? t('reportsToWaiting')
                           : coverage.length === 0
                             ? t('reportsToNeedsCategories')
-                            : t('reportsToPlaceholder')
+                            : isSupervisorsLoading
+                              ? t('reportsToLoading')
+                              : supervisorOptions.length === 0
+                                ? t('reportsToNone', { supervisor: supervisorLabel ?? '' })
+                                : t('reportsToPlaceholder')
                       }
                     />
                   </div>

@@ -974,6 +974,8 @@
       "reportsToPlaceholder": "Optional — officers in this area",
       "reportsToWaiting": "Choose the location first",
       "reportsToNeedsCategories": "Add a service category first",
+      "reportsToLoading": "Loading officers…",
+      "reportsToNone": "No {supervisor} covers this location and these categories",
       "addTitle": "Add {tab}",
       "cancel": "Cancel",
       "add": "Add",
