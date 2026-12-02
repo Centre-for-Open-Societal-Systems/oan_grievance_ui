@@ -9,8 +9,6 @@ pipeline {
 
     environment {
         AWS_REGION      = 'ap-south-1'
-        AWS_ACCOUNT_ID  = '379220350808'
-        IMAGE_REGISTRY  = '379220350808.dkr.ecr.ap-south-1.amazonaws.com'   // matches image_registry in inventory/group_vars/all/main.yml
         IMAGE_NAME      = 'oan-grievance-ui'
         // Helm release `grievance-ui` on the oan_dev k3s node (develop only, stages below).
         ECR_REPO        = 'eoan/oan-grievance-ui/grievance-ui'
@@ -30,6 +28,20 @@ pipeline {
                     // Immutable, traceable tag: <env>-<build number>-<short git sha>
                     def sha = sh(returnStdout: true, script: 'git rev-parse --short=7 HEAD').trim()
                     env.IMAGE_TAG_BUILD = "${env.TARGET_ENV}-${env.BUILD_NUMBER}-${sha}"
+                    if (env.BRANCH_NAME == 'develop' || env.BRANCH_NAME == 'staging') {
+                        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding', credentialsId: 'aws-ecr-creds']]) {
+                            env.AWS_ACCOUNT_ID = sh(returnStdout: true, script: '''
+                                set +x
+                                account=$(aws sts get-caller-identity --query Account --output text)
+                                case "$account" in *[!0-9]*|'') exit 1 ;; esac
+                                test "${#account}" = 12
+                                printf '%s' "$account"
+                            ''').trim()
+                        }
+                        env.IMAGE_REGISTRY = "${env.AWS_ACCOUNT_ID}.dkr.ecr.${env.AWS_REGION}.amazonaws.com"
+                    } else {
+                        env.IMAGE_REGISTRY = 'local'
+                    }
                     env.FULL_IMAGE      = "${env.IMAGE_REGISTRY}/${env.IMAGE_NAME}:${env.IMAGE_TAG_BUILD}"
                     echo "Branch ${env.BRANCH_NAME} -> image ${env.FULL_IMAGE}"
                 }
