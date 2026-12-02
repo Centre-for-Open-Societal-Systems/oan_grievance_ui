@@ -59,6 +59,21 @@ describe('AnimatedSelect', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
   });
 
+  it('closes when disabled while open, and stays closed when enabled again', () => {
+    const props = { options: ['Inputs'], value: '', onChange: vi.fn(), placeholder: 'Select Category' };
+    const { rerender } = render(<AnimatedSelect {...props} />);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Select Category' }));
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+
+    rerender(<AnimatedSelect {...props} disabled />);
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+
+    rerender(<AnimatedSelect {...props} />);
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Select Category' })).toHaveAttribute('aria-expanded', 'false');
+  });
+
   it('accepts `{ value, label }` options alongside plain strings', () => {
     render(
       <AnimatedSelect

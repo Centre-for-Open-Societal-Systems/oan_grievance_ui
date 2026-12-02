@@ -31,9 +31,10 @@ function normalize(option: string | SelectOption): SelectOption {
  * Escape-to-close and returning focus to the trigger, which `PhoneField` doesn't have either.
  */
 export function AnimatedSelect({ options, value, onChange, placeholder, id, disabled = false }: AnimatedSelectProps) {
-  const [openRequested, setIsOpen] = useState(false);
-  // A list that empties while open (its options are being reloaded) closes with it.
-  const isOpen = openRequested && !disabled;
+  const [isOpen, setIsOpen] = useState(false);
+  // A list that empties while open (its options are being reloaded) closes with it, and stays closed when it
+  // is enabled again: only the user reopens it.
+  if (disabled && isOpen) setIsOpen(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
