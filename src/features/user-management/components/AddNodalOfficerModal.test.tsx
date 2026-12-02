@@ -6,8 +6,8 @@ import { Provider } from 'react-redux';
 import en from '../../../../messages/en.json';
 import { makeStore } from '@/store';
 import { AddNodalOfficerModal } from './AddNodalOfficerModal';
-import { fetchGrievanceOptions } from '@/features/metadata/api/metadataApi';
-import { createOfficer, fetchOfficerCandidates } from '../api/officerApi';
+import { fetchAdministrativeAreas, fetchGrievanceOptions } from '@/features/metadata/api/metadataApi';
+import { createOfficer, fetchOfficerCandidates, fetchOfficers } from '../api/officerApi';
 
 const CANDIDATE = { name: 'abebe@example.et', full_name: 'Abebe Bikila', email: 'abebe@example.et', phone: '+251911000000', delegated: false };
 
@@ -279,6 +279,117 @@ describe('AddNodalOfficerModal', () => {
     expect(await screen.findByText('Choose a location.')).toBeInTheDocument();
     expect(createOfficer).not.toHaveBeenCalled();
     expect(onCreated).not.toHaveBeenCalled();
+  });
+
+  it('keeps Reports To disabled until there are officers to choose from, and says when there are none', async () => {
+    const kebeleList = {
+      areas: [{ area_id: 'K1', area_name: 'Dibi Cherie', code: 'K1', path_code: 'ET.ET04.ET0401.K1', level_name: 'Kebele', parent_administrative_area: 'ET0401', is_group: 0, depth: 5 }],
+      count: 1,
+      level_name: 'Kebele',
+      parent: null,
+    };
+    vi.mocked(fetchAdministrativeAreas).mockResolvedValue(kebeleList);
+    try {
+      renderModal({
+        level: 'nodal_officer',
+        tabLabel: 'Kebele Nodal Officer',
+        areaLevel: 'Kebele',
+        supervisorLevel: 'senior_nodal_officer',
+        supervisorLabel: 'Woreda Nodal Officer',
+      });
+      await pickUser();
+
+      const reportsTo = screen.getByRole('button', { name: 'Reports To (Woreda Nodal Officer)' });
+      expect(reportsTo).toBeDisabled();
+      expect(reportsTo).toHaveTextContent('Choose the location first');
+
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+      await waitFor(() => expect(reportsTo).toHaveTextContent('Add a service category first'));
+      expect(reportsTo).toBeDisabled();
+
+      await addCategory('Inputs');
+      // No Woreda officer covers that Kebele's woreda and Inputs (fetchOfficers answers none).
+      await waitFor(() => expect(reportsTo).toHaveTextContent('No Woreda Nodal Officer covers this location and these categories'));
+      expect(reportsTo).toBeDisabled();
+      expect(fetchOfficers).toHaveBeenCalledWith(
+        expect.objectContaining({ level: 'senior_nodal_officer', region: 'ET.ET04.ET0401', service_category: 'Inputs' }),
+        expect.anything()
+      );
+    } finally {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue({ areas: [], count: 0, level_name: 'Region', parent: null });
+    }
+  });
+
+  it('enables Reports To once an officer of the rung above covers the location and categories', async () => {
+    vi.mocked(fetchAdministrativeAreas).mockResolvedValue({
+      areas: [{ area_id: 'K1', area_name: 'Dibi Cherie', code: 'K1', path_code: 'ET.ET04.ET0401.K1', level_name: 'Kebele', parent_administrative_area: 'ET0401', is_group: 0, depth: 5 }],
+      count: 1,
+      level_name: 'Kebele',
+      parent: null,
+    });
+    vi.mocked(fetchOfficers).mockResolvedValue({
+      officers: [{ name: 'woreda@example.et', full_name: 'Birtukan Desta' }],
+      pagination: { total_count: 1 },
+    } as unknown as Awaited<ReturnType<typeof fetchOfficers>>);
+    try {
+      renderModal({
+        level: 'nodal_officer',
+        tabLabel: 'Kebele Nodal Officer',
+        areaLevel: 'Kebele',
+        supervisorLevel: 'senior_nodal_officer',
+        supervisorLabel: 'Woreda Nodal Officer',
+      });
+      await pickUser();
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+      await addCategory('Inputs');
+
+      const reportsTo = screen.getByRole('button', { name: 'Reports To (Woreda Nodal Officer)' });
+      await waitFor(() => expect(reportsTo).toBeEnabled());
+      expect(reportsTo).toHaveTextContent('Optional — officers in this area');
+      fireEvent.click(reportsTo);
+      expect(screen.getByRole('option', { name: 'Birtukan Desta' })).toBeInTheDocument();
+    } finally {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue({ areas: [], count: 0, level_name: 'Region', parent: null });
+      vi.mocked(fetchOfficers).mockResolvedValue({ officers: [], pagination: { total_count: 0 } } as unknown as Awaited<ReturnType<typeof fetchOfficers>>);
+    }
+  });
+
+  it('says the officers could not be loaded, rather than that there are none, and loads them again on Try again', async () => {
+    vi.mocked(fetchAdministrativeAreas).mockResolvedValue({
+      areas: [{ area_id: 'K1', area_name: 'Dibi Cherie', code: 'K1', path_code: 'ET.ET04.ET0401.K1', level_name: 'Kebele', parent_administrative_area: 'ET0401', is_group: 0, depth: 5 }],
+      count: 1,
+      level_name: 'Kebele',
+      parent: null,
+    });
+    vi.mocked(fetchOfficers).mockRejectedValueOnce(new Error('network down'));
+    vi.mocked(fetchOfficers).mockResolvedValueOnce({
+      officers: [{ name: 'woreda@example.et', full_name: 'Birtukan Desta' }],
+      pagination: { total_count: 1 },
+    } as unknown as Awaited<ReturnType<typeof fetchOfficers>>);
+    try {
+      renderModal({
+        level: 'nodal_officer',
+        tabLabel: 'Kebele Nodal Officer',
+        areaLevel: 'Kebele',
+        supervisorLevel: 'senior_nodal_officer',
+        supervisorLabel: 'Woreda Nodal Officer',
+      });
+      await pickUser();
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+      await addCategory('Inputs');
+
+      const reportsTo = screen.getByRole('button', { name: 'Reports To (Woreda Nodal Officer)' });
+      await waitFor(() => expect(reportsTo).toHaveTextContent('Could not load officers'));
+      expect(reportsTo).toBeDisabled();
+      expect(reportsTo).not.toHaveTextContent('No Woreda Nodal Officer');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+      await waitFor(() => expect(reportsTo).toBeEnabled());
+      expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+    } finally {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue({ areas: [], count: 0, level_name: 'Region', parent: null });
+      vi.mocked(fetchOfficers).mockResolvedValue({ officers: [], pagination: { total_count: 0 } } as unknown as Awaited<ReturnType<typeof fetchOfficers>>);
+    }
   });
 
   it('stops a Zonal Head\'s location at the Zone', async () => {

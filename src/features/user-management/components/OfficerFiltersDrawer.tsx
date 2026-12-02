@@ -1,46 +1,67 @@
+import { useState } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
 import { useModalA11y } from '@/components/ui/useModalA11y';
 import { AnimatedSelect, type SelectOption } from './AnimatedSelect';
 import { OFFICER_STATUS_OPTIONS, type OfficerStatus } from '../data/officers';
 
+export interface OfficerFilters {
+  category: string;
+  region: string;
+  status: string;
+}
+
+export const NO_OFFICER_FILTERS: OfficerFilters = { category: '', region: '', status: '' };
+
+/** How many of the filters hold a value. */
+export function countOfficerFilters(filters: OfficerFilters): number {
+  return [filters.category, filters.region, filters.status].filter(Boolean).length;
+}
+
 interface OfficerFiltersDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  categoryFilter: string;
-  onCategoryFilterChange: (value: string) => void;
+  /** The filters the list is showing now; the drawer starts from these each time it opens. */
+  applied: OfficerFilters;
+  /** Apply Filters: the list changes only here, never on a single pick. */
+  onApply: (filters: OfficerFilters) => void;
+  /** Reset Filters: clears what is picked and what the list is filtered by. */
+  onReset: () => void;
   availableCategories: string[];
-  regionFilter: string;
-  onRegionFilterChange: (value: string) => void;
   /**
    * `{ value, label }` — region is the one filter where the backend's stored value (an area
    * id) and its display label genuinely differ, unlike category/status where they're the
    * same string.
    */
   availableRegions: Array<string | SelectOption>;
-  statusFilter: string;
-  onStatusFilterChange: (value: string) => void;
-  onReset: () => void;
-  activeFilterCount: number;
   /** A Reviewer has no 'On Leave' status (the backend refuses it, 400) — defaults to all three. */
   statusOptions?: OfficerStatus[];
 }
 
+/**
+ * Picks are a draft until Apply Filters: closing the drawer (X, the backdrop, Escape) drops them and
+ * the list keeps its current filters.
+ */
 export function OfficerFiltersDrawer({
   isOpen,
   onClose,
-  categoryFilter,
-  onCategoryFilterChange,
-  availableCategories,
-  regionFilter,
-  onRegionFilterChange,
-  availableRegions,
-  statusFilter,
-  onStatusFilterChange,
+  applied,
+  onApply,
   onReset,
-  activeFilterCount,
+  availableCategories,
+  availableRegions,
   statusOptions = OFFICER_STATUS_OPTIONS,
 }: OfficerFiltersDrawerProps) {
   const dialogRef = useModalA11y<HTMLDivElement>(isOpen, onClose);
+  const [draft, setDraft] = useState<OfficerFilters>(applied);
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  // Each opening starts from what the list shows, not from picks that were closed without applying.
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    if (isOpen) setDraft(applied);
+  }
+
+  const pick = (key: keyof OfficerFilters) => (value: string) => setDraft((prev) => ({ ...prev, [key]: value }));
+  const draftCount = countOfficerFilters(draft);
 
   return (
     <>
@@ -72,31 +93,34 @@ export function OfficerFiltersDrawer({
 
         <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-700">Category</label>
+            <label htmlFor="officer-filter-category" className="text-sm font-semibold text-gray-700">Category</label>
             <AnimatedSelect
+              id="officer-filter-category"
               options={availableCategories}
-              value={categoryFilter}
-              onChange={onCategoryFilterChange}
+              value={draft.category}
+              onChange={pick('category')}
               placeholder="Select Category"
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-700">Regions</label>
+            <label htmlFor="officer-filter-region" className="text-sm font-semibold text-gray-700">Regions</label>
             <AnimatedSelect
+              id="officer-filter-region"
               options={availableRegions}
-              value={regionFilter}
-              onChange={onRegionFilterChange}
+              value={draft.region}
+              onChange={pick('region')}
               placeholder="Select Regions"
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-semibold text-gray-700">Status</label>
+            <label htmlFor="officer-filter-status" className="text-sm font-semibold text-gray-700">Status</label>
             <AnimatedSelect
+              id="officer-filter-status"
               options={statusOptions}
-              value={statusFilter}
-              onChange={onStatusFilterChange}
+              value={draft.status}
+              onChange={pick('status')}
               placeholder="Select Status"
             />
           </div>
@@ -105,19 +129,22 @@ export function OfficerFiltersDrawer({
         <div className="p-4 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between gap-3">
           <button
             type="button"
-            onClick={onReset}
+            onClick={() => {
+              setDraft(NO_OFFICER_FILTERS);
+              onReset();
+            }}
             className="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
           >
             Reset Filters
           </button>
           <button
             type="button"
-            onClick={onClose}
+            onClick={() => onApply(draft)}
             className="flex-1 px-4 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             Apply Filters
-            {activeFilterCount > 0 && (
-              <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">{activeFilterCount}</span>
+            {draftCount > 0 && (
+              <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">{draftCount}</span>
             )}
           </button>
         </div>

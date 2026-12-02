@@ -13,7 +13,7 @@ import { useRoleLevels } from '../hooks/useRoleLevels';
 import { AddNodalOfficerModal } from './AddNodalOfficerModal';
 import { EditNodalOfficerModal } from './EditNodalOfficerModal';
 import { OfficerCard } from './OfficerCard';
-import { OfficerFiltersDrawer } from './OfficerFiltersDrawer';
+import { countOfficerFilters, NO_OFFICER_FILTERS, OfficerFiltersDrawer, type OfficerFilters } from './OfficerFiltersDrawer';
 import { OfficerPagination } from './OfficerPagination';
 import { OfficerStatsBar } from './OfficerStatsBar';
 import { OfficerTabs } from './OfficerTabs';
@@ -52,9 +52,7 @@ export function OfficerDirectory() {
       ? localTab
       : (visibleTabs[0]?.id ?? REVIEWER_TAB_ID);
   const [searchQuery, setSearchQuery] = useState('');
-  const [categoryFilter, setCategoryFilter] = useState('');
-  const [regionFilter, setRegionFilter] = useState('');
-  const [statusFilter, setStatusFilter] = useState('');
+  const [filters, setFilters] = useState<OfficerFilters>(NO_OFFICER_FILTERS);
   const [page, setPage] = useState(1);
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [isAddOpen, setIsAddOpen] = useState(false);
@@ -81,9 +79,9 @@ export function OfficerDirectory() {
     statsLevel: activeTabConfig.statsLevel,
     roleTitle: activeTabConfig.roleTitle,
     search: searchQuery,
-    category: categoryFilter,
-    region: regionFilter,
-    status: statusFilter,
+    category: filters.category,
+    region: filters.region,
+    status: filters.status,
     page,
     enabled: levelsLoaded,
   });
@@ -101,13 +99,17 @@ export function OfficerDirectory() {
   const apiStatusCounts = useOfficerStatusCounts(role, level, levelsLoaded);
   const stats = { active: apiStatusCounts.active, onLeave: apiStatusCounts.onLeave, inactive: apiStatusCounts.inactive };
 
-  const activeFilterCount = [categoryFilter, regionFilter, statusFilter].filter(Boolean).length;
+  const activeFilterCount = countOfficerFilters(filters);
 
   const resetFilters = () => {
-    setCategoryFilter('');
-    setRegionFilter('');
-    setStatusFilter('');
+    setFilters(NO_OFFICER_FILTERS);
     setPage(1);
+  };
+
+  const applyFilters = (next: OfficerFilters) => {
+    setFilters(next);
+    setPage(1);
+    setIsFiltersOpen(false);
   };
 
   const handleTabChange = (tab: OfficerTabId) => {
@@ -239,26 +241,12 @@ export function OfficerDirectory() {
       <OfficerFiltersDrawer
         isOpen={isFiltersOpen}
         onClose={() => setIsFiltersOpen(false)}
-        categoryFilter={categoryFilter}
-        onCategoryFilterChange={(value) => {
-          setCategoryFilter(value);
-          setPage(1);
-        }}
-        availableCategories={availableCategories}
-        regionFilter={regionFilter}
-        onRegionFilterChange={(value) => {
-          setRegionFilter(value);
-          setPage(1);
-        }}
-        availableRegions={availableRegions}
-        statusFilter={statusFilter}
-        onStatusFilterChange={(value) => {
-          setStatusFilter(value);
-          setPage(1);
-        }}
-        statusOptions={isReviewerTab ? REVIEWER_STATUS_OPTIONS : undefined}
+        applied={filters}
+        onApply={applyFilters}
         onReset={resetFilters}
-        activeFilterCount={activeFilterCount}
+        availableCategories={availableCategories}
+        availableRegions={availableRegions}
+        statusOptions={isReviewerTab ? REVIEWER_STATUS_OPTIONS : undefined}
       />
     </div>
   );

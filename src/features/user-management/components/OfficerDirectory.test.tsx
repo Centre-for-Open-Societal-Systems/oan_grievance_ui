@@ -271,15 +271,55 @@ describe('OfficerDirectory', () => {
     fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/ }));
     fireEvent.click(await screen.findByText('Select Regions'));
     fireEvent.click(await screen.findByText('Afar'));
+    fireEvent.click(screen.getByRole('button', { name: /Apply Filters/ }));
 
     // The backend stores an officer's region as an area id — officers are never found by
     // searching on the display name, which is all the filter UI shows the admin.
-    await screen.findByText(/Afar/);
-    expect(fetchOfficers).toHaveBeenCalledWith(
-      expect.objectContaining({ region: 'region-ET02' }),
-      expect.anything()
+    await waitFor(() =>
+      expect(fetchOfficers).toHaveBeenCalledWith(
+        expect.objectContaining({ region: 'region-ET02' }),
+        expect.anything()
+      )
     );
     expect(fetchOfficers).not.toHaveBeenCalledWith(expect.objectContaining({ region: 'Afar' }), expect.anything());
+  });
+
+  it('changes the list only on Apply Filters, and closing the drawer drops what was picked', async () => {
+    fetchOfficers.mockResolvedValue(listData([]));
+    renderDirectory();
+    await screen.findByRole('button', { name: /Advanced Filters/ });
+
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/ }));
+    fireEvent.click(await screen.findByText('Select Regions'));
+    fireEvent.click(await screen.findByText('Afar'));
+    // Picked, not applied: the list is not asked again, and the Apply button counts the pick.
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(fetchOfficers).not.toHaveBeenCalledWith(expect.objectContaining({ region: 'region-ET02' }), expect.anything());
+    expect(screen.getByRole('button', { name: /Apply Filters/ }).textContent).toContain('1');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close filters' }));
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/ }));
+    // Reopened: back to what the list shows (nothing), the closed pick is gone.
+    expect(screen.getByText('Select Regions')).toBeTruthy();
+    expect(fetchOfficers).not.toHaveBeenCalledWith(expect.objectContaining({ region: 'region-ET02' }), expect.anything());
+  });
+
+  it('Reset Filters clears the applied filters', async () => {
+    fetchOfficers.mockResolvedValue(listData([]));
+    renderDirectory();
+    await screen.findByRole('button', { name: /Advanced Filters/ });
+
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/ }));
+    fireEvent.click(await screen.findByText('Select Regions'));
+    fireEvent.click(await screen.findByText('Afar'));
+    fireEvent.click(screen.getByRole('button', { name: /Apply Filters/ }));
+    await waitFor(() => expect(fetchOfficers).toHaveBeenCalledWith(expect.objectContaining({ region: 'region-ET02' }), expect.anything()));
+
+    fetchOfficers.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /Advanced Filters/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reset Filters' }));
+    await waitFor(() => expect(fetchOfficers).toHaveBeenCalledWith(expect.objectContaining({ region: undefined }), expect.anything()));
+    expect(screen.getByText('Select Regions')).toBeTruthy();
   });
 
   it('activates tab specified in ?tab query param when valid', async () => {
