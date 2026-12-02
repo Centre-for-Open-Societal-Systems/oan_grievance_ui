@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl';
 import { generateRandomPassword } from '@/lib/validation/password';
 import { validateTemporaryPassword } from '@/lib/validation/fieldRules';
 import { AnimatedSelect } from './AnimatedSelect';
+import { ReportsToSelect } from './ReportsToSelect';
 import { AreaSelect, type AreaChoice } from './AreaSelect';
 import { CategoryCoverageField, type CategoryCoverage } from './CategoryCoverageField';
 import { resetTemporaryPassword, updateOfficer } from '../api/officerApi';
@@ -58,12 +59,19 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
   // The officer's categories as they stand; their grievance types are not kept by the service, so each covers all of its types.
   const [coverage, setCoverage] = useState<CategoryCoverage[]>(() => (officer?.tags ?? []).map((category) => ({ category, types: [] })));
   const [hasPendingCategory, setHasPendingCategory] = useState(false);
-  const { options: supervisorOptions, isLoading: isSupervisorsLoading } = useL2OfficerOptions(
+  const {
+    options: supervisorOptions,
+    isLoading: isSupervisorsLoading,
+    isError: isSupervisorsError,
+    retry: retrySupervisors,
+  } = useL2OfficerOptions(
     isOpen && !!supervisorLevel,
     supervisorLevel,
     location?.parentPath ?? undefined,
     true,
-    coverage.map((entry) => entry.category)
+    coverage.map((entry) => entry.category),
+    // A supervisor must sit on each category, so with none there is nobody to offer (as on the add form).
+    true
   );
   const { designations } = useDesignations(isOpen && !isReviewer, level);
 
@@ -233,23 +241,19 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
               {supervisorLevel && (
                 <div className="flex flex-col gap-2">
                   <label htmlFor="edit-officer-reports-to" className="text-sm font-bold text-gray-900">{t('reportsTo', { supervisor: supervisorLabel ?? '' })}</label>
-                  <AnimatedSelect
+                  <ReportsToSelect
                     id="edit-officer-reports-to"
                     options={supervisorOptions}
-                    value={supervisorOptions.some((option) => option.value === reportsTo) ? reportsTo : ''}
+                    value={reportsTo}
                     onChange={setReportsTo}
-                    disabled={supervisorOptions.length === 0}
-                    placeholder={
-                      !location?.area
-                        ? t('reportsToKeep', { current: officer.reportsToName || officer.reportsTo || '' })
-                        : coverage.length === 0
-                          ? t('reportsToNeedsCategories')
-                          : isSupervisorsLoading
-                            ? t('reportsToLoading')
-                            : supervisorOptions.length === 0
-                              ? t('reportsToNone', { supervisor: supervisorLabel ?? '' })
-                              : t('reportsToPlaceholder')
+                    supervisorLabel={supervisorLabel ?? ''}
+                    noLocationText={
+                      location?.area ? null : t('reportsToKeep', { current: officer.reportsToName || officer.reportsTo || '' })
                     }
+                    hasCategories={coverage.length > 0}
+                    isLoading={isSupervisorsLoading}
+                    isError={isSupervisorsError}
+                    onRetry={retrySupervisors}
                   />
                 </div>
               )}

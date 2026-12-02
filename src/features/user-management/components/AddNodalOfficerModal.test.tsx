@@ -354,6 +354,44 @@ describe('AddNodalOfficerModal', () => {
     }
   });
 
+  it('says the officers could not be loaded, rather than that there are none, and loads them again on Try again', async () => {
+    vi.mocked(fetchAdministrativeAreas).mockResolvedValue({
+      areas: [{ area_id: 'K1', area_name: 'Dibi Cherie', code: 'K1', path_code: 'ET.ET04.ET0401.K1', level_name: 'Kebele', parent_administrative_area: 'ET0401', is_group: 0, depth: 5 }],
+      count: 1,
+      level_name: 'Kebele',
+      parent: null,
+    });
+    vi.mocked(fetchOfficers).mockRejectedValueOnce(new Error('network down'));
+    vi.mocked(fetchOfficers).mockResolvedValueOnce({
+      officers: [{ name: 'woreda@example.et', full_name: 'Birtukan Desta' }],
+      pagination: { total_count: 1 },
+    } as unknown as Awaited<ReturnType<typeof fetchOfficers>>);
+    try {
+      renderModal({
+        level: 'nodal_officer',
+        tabLabel: 'Kebele Nodal Officer',
+        areaLevel: 'Kebele',
+        supervisorLevel: 'senior_nodal_officer',
+        supervisorLabel: 'Woreda Nodal Officer',
+      });
+      await pickUser();
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+      await addCategory('Inputs');
+
+      const reportsTo = screen.getByRole('button', { name: 'Reports To (Woreda Nodal Officer)' });
+      await waitFor(() => expect(reportsTo).toHaveTextContent('Could not load officers'));
+      expect(reportsTo).toBeDisabled();
+      expect(reportsTo).not.toHaveTextContent('No Woreda Nodal Officer');
+
+      fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+      await waitFor(() => expect(reportsTo).toBeEnabled());
+      expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+    } finally {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue({ areas: [], count: 0, level_name: 'Region', parent: null });
+      vi.mocked(fetchOfficers).mockResolvedValue({ officers: [], pagination: { total_count: 0 } } as unknown as Awaited<ReturnType<typeof fetchOfficers>>);
+    }
+  });
+
   it('stops a Zonal Head\'s location at the Zone', async () => {
     renderModal({ level: 'zonal_head', tabLabel: 'Zonal Head', areaLevel: 'Zone' });
     await pickUser();

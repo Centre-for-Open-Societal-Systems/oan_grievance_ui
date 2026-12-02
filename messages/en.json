@@ -976,6 +976,8 @@
       "reportsToNeedsCategories": "Add a service category first",
       "reportsToLoading": "Loading officers…",
       "reportsToNone": "No {supervisor} covers this location and these categories",
+      "reportsToFailed": "Could not load officers",
+      "reportsToRetry": "Try again",
       "addTitle": "Add {tab}",
       "cancel": "Cancel",
       "add": "Add",
