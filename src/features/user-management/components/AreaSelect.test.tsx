@@ -25,12 +25,19 @@ vi.mock('@/features/metadata/api/metadataApi', async (importOriginal) => ({
 describe('byShownName', () => {
   it('sorts A-Z by the shown name, ignoring case and leading punctuation', () => {
     const labels = ['Kiregebeya', '(eyela)', 'Haleku', 'dibi Cherie', 'Durka'].map((label) => ({ label }));
-    expect(labels.sort(byShownName).map((option) => option.label)).toEqual(['dibi Cherie', 'Durka', '(eyela)', 'Haleku', 'Kiregebeya']);
+    expect(labels.sort(byShownName('en')).map((option) => option.label)).toEqual(['dibi Cherie', 'Durka', '(eyela)', 'Haleku', 'Kiregebeya']);
   });
 
   it('puts number runs in numeric order', () => {
     const labels = ['Kebele 10', 'Kebele 2', 'Kebele 1'].map((label) => ({ label }));
-    expect(labels.sort(byShownName).map((option) => option.label)).toEqual(['Kebele 1', 'Kebele 2', 'Kebele 10']);
+    expect(labels.sort(byShownName('en')).map((option) => option.label)).toEqual(['Kebele 1', 'Kebele 2', 'Kebele 10']);
+  });
+
+  it('collates by the locale it is given, not the runtime default', () => {
+    // Swedish sorts Ä after Z; English sorts it with the A's.
+    const labels = () => ['Zeta', 'Äta'].map((label) => ({ label }));
+    expect(labels().sort(byShownName('en')).map((option) => option.label)).toEqual(['Äta', 'Zeta']);
+    expect(labels().sort(byShownName('sv')).map((option) => option.label)).toEqual(['Zeta', 'Äta']);
   });
 });
 
