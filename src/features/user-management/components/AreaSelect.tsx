@@ -34,6 +34,16 @@ function displayName(name: string): string {
   return name.replace(/^\d+\s+/, '').trim() || name;
 }
 
+/** What an area sorts by: its shown name without leading punctuation ('(eyela)' sorts with the E's). */
+function sortKey(label: string): string {
+  return label.replace(/^[^\p{L}\p{N}]+/u, '') || label;
+}
+
+/** A-Z by the name shown. The service orders by the stored name, whose sort numbers are hidden here. */
+export function byShownName(a: { label: string }, b: { label: string }): number {
+  return sortKey(a.label).localeCompare(sortKey(b.label), undefined, { sensitivity: 'base', numeric: true });
+}
+
 /** The path code of the area above `pathCode` (`ET.ET04.ET0401` -> `ET.ET04`). */
 export function parentPathOf(pathCode: string): string | null {
   const parts = pathCode.split('.').filter(Boolean);
@@ -54,8 +64,9 @@ export function AreaSelect({ level, onChange, invalid, describedBy, id, initial 
 
   const options = areas.map((area) => ({ value: area.area_id, label: displayName(area.area_name) }));
   if (picked && !options.some((option) => option.value === picked.id)) {
-    options.unshift({ value: picked.id, label: displayName(picked.name) });
+    options.push({ value: picked.id, label: displayName(picked.name) });
   }
+  options.sort(byShownName);
 
   const choose = (areaId: string) => {
     const area = areas.find((a) => a.area_id === areaId);
