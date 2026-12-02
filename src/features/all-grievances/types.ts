@@ -484,6 +484,8 @@ export interface GrievanceChangeResponseData {
   sla_due_date?: string | null;
   is_anonymous?: boolean | null;
   anonymity_status?: string | null;
+  /** Reassignments only: the change moved the case to a sensitive type and sent the submitter a link and PIN. */
+  guest_access_issued?: boolean | null;
 }
 
 export interface GrievanceChangeResponse {

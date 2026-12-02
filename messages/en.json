@@ -315,7 +315,8 @@
     "selectGrievanceType": "Select Grievance Type",
     "loadingTypes": "Loading types...",
     "chooseGrievanceType": "Choose a grievance type for {category}",
-    "assignedOfficer": "Assigned officer"
+    "assignedOfficer": "Assigned officer",
+    "guestLinkSent": "The submitter has been sent a link and PIN to follow this grievance."
   },
   "caseExport": {
     "title": "Export",

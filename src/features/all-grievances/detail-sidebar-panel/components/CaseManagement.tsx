@@ -18,7 +18,11 @@ interface CaseManagementProps {
   ticketNumber?: string | null;
   timelineData?: GrievanceTimelineData | null;
   onReassign?: (payload: ReassignGrievancePayload) => Promise<unknown>;
-  onDecideReassignment?: (name: string, decision: 'Approved' | 'Rejected', comments: string) => Promise<void>;
+  onDecideReassignment?: (
+    name: string,
+    decision: 'Approved' | 'Rejected',
+    comments: string
+  ) => Promise<GrievanceChangeResponseData | void>;
   isTerminal?: boolean;
 }
 
@@ -166,7 +170,11 @@ export function CaseManagement({
           ? 'Reassignment request submitted (pending supervisor approval)'
           : `Case reassigned to ${category}`;
 
-        setFeedback({ type: 'success', message: msg });
+        // Moving the case to a sensitive type sends its anonymous submitter a link and PIN (STG-528).
+        setFeedback({
+          type: 'success',
+          message: result?.guest_access_issued ? `${msg}. ${t('guestLinkSent')}` : msg,
+        });
         setReassignReason('');
         // A pending request leaves the server department unchanged, so the
         // effect above won't fire — reset the dropdown here instead of
@@ -344,7 +352,13 @@ export function CaseManagement({
           readOnly={!isApprover}
           onDecide={
             isApprover && onDecideReassignment
-              ? (decision, comments) => onDecideReassignment(activeReassignment.name, decision, comments)
+              ? async (decision, comments) => {
+                  const result = await onDecideReassignment(activeReassignment.name, decision, comments);
+                  if (result?.guest_access_issued) {
+                    setFeedback({ type: 'success', message: t('guestLinkSent') });
+                    setTimeout(() => setFeedback(null), 4000);
+                  }
+                }
               : async () => {} // Read-only view: the popup hides the decision buttons, so this never runs
           }
         />
