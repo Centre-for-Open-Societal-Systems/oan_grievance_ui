@@ -3,6 +3,7 @@ import type { User } from '@/features/auth/store/authSlice';
 import {
   buildInitialIdentityValues,
   identityAfterReset,
+  isDevelopmentAgent,
   isSubmitterTypeLocked,
   resolveInitialSubmissionChannel,
   resolveInitialSubmitterType,
@@ -198,12 +199,32 @@ describe('resolveInitialSubmissionChannel', () => {
     expect(resolveInitialSubmissionChannel({ ...FULL_USER, submission_channel: 'IVR Helpline' })).toBe('web');
   });
 
+  it('is the web portal for a Development Agent, whatever channel the profile was registered through', () => {
+    const agent = { ...FULL_USER, type: 'Development Agent', submitter_type: 'Development Agent' };
+    expect(resolveInitialSubmissionChannel({ ...agent, submission_channel: 'Development Agent Assisted' })).toBe('web');
+    expect(resolveInitialSubmissionChannel({ ...agent, submission_channel: 'IVR Helpline' })).toBe('web');
+  });
+
   it('falls back to Web Portal only when the account has no channel', () => {
     expect(resolveInitialSubmissionChannel({ ...FULL_USER, submission_channel: undefined })).toBe('web');
   });
 
   it('is empty without a signed-in account', () => {
     expect(resolveInitialSubmissionChannel(null)).toBe('');
+  });
+});
+
+describe('isDevelopmentAgent', () => {
+  it("is true for an account whose type is Development Agent, from submitter_type or the older type", () => {
+    expect(isDevelopmentAgent({ ...FULL_USER, submitter_type: 'Development Agent', type: undefined })).toBe(true);
+    expect(isDevelopmentAgent({ ...FULL_USER, submitter_type: undefined, type: 'Development Agent' })).toBe(true);
+  });
+
+  it('is false for any other type, and without a signed-in account', () => {
+    for (const type of ['Individual Farmer', 'Cooperative', 'FPO', 'NGO', 'Woreda/Kebele Body']) {
+      expect(isDevelopmentAgent({ ...FULL_USER, submitter_type: type, type })).toBe(false);
+    }
+    expect(isDevelopmentAgent(null)).toBe(false);
   });
 });
 
