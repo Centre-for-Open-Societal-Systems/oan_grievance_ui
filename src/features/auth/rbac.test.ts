@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ORGANISATION_KINDS } from '@/lib/organisationKind';
 import {
   canAccessRoute,
+  canManageNotifications,
   canViewAllGrievances,
   homeRouteForRoles,
   homeRouteForUser,
@@ -9,6 +10,7 @@ import {
   isAdmin,
   isOfficerOrAdmin,
   isProtectedRoute,
+  isSubmitterOnly,
   isPublicRoute,
   isPublicRouteAllowedWhenAuthenticated,
   ROLES,
@@ -262,5 +264,44 @@ describe('canExportCase with an unrecognised role', () => {
   it('shows no button for a role that does not hold the permission', async () => {
     const { canExportCase } = await import('./rbac');
     expect(canExportCase(['Some Future Auditor'])).toBe(false);
+  });
+});
+
+describe('permission-based checks', () => {
+  const submitter = ['Grievance:read', 'Grievance:write', 'Grievance:create', 'Grievance:export'];
+  const officer = ['Grievance:read', 'Grievance:write', 'Grievance RBAC Assignment:read', 'Grievance SLA Rule:read'];
+  const reviewer = ['Grievance:read', 'Grievance RBAC Assignment:read'];
+  const admin = [...officer, 'Grievance:create', 'Grievance SLA Rule:write', 'Notification:write'];
+
+  it('keeps staff routes closed to a submitter even though it holds Grievance:write', () => {
+    expect(canAccessRoute('/dashboard', [], submitter)).toBe(false);
+    expect(canAccessRoute('/user-management', [], submitter)).toBe(false);
+    expect(canAccessRoute('/submit-grievance', [], submitter)).toBe(true);
+  });
+
+  it('tells staff from submitters when choosing the view', () => {
+    expect(canViewAllGrievances([], submitter)).toBe(false);
+    expect(isOfficerOrAdmin([], submitter)).toBe(false);
+    expect(isSubmitterOnly([], submitter)).toBe(true);
+    expect(canViewAllGrievances([], officer)).toBe(true);
+    expect(isOfficerOrAdmin([], officer)).toBe(true);
+    expect(isSubmitterOnly([], admin)).toBe(false);
+  });
+
+  it('lets a reviewer read every case but not act on one', () => {
+    expect(canViewAllGrievances([], reviewer)).toBe(true);
+    expect(isOfficerOrAdmin([], reviewer)).toBe(false);
+  });
+
+  it('lands each holder on their own home route', () => {
+    expect(homeRouteForRoles([], submitter)).toBe('/submit-grievance');
+    expect(homeRouteForRoles([], officer)).toBe('/all-grievances');
+    expect(homeRouteForRoles([], admin)).toBe('/dashboard');
+    expect(homeRouteForRoles([], [])).toBe('/no-access');
+  });
+
+  it('gates notification management on Notification:write', () => {
+    expect(canManageNotifications([], admin)).toBe(true);
+    expect(canManageNotifications([], officer)).toBe(false);
   });
 });

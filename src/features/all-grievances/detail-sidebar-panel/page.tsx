@@ -92,8 +92,8 @@ export function GrievanceDetailSidebar({
   // the submitter's. Which actions a staff member may take on this case —
   // escalated or not, assigned to them or not — is the backend's call, made
   // through `available_actions`; none offered means none shown.
-  const canManageCase = isOfficerOrAdmin(userRoles);
-  const showCaseManagement = !isSubmitterOnly(userRoles);
+  const canManageCase = isOfficerOrAdmin(userRoles, user?.permissions);
+  const showCaseManagement = !isSubmitterOnly(userRoles, user?.permissions);
 
   const statusOptions = useAppSelector((state) => state.metadata?.grievanceOptions?.statuses);
   // The duplicate flag carries the main ticket's type as an id ("GTYPE-00003"); the officer should read its name.
@@ -134,7 +134,7 @@ export function GrievanceDetailSidebar({
           timelineData={timelineData}
           grievance={grievance}
           onClose={onClose}
-          canExport={canExportCase(userRoles)}
+          canExport={canExportCase(userRoles, user?.permissions)}
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
         />

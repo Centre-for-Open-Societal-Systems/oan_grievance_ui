@@ -4,8 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Search, Info } from 'lucide-react';
 import { ErrorAlert } from '@/components/ui/ErrorAlert';
-import { useRbac } from '@/context/RbacContext';
-import { useIsReviewOfficer } from '@/features/auth/hooks/useIsReviewOfficer';
+import { usePermission } from '@/features/auth/hooks/usePermission';
 import { useGrievanceOptions } from '@/features/metadata';
 import {
   createResponseTemplate,
@@ -32,9 +31,7 @@ export default function ResponseTemplatesPage() {
     // refuses every create/edit/retire call for it server-side, so those controls are
     // hidden here rather than left to fail with a 403 on click — same pattern as the
     // officer-management screens' `canManage`/`canEdit`.
-    const { permissions, can } = useRbac();
-    const isReviewOfficer = useIsReviewOfficer();
-    const canManage = permissions !== undefined ? can('Grievance Response Template:write') : !isReviewOfficer;
+    const canManage = usePermission('Grievance Response Template:write');
     const [searchTerm, setSearchTerm] = useState('');
     const [selectedCategory, setSelectedCategory] = useState('');
 

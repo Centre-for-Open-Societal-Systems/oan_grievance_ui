@@ -160,16 +160,21 @@ const DEFAULT_HOME_ROUTE = '/no-access';
 
 /**
  * Permission-based route map (`"<DocType>:<action>"`) used when `/auth/me`
- * supplies `profiles.grievance.permissions`. Falls back to `ROUTE_ROLES` when
- * permissions are absent (e.g. `proxy.ts` middleware or legacy backends).
+ * supplies `profiles.grievance.permissions`. `proxy.ts` only sees the JWT, so it
+ * keeps using `ROUTE_ROLES`.
+ *
+ * `Grievance RBAC Assignment:read` is what marks a staff role: submitters hold
+ * `Grievance:write` and `Grievance:create` too, so those do not tell the two apart.
  */
+const STAFF_PERMISSION = 'Grievance RBAC Assignment:read';
+
 export const ROUTE_PERMISSIONS: Record<string, readonly string[]> = {
-  '/dashboard': ['Grievance:write', 'Grievance SLA Rule:read', 'Grievance RBAC Assignment:read'],
+  '/dashboard': [STAFF_PERMISSION],
   '/submit-grievance': ['Grievance:create'],
   '/all-grievances': ['Grievance:read'],
   '/grievances': ['Grievance:read'],
-  '/analytics-reporting': ['Grievance:write', 'Grievance SLA Rule:read', 'Grievance RBAC Assignment:read'],
-  '/user-management': ['Grievance RBAC Assignment:read', 'Grievance Position:read'],
+  '/analytics-reporting': [STAFF_PERMISSION],
+  '/user-management': [STAFF_PERMISSION],
   '/administration': [
     'Grievance SLA Rule:read',
     'Grievance Service Category:read',
@@ -180,16 +185,6 @@ export const ROUTE_PERMISSIONS: Record<string, readonly string[]> = {
   [ORGANISATION_ROUTE.ngo]: ['Grievance Organization:create'],
   [ORGANISATION_ROUTE.fpo]: ['Grievance Organization:create'],
 };
-
-function matchedRouteRoles(pathname: string): Role[] | null {
-  const route = findMatchingRoute(pathname, Object.keys(ROUTE_ROLES));
-  return route ? ROUTE_ROLES[route]! : null;
-}
-
-function matchedRoutePermissions(pathname: string): readonly string[] | null {
-  const route = findMatchingRoute(pathname, Object.keys(ROUTE_PERMISSIONS));
-  return route ? ROUTE_PERMISSIONS[route]! : null;
-}
 
 /**
  * A JWT with no roles at all is, right now, the *normal* case — this app's
@@ -212,12 +207,12 @@ function effectiveRoles(roles: string[]): string[] {
 export function canAccessRoute(pathname: string, roles: string[], permissions?: readonly string[]): boolean {
   if (isUnrestrictedRoute(pathname)) return true;
   if (permissions !== undefined) {
-    const required = matchedRoutePermissions(pathname);
-    if (!required) return false;
-    return required.some((perm) => permissions.includes(perm));
+    const route = findMatchingRoute(pathname, Object.keys(ROUTE_PERMISSIONS));
+    return route ? ROUTE_PERMISSIONS[route]!.some((perm) => permissions.includes(perm)) : false;
   }
-  const allowed = matchedRouteRoles(pathname);
-  if (!allowed) return false;
+  const route = findMatchingRoute(pathname, Object.keys(ROUTE_ROLES));
+  if (!route) return false;
+  const allowed = ROUTE_ROLES[route]!;
   return effectiveRoles(roles).some((role) => allowed.includes(role as Role));
 }
 
@@ -227,16 +222,9 @@ export function homeRouteForRoles(roles: string[], permissions?: readonly string
     if (permissions.includes('Grievance SLA Rule:write') || permissions.includes('Grievance RBAC Assignment:write')) {
       return '/dashboard';
     }
-    if (permissions.includes('Grievance:write') || permissions.includes('Grievance RBAC Assignment:read')) {
-      return '/all-grievances';
-    }
-    if (permissions.includes('Grievance:create')) {
-      return '/submit-grievance';
-    }
-    if (permissions.includes('Grievance:read')) {
-      return '/all-grievances';
-    }
-    return DEFAULT_HOME_ROUTE;
+    if (permissions.includes(STAFF_PERMISSION)) return '/all-grievances';
+    if (permissions.includes('Grievance:create')) return '/submit-grievance';
+    return permissions.includes('Grievance:read') ? '/all-grievances' : DEFAULT_HOME_ROUTE;
   }
   const held = effectiveRoles(roles);
   const primary = ROLE_PRIORITY.find((role) => held.includes(role));
@@ -284,7 +272,7 @@ export function homeRouteForUser(
  */
 export function isOfficerOrAdmin(roles: string[], permissions?: readonly string[]): boolean {
   if (permissions !== undefined) {
-    return permissions.includes('Grievance:write');
+    return permissions.includes(STAFF_PERMISSION) && permissions.includes('Grievance:write');
   }
   return effectiveRoles(roles).some((role) => role === ROLES.OFFICER || role === ROLES.ADMIN);
 }
@@ -292,7 +280,7 @@ export function isOfficerOrAdmin(roles: string[], permissions?: readonly string[
 /** True when every role the caller holds is a submitter kind (Submitter / Assisted Submitter), i.e. no staff role. */
 export function isSubmitterOnly(roles: string[], permissions?: readonly string[]): boolean {
   if (permissions !== undefined) {
-    return permissions.includes('Grievance:create') && !permissions.includes('Grievance:write');
+    return permissions.includes('Grievance:create') && !permissions.includes(STAFF_PERMISSION);
   }
   return effectiveRoles(roles).every((role) => role === ROLES.SUBMITTER || role === ROLES.ASSISTED_SUBMITTER);
 }
@@ -366,11 +354,7 @@ export function canExportCase(roles: string[], permissions?: readonly string[]):
  */
 export function canViewAllGrievances(roles: string[], permissions?: readonly string[]): boolean {
   if (permissions !== undefined) {
-    return (
-      permissions.includes('Grievance:write') ||
-      permissions.includes('Grievance RBAC Assignment:read') ||
-      permissions.includes('Grievance SLA Rule:read')
-    );
+    return permissions.includes(STAFF_PERMISSION);
   }
   return isOfficerOrAdmin(roles) || isReviewOfficer(roles);
 }
