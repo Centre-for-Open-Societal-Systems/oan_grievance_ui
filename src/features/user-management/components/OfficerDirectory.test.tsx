@@ -95,12 +95,17 @@ afterEach(() => {
   Array.from(currentSearchParams.keys()).forEach((key) => currentSearchParams.delete(key));
 });
 
-/** `role` seeds the store with a signed-in user holding that role, as `loginThunk` would. */
+/**
+ * `role` seeds the store with a signed-in user holding that role, as `loginThunk` would. Only a Review
+ * Officer lacks the write permission, mirroring the service's DocPerms.
+ */
 function renderDirectory(role?: string) {
   const store = makeStore();
-  if (role) {
-    store.dispatch({ type: loginThunk.fulfilled.type, payload: { email: 'user@example.et', roles: [role] } });
-  }
+  const permissions = role === 'Grievance Review Officer' ? [] : ['Grievance RBAC Assignment:write'];
+  store.dispatch({
+    type: loginThunk.fulfilled.type,
+    payload: { email: 'user@example.et', roles: role ? [role] : [], permissions },
+  });
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
       <Provider store={store}>

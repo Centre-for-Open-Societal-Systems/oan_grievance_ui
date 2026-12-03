@@ -182,8 +182,8 @@ export const ROUTE_PERMISSIONS: Record<string, readonly string[]> = {
     'Notification:read',
     'Grievance Service Provider:read',
   ],
-  [ORGANISATION_ROUTE.ngo]: ['Grievance Organization:create'],
-  [ORGANISATION_ROUTE.fpo]: ['Grievance Organization:create'],
+  [ORGANISATION_ROUTE.ngo]: ['Grievance:create'],
+  [ORGANISATION_ROUTE.fpo]: ['Grievance:create'],
 };
 
 /**
