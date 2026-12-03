@@ -6,7 +6,8 @@ import { Provider } from 'react-redux';
 import en from '../../../../messages/en.json';
 import { makeStore } from '@/store';
 import { EditNodalOfficerModal } from './EditNodalOfficerModal';
-import { updateOfficer } from '../api/officerApi';
+import { fetchOfficers, updateOfficer } from '../api/officerApi';
+import { fetchAdministrativeAreas } from '@/features/metadata/api/metadataApi';
 import type { Officer } from '../data/officers';
 
 vi.mock('../api/officerApi', () => ({
@@ -136,5 +137,84 @@ describe('EditNodalOfficerModal', () => {
 
     await waitFor(() => expect(updateOfficer).toHaveBeenCalled());
     expect(vi.mocked(updateOfficer).mock.calls[0]?.[1]).toMatchObject({ service_categories: ['Inputs', 'Markets'] });
+  });
+
+  describe('Reports To', () => {
+    const KEBELE_LIST = {
+      areas: [{ area_id: 'K1', area_name: 'Dibi Cherie', code: 'K1', path_code: 'ET.ET04.ET0401.K1', level_name: 'Kebele', parent_administrative_area: 'ET0401', is_group: 0, depth: 5 }],
+      count: 1,
+      level_name: 'Kebele',
+      parent: null,
+    };
+    const NO_OFFICERS = { officers: [], pagination: { total_count: 0 } } as unknown as Awaited<ReturnType<typeof fetchOfficers>>;
+    const ONE_OFFICER = {
+      officers: [{ name: 'woreda@example.et', full_name: 'Birtukan Desta' }],
+      pagination: { total_count: 1 },
+    } as unknown as Awaited<ReturnType<typeof fetchOfficers>>;
+    const SUPERVISED = { supervisorLevel: 'senior_nodal_officer', supervisorLabel: 'Woreda Nodal Officer' } as const;
+    const reportsToButton = () => screen.getByRole('button', { name: 'Reports To (Woreda Nodal Officer)' });
+
+    afterEach(() => {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue({ areas: [], count: 0, level_name: 'Kebele', parent: null });
+      vi.mocked(fetchOfficers).mockResolvedValue(NO_OFFICERS);
+    });
+
+    it('keeps the current supervisor, disabled, until another location is picked, then says when nobody covers it', async () => {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue(KEBELE_LIST);
+      renderModal(SUPERVISED);
+
+      expect(reportsToButton()).toBeDisabled();
+      expect(reportsToButton()).toHaveTextContent('Keep current supervisor');
+
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+      await waitFor(() => expect(reportsToButton()).toHaveTextContent('No Woreda Nodal Officer covers this location and these categories'));
+      expect(reportsToButton()).toBeDisabled();
+      expect(fetchOfficers).toHaveBeenCalledWith(
+        expect.objectContaining({ level: 'senior_nodal_officer', region: 'ET.ET04.ET0401', service_category: 'Inputs' }),
+        expect.anything()
+      );
+    });
+
+    it('asks for a category first, and does not list supervisors for none', async () => {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue(KEBELE_LIST);
+      vi.mocked(fetchOfficers).mockResolvedValue(ONE_OFFICER);
+      renderModal(SUPERVISED);
+
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove Inputs' }));
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+
+      await waitFor(() => expect(reportsToButton()).toHaveTextContent('Add a service category first'));
+      expect(reportsToButton()).toBeDisabled();
+      expect(fetchOfficers).not.toHaveBeenCalled();
+    });
+
+    it('enables the field once an officer of the rung above covers the location and categories', async () => {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue(KEBELE_LIST);
+      vi.mocked(fetchOfficers).mockResolvedValue(ONE_OFFICER);
+      renderModal(SUPERVISED);
+
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+
+      await waitFor(() => expect(reportsToButton()).toBeEnabled());
+      expect(reportsToButton()).toHaveTextContent('Optional — officers in this area');
+      fireEvent.click(reportsToButton());
+      expect(screen.getByRole('option', { name: 'Birtukan Desta' })).toBeInTheDocument();
+    });
+
+    it('says the officers could not be loaded, rather than that there are none, and loads them again on Try again', async () => {
+      vi.mocked(fetchAdministrativeAreas).mockResolvedValue(KEBELE_LIST);
+      vi.mocked(fetchOfficers).mockRejectedValueOnce(new Error('network down'));
+      vi.mocked(fetchOfficers).mockResolvedValueOnce(ONE_OFFICER);
+      renderModal(SUPERVISED);
+
+      fireEvent.click(await screen.findByRole('option', { name: 'Dibi Cherie' }));
+
+      await waitFor(() => expect(reportsToButton()).toHaveTextContent('Could not load officers'));
+      expect(reportsToButton()).toBeDisabled();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+      await waitFor(() => expect(reportsToButton()).toBeEnabled());
+      expect(screen.queryByRole('button', { name: 'Try again' })).not.toBeInTheDocument();
+    });
   });
 });

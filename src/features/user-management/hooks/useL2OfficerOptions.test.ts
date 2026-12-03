@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { fetchOfficers } from '../api/officerApi';
 import { useL2OfficerOptions } from './useL2OfficerOptions';
 
@@ -37,6 +37,23 @@ describe('useL2OfficerOptions', () => {
     );
 
     await waitFor(() => expect(result.current.options).toEqual([{ value: 'b', label: 'B' }]));
+  });
+
+  it('reports a failed request as an error, not as nobody to offer, and asks again on retry', async () => {
+    vi.mocked(fetchOfficers).mockRejectedValueOnce(new Error('network down'));
+    vi.mocked(fetchOfficers).mockResolvedValueOnce({ officers: [officer('a')] } as never);
+
+    const { result } = renderHook(() => useL2OfficerOptions(true, 'senior_nodal_officer', 'ET.ET04', true, ['Inputs'], true));
+
+    await waitFor(() => expect(result.current.isError).toBe(true));
+    expect(result.current.options).toEqual([]);
+    expect(result.current.isLoading).toBe(false);
+
+    act(() => result.current.retry());
+
+    await waitFor(() => expect(result.current.options).toEqual([{ value: 'a', label: 'A' }]));
+    expect(result.current.isError).toBe(false);
+    expect(fetchOfficers).toHaveBeenCalledTimes(2);
   });
 
   it('waits for an area and a category before asking', () => {

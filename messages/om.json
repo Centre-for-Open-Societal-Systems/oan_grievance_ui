@@ -315,7 +315,8 @@
     "selectGrievanceType": "Gosa Mareeffamaa Filadhu",
     "loadingTypes": "Gosoota fe'aa jira...",
     "chooseGrievanceType": "{category}f gosa mareeffamaa filadhu",
-    "assignedOfficer": "Ajajaan ramadame"
+    "assignedOfficer": "Ajajaan ramadame",
+    "guestLinkSent": "Dhiyeessaan mareeffamaa kana hordofuuf liinkii fi PIN ergameefii jira."
   },
   "caseExport": {
     "title": "Ergi",
@@ -973,6 +974,10 @@
       "reportsToPlaceholder": "Filannoo — qondaaltota naannoo kana keessa jiran",
       "reportsToWaiting": "Duraan bakka filadhu",
       "reportsToNeedsCategories": "Dura ramaddii tajaajilaa dabali",
+      "reportsToLoading": "Qondaaltonni fe'amaa jiru…",
+      "reportsToNone": "{supervisor} iddoo fi ramaddiiwwan kana uwwisu hin jiru",
+      "reportsToFailed": "Qondaaltota fe'uun hin danda'amne",
+      "reportsToRetry": "Irra deebi'ii yaali",
       "addTitle": "{tab} dabali",
       "cancel": "Haqi",
       "add": "Dabali",

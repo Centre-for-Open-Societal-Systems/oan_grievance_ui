@@ -26,9 +26,12 @@ export function useL2OfficerOptions(
   requireCategories = false,
   /** Only officers of this department. */
   department?: string
-): { options: OfficerOption[]; isLoading: boolean } {
+): { options: OfficerOption[]; isLoading: boolean; isError: boolean; retry: () => void } {
   const [options, setOptions] = useState<OfficerOption[]>([]);
   const [isLoading, setIsLoading] = useState(false);
+  // A failed request is told apart from "nobody qualifies", so the form can offer a retry instead of a dead end.
+  const [isError, setIsError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const categoryKey = JSON.stringify(categories);
   const hasCategories = categories.length > 0;
@@ -40,6 +43,7 @@ export function useL2OfficerOptions(
     const controller = new AbortController();
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsLoading(true);
+    setIsError(false);
     // page_size is capped at 100 server-side (ListOfficers' own validation) — asking for
     // more fails the whole request with a 400, which the catch below then silently turns
     // into an empty dropdown instead of a visible error.
@@ -61,14 +65,20 @@ export function useL2OfficerOptions(
       .catch(() => {
         if (controller.signal.aborted) return;
         setOptions([]);
+        setIsError(true);
       })
       .finally(() => {
         if (!controller.signal.aborted) setIsLoading(false);
       });
 
     return () => controller.abort();
-  }, [enabled, level, areaId, requireArea, categoryKey, hasCategories, requireCategories, department]);
+  }, [enabled, level, areaId, requireArea, categoryKey, hasCategories, requireCategories, department, attempt]);
 
   const waiting = (requireArea && !areaId) || (requireCategories && !hasCategories);
-  return { options: waiting ? [] : options, isLoading };
+  return {
+    options: waiting ? [] : options,
+    isLoading,
+    isError: !waiting && isError,
+    retry: () => setAttempt((n) => n + 1),
+  };
 }

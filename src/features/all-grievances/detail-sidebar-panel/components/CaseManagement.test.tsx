@@ -172,6 +172,77 @@ describe('CaseManagement', () => {
     });
   });
 
+  describe('link and PIN sent to the submitter (STG-528)', () => {
+    const guestLinkSent = messages.caseDetail.guestLinkSent;
+
+    const reassignToCredit = async (guest_access_issued?: boolean) => {
+      const onReassign = vi.fn().mockResolvedValue({
+        ticket_number: 'ET14IN000012026',
+        status: 'Assigned',
+        change_request: { status: 'Approved' },
+        guest_access_issued,
+      });
+      renderWithStore(
+        <CaseManagement canManageCase={true} timelineData={mockTimelineData} onReassign={onReassign} />
+      );
+      const combobox = screen.getByRole('combobox', { name: 'Category' });
+      combobox.focus();
+      fireEvent.keyDown(combobox, { key: 'ArrowDown' });
+      fireEvent.click(screen.getByRole('option', { name: 'Credit' }));
+      fireEvent.click(screen.getByRole('button', { name: /Submit Reassignment Request/i }));
+      await waitFor(() => expect(screen.getByText(/Case reassigned to Credit/i)).toBeInTheDocument());
+    };
+
+    it('tells the officer when the reassignment sent the submitter a link and PIN', async () => {
+      await reassignToCredit(true);
+      expect(screen.getByText(new RegExp(guestLinkSent))).toBeInTheDocument();
+    });
+
+    it('says nothing about a link when none was sent', async () => {
+      await reassignToCredit(false);
+      expect(screen.queryByText(new RegExp(guestLinkSent))).not.toBeInTheDocument();
+    });
+
+    it('says nothing about a link when the answer does not carry the field', async () => {
+      await reassignToCredit(undefined);
+      expect(screen.queryByText(new RegExp(guestLinkSent))).not.toBeInTheDocument();
+    });
+
+    it('tells the approver when approving the request sent the link and PIN', async () => {
+      const timeline: GrievanceTimelineData = {
+        ...mockTimelineData,
+        assignment: {
+          ...mockTimelineData.assignment,
+          active_reassignment_request: {
+            name: 'GR-CHG-00092',
+            ticket_number: 'ET14IN000012026',
+            subject: 'Reassignment',
+            status: 'Pending',
+            requested_by: 'Abebe Kebede',
+            pending_with: 'Kaleb Tola',
+            pending_with_id: 'kaleb@iam.internal',
+            changes: [],
+            trail: [],
+          },
+        },
+      };
+      const onDecideReassignment = vi.fn().mockResolvedValue({ guest_access_issued: true });
+      renderWithStore(
+        <CaseManagement
+          canManageCase={true}
+          timelineData={timeline}
+          onDecideReassignment={onDecideReassignment}
+        />,
+        mockCategories,
+        { user_id: 'kaleb@iam.internal' },
+      );
+      fireEvent.click(screen.getByRole('button', { name: 'Review Request' }));
+      fireEvent.click(screen.getByRole('button', { name: messages.reviewPopups.approve }));
+      await waitFor(() => expect(screen.getByText(guestLinkSent)).toBeInTheDocument());
+      expect(onDecideReassignment).toHaveBeenCalledWith('GR-CHG-00092', 'Approved', '');
+    });
+  });
+
   it('renders read-only category and officer without edit controls when status is terminal', () => {
     const closedTimeline: GrievanceTimelineData = {
       ...mockTimelineData,

@@ -43,3 +43,6 @@ overrides:
   # vitest@5 pulls vite@8.3.0 (devDependency-only, never shipped), vulnerable to the launch-editor
   # existsSync bypass (GHSA-587h-7wmj-h5pm, high); 8.3.3 is the patched release.
   vite@>=8.3.0 <8.3.3: ^8.3.3
+  # cross-spawn <7.1.0 (GHSA-ghv9-86vm-4v8m, critical) and ws <8.23.0 (GHSA-37g9-w4hg-h9qr, high).
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0
+  ws@>=8.0.0 <8.23.0: ^8.23.0

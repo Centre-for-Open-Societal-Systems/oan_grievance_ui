@@ -10,6 +10,7 @@ import { RequiredMark } from '@/components/ui/RequiredMark';
 import { useModalA11y } from '@/components/ui/useModalA11y';
 import type { AreaLevel } from '@/features/metadata';
 import { AnimatedSelect } from './AnimatedSelect';
+import { ReportsToSelect } from './ReportsToSelect';
 import { AreaSelect, type AreaChoice } from './AreaSelect';
 import { CategoryCoverageField, type CategoryCoverage } from './CategoryCoverageField';
 import { UserSearchField } from './UserSearchField';
@@ -81,7 +82,12 @@ export function AddNodalOfficerModal({
 
   const needsLocation = !isReviewer && !!areaLevel;
   const { designations } = useDesignations(isOpen && !!user && !isReviewer, level);
-  const { options: supervisorOptions } = useL2OfficerOptions(
+  const {
+    options: supervisorOptions,
+    isLoading: isSupervisorsLoading,
+    isError: isSupervisorsError,
+    retry: retrySupervisors,
+  } = useL2OfficerOptions(
     isOpen && !!user && !!supervisorLevel,
     supervisorLevel,
     location.parentPath ?? undefined,
@@ -313,18 +319,17 @@ export function AddNodalOfficerModal({
                     <label htmlFor="add-officer-reports-to" className="text-sm font-bold text-gray-900">
                       {t('reportsTo', { supervisor: supervisorLabel ?? '' })}
                     </label>
-                    <AnimatedSelect
+                    <ReportsToSelect
                       id="add-officer-reports-to"
                       options={supervisorOptions}
-                      value={supervisorOptions.some((option) => option.value === reportsTo) ? reportsTo : ''}
+                      value={reportsTo}
                       onChange={setReportsTo}
-                      placeholder={
-                        !location.area
-                          ? t('reportsToWaiting')
-                          : coverage.length === 0
-                            ? t('reportsToNeedsCategories')
-                            : t('reportsToPlaceholder')
-                      }
+                      supervisorLabel={supervisorLabel ?? ''}
+                      noLocationText={location.area ? null : t('reportsToWaiting')}
+                      hasCategories={coverage.length > 0}
+                      isLoading={isSupervisorsLoading}
+                      isError={isSupervisorsError}
+                      onRetry={retrySupervisors}
                     />
                   </div>
                 )}

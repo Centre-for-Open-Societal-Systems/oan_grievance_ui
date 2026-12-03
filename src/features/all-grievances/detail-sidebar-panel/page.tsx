@@ -60,8 +60,10 @@ export function GrievanceDetailSidebar({
 
   const handleDecideReassignment = async (name: string, decision: string, note: string) => {
     const { decideChangeRequest } = await import('../api/grievanceApi');
-    await decideChangeRequest(name, { decision, note });
+    const result = await decideChangeRequest(name, { decision, note });
     await refetch();
+    // Case Management tells the approver when the move sent the submitter a link and PIN.
+    return result;
   };
 
   const handleConfirmDuplicate = async (payload: ConfirmDuplicatePayload) => {

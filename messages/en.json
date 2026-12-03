@@ -315,7 +315,8 @@
     "selectGrievanceType": "Select Grievance Type",
     "loadingTypes": "Loading types...",
     "chooseGrievanceType": "Choose a grievance type for {category}",
-    "assignedOfficer": "Assigned officer"
+    "assignedOfficer": "Assigned officer",
+    "guestLinkSent": "The submitter has been sent a link and PIN to follow this grievance."
   },
   "caseExport": {
     "title": "Export",
@@ -973,6 +974,10 @@
       "reportsToPlaceholder": "Optional — officers in this area",
       "reportsToWaiting": "Choose the location first",
       "reportsToNeedsCategories": "Add a service category first",
+      "reportsToLoading": "Loading officers…",
+      "reportsToNone": "No {supervisor} covers this location and these categories",
+      "reportsToFailed": "Could not load officers",
+      "reportsToRetry": "Try again",
       "addTitle": "Add {tab}",
       "cancel": "Cancel",
       "add": "Add",
