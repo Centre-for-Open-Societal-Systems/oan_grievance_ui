@@ -158,9 +158,37 @@ const ROLE_HOME_ROUTE: Record<Role, string> = {
 // unrecognized" user — /login itself redirects an authenticated session away).
 const DEFAULT_HOME_ROUTE = '/no-access';
 
+/**
+ * Permission-based route map (`"<DocType>:<action>"`) used when `/auth/me`
+ * supplies `profiles.grievance.permissions`. Falls back to `ROUTE_ROLES` when
+ * permissions are absent (e.g. `proxy.ts` middleware or legacy backends).
+ */
+export const ROUTE_PERMISSIONS: Record<string, readonly string[]> = {
+  '/dashboard': ['Grievance:write', 'Grievance SLA Rule:read', 'Grievance RBAC Assignment:read'],
+  '/submit-grievance': ['Grievance:create'],
+  '/all-grievances': ['Grievance:read'],
+  '/grievances': ['Grievance:read'],
+  '/analytics-reporting': ['Grievance:write', 'Grievance SLA Rule:read', 'Grievance RBAC Assignment:read'],
+  '/user-management': ['Grievance RBAC Assignment:read', 'Grievance Position:read'],
+  '/administration': [
+    'Grievance SLA Rule:read',
+    'Grievance Service Category:read',
+    'Grievance Response Template:read',
+    'Notification:read',
+    'Grievance Service Provider:read',
+  ],
+  [ORGANISATION_ROUTE.ngo]: ['Grievance Organization:create'],
+  [ORGANISATION_ROUTE.fpo]: ['Grievance Organization:create'],
+};
+
 function matchedRouteRoles(pathname: string): Role[] | null {
   const route = findMatchingRoute(pathname, Object.keys(ROUTE_ROLES));
   return route ? ROUTE_ROLES[route]! : null;
+}
+
+function matchedRoutePermissions(pathname: string): readonly string[] | null {
+  const route = findMatchingRoute(pathname, Object.keys(ROUTE_PERMISSIONS));
+  return route ? ROUTE_PERMISSIONS[route]! : null;
 }
 
 /**
@@ -181,15 +209,35 @@ function effectiveRoles(roles: string[]): string[] {
  * is on its `ROUTE_ROLES` allow-list. Deny-by-default: a route in neither
  * place is blocked, not open — see `UNRESTRICTED_ROUTES`.
  */
-export function canAccessRoute(pathname: string, roles: string[]): boolean {
+export function canAccessRoute(pathname: string, roles: string[], permissions?: readonly string[]): boolean {
   if (isUnrestrictedRoute(pathname)) return true;
+  if (permissions !== undefined) {
+    const required = matchedRoutePermissions(pathname);
+    if (!required) return false;
+    return required.some((perm) => permissions.includes(perm));
+  }
   const allowed = matchedRouteRoles(pathname);
   if (!allowed) return false;
   return effectiveRoles(roles).some((role) => allowed.includes(role as Role));
 }
 
 /** The most-privileged role in `roles` (by `ROLE_PRIORITY`) picks the landing route; falls back to the dashboard. */
-export function homeRouteForRoles(roles: string[]): string {
+export function homeRouteForRoles(roles: string[], permissions?: readonly string[]): string {
+  if (permissions !== undefined) {
+    if (permissions.includes('Grievance SLA Rule:write') || permissions.includes('Grievance RBAC Assignment:write')) {
+      return '/dashboard';
+    }
+    if (permissions.includes('Grievance:write') || permissions.includes('Grievance RBAC Assignment:read')) {
+      return '/all-grievances';
+    }
+    if (permissions.includes('Grievance:create')) {
+      return '/submit-grievance';
+    }
+    if (permissions.includes('Grievance:read')) {
+      return '/all-grievances';
+    }
+    return DEFAULT_HOME_ROUTE;
+  }
   const held = effectiveRoles(roles);
   const primary = ROLE_PRIORITY.find((role) => held.includes(role));
   return primary ? ROLE_HOME_ROUTE[primary] : DEFAULT_HOME_ROUTE;
@@ -234,12 +282,18 @@ export function homeRouteForUser(
  * notes stay hidden from it same as a submitter — this function gating both
  * is what keeps that true on the frontend without a separate check.
  */
-export function isOfficerOrAdmin(roles: string[]): boolean {
+export function isOfficerOrAdmin(roles: string[], permissions?: readonly string[]): boolean {
+  if (permissions !== undefined) {
+    return permissions.includes('Grievance:write');
+  }
   return effectiveRoles(roles).some((role) => role === ROLES.OFFICER || role === ROLES.ADMIN);
 }
 
 /** True when every role the caller holds is a submitter kind (Submitter / Assisted Submitter), i.e. no staff role. */
-export function isSubmitterOnly(roles: string[]): boolean {
+export function isSubmitterOnly(roles: string[], permissions?: readonly string[]): boolean {
+  if (permissions !== undefined) {
+    return permissions.includes('Grievance:create') && !permissions.includes('Grievance:write');
+  }
   return effectiveRoles(roles).every((role) => role === ROLES.SUBMITTER || role === ROLES.ASSISTED_SUBMITTER);
 }
 
@@ -261,8 +315,8 @@ export function isAdmin(roles: string[]): boolean {
  *
  * Names the staff roles rather than excluding submitters, so a role this file does not know keeps the card.
  */
-export function hidesSubmittedQueue(roles: string[]): boolean {
-  return canViewAllGrievances(roles);
+export function hidesSubmittedQueue(roles: string[], permissions?: readonly string[]): boolean {
+  return canViewAllGrievances(roles, permissions);
 }
 
 /**
@@ -281,7 +335,10 @@ export function isReviewOfficer(roles: string[]): boolean {
  * `!isReviewOfficer(...)`: the edit controls stay hidden while the session is still
  * restoring and `roles` is empty, so a Review Officer never sees them flash up.
  */
-export function canManageNotifications(roles: string[]): boolean {
+export function canManageNotifications(roles: string[], permissions?: readonly string[]): boolean {
+  if (permissions !== undefined) {
+    return permissions.includes('Notification:write');
+  }
   return isAdmin(roles);
 }
 
@@ -291,7 +348,10 @@ export function canManageNotifications(roles: string[]): boolean {
  * oversight and is refused by the backend, and a role not listed here gets no button. The
  * backend still re-checks, so this only hides a button that would 403.
  */
-export function canExportCase(roles: string[]): boolean {
+export function canExportCase(roles: string[], permissions?: readonly string[]): boolean {
+  if (permissions !== undefined) {
+    return permissions.includes('Grievance:export');
+  }
   const allowed: string[] = [ROLES.SUBMITTER, ROLES.ASSISTED_SUBMITTER, ROLES.OFFICER, ROLES.ADMIN];
   return effectiveRoles(roles).some((role) => allowed.includes(role));
 }
@@ -304,6 +364,13 @@ export function canExportCase(roles: string[]): boolean {
  * its query should be scoped to the signed-in user. A Review Officer answers yes here (per
  * PR #47 it reads every filed case) and no to `isOfficerOrAdmin` (it can't act on one).
  */
-export function canViewAllGrievances(roles: string[]): boolean {
+export function canViewAllGrievances(roles: string[], permissions?: readonly string[]): boolean {
+  if (permissions !== undefined) {
+    return (
+      permissions.includes('Grievance:write') ||
+      permissions.includes('Grievance RBAC Assignment:read') ||
+      permissions.includes('Grievance SLA Rule:read')
+    );
+  }
   return isOfficerOrAdmin(roles) || isReviewOfficer(roles);
 }

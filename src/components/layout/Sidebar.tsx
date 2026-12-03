@@ -46,7 +46,8 @@ export function Sidebar() {
   // the role set is stable for the whole session).
   const visibleNavItems = useMemo(() => {
     const userRoles = user?.roles ?? [];
-    const seesAll = canViewAllGrievances(userRoles);
+    const userPermissions = user?.permissions;
+    const seesAll = canViewAllGrievances(userRoles, userPermissions);
     // An NGO / FPO representative's way back to their organisation's status
     // (or to finishing its registration) from the rest of the portal.
     const organisationKind = organisationKindOf(user);
@@ -54,7 +55,7 @@ export function Sidebar() {
       ? [...navItems, { name: "My Organisation", href: ORGANISATION_ROUTE[organisationKind], icon: Building2 }]
       : navItems;
     return items
-      .filter((item) => canAccessRoute(item.href, userRoles))
+      .filter((item) => canAccessRoute(item.href, userRoles, userPermissions))
       .map((item) => {
         if (item.href === "/all-grievances" && !seesAll) {
           return { ...item, name: "My Grievances" };

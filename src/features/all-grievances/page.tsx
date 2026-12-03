@@ -157,9 +157,10 @@ export default function AllGrievancesPage() {
 
   const user = useAppSelector((state) => state.auth.user);
   const userRoles = user?.roles ?? [];
-  const pageTitle = canViewAllGrievances(userRoles) ? 'All Grievances' : 'My Grievances';
+  const userPermissions = user?.permissions;
+  const pageTitle = canViewAllGrievances(userRoles, userPermissions) ? 'All Grievances' : 'My Grievances';
   // Submitted is the submitter's own view; staff work cases from Assigned onwards, so the card is left out for them.
-  const visibleCards = hidesSubmittedQueue(userRoles)
+  const visibleCards = hidesSubmittedQueue(userRoles, userPermissions)
     ? cards.filter((card) => card.status.trim().toLowerCase() !== 'submitted')
     : cards;
 

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { ErrorAlert } from '@/components/ui/ErrorAlert';
+import { useRbac } from '@/context/RbacContext';
 import { useIsReviewOfficer } from '@/features/auth/hooks/useIsReviewOfficer';
 import {
     createGrievanceType,
@@ -43,7 +44,9 @@ export default function CategorySlaConfigurationPage() {
     // A Review Officer can read this tab, but the service refuses every write for that role, so the
     // controls are hidden rather than left to fail with a 403 — the same `canManage` pattern as
     // Response Templates. UX only; the service is the enforcement boundary.
-    const canManage = !useIsReviewOfficer();
+    const { permissions, can } = useRbac();
+    const isReviewOfficer = useIsReviewOfficer();
+    const canManage = permissions !== undefined ? can('Grievance Service Category:write') : !isReviewOfficer;
     const [categories, setCategories] = useState<ServiceCategoryRecord[]>([]);
     const [baseDays, setBaseDays] = useState<Map<string, number>>(new Map());
     const [grievanceTypes, setGrievanceTypes] = useState<GrievanceTypeRecord[]>([]);
