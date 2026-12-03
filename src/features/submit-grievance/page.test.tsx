@@ -205,7 +205,10 @@ describe('SubmitGrievancePage for a registered NGO', () => {
 describe('SubmitGrievancePage Step 1 prefill from /auth/me', () => {
   const channels = {
     submitterOptions: {
-      submitter_types: [{ type_name: 'Individual Farmer', code: 'IND', description: 'Farmer' }],
+      submitter_types: [
+        { type_name: 'Individual Farmer', code: 'IND', description: 'Farmer' },
+        { type_name: 'Development Agent', code: 'DA', description: '' },
+      ],
       submission_types: [
         { type_name: 'IVR Helpline', code: 'IVR', description: '' },
         { type_name: 'Web Portal', code: 'WEB', description: '' },
@@ -296,5 +299,25 @@ describe('SubmitGrievancePage Step 1 prefill from /auth/me', () => {
     await waitFor(() => expect(field('submission-channel')).toHaveValue('Web Portal'));
 
     expect(screen.getByRole('combobox', { name: /Submission Channel/ })).toBeDisabled();
+  });
+
+  it("fixes a Development Agent's type and channel, and leaves the farmer's details to fill in", async () => {
+    renderWithUser({
+      ...mockUser,
+      type: 'Development Agent',
+      submitter_type: 'Development Agent',
+      submission_channel: 'Development Agent Assisted',
+    });
+    await waitFor(() => expect(field('submitter-type')).toHaveValue('Development Agent'));
+
+    expect(field('submission-channel')).toHaveValue('Web Portal');
+    expect(screen.getByRole('combobox', { name: /Submitter Type/ })).toBeDisabled();
+    expect(screen.getByRole('combobox', { name: /Submission Channel/ })).toBeDisabled();
+
+    // The details are the farmer's, not the agent's own: blank and editable.
+    expect(field('si-farmerName')).toHaveValue('');
+    expect(field('si-farmerName')).not.toHaveAttribute('readonly');
+    fireEvent.change(field('si-farmerName'), { target: { value: 'Abebe Kebede' } });
+    expect(field('si-farmerName')).toHaveValue('Abebe Kebede');
   });
 });
