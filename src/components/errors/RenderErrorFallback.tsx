@@ -29,7 +29,7 @@ export function RenderErrorFallback({ error, reset }: RenderErrorFallbackProps) 
     reportClientEvent({ event: 'render.error', requestId: reference, errorName: error.name });
   }, [error, reference]);
 
-  const home = user ? homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation)) : '/login';
+  const home = user ? homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation), user.permissions) : '/login';
 
   return (
     <div role="alert" className="mx-auto mt-16 max-w-md rounded-lg bg-white p-6 text-center shadow">
