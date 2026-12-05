@@ -159,31 +159,35 @@ const ROLE_HOME_ROUTE: Record<Role, string> = {
 const DEFAULT_HOME_ROUTE = '/no-access';
 
 /**
- * Permission-based route map (`"<DocType>:<action>"`) used when `/auth/me`
- * supplies `profiles.grievance.permissions`. `proxy.ts` only sees the JWT, so it
- * keeps using `ROUTE_ROLES`.
+ * Permission-based route map (`"<DocType>:<action>"`) used when `/auth/me` supplies
+ * `profiles.grievance.permissions`. `proxy.ts` only sees the JWT, so it keeps using
+ * `ROUTE_ROLES`: each entry here is the permission the page's own backend calls check, which
+ * the standard roles hold exactly where `ROUTE_ROLES` lists them, so sidebar and proxy agree.
+ * The service gates its list endpoints on `report`, not `read`.
  *
  * `Grievance RBAC Assignment:read` is what marks a staff role: submitters hold
  * `Grievance:write` and `Grievance:create` too, so those do not tell the two apart.
  */
 const STAFF_PERMISSION = 'Grievance RBAC Assignment:read';
 
-export const ROUTE_PERMISSIONS: Record<string, readonly string[]> = {
-  '/dashboard': [STAFF_PERMISSION],
-  '/submit-grievance': ['Grievance:create'],
-  '/all-grievances': ['Grievance:read'],
-  '/grievances': ['Grievance:read'],
-  '/analytics-reporting': [STAFF_PERMISSION],
-  '/user-management': [STAFF_PERMISSION],
-  '/administration': [
-    'Grievance SLA Rule:read',
-    'Grievance Service Category:read',
-    'Grievance Response Template:read',
-    'Notification:read',
-    'Grievance Service Provider:read',
-  ],
-  [ORGANISATION_ROUTE.ngo]: ['Grievance Organization:create'],
-  [ORGANISATION_ROUTE.fpo]: ['Grievance Organization:create'],
+interface RoutePermission {
+  /** Held when the user has at least one of these. */
+  anyOf: readonly string[];
+  /** Refused when the user has any of these. */
+  noneOf?: readonly string[];
+}
+
+export const ROUTE_PERMISSIONS: Record<string, RoutePermission> = {
+  '/dashboard': { anyOf: ['Grievance:report'] },
+  // Admins hold `Grievance:create` too, but filing is a submitter's screen.
+  '/submit-grievance': { anyOf: ['Grievance:create'], noneOf: [STAFF_PERMISSION] },
+  '/all-grievances': { anyOf: ['Grievance:read'] },
+  '/grievances': { anyOf: ['Grievance:read'] },
+  '/analytics-reporting': { anyOf: ['Grievance:report'] },
+  '/user-management': { anyOf: ['Grievance RBAC Assignment:report'] },
+  '/administration': { anyOf: ['Grievance SLA Rule:report'] },
+  [ORGANISATION_ROUTE.ngo]: { anyOf: ['Grievance Organization:create'] },
+  [ORGANISATION_ROUTE.fpo]: { anyOf: ['Grievance Organization:create'] },
 };
 
 /**
@@ -208,7 +212,9 @@ export function canAccessRoute(pathname: string, roles: string[], permissions?: 
   if (isUnrestrictedRoute(pathname)) return true;
   if (permissions !== undefined) {
     const route = findMatchingRoute(pathname, Object.keys(ROUTE_PERMISSIONS));
-    return route ? ROUTE_PERMISSIONS[route]!.some((perm) => permissions.includes(perm)) : false;
+    if (!route) return false;
+    const { anyOf, noneOf = [] } = ROUTE_PERMISSIONS[route]!;
+    return anyOf.some((perm) => permissions.includes(perm)) && !noneOf.some((perm) => permissions.includes(perm));
   }
   const route = findMatchingRoute(pathname, Object.keys(ROUTE_ROLES));
   if (!route) return false;
@@ -219,7 +225,8 @@ export function canAccessRoute(pathname: string, roles: string[], permissions?: 
 /** The most-privileged role in `roles` (by `ROLE_PRIORITY`) picks the landing route; falls back to the dashboard. */
 export function homeRouteForRoles(roles: string[], permissions?: readonly string[]): string {
   if (permissions !== undefined) {
-    if (permissions.includes('Grievance SLA Rule:write') || permissions.includes('Grievance RBAC Assignment:write')) {
+    // Only the Admin holds both; the Officer, who can open the dashboard too, lands on its cases.
+    if (permissions.includes('Grievance SLA Rule:write') && permissions.includes('Grievance:report')) {
       return '/dashboard';
     }
     if (permissions.includes(STAFF_PERMISSION)) return '/all-grievances';
@@ -248,14 +255,15 @@ export function homeRouteForRoles(roles: string[], permissions?: readonly string
 export function homeRouteForUser(
   roles: string[],
   organisationKind: OrganisationKind | null,
-  organisationRegistered = false
+  organisationRegistered = false,
+  permissions?: readonly string[]
 ): string {
   const held = effectiveRoles(roles);
   const primary = ROLE_PRIORITY.find((role) => held.includes(role));
   if (primary === ROLES.SUBMITTER && organisationKind && !organisationRegistered) {
     return ORGANISATION_ROUTE[organisationKind];
   }
-  return homeRouteForRoles(roles);
+  return homeRouteForRoles(roles, permissions);
 }
 
 /**

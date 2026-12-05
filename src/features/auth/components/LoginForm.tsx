@@ -156,7 +156,7 @@ export function LoginForm({
       // decided by who signed in, not by which form they used.
       const user = result.payload;
       router.push(
-        safeReturnPath(returnUrl) || homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation))
+        safeReturnPath(returnUrl) || homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation), user.permissions)
       );
       return;
     }
