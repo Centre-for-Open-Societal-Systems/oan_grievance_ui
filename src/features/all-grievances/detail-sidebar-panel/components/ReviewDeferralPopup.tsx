@@ -37,7 +37,10 @@ export function ReviewDeferralPopup({
   const isRejectingValid = comments.trim().length >= 20;
 
   const handleDecide = async (decision: 'Approved' | 'Rejected') => {
-    if (decision === 'Rejected' && !isRejectingValid) return;
+    if (decision === 'Rejected' && !isRejectingValid) {
+      setErrorMsg(t('rejectNeedsReason'));
+      return;
+    }
     if (!onDecide) return;
     setIsSubmitting(true);
     setErrorMsg(null);
@@ -155,7 +158,10 @@ export function ReviewDeferralPopup({
                 value={comments}
                 maxLength={REASON_MAX_LENGTH}
                 aria-describedby="review-deferral-comments-count"
-                onChange={(e) => setComments(e.target.value)}
+                onChange={(e) => {
+                  setComments(e.target.value);
+                  setErrorMsg(null);
+                }}
                 placeholder="e.g. Approved given the lab dependency — please attach results once received. Or, if rejecting: explain what the officer should do instead..."
                 className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 bg-white resize-none"
               />
@@ -185,7 +191,7 @@ export function ReviewDeferralPopup({
                 onClick={handleClose}
                 className="px-6 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold rounded-lg transition-colors text-sm"
               >
-                Close
+                {t('close')}
               </button>
           </div>
         ) : (
@@ -193,7 +199,7 @@ export function ReviewDeferralPopup({
             <button
               type="button"
               onClick={() => handleDecide('Rejected')}
-              disabled={!isRejectingValid || isSubmitting}
+              disabled={isSubmitting}
               className="flex-1 py-2.5 bg-white border border-red-500 text-red-600 font-bold rounded-lg hover:bg-red-50 transition-colors flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               <XCircle className="h-4 w-4" /> {t('reject')}
