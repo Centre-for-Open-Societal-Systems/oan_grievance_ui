@@ -55,6 +55,7 @@ export interface BackendAuthMeData {
       role?: string | null;
       role_level?: string | null;
       type?: string | null;
+      permissions?: string[] | null;
       /** An NGO / FPO representative's registered organisation — absent until it is registered. */
       organization?: BackendOrganization | null;
       /** The backend submitter type name, e.g. `Individual Farmer` — same value as `type` for a submitter. */
@@ -334,6 +335,7 @@ export function mapMeToUser(d: BackendAuthMeData): User {
     user_id: d.user || undefined,
     email,
     roles: d.roles || [],
+    permissions: Array.isArray(grievanceProfile?.permissions) ? grievanceProfile.permissions : undefined,
     full_name: fullName,
     first_name: d.first_name || undefined,
     last_name: d.last_name || undefined,

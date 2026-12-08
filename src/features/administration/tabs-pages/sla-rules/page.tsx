@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { Pencil, Trash2 } from 'lucide-react';
 import { ErrorAlert } from '@/components/ui/ErrorAlert';
 import { fetchApi } from '@/lib/api';
-import { useIsReviewOfficer } from '@/features/auth/hooks/useIsReviewOfficer';
+import { usePermission } from '@/features/auth/hooks/usePermission';
 import { fetchGrievanceTypes, fetchServiceCategories } from '../category-sla-configuration/api/taxonomyApi';
 import type { GrievanceTypeRecord, ServiceCategoryRecord } from '../category-sla-configuration/components/taxonomyTypes';
 import { createSlaRule, deleteSlaRuleCluster, fetchSlaRuleClusters, MAX_PAGE_SIZE, updateSlaRuleCluster } from './api/slaRulesApi';
@@ -34,7 +34,7 @@ function windowText(rule: SlaRule, allYear: string): string {
 export default function SlaRulesPage() {
   const t = useTranslations('admin.slaRules');
   // A Review Officer can read this tab but the service refuses every write for that role.
-  const canManage = !useIsReviewOfficer();
+  const canManage = usePermission('Grievance SLA Rule:write');
   const [categories, setCategories] = useState<ServiceCategoryRecord[]>([]);
   const [types, setTypes] = useState<GrievanceTypeRecord[]>([]);
   const [roleLevels, setRoleLevels] = useState<RoleLevelRecord[]>([]);

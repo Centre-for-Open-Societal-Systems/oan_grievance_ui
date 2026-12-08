@@ -25,7 +25,7 @@ export function Header() {
     if (path === "/") return "Dashboard";
     if (path.startsWith("/administration")) return "Administration";
     if (path.startsWith("/all-grievances") || path.startsWith("/grievances")) {
-      const seesAll = canViewAllGrievances(user?.roles ?? []);
+      const seesAll = canViewAllGrievances(user?.roles ?? [], user?.permissions);
       return seesAll ? "All Grievances" : "My Grievances";
     }
     if (path.startsWith("/submit-grievance")) return "Submit Grievance";
