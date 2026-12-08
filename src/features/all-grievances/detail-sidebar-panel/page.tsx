@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
 import { SidebarHeader } from './components/SidebarHeader';
 import { CommentsAndCommunication } from './components/CommentsAndCommunication';
 import { SLATracker } from './components/SLATracker';
@@ -22,17 +21,18 @@ export function GrievanceDetailSidebar({
   ticketNumber,
   grievance: selectedGrievance,
   onClose,
+  onOpenTicket,
 }: {
   ticketNumber?: string | null;
   grievance?: Grievance | null;
   onClose: () => void;
+  /** Switches the panel to another case (the main ticket of a duplicate). */
+  onOpenTicket: (ticketNumber: string) => void;
 }) {
   const activeTicket = ticketNumber || selectedGrievance?.ticketNumber || selectedGrievance?.ticketId || null;
   const user = useAppSelector((state) => state.auth.user);
   const userRoles = user?.roles ?? [];
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const router = useRouter();
-  const pathname = usePathname();
 
   // Load live timeline, conversation, and case state from Redux
   const {
@@ -78,14 +78,6 @@ export function GrievanceDetailSidebar({
     const { dismissDuplicate } = await import('../api/grievanceApi');
     await dismissDuplicate(activeTicket, payload);
     await refetch();
-  };
-
-  // `?ticket=` opens a case from a link, which is how the main ticket of a duplicate is reached.
-  // The rest of the query (page, page size, filters) is kept so closing the case returns to the same list.
-  const handleOpenTicket = (ticket: string) => {
-    const params = new URLSearchParams(window.location.search);
-    params.set('ticket', ticket);
-    router.push(`${pathname}?${params.toString()}`);
   };
 
   // Staff get the staff view (response form, internal notes); everyone else
@@ -152,7 +144,7 @@ export function GrievanceDetailSidebar({
                   typeNameOf={typeNameOf}
                   onConfirm={handleConfirmDuplicate}
                   onDismiss={handleDismissDuplicate}
-                  onOpenTicket={handleOpenTicket}
+                  onOpenTicket={onOpenTicket}
                 />
               ) : null}
               <CommentsAndCommunication

@@ -708,6 +708,8 @@
     "submittedAt": "Submitted {date}",
     "yourComments": "Your Comments",
     "requiredRejecting": "(required if rejecting, min. 20 characters)",
+    "close": "Close",
+    "rejectNeedsReason": "Enter at least 20 characters explaining the rejection.",
     "optionalApproving": "Optional when approving.",
     "auditWarning": "Your decision is logged in the audit trail. The officer will be notified immediately.",
     "reject": "Reject",
