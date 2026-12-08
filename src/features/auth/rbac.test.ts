@@ -269,9 +269,27 @@ describe('canExportCase with an unrecognised role', () => {
 
 describe('permission-based checks', () => {
   const submitter = ['Grievance:read', 'Grievance:write', 'Grievance:create', 'Grievance:export'];
-  const officer = ['Grievance:read', 'Grievance:write', 'Grievance RBAC Assignment:read', 'Grievance SLA Rule:read'];
-  const reviewer = ['Grievance:read', 'Grievance RBAC Assignment:read'];
-  const admin = [...officer, 'Grievance:create', 'Grievance SLA Rule:write', 'Notification:write'];
+  const officer = [
+    'Grievance:read',
+    'Grievance:write',
+    'Grievance:report',
+    'Grievance RBAC Assignment:read',
+    'Grievance SLA Rule:read',
+  ];
+  const reviewer = [
+    'Grievance:read',
+    'Grievance RBAC Assignment:read',
+    'Grievance RBAC Assignment:report',
+    'Grievance SLA Rule:report',
+  ];
+  const admin = [
+    ...officer,
+    'Grievance:create',
+    'Grievance RBAC Assignment:report',
+    'Grievance SLA Rule:report',
+    'Grievance SLA Rule:write',
+    'Notification:write',
+  ];
 
   it('keeps staff routes closed to a submitter even though it holds Grievance:write', () => {
     expect(canAccessRoute('/dashboard', [], submitter)).toBe(false);
