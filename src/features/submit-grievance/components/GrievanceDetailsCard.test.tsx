@@ -13,7 +13,7 @@ import { makeStore, regionRef, woredaRef, zoneRef } from '../testFixtures';
 
 // The recorder itself (microphone, MP3 encoding) is covered by VoiceRecorder.test.tsx; here it is a stub with
 // buttons that "finish a recording" / "delete it", so the card's own handling of a voice note can be driven.
-vi.mock('./VoiceRecorder', () => ({
+vi.mock('@/components/voice/VoiceRecorder', () => ({
   VoiceRecorder: ({
     children,
     recording,
