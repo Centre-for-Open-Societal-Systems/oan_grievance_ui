@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import '@testing-library/jest-dom/vitest';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
 import en from '../../../../../messages/en.json';
@@ -10,6 +10,50 @@ import { ResponseForm } from './ResponseForm';
 vi.mock('../../api/grievanceApi', () => ({
   fetchResponseTemplates: vi.fn().mockResolvedValue({ items: [] }),
 }));
+
+// The real recorder runs against a fake microphone; only the MP3 encoding (covered in voiceRecording.test.ts) is stubbed.
+const { voice } = vi.hoisted(() => ({ voice: { supported: true, count: 0 } }));
+vi.mock('@/lib/voiceRecording', () => ({
+  isVoiceRecordingSupported: () => voice.supported,
+  MAX_VOICE_SECONDS: 300,
+  encodeMp3: async (_blob: Blob, fileName: string) => {
+    voice.count += 1;
+    return new File([`take-${voice.count}`], fileName.replace(/\d+\.mp3$/, `${voice.count}.mp3`), { type: 'audio/mpeg' });
+  },
+}));
+
+class FakeMediaRecorder {
+  state = 'inactive';
+  mimeType = 'audio/webm';
+  ondataavailable: ((e: { data: Blob }) => void) | null = null;
+  onstop: (() => void) | null = null;
+  onerror: (() => void) | null = null;
+  start() {
+    this.state = 'recording';
+  }
+  stop() {
+    this.state = 'inactive';
+    this.onstop?.();
+  }
+}
+
+function installFakeMicrophone() {
+  voice.supported = true;
+  voice.count = 0;
+  vi.stubGlobal('MediaRecorder', FakeMediaRecorder);
+  // jsdom has no object URLs; the recorder's playback needs one.
+  Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:take'), revokeObjectURL: vi.fn() });
+  Object.defineProperty(navigator, 'mediaDevices', {
+    value: { getUserMedia: vi.fn().mockResolvedValue({ getTracks: () => [{ stop: vi.fn() }] }) },
+    configurable: true,
+  });
+}
+
+async function recordVoiceResponse(buttonName: RegExp = /^Record voice response$|^Record again$/) {
+  fireEvent.click(screen.getByRole('button', { name: buttonName }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Stop recording' }));
+  await screen.findByRole('button', { name: 'Remove voice recording' });
+}
 
 const ACTIONS = [
   {
@@ -22,7 +66,8 @@ const ACTIONS = [
 
 function renderForm(
   onExecuteAction = vi.fn().mockResolvedValue({}),
-  acceptsFiles?: boolean
+  acceptsFiles?: boolean,
+  existingAttachmentCount?: number
 ) {
   render(
     <NextIntlClientProvider locale="en" messages={en}>
@@ -32,7 +77,9 @@ function renderForm(
         actions={ACTIONS}
         isLoadingActions={false}
         onExecuteAction={onExecuteAction}
+        onAddNote={vi.fn().mockResolvedValue({})}
         acceptsFiles={acceptsFiles}
+        existingAttachmentCount={existingAttachmentCount}
       />
     </NextIntlClientProvider>
   );
@@ -172,5 +219,133 @@ describe('ResponseForm — changing the response type', () => {
     pickAction('Reject');
 
     expect(screen.getByPlaceholderText(/Summarize the outcome/)).toHaveValue('');
+  });
+});
+
+describe('ResponseForm — voice response', () => {
+  beforeEach(installFakeMicrophone);
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
+
+  const pickReject = () => {
+    fireEvent.click(screen.getByRole('button', { name: /Select Action/i }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reject' }));
+  };
+  const sentFiles = (onExecuteAction: ReturnType<typeof vi.fn>) => onExecuteAction.mock.calls.at(-1)?.[1] as File[];
+
+  it('sends the recording as an MP3 with the response and the documents', async () => {
+    const { onExecuteAction } = renderForm(vi.fn().mockResolvedValue({}), true);
+    const doc = new File(['x'], 'site_visit.jpg', { type: 'image/jpeg' });
+    pickReject();
+    fireEvent.change(screen.getByLabelText('Supporting Documents'), { target: { files: [doc] } });
+
+    await recordVoiceResponse();
+    fillAndSubmit();
+
+    await waitFor(() => expect(onExecuteAction).toHaveBeenCalled());
+    const files = sentFiles(onExecuteAction);
+    expect(files).toHaveLength(2);
+    expect(files[0]).toBe(doc);
+    expect(files[1]!.type).toBe('audio/mpeg');
+    expect(files[1]!.name).toMatch(/^voice-response-\d+\.mp3$/);
+    // Cleared after a successful submit.
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'Remove voice recording' })).not.toBeInTheDocument());
+  });
+
+  it('sends only the latest take after recording again', async () => {
+    const { onExecuteAction } = renderForm(vi.fn().mockResolvedValue({}), true);
+    pickReject();
+
+    await recordVoiceResponse();
+    expect(screen.getByLabelText('Your voice recording')).toBeInTheDocument();
+    await recordVoiceResponse(/^Record again$/);
+    fillAndSubmit();
+
+    await waitFor(() => expect(onExecuteAction).toHaveBeenCalled());
+    const files = sentFiles(onExecuteAction);
+    expect(files).toHaveLength(1);
+    expect(files[0]!.name).toBe('voice-response-2.mp3');
+  });
+
+  it('sends no recording once it was deleted', async () => {
+    const { onExecuteAction } = renderForm(vi.fn().mockResolvedValue({}), true);
+    pickReject();
+
+    await recordVoiceResponse();
+    fireEvent.click(screen.getByRole('button', { name: 'Remove voice recording' }));
+    fillAndSubmit();
+
+    await waitFor(() => expect(onExecuteAction).toHaveBeenCalled());
+    expect(sentFiles(onExecuteAction)).toEqual([]);
+  });
+
+  it('keeps the recording when the submit fails, so it can be retried', async () => {
+    renderForm(vi.fn().mockRejectedValue(new Error('Action failed')), true);
+    pickReject();
+
+    await recordVoiceResponse();
+    fillAndSubmit();
+
+    expect(await screen.findByText('Action failed')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Remove voice recording' })).toBeInTheDocument();
+  });
+
+  it('cannot be submitted with a recording alone: the written fields stay required', async () => {
+    const { onExecuteAction } = renderForm(vi.fn().mockResolvedValue({}), true);
+    pickReject();
+
+    await recordVoiceResponse();
+    fireEvent.change(screen.getByPlaceholderText(/specific action taken/), { target: { value: 'Checked records.' } });
+
+    const submit = screen.getAllByRole('button', { name: /^Submit Response$/ }).at(-1)!;
+    expect(submit).toBeDisabled();
+    fireEvent.click(submit);
+    expect(onExecuteAction).not.toHaveBeenCalled();
+  });
+
+  it('blocks recording, with the limit message, when the case is already full', () => {
+    renderForm(vi.fn().mockResolvedValue({}), true, 10);
+
+    const record = screen.getByRole('button', { name: 'Record voice response' });
+    expect(record).toBeDisabled();
+    const message = 'A case can hold up to 10 files, and this one has no room left for a voice response.';
+    expect(record).toHaveAttribute('title', message);
+    expect(screen.getByText(message)).toBeInTheDocument();
+  });
+
+  it('counts the documents picked here towards the limit', () => {
+    renderForm(vi.fn().mockResolvedValue({}), true, 9);
+    expect(screen.getByRole('button', { name: 'Record voice response' })).toBeEnabled();
+
+    fireEvent.change(screen.getByLabelText('Supporting Documents'), {
+      target: { files: [new File(['x'], 'memo.pdf', { type: 'application/pdf' })] },
+    });
+
+    expect(screen.getByRole('button', { name: 'Record voice response' })).toBeDisabled();
+  });
+
+  it('explains, and still allows a written response, where the browser cannot record', async () => {
+    voice.supported = false;
+    const { onExecuteAction } = renderForm(vi.fn().mockResolvedValue({}), true);
+    pickReject();
+
+    expect(screen.queryByRole('button', { name: 'Record voice response' })).not.toBeInTheDocument();
+    expect(screen.getByText('Voice recording is not supported in this browser.')).toBeInTheDocument();
+    fillAndSubmit();
+
+    await waitFor(() => expect(onExecuteAction).toHaveBeenCalled());
+    expect(sentFiles(onExecuteAction)).toEqual([]);
+  });
+
+  it('has no recorder on the Internal Note tab', () => {
+    renderForm(vi.fn().mockResolvedValue({}), true);
+    expect(screen.getByRole('button', { name: 'Record voice response' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Internal Note/ }));
+
+    expect(screen.queryByRole('button', { name: 'Record voice response' })).not.toBeInTheDocument();
+    expect(screen.queryByText('Add a voice response?')).not.toBeInTheDocument();
   });
 });

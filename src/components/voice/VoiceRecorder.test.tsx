@@ -3,7 +3,7 @@ import '@testing-library/jest-dom/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { NextIntlClientProvider } from 'next-intl';
-import en from '../../../../messages/en.json';
+import en from '../../../messages/en.json';
 import { encodeMp3, isVoiceRecordingSupported } from '@/lib/voiceRecording';
 import { VoiceRecorder } from './VoiceRecorder';
 
@@ -40,10 +40,13 @@ class FakeMediaRecorder implements RecorderStub {
 
 const getUserMedia = vi.fn();
 
+/** The copy and file name each caller supplies. */
+const BASE = { callout: 'Prefer to speak?', hint: 'Say it in your own words.', fileNamePrefix: 'voice-test' };
+
 function renderRecorder(props: Partial<React.ComponentProps<typeof VoiceRecorder>> = {}) {
   return render(
     <NextIntlClientProvider locale="en" messages={en}>
-      <VoiceRecorder recording={null} onRecorded={vi.fn()} onRemove={vi.fn()} {...props}>
+      <VoiceRecorder {...BASE} recording={null} onRecorded={vi.fn()} onRemove={vi.fn()} {...props}>
         <textarea aria-label="Description" />
       </VoiceRecorder>
     </NextIntlClientProvider>
@@ -143,7 +146,7 @@ describe('VoiceRecorder — microphone handling', () => {
     const latest = vi.fn();
     const element = (onRecorded: (f: File) => void) => (
       <NextIntlClientProvider locale="en" messages={en}>
-        <VoiceRecorder recording={null} onRecorded={onRecorded} onRemove={vi.fn()}>
+        <VoiceRecorder {...BASE} recording={null} onRecorded={onRecorded} onRemove={vi.fn()}>
           <textarea aria-label="Description" />
         </VoiceRecorder>
       </NextIntlClientProvider>
@@ -157,6 +160,21 @@ describe('VoiceRecorder — microphone handling', () => {
 
     await waitFor(() => expect(latest).toHaveBeenCalledWith(file));
     expect(first).not.toHaveBeenCalled();
+  });
+
+  it("shows the caller's copy and record label, and names the MP3 with the caller's prefix", async () => {
+    const { stream } = makeStream();
+    getUserMedia.mockResolvedValue(stream);
+    vi.mocked(encodeMp3).mockResolvedValue(new File(['a'], 'x.mp3', { type: 'audio/mpeg' }));
+    renderRecorder({ callout: 'Add a voice response?', hint: 'For listeners.', recordLabel: 'Record voice response' });
+
+    expect(screen.getByText('Add a voice response?')).toBeInTheDocument();
+    expect(screen.getByText('For listeners.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Record voice response' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Stop recording' }));
+
+    await waitFor(() => expect(encodeMp3).toHaveBeenCalled());
+    expect(vi.mocked(encodeMp3).mock.calls.at(-1)?.[1]).toMatch(/^voice-test-\d+\.mp3$/);
   });
 
   it('still shows the description box, with a note instead of a mic, where recording is not supported', () => {

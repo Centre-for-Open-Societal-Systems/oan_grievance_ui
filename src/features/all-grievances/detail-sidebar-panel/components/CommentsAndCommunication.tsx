@@ -97,6 +97,10 @@ export function CommentsAndCommunication({
   const visibleMessageCount = normalizedEvents.length;
   const isSubmissionEntry = (event: FormattedTimelineEvent) =>
     event.entryType.toLowerCase() === 'submission' || event.typeLabel.toLowerCase() === 'submission';
+  // Recordings are played inline where they were made: the submitter's description and an officer's response
+  // (Resolve, Reject, Request More Info, ...). Internal entries never reach a submitter: filtered out above.
+  const playsVoiceNotes = (event: FormattedTimelineEvent) =>
+    isSubmissionEntry(event) || (event.authorType === 'officer' && !event.isInternal);
 
   const toggleMsg = (id: string) => {
     setExpandedMsgs((prev) => ({
@@ -245,9 +249,9 @@ export function CommentsAndCommunication({
 
               {normalizedEvents.map((event) => {
                 const expanded = isMsgExpanded(event.id);
-                // A submission's recording is played in the message itself, so it is not also listed as a file chip.
-                // Only the recordings filed with this very entry count; a later audio file on a comment stays a chip.
-                const voiceNotes = isSubmissionEntry(event) ? audioAttachments(event.attachments) : [];
+                // A submission's or response's recording is played in the message itself, so it is not also listed as a
+                // file chip. Only the recordings filed with this very entry count; audio on any other entry stays a chip.
+                const voiceNotes = playsVoiceNotes(event) ? audioAttachments(event.attachments) : [];
                 const chipAttachments = (event.attachments ?? []).filter((att) => !voiceNotes.includes(att));
                 const styling = getBadgeStyle(event);
 
@@ -358,7 +362,7 @@ export function CommentsAndCommunication({
                             </div>
                           )}
 
-                          {/* The submitter's voice recording, inside the message it came with */}
+                          {/* The submitter's or officer's voice recording, inside the message it came with */}
                           {voiceNotes.map((voice) => (
                             <div key={voice.name || voice.id} className="mt-2.5 pt-2.5 border-t border-gray-200/60">
                               <VoiceNotePlayer attachment={voice} />

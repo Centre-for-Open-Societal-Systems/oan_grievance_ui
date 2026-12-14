@@ -30,7 +30,7 @@ import {
   WIZARD_ATTACHMENT_MIME_TYPES,
   type WizardAttachment,
 } from "@/lib/attachments";
-import { VoiceRecorder } from "./VoiceRecorder";
+import { VoiceRecorder } from "@/components/voice/VoiceRecorder";
 import { ServiceProviderCombobox } from "./ServiceProviderCombobox";
 import type { ServiceProviderRef } from "../api/serviceProviderApi";
 import {
@@ -608,6 +608,9 @@ export function GrievanceDetailsCard({
               {voiceOnly ? t("voiceOnlyHelp") : t("descriptionHelp")}
             </p>
             <VoiceRecorder
+              callout={tVoice("callout")}
+              hint={tVoice("hint")}
+              fileNamePrefix="voice-grievance"
               recording={voiceNote?.file ?? null}
               onRecorded={handleVoiceRecorded}
               onRemove={handleRemoveVoice}

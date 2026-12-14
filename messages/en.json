@@ -277,19 +277,6 @@
     "voice": {
       "hint": "Speak in your own words instead of typing. Officers will listen to the recording and route it to the right department.",
       "callout": "Prefer to speak?",
-      "record": "Record voice note",
-      "recordAgain": "Record again",
-      "stop": "Stop recording",
-      "recording": "Recording {time} / {max}",
-      "processing": "Preparing recording…",
-      "playbackLabel": "Your voice recording",
-      "remove": "Remove voice recording",
-      "permissionDenied": "Microphone access was blocked. Allow it in your browser settings and try again.",
-      "processingFailed": "We could not process the recording. Please try again.",
-      "unsupported": "Voice recording is not supported in this browser.",
-      "noMicrophone": "No microphone was found. Connect one and try again.",
-      "startFailed": "We could not start the recording. Please try again.",
-      "starting": "Starting the microphone…",
       "attachmentLimit": "You can attach up to {max} files per grievance. Remove one before recording."
     }
   },
@@ -371,7 +358,13 @@
     "loadingTemplates": "Loading templates…",
     "noTemplates": "No templates available",
     "caseTerminalTitle": "Case {status}",
-    "caseTerminalMessage": "This grievance is {status}. No further responses can be submitted."
+    "caseTerminalMessage": "This grievance is {status}. No further responses can be submitted.",
+    "voice": {
+      "callout": "Add a voice response?",
+      "hint": "Record the outcome so submitters who prefer audio can listen to it. Action Taken and Resolution Summary are still required.",
+      "record": "Record voice response",
+      "attachmentLimit": "A case can hold up to {max} files, and this one has no room left for a voice response."
+    }
   },
   "admin": {
     "responseTemplates": {
@@ -1069,5 +1062,20 @@
     "copyPin": "Copy PIN",
     "close": "Close",
     "warning": "Save both now: they are not shown again. Anyone with the link and PIN can view this grievance, so keep them private."
+  },
+  "voiceRecorder": {
+    "record": "Record voice note",
+    "recordAgain": "Record again",
+    "stop": "Stop recording",
+    "recording": "Recording {time} / {max}",
+    "processing": "Preparing recording…",
+    "playbackLabel": "Your voice recording",
+    "remove": "Remove voice recording",
+    "permissionDenied": "Microphone access was blocked. Allow it in your browser settings and try again.",
+    "processingFailed": "We could not process the recording. Please try again.",
+    "unsupported": "Voice recording is not supported in this browser.",
+    "noMicrophone": "No microphone was found. Connect one and try again.",
+    "startFailed": "We could not start the recording. Please try again.",
+    "starting": "Starting the microphone…"
   }
 }
