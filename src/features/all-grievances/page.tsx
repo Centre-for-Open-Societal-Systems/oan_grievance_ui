@@ -29,6 +29,10 @@ export default function AllGrievancesPage() {
   // `?ticket=` opens a case straight from a link, such as a notification. It
   // wins over a row picked earlier, so a new link replaces the open case.
   const ticketParam = searchParams.get('ticket');
+  // A case opened from inside the panel (a duplicate's main ticket). Kept in state, not the URL,
+  // so it wins over the row and the link that opened the first case and Close drops all three.
+  const [openedTicket, setOpenedTicket] = useState<string | null>(null);
+  const activeTicket = openedTicket ?? ticketParam;
   const clearTicketParam = useCallback(() => {
     if (!searchParams.has('ticket')) return;
     const params = new URLSearchParams(searchParams.toString());
@@ -38,10 +42,12 @@ export default function AllGrievancesPage() {
   }, [searchParams, pathname, router]);
   const handleCloseDetail = useCallback(() => {
     setSelectedGrievance(null);
+    setOpenedTicket(null);
     clearTicketParam();
   }, [clearTicketParam]);
   const handleViewGrievance = useCallback(
     (grievance: Grievance) => {
+      setOpenedTicket(null);
       clearTicketParam();
       setSelectedGrievance(grievance);
     },
@@ -157,9 +163,10 @@ export default function AllGrievancesPage() {
 
   const user = useAppSelector((state) => state.auth.user);
   const userRoles = user?.roles ?? [];
-  const pageTitle = canViewAllGrievances(userRoles) ? 'All Grievances' : 'My Grievances';
+  const userPermissions = user?.permissions;
+  const pageTitle = canViewAllGrievances(userRoles, userPermissions) ? 'All Grievances' : 'My Grievances';
   // Submitted is the submitter's own view; staff work cases from Assigned onwards, so the card is left out for them.
-  const visibleCards = hidesSubmittedQueue(userRoles)
+  const visibleCards = hidesSubmittedQueue(userRoles, userPermissions)
     ? cards.filter((card) => card.status.trim().toLowerCase() !== 'submitted')
     : cards;
 
@@ -209,8 +216,9 @@ export default function AllGrievancesPage() {
       />
 
       <GrievanceDetailSidebar
-        ticketNumber={ticketParam ?? selectedGrievance?.ticketNumber ?? selectedGrievance?.ticketId ?? null}
-        grievance={ticketParam ? null : selectedGrievance}
+        ticketNumber={activeTicket ?? selectedGrievance?.ticketNumber ?? selectedGrievance?.ticketId ?? null}
+        grievance={activeTicket ? null : selectedGrievance}
+        onOpenTicket={setOpenedTicket}
         onClose={() => {
           handleCloseDetail();
           // Actions taken in the panel change the case; reload so the rows (status, assignee) match it.

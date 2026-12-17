@@ -31,6 +31,7 @@ export interface User {
   user_id?: string;
   email: string;
   roles: string[];
+  permissions?: string[];
   full_name?: string;
   first_name?: string;
   last_name?: string;

@@ -15,6 +15,24 @@ import type { RootState } from '@/store';
 import type { GrievanceTimelineData } from '../types';
 
 describe('timelineSlice', () => {
+  it('drops the previous case when another ticket is selected, so it is not shown while the new one loads', () => {
+    const open = {
+      selectedTicketNumber: 'A',
+      timelineData: { ticket_number: 'A', duplicate_of: 'B' },
+      status: 'succeeded',
+      error: null,
+      isSubmitting: false,
+      submitError: null,
+    } as unknown as TimelineState;
+
+    const next = timelineReducer(open, setSelectedTicketNumber('B'));
+    expect(next.selectedTicketNumber).toBe('B');
+    expect(next.timelineData).toBeNull();
+
+    const same = timelineReducer(open, setSelectedTicketNumber('A'));
+    expect(same.timelineData).not.toBeNull();
+  });
+
   const initialTimelineState: TimelineState = {
     selectedTicketNumber: null,
     timelineData: null,

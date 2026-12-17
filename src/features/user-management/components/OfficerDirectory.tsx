@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { RefreshCw } from 'lucide-react';
-import { useIsReviewOfficer } from '@/features/auth/hooks/useIsReviewOfficer';
+import { usePermission } from '@/features/auth/hooks/usePermission';
 import { fetchGrievanceOptionsThunk, selectCategoryFilterOptions, useAreas } from '@/features/metadata';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { buildOfficerTabs, LEGACY_TAB_IDS, REVIEWER_STATUS_OPTIONS, REVIEWER_TAB_ID, type Officer, type OfficerTabId } from '../data/officers';
@@ -28,7 +28,7 @@ export function OfficerDirectory() {
   // `REVIEWER_READ_ROLES` is an admin-only set) — see this file's `visibleTabs` below — and
   // refuses every create/edit/password-reset call regardless of tab, so those controls are
   // hidden rather than left to fail with a 403 on click.
-  const canManage = !useIsReviewOfficer();
+  const canManage = usePermission('Grievance RBAC Assignment:write');
 
   // One tab per rung of the escalation ladder the service publishes, then the Reviewer tab.
   const { levels: roleLevels, isLoaded: levelsLoaded } = useRoleLevels();

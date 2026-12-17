@@ -67,7 +67,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
           <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold leading-tight ${statusBadgeClass(status)}`}>
             {status}
           </span>
-          {isEscalated && (
+          {isEscalated && status.trim().toLowerCase() !== 'escalated' && (
             <span className="px-2.5 py-1 bg-orange-50 text-orange-700 border border-orange-200/60 text-xs font-bold rounded-full">
               Escalated
             </span>

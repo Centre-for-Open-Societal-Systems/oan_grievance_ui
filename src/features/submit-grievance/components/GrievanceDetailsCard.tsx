@@ -30,7 +30,7 @@ import {
   WIZARD_ATTACHMENT_MIME_TYPES,
   type WizardAttachment,
 } from "@/lib/attachments";
-import { VoiceRecorder } from "./VoiceRecorder";
+import { VoiceRecorder } from "@/components/voice/VoiceRecorder";
 import { ServiceProviderCombobox } from "./ServiceProviderCombobox";
 import type { ServiceProviderRef } from "../api/serviceProviderApi";
 import {
@@ -297,14 +297,11 @@ export function GrievanceDetailsCard({
   const otherAttachmentCount = attachments.filter((item) => item.kind !== "voice").length;
   const voiceBlockedByLimit = !hasVoiceNote && otherAttachmentCount >= MAX_ATTACHMENTS_PER_CASE;
 
-  // Whether the category/type now showing were filled in by a recording (not picked by the user), so deleting
-  // the recording can take them back out again.
+  // Whether the category/type now showing are the "Other" a recording filled in (not picked by the submitter), so
+  // deleting the recording can take them back out again. Cleared as soon as the submitter picks either field.
   const filledByVoice = useRef(false);
-  // What the submitter had chosen before a recording put "Other" in its place, so deleting the recording gives
-  // their choice back. Null while no recording has replaced anything.
-  const beforeVoice = useRef<{ category: string; type: string } | null>(null);
-  // Set when a recording is made: "Other" is filled in as soon as the options it comes from have loaded
-  // (a recording can finish before they do), then this is cleared.
+  // Set when a recording is made with no category chosen: "Other" is filled in as soon as the options it comes from
+  // have loaded (a recording can finish before they do), then this is cleared. Picking a category clears it too.
   const wantsOtherFill = useRef(false);
   const otherType = otherTypes.find((o) => o.label.toLowerCase() === "other")?.value;
 
@@ -327,9 +324,22 @@ export function GrievanceDetailsCard({
 
   /* eslint-disable react-hooks/exhaustive-deps -- reacts to the options arriving; fillOther only reads them */
   useEffect(() => {
-    if (wantsOtherFill.current) fillOther();
+    if (!wantsOtherFill.current) return;
+    // A category chosen while the options were loading is the submitter's, so it is kept.
+    if (serviceCategory) {
+      wantsOtherFill.current = false;
+      return;
+    }
+    fillOther();
   }, [otherCategory, otherType]);
   /* eslint-enable react-hooks/exhaustive-deps */
+
+  // The submitter picked a category or type themselves: it is theirs now, so neither a late "Other" fill nor
+  // deleting the recording may replace it.
+  const markChosenBySubmitter = () => {
+    filledByVoice.current = false;
+    wantsOtherFill.current = false;
+  };
 
   const handleVoiceRecorded = (file: File) => {
     if (voiceBlockedByLimit) {
@@ -344,9 +354,10 @@ export function GrievanceDetailsCard({
     ]);
     fieldErrors.setError("description", null);
 
-    // A recording is triaged by hand, so it is always filed under the catch-all "Other", replacing any category
-    // or type already chosen; deleting the recording gives that choice back.
-    if (!beforeVoice.current) beforeVoice.current = { category: serviceCategory, type: grievanceType };
+    // A recording with no category chosen is filed under the catch-all "Other", which routes to manual triage.
+    // A category the submitter already chose is kept (with no type yet, the type is still required as usual).
+    // A farmer's case is locked to "Other" by the effect above, so it needs nothing here.
+    if (isFarmer || serviceCategory) return;
     wantsOtherFill.current = true;
     fillOther();
   };
@@ -355,12 +366,11 @@ export function GrievanceDetailsCard({
     // The limit note describes the count before this removal.
     setLimitNote(null);
     setAttachments((prev) => prev.filter((item) => item.kind !== "voice"));
-    // Take back the category we filled in, unless the submitter has since changed it.
+    // Take back the "Other" we filled in; a category or type the submitter picked stays.
     if (filledByVoice.current && serviceCategory === otherCategory) {
-      setServiceCategory(beforeVoice.current?.category ?? "");
-      setGrievanceType(beforeVoice.current?.type ?? "");
+      setServiceCategory("");
+      setGrievanceType("");
     }
-    beforeVoice.current = null;
     filledByVoice.current = false;
     wantsOtherFill.current = false;
   };
@@ -419,6 +429,7 @@ export function GrievanceDetailsCard({
                 clearable={!isFarmer}
                 value={serviceCategory}
                 onChange={(cat) => {
+                  markChosenBySubmitter();
                   setServiceCategory(cat);
                   setGrievanceType("");
                   fieldErrors.setError("serviceCategory", null);
@@ -444,6 +455,7 @@ export function GrievanceDetailsCard({
                 clearable={!isFarmer}
                 value={grievanceType}
                 onChange={(type) => {
+                  markChosenBySubmitter();
                   setGrievanceType(type);
                   fieldErrors.setError("grievanceType", null);
                 }}
@@ -596,6 +608,9 @@ export function GrievanceDetailsCard({
               {voiceOnly ? t("voiceOnlyHelp") : t("descriptionHelp")}
             </p>
             <VoiceRecorder
+              callout={tVoice("callout")}
+              hint={tVoice("hint")}
+              fileNamePrefix="voice-grievance"
               recording={voiceNote?.file ?? null}
               onRecorded={handleVoiceRecorded}
               onRemove={handleRemoveVoice}

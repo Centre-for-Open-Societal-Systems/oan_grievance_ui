@@ -277,19 +277,6 @@
     "voice": {
       "hint": "Of barreessuu mannaa dubbii keessan jechoota keessaniin dubbadhaa. Ofiisarootni waraabbicha dhaggeeffatanii kutaa sirrii ta’eetti ergu.",
       "callout": "Dubbachuu barbaaddaa?",
-      "record": "Ergaa sagaleetiin waraabi",
-      "recordAgain": "Irra deebi’ii waraabi",
-      "stop": "Waraabuu dhaabi",
-      "recording": "Waraabaa jira {time} / {max}",
-      "processing": "Waraabbicha qopheessaa jira…",
-      "playbackLabel": "Waraabbii sagalee keessan",
-      "remove": "Waraabbii sagalee balleessi",
-      "permissionDenied": "Mikiroofoonii fayyadamuun dhorkameera. Qindaa’ina brawuzara keessanitti eeyyamaa irra deebi’aa yaalaa.",
-      "processingFailed": "Waraabbicha hojjechuu hin dandeenye. Maaloo irra deebi’ii yaalaa.",
-      "unsupported": "Brawuzarri kun waraabuu sagaleetiif deeggarsa hin kennu.",
-      "noMicrophone": "Mikiroofoonii hin argamne. Mikiroofoonii wal qabsiisaatii irra deebi'aa yaalaa.",
-      "startFailed": "Waraabuu eegaluu hin dandeenye. Maaloo irra deebi'ii yaalaa.",
-      "starting": "Mikiroofoonii qopheessaa jira…",
       "attachmentLimit": "Komii tokkoof hanga faayilii {max} maxxansuu dandeessa. Osoo hin waraabin dura tokko balleessi."
     }
   },
@@ -371,7 +358,13 @@
     "loadingTemplates": "Unkaaleen fe'amaa jiru…",
     "noTemplates": "Unkaaleen jiran hin jiru",
     "caseTerminalTitle": "Dhimma {status}",
-    "caseTerminalMessage": "Komiin kun {status} ta'eera. Deebii dabalataa galchuun hin danda'amu."
+    "caseTerminalMessage": "Komiin kun {status} ta'eera. Deebii dabalataa galchuun hin danda'amu.",
+    "voice": {
+      "callout": "Deebii sagalee dabaluu barbaaddaa?",
+      "hint": "Warra sagalee dhaggeeffachuu filataniif bu'aa isaa waraabaa. Tarkaanfiin fudhatame fi Cuunfaan furmaataa ammas barbaachisoodha.",
+      "record": "Deebii sagalee waraabi",
+      "attachmentLimit": "Dhimmi tokko hanga faayilii {max} qabachuu danda'a; dhimmi kun deebii sagaleetiif bakka hin qabu."
+    }
   },
   "admin": {
     "responseTemplates": {
@@ -708,6 +701,8 @@
     "submittedAt": "Submitted {date}",
     "yourComments": "Your Comments",
     "requiredRejecting": "(required if rejecting, min. 20 characters)",
+    "close": "Close",
+    "rejectNeedsReason": "Enter at least 20 characters explaining the rejection.",
     "optionalApproving": "Optional when approving.",
     "auditWarning": "Your decision is logged in the audit trail. The officer will be notified immediately.",
     "reject": "Reject",
@@ -1067,5 +1062,20 @@
     "copyPin": "Copy PIN",
     "close": "Close",
     "warning": "Save both now: they are not shown again. Anyone with the link and PIN can view this grievance, so keep them private."
+  },
+  "voiceRecorder": {
+    "record": "Ergaa sagaleetiin waraabi",
+    "recordAgain": "Irra deebi’ii waraabi",
+    "stop": "Waraabuu dhaabi",
+    "recording": "Waraabaa jira {time} / {max}",
+    "processing": "Waraabbicha qopheessaa jira…",
+    "playbackLabel": "Waraabbii sagalee keessan",
+    "remove": "Waraabbii sagalee balleessi",
+    "permissionDenied": "Mikiroofoonii fayyadamuun dhorkameera. Qindaa’ina brawuzara keessanitti eeyyamaa irra deebi’aa yaalaa.",
+    "processingFailed": "Waraabbicha hojjechuu hin dandeenye. Maaloo irra deebi’ii yaalaa.",
+    "unsupported": "Brawuzarri kun waraabuu sagaleetiif deeggarsa hin kennu.",
+    "noMicrophone": "Mikiroofoonii hin argamne. Mikiroofoonii wal qabsiisaatii irra deebi'aa yaalaa.",
+    "startFailed": "Waraabuu eegaluu hin dandeenye. Maaloo irra deebi'ii yaalaa.",
+    "starting": "Mikiroofoonii qopheessaa jira…"
   }
 }

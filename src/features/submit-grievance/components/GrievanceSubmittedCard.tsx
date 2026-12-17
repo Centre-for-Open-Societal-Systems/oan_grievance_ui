@@ -110,8 +110,8 @@ export function GrievanceSubmittedCard({
               {result.status_pin}
             </p>
             <p className="mt-2 text-xs text-rose-800">
-              This case is marked sensitive. Keep this PIN private: you need it with
-              your ticket number to check the case. It was also sent to you by SMS.
+              Keep this PIN private. You&apos;ll get a link by SMS or email; open it and
+              enter this PIN to view your grievance.
             </p>
           </div>
         )}

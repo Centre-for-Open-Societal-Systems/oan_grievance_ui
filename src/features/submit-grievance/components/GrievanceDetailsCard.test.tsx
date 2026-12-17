@@ -13,7 +13,7 @@ import { makeStore, regionRef, woredaRef, zoneRef } from '../testFixtures';
 
 // The recorder itself (microphone, MP3 encoding) is covered by VoiceRecorder.test.tsx; here it is a stub with
 // buttons that "finish a recording" / "delete it", so the card's own handling of a voice note can be driven.
-vi.mock('./VoiceRecorder', () => ({
+vi.mock('@/components/voice/VoiceRecorder', () => ({
   VoiceRecorder: ({
     children,
     recording,
@@ -389,6 +389,8 @@ describe('Step 2 — voice recording', () => {
   const AREAS: Initial = { region: regionRef, zone: zoneRef, woreda: woredaRef };
 
   beforeEach(() => {
+    // jsdom doesn't implement scrollIntoView, which AnimatedSelect calls on the highlighted option.
+    Element.prototype.scrollIntoView = vi.fn();
     global.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ data: { areas: [], count: 0 } }) } as Response);
   });
 
@@ -403,16 +405,72 @@ describe('Step 2 — voice recording', () => {
     expect(onNext).toHaveBeenCalledTimes(1);
   });
 
-  it('files under Other even when the submitter had already chosen a category, and gives it back when the recording is deleted', () => {
+  it('keeps the category and type the submitter had already chosen, and files under them', () => {
+    const { onNext } = renderStep({ ...AREAS, serviceCategory: 'Inputs', grievanceType: 'GTYPE-00001' });
+
+    fireEvent.click(screen.getByText('mock-record'));
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Inputs');
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Fertilizer Shortage');
+
+    saveAndContinue();
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps the chosen category and type when the recording is deleted and recorded again', () => {
     renderStep({ ...AREAS, serviceCategory: 'Inputs', grievanceType: 'GTYPE-00001' });
+
+    fireEvent.click(screen.getByText('mock-record'));
+    fireEvent.click(screen.getByText('mock-remove'));
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Inputs');
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Fertilizer Shortage');
+
+    fireEvent.click(screen.getByText('mock-record'));
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Inputs');
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Fertilizer Shortage');
+  });
+
+  it('keeps a chosen category with no type, and still asks for the type', () => {
+    const { onNext } = renderStep({ ...AREAS, serviceCategory: 'Inputs' });
+
+    fireEvent.click(screen.getByText('mock-record'));
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Inputs');
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('');
+
+    saveAndContinue();
+    expect(onNext).not.toHaveBeenCalled();
+    expect(byId('grievance-type')).toHaveAttribute('aria-invalid', 'true');
+    expect(byId('service-category')).not.toHaveAttribute('aria-invalid');
+  });
+
+  it('keeps a category picked after the recording filled in Other, even when the recording is deleted', () => {
+    renderStep(AREAS);
+
+    fireEvent.click(screen.getByText('mock-record'));
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Other');
+
+    fireEvent.click(byId('service-category'));
+    fireEvent.click(screen.getByRole('option', { name: 'Inputs' }));
+    fireEvent.click(byId('grievance-type'));
+    fireEvent.click(screen.getByRole('option', { name: 'Fertilizer Shortage' }));
+
+    fireEvent.click(screen.getByText('mock-remove'));
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Inputs');
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Fertilizer Shortage');
+  });
+
+  it('keeps an individual farmer on Other, read-only, when a recording is made and deleted', async () => {
+    renderStep({ ...AREAS, isFarmer: true });
+    await waitFor(() => expect((byId('service-category') as HTMLInputElement).value).toBe('Other'));
 
     fireEvent.click(screen.getByText('mock-record'));
     expect((byId('service-category') as HTMLInputElement).value).toBe('Other');
     expect((byId('grievance-type') as HTMLInputElement).value).toBe('Other');
 
     fireEvent.click(screen.getByText('mock-remove'));
-    expect((byId('service-category') as HTMLInputElement).value).toBe('Inputs');
-    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Fertilizer Shortage');
+    expect((byId('service-category') as HTMLInputElement).value).toBe('Other');
+    expect((byId('grievance-type') as HTMLInputElement).value).toBe('Other');
+    expect(byId('service-category')).toBeDisabled();
+    expect(byId('grievance-type')).toBeDisabled();
   });
 
   it('takes the Other it filled in back out when the recording is deleted', () => {

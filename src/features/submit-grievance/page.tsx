@@ -15,6 +15,7 @@ import { useTranslations } from "next-intl";
 import {
   buildInitialIdentityValues,
   identityAfterReset,
+  isDevelopmentAgent,
   isIndividualFarmer,
   isSubmitterTypeLocked,
   resolveInitialSubmissionChannel,
@@ -177,6 +178,8 @@ export default function SubmitGrievancePage() {
   // An individual farmer files as themselves: Step 1 shows their own details and Step 2 files under "Other"
   // at their profile's location, none of it editable — so none of it is required either.
   const isFarmer = isIndividualFarmer(user);
+  // A Development Agent always files as an agent through the web portal, so Step 1's type and channel are fixed.
+  const isAgent = isDevelopmentAgent(user);
 
   // A farmer signed in through the identity provider cannot edit what it supplied — only when it
   // did supply a value, so an empty field stays fillable. The Fayda ID is left editable.
@@ -397,8 +400,8 @@ export default function SubmitGrievancePage() {
             setSubmissionChannel={setSubmissionChannel}
             identityValues={identityValues}
             setIdentityValue={setIdentityValue}
-            submitterTypeLocked={isSubmitterTypeLocked(user) || isFarmer}
-            isSubmissionChannelLocked={isFarmer}
+            submitterTypeLocked={isSubmitterTypeLocked(user) || isFarmer || isAgent}
+            isSubmissionChannelLocked={isFarmer || isAgent}
             readOnlyFields={readOnlyIdentityFields}
             profileSubmitterType={user?.submitter_type || user?.type}
             profileSubmissionChannel={user?.submission_channel}

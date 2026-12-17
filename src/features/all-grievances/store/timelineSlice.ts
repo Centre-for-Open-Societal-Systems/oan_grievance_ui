@@ -178,6 +178,11 @@ export const timelineSlice = createSlice({
   initialState,
   reducers: {
     setSelectedTicketNumber(state, action: PayloadAction<string | null>) {
+      // Moving to another case must not keep showing the previous one while it loads.
+      if (action.payload && action.payload !== state.selectedTicketNumber) {
+        state.timelineData = null;
+        state.error = null;
+      }
       state.selectedTicketNumber = action.payload;
       if (!action.payload) {
         state.timelineData = null;

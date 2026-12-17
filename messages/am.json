@@ -277,19 +277,6 @@
     "voice": {
       "hint": "ከመጻፍ ይልቅ በራስዎ ቃላት ይናገሩ። ኃላፊዎች ቅጂውን አዳምጠው ወደ ትክክለኛው ክፍል ያስተላልፉታል።",
       "callout": "መናገር ይመርጣሉ?",
-      "record": "የድምጽ መልዕክት ቅዳ",
-      "recordAgain": "እንደገና ቅዳ",
-      "stop": "ቀረጻን አቁም",
-      "recording": "በመቅዳት ላይ {time} / {max}",
-      "processing": "ቅጂውን በማዘጋጀት ላይ…",
-      "playbackLabel": "የድምፅ ቅጂዎ",
-      "remove": "የድምፅ ቅጂውን አስወግድ",
-      "permissionDenied": "የማይክሮፎን መዳረሻ ታግዷል። በአሳሽዎ ቅንብር ውስጥ ፈቅደው እንደገና ይሞክሩ።",
-      "processingFailed": "ቅጂውን ማዘጋጀት አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
-      "unsupported": "ይህ አሳሽ የድምፅ ቀረጻን አይደግፍም።",
-      "noMicrophone": "ማይክሮፎን አልተገኘም። ማይክሮፎን ያገናኙና እንደገና ይሞክሩ።",
-      "startFailed": "ቀረጻውን መጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
-      "starting": "ማይክሮፎን በማዘጋጀት ላይ…",
       "attachmentLimit": "በአንድ ቅሬታ እስከ {max} ፋይሎች ማያያዝ ይችላሉ። ከመቅዳትዎ በፊት አንዱን ያስወግዱ።"
     }
   },
@@ -371,7 +358,13 @@
     "loadingTemplates": "አብነቶች በመጫን ላይ ናቸው…",
     "noTemplates": "ምንም የሚገኙ አብነቶች የሉም",
     "caseTerminalTitle": "ጉዳይ {status}",
-    "caseTerminalMessage": "ይህ ቅሬታ {status} ነው። ተጨማሪ ምላሾችን ማስገባት አይቻልም።"
+    "caseTerminalMessage": "ይህ ቅሬታ {status} ነው። ተጨማሪ ምላሾችን ማስገባት አይቻልም።",
+    "voice": {
+      "callout": "የድምፅ ምላሽ ማከል ይፈልጋሉ?",
+      "hint": "ድምፅ ማዳመጥ ለሚመርጡ አቅራቢዎች ውጤቱን ይቅዱ። የተወሰደው እርምጃ እና የመፍትሄ ማጠቃለያ አሁንም ያስፈልጋሉ።",
+      "record": "የድምፅ ምላሽ ቅዳ",
+      "attachmentLimit": "አንድ ጉዳይ እስከ {max} ፋይሎች መያዝ ይችላል፤ ይህ ጉዳይ ለድምፅ ምላሽ ቦታ የለውም።"
+    }
   },
   "admin": {
     "responseTemplates": {
@@ -708,6 +701,8 @@
     "submittedAt": "Submitted {date}",
     "yourComments": "Your Comments",
     "requiredRejecting": "(required if rejecting, min. 20 characters)",
+    "close": "Close",
+    "rejectNeedsReason": "Enter at least 20 characters explaining the rejection.",
     "optionalApproving": "Optional when approving.",
     "auditWarning": "Your decision is logged in the audit trail. The officer will be notified immediately.",
     "reject": "Reject",
@@ -1067,5 +1062,20 @@
     "copyPin": "Copy PIN",
     "close": "Close",
     "warning": "Save both now: they are not shown again. Anyone with the link and PIN can view this grievance, so keep them private."
+  },
+  "voiceRecorder": {
+    "record": "የድምጽ መልዕክት ቅዳ",
+    "recordAgain": "እንደገና ቅዳ",
+    "stop": "ቀረጻን አቁም",
+    "recording": "በመቅዳት ላይ {time} / {max}",
+    "processing": "ቅጂውን በማዘጋጀት ላይ…",
+    "playbackLabel": "የድምፅ ቅጂዎ",
+    "remove": "የድምፅ ቅጂውን አስወግድ",
+    "permissionDenied": "የማይክሮፎን መዳረሻ ታግዷል። በአሳሽዎ ቅንብር ውስጥ ፈቅደው እንደገና ይሞክሩ።",
+    "processingFailed": "ቅጂውን ማዘጋጀት አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "unsupported": "ይህ አሳሽ የድምፅ ቀረጻን አይደግፍም።",
+    "noMicrophone": "ማይክሮፎን አልተገኘም። ማይክሮፎን ያገናኙና እንደገና ይሞክሩ።",
+    "startFailed": "ቀረጻውን መጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
+    "starting": "ማይክሮፎን በማዘጋጀት ላይ…"
   }
 }

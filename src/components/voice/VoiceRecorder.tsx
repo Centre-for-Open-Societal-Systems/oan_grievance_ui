@@ -6,9 +6,17 @@ import { Mic, Square, Trash2, Loader2 } from "lucide-react";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
 import { encodeMp3, isVoiceRecordingSupported, MAX_VOICE_SECONDS } from "@/lib/voiceRecording";
 
-interface VoiceRecorderProps {
-  /** The description textarea; the mic button sits inside its corner. */
-  children: React.ReactNode;
+export interface VoiceRecorderProps {
+  /** The field the recording goes with (e.g. the description textarea); the recorder bar sits under it. */
+  children?: React.ReactNode;
+  /** Bold lead-in of the recorder bar, e.g. "Prefer to speak?". */
+  callout: string;
+  /** What the recording is for, shown after the callout. */
+  hint: string;
+  /** Label of the record button before anything is recorded; defaults to "Record voice note". */
+  recordLabel?: string;
+  /** Start of the MP3's file name, e.g. `voice-grievance`; a timestamp and `.mp3` are added. */
+  fileNamePrefix: string;
   /** The staged recording (MP3), or null when there is none. */
   recording: File | null;
   onRecorded: (file: File) => void;
@@ -36,15 +44,23 @@ function startErrorKey(error: unknown): "permissionDenied" | "noMicrophone" | "s
 
 const subscribeNever = () => () => {};
 
+/**
+ * Records a voice note in the browser and hands it over as an MP3: record, play back, record again or delete.
+ * Used by Submit Grievance (the submitter's description) and the officer's Department Response.
+ */
 export function VoiceRecorder({
   children,
+  callout,
+  hint,
+  recordLabel,
+  fileNamePrefix,
   recording,
   onRecorded,
   onRemove,
   disabled = false,
   disabledReason,
 }: VoiceRecorderProps) {
-  const t = useTranslations("submitGrievance.voice");
+  const t = useTranslations("voiceRecorder");
   const [phase, setPhase] = useState<Phase>("idle");
   const [elapsed, setElapsed] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -139,7 +155,7 @@ export function VoiceRecorder({
         setPhase("processing");
         try {
           const blob = new Blob(parts, { type: recorder.mimeType });
-          const file = await encodeMp3(blob, `voice-grievance-${Date.now()}.mp3`);
+          const file = await encodeMp3(blob, `${fileNamePrefix}-${Date.now()}.mp3`);
           if (!mountedRef.current) return;
           onRecordedRef.current(file);
         } catch {
@@ -190,7 +206,7 @@ export function VoiceRecorder({
       {children}
 
       {/* A labelled bar rather than a small icon in the textarea's corner: speaking is an equal way to
-          describe the grievance, and for many farmers the easier one, so it has to be seen. */}
+          describe the grievance (or hear its outcome), and for many farmers the easier one, so it has to be seen. */}
       <div
         className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3 ${
           recordingNow ? "border-red-300 bg-red-50" : "border-dashed border-[#0b8535]/40 bg-green-50/60"
@@ -199,7 +215,7 @@ export function VoiceRecorder({
         <div className="flex min-w-0 flex-1 items-start gap-2.5">
           <Mic className="mt-0.5 h-5 w-5 shrink-0 text-[#0b8535]" aria-hidden="true" />
           <p className="text-sm text-gray-700">
-            <span className="font-bold text-gray-900">{t("callout")}</span> {t("hint")}
+            <span className="font-bold text-gray-900">{callout}</span> {hint}
           </p>
         </div>
         <button
@@ -214,7 +230,7 @@ export function VoiceRecorder({
           }`}
         >
           {recordingNow ? <Square className="h-4 w-4" aria-hidden="true" /> : <Mic className="h-4 w-4" aria-hidden="true" />}
-          {recordingNow ? t("stop") : recording ? t("recordAgain") : t("record")}
+          {recordingNow ? t("stop") : recording ? t("recordAgain") : (recordLabel ?? t("record"))}
         </button>
       </div>
 
