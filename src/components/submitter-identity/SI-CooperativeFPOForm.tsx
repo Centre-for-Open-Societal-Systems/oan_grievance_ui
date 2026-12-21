@@ -2,6 +2,7 @@
 
 import { SIIdField, SIPhoneFormField, SITextField } from "./SI-fields";
 import type { SIFormProps } from "./SI-types";
+import { useTranslations } from "next-intl";
 
 export const FIELDS = [
   { key: "orgName", label: "Organisation Name", required: true },
@@ -14,54 +15,55 @@ export const FIELDS = [
 ];
 
 export function CooperativeFPOForm({ values, setValue, hiddenFields = [], errors, onFieldBlur }: SIFormProps) {
+  const tUi = useTranslations();
   const field = { values, setValue, errors, onFieldBlur };
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
       <SITextField
         {...field}
         name="orgName"
-        label="Organisation Name"
+        label={tUi("register.account.organisationNameLabel")}
         required
-        placeholder="Enter Full registered organisation name"
+        placeholder={tUi("submitterForms.enterFullRegisteredOrganisationName")}
         className="md:col-span-2"
       />
 
       <SITextField
         {...field}
         name="registrationNumber"
-        label="Registration Number"
+        label={tUi("organisation.fields.taxId.label")}
         required
-        placeholder="Enter COOP-XX-2024-XXXX"
+        placeholder={tUi("submitterForms.enterCoopXx2024Xxxx")}
       />
 
       <SITextField
         {...field}
         name="representativeName"
-        label="Authorised Representative"
+        label={tUi("organisation.fields.representativeName.label")}
         required
-        placeholder="Enter Rep's full name"
+        placeholder={tUi("organisation.fields.representativeName.placeholder")}
       />
 
       <SITextField
         {...field}
         name="memberCount"
-        label="Total Number of Members"
-        placeholder="Enter total number of members"
+        label={tUi("organisation.fields.memberCount.label")}
+        placeholder={tUi("organisation.fields.memberCount.placeholder")}
       />
 
       <SIIdField
         {...field}
         name="representativeFaydaId"
-        label="Representative Fayda ID"
+        label={tUi("submitterForms.representativeFaydaId")}
         required
       />
 
       {!hiddenFields.includes("phoneNumber") && (
-        <SIPhoneFormField {...field} label="Contact Mobile" required />
+        <SIPhoneFormField {...field} label={tUi("submitterForms.contactMobile")} required />
       )}
 
       {!hiddenFields.includes("email") && (
-        <SITextField {...field} name="email" type="email" label="Contact Email ID" required placeholder="Enter Contact Email ID" />
+        <SITextField {...field} name="email" type="email" label={tUi("submitterForms.contactEmailId")} required placeholder={tUi("submitterForms.enterContactEmailId")} />
       )}
     </div>
   );

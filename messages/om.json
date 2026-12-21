@@ -224,7 +224,18 @@
       "canRequestMoreInfoLabel": "Ogeessonni komii kanaan wal-qabatee odeeffannoo dabalataa argachuuf na quunnamuu danda'u.",
       "canRequestMoreInfoWarning": "Odeeffannoon quunnamtii keessanii hin kuufamu. Ogeessonni isin quunnamuu hin danda'an, komii kanaan wal-qabatee beeksisni isiniif hin dhufu.",
       "voiceDescription": "Waraabbiin sagalee waliin hidhameera",
-      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further."
+      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further.",
+      "title": "Ilaali fi Ergi",
+      "ticketIssued": "Lakkoofsi tikkeetii keessanii yeroo ergitan kennama",
+      "ticketIssuedHelp": "Komii kana hordofuuf itti fayyadamna.",
+      "location": "Bakka",
+      "serviceProvider": "Dhiyeessaa Tajaajilaa / Waajjira",
+      "desiredOutcome": "Bu'aa Barbaadamu",
+      "noFiles": "Faayilii hin qabatamne",
+      "consent": "Komiin kun furmaata argachuuf damee ilaallatuuf akka qoodamu nan fudhadha. Odeeffannoon armaan olii dhugaa fi akka beekumsa kootti sirrii ta'uu isaa nan mirkaneessa.",
+      "notProvided": "Hin kennamne",
+      "hideField": "{field} dhoksi",
+      "showField": "{field} agarsiisi"
     },
     "identityStep": {
       "readOnlyNote": "Odeeffannoon kun akaawuntii keessan irraa fudhatame; as keessatti jijjiiruun hin danda’amu.",
@@ -245,7 +256,10 @@
         "name": "Maqaa",
         "filling": "Guutaa jira…",
         "fillFailed": "Odeeffannoo qunnamtii qonnaan bulaa argachuun hin danda'amne. Irra deebi'ii yaali."
-      }
+      },
+      "title": "Eenyummaa Dhiyeessaa",
+      "submissionChannel": "Karaa Dhiyeessii",
+      "selectSubmissionChannel": "Karaa Dhiyeessii Filadhu"
     },
     "detailsStep": {
       "descriptionLabel": "Komii keessan ibsaa",
@@ -264,7 +278,24 @@
       "fieldRequired": "Gabateen kun barbaachisaadha.",
       "documentsHint": "JPG, PNG, PDF ykn MP3 tokkoon tokkoon hanga 10MB · hanga faayiloota {max}",
       "fileWrongType": "Hin maxxanfamne: {names}. Faayiloonni PDF, JPG, PNG yookaan MP3 qofa fudhatama.",
-      "fileTooLarge": "Hin maxxanfamne: {names}. Faayiliin tokkoon tokkoon isaa hanga {max}MB ta'uu danda'a."
+      "fileTooLarge": "Hin maxxanfamne: {names}. Faayiliin tokkoon tokkoon isaa hanga {max}MB ta'uu danda'a.",
+      "title": "Bal'ina Komii",
+      "selectGrievanceType": "Gosa komii filadhu",
+      "selectRegion": "Naannoo filadhu",
+      "loadingRegions": "Naannoowwan fe'amaa jiru...",
+      "loadingZones": "Godinaalee fe'amaa jiru...",
+      "noZones": "Godinni hin jiru",
+      "loadingWoredas": "Aanaalee fe'amaa jiru...",
+      "noWoredas": "Aanaan hin jiru",
+      "loadingKebeles": "Gandoota fe'amaa jiru...",
+      "noKebeles": "Gandni hin jiru",
+      "serviceProviderLabel": "Maqaa Dhiyeessaa Tajaajilaa / Damee / Waajjira",
+      "evidenceLabel": "Dokumentoota Deeggarsaa / Ragaa",
+      "uploadOnSubmit": "Yeroo ergitan ol-fe'ama",
+      "closePreview": "Dursee ilaaluu cufi",
+      "loadingPreview": "Dursee ilaaluu fe'amaa jira…",
+      "noAudio": "Biraawzariin keessan qaama sagalee hin deeggaru.",
+      "noPreview": "Gosa faayilii kanaaf dursee ilaaluun hin jiru."
     },
     "serviceProvider": {
       "placeholder": "Suuqii galtee, hawaasa daldalaa, baankii ykn gabaa barbaadi (yoo jiraate)",
@@ -278,6 +309,36 @@
       "hint": "Of barreessuu mannaa dubbii keessan jechoota keessaniin dubbadhaa. Ofiisarootni waraabbicha dhaggeeffatanii kutaa sirrii ta’eetti ergu.",
       "callout": "Dubbachuu barbaaddaa?",
       "attachmentLimit": "Komii tokkoof hanga faayilii {max} maxxansuu dandeessa. Osoo hin waraabin dura tokko balleessi."
+    },
+    "stepper": {
+      "progress": "Adeemsa",
+      "step": "Sadarkaa {number}",
+      "identity": "Eenyummaa Dhiyeessaa",
+      "details": "Bal'ina Komii",
+      "review": "Ilaali fi Ergi"
+    },
+    "header": {
+      "title": "Komii Ergi",
+      "subtitle": "Komii tajaajila qonnaan wal qabatan — galtee, sagantaalee, kaffaltii, liqaa fi gabaa."
+    },
+    "wizard": {
+      "subtitle": "Waa'ee komii keessanii bal'ina barbaachisaa kenna",
+      "stepOf": "Sadarkaa {step} kan {total}",
+      "requiredNote": "Dirreewwan <star>*</star> mallattoo qaban hundi barbaachisoodha",
+      "saveContinue": "Olkaa'i fi Itti Fufi"
+    },
+    "submitted": {
+      "title": "Komiin Ergameera",
+      "registered": "Komiin keessan galmaa'eera. Mirkaneessi karaa SMS/imeeliin ergameera.",
+      "alreadySubmitted": "Komiin kun duraan ergameera — tikkeettiin isaa kunooti.",
+      "ticketNumber": "Lakkoofsa Tikkeetii",
+      "statusPin": "PIN haala keessanii",
+      "pinNote": "PIN kana iccitiin qabaa. Hidhaan karaa SMS ykn imeeliin isiniif ergama; banaatii PIN kana galchuun komii keessan ilaalaa.",
+      "expectedBy": "Deebiin eegamu hanga",
+      "similar": "{count, plural, one {Dhiyeenyatti komii wal fakkaatu dhiyeessitaniirtu} other {Dhiyeenyatti komii wal fakkaatan # dhiyeessitaniirtu}} ({tickets}). Isa kanas galmaa'eera; garaagarri waliin ilaala.",
+      "keepNumber": "Hordoffiif lakkoofsa kana qabadhaa. Odeeffannoo haaraa hundaa isiniif beeksifama.",
+      "viewMine": "Komiiwwan koo ilaali",
+      "submitAnother": "Komii Biraa Ergi"
     }
   },
   "commentsAndCommunication": {
@@ -674,6 +735,11 @@
       "areaLoadFailed": "Could not load this list.",
       "areaTruncated": "Showing the first {count}.",
       "areaLookupFailed": "This rule's area ({area}) could not be shown. It is kept unless you pick another."
+    },
+    "ui": {
+      "loadingAdministration": "Bulchiinsi fe'amaa jira...",
+      "categories": "Ramaddiiwwan",
+      "eachServiceCategoryWithIts": "Ramaddiin tajaajilaa hundi gosoota komii isaa fi guyyoota SLA bu'uuraa waliin. Seerota SLA gabatee Seerota SLA irratti qopheessaa."
     }
   },
   "supportingDocuments": {
@@ -927,7 +993,45 @@
     "slaDueSoon": "{days, plural, one {Guyyaa # hafe} other {Guyyoota # hafan}}",
     "slaOverdue": "{days, plural, one {Guyyaa # dura darbe} other {Guyyoota # dura darbe}}",
     "sensitiveChip": "Dhoksaa",
-    "urgentChip": "Ariifachiisaa"
+    "urgentChip": "Ariifachiisaa",
+    "recordsTitle": "Galmeewwan Komii",
+    "showingShort": "{start}-{end} kan {total} agarsiisaa jira",
+    "showingLong": "Bu'aalee <b>{total}</b> keessaa <b>{start}-{end}</b> agarsiisaa jira",
+    "advancedFilters": "Calaqqisiistota Ol'aanoo",
+    "colTicket": "ID Tikkeetii",
+    "colLocation": "Bakka",
+    "colActions": "Tarkaanfiiwwan",
+    "loadFailed": "Komiiwwan fe'uu hin dandeenye",
+    "noRecords": "Galmeen komii hin argamne",
+    "noRecordsBody": "Amma komii ulaagaa keessan waliin deemu hin arganne. Calaqqisiistota ykn jecha barbaadamu sirreessuuf yaali.",
+    "rowsPerPage": "Sararoota fuula tokkoo:",
+    "header": {
+      "title": "Komiiwwan Hunda",
+      "loading": "Fe'amaa jira",
+      "totalUnavailable": "Walumaagalatti hin jiru",
+      "total": "Waliigala {count}",
+      "subtitle": "Komiiwwan ergitan hundaa bakka tokkotti hordofaa, bulchaa fi too'adhaa."
+    },
+    "summaryLoading": "Cuunfaan komii fe'amaa jira",
+    "summaryLoadFailed": "Cuunfaa komii fe'uu hin dandeenye",
+    "filters": {
+      "title": "Calaqqisiistota Ol'aanoo",
+      "kebeles": "Gandoota",
+      "dateRange": "Daangaa Guyyaa",
+      "from": "Irraa",
+      "today": "Har'a",
+      "yesterday": "Kaleessa",
+      "last7": "Guyyoota 7 darban",
+      "last30": "Guyyoota 30 darban",
+      "reset": "Calaqqisiistota Deebisi",
+      "apply": "Calaqqisiistota Hojii Irra Oolchi",
+      "loadingOptions": "Filannoowwan fe'amaa jiru…",
+      "noOptions": "Filannoon hin jiru",
+      "all": "Hunda",
+      "select": "{label} filadhu",
+      "search": "{label} barbaadi",
+      "searchPlaceholder": "{label} barbaadi…"
+    }
   },
   "validation": {
     "required": "barbaachisaa",
@@ -940,7 +1044,8 @@
     "body": "Fuulli kun rakkoo isa mudateen mul'achuu hin dandeenye. Hojiin kee bakka biraa jiru hin tuqamne.",
     "reference": "Wabii: {id}",
     "retry": "Irra deebi'i yaali",
-    "home": "Gara dashboordii deemi"
+    "home": "Gara dashboordii deemi",
+    "thePortalCouldNotBe": "Poortaaliin agarsiifamuu hin dandeenye. Maaloo irra deebi'ii yaalaa."
   },
   "userManagement": {
     "add": {
@@ -1021,6 +1126,17 @@
       "categoryNotAdded": "Ramaddii filatame dabaluuf + tuqi.",
       "areaListCut": "Bu'aawwan jalqabaa qofa agarsiisaa jira. Gabaabsuuf barreessi.",
       "noDesignations": "Ramaddiin hojii sadarkaa kanaaf ammaaf hin ibsamne"
+    },
+    "list": {
+      "awaitingFirstSignIn": "Seensa jalqabaa eegaa jira",
+      "serviceCategories": "Ramaddiiwwan tajaajilaa",
+      "avgTime": "Yeroo Giddugaleessaa",
+      "resolutionRate": "Sadarkaa furmaataa",
+      "closeFilters": "Calaqqisiistota cufi",
+      "selectRegions": "Naannoowwan Filadhu",
+      "searchOfficers": "Ogeessota barbaadi...",
+      "searchOfficers2": "Ogeessota barbaadi",
+      "showingOf": "Tarree {listLabel} <b>{totalCount}</b> keessaa <b>{pageCount}</b> agarsiisaa jira"
     }
   },
   "guestAccess": {
@@ -1077,5 +1193,152 @@
     "noMicrophone": "Mikiroofoonii hin argamne. Mikiroofoonii wal qabsiisaatii irra deebi'aa yaalaa.",
     "startFailed": "Waraabuu eegaluu hin dandeenye. Maaloo irra deebi'ii yaalaa.",
     "starting": "Mikiroofoonii qopheessaa jira…"
+  },
+  "auth": {
+    "sidebar": {
+      "resolving": "Furuu",
+      "grievances": "Komiiwwan,",
+      "buildingTrust": "Amantaa Ijaaruu",
+      "aTransparentGrievanceRedressalSystem": "Sirni komii furu iftoomina qabu, qonnaan bultoota, bakka bu'oota dirreetii fi bulchitoota giddugala qonnaa Itoophiyaa keessatti walitti hidhu.",
+      "activeOfficersHandlingCasesToday": "Ogeessota hojjetan har'a dhimmoota qabatan"
+    },
+    "restoringYourSession": "Yeroo hojii keessan deebisaa jira…",
+    "forgotPassword": "Jecha Darbii Irraanfadhe",
+    "checkYourEmail": "Imeelii keessan ilaalaa",
+    "enterResetKey": "Furtuu deebisanii kaaʼuu galchi",
+    "enterTheEmailAddressYou": "Teessoo imeelii itti seentan galchaa; jecha darbii keessan deebisuuf qajeelfama isiniif ergina.",
+    "emailAddress": "Teessoo Imeelii",
+    "sendResetInstructions": "Qajeelfama Deebisanii Kaaʼuu Ergi",
+    "youExampleCom": "you@example.com",
+    "stillThere": "Ammallee jirtuu?",
+    "staySignedIn": "Seenuun turi",
+    "password": "Jecha Darbii",
+    "rememberMe": "Na yaadadhu",
+    "forgotPassword2": "Jecha darbii irraanfattanii?",
+    "registerAccount": "Herrega galmaa'i",
+    "youWillSignInWith": "Teessoo kanaan galtu.",
+    "phoneNumber": "Lakkoofsa Bilbilaa",
+    "confirmPassword": "Jecha Darbii Mirkaneessi",
+    "logIn": "Seeni",
+    "resetPassword": "Jecha Darbii Deebisi",
+    "enterTheKeyFromYour": "Furtuu imeelii deebisanii kaaʼuu keessan irraa galchaa jecha darbii haaraa filadhaa.",
+    "resetKey": "Furtuu Deebisanii Kaaʼuu",
+    "newPassword": "Jecha Darbii Haaraa",
+    "confirmNewPassword": "Jecha Darbii Haaraa Mirkaneessi",
+    "backToSignIn": "Gara seensaatti deebi'i",
+    "pasteTheKeyFromYour": "Furtuu imeelii keessan irraa maxxansi",
+    "setYourPassword": "Jecha Darbii Keessan Qopheessaa",
+    "temporaryPassword": "Jecha Darbii Yeroo",
+    "thePasswordYouWereGiven": "Jecha darbii isiniif kenname",
+    "enterTheTemporaryPasswordYou": "Jecha darbii yeroo isiniif kenname galchaa, itti aansuun kan isin qofti beektan filadhaa.",
+    "createAccount": "Herrega Banaa",
+    "registerToSubmitAndTrack": "Komii dhiyeessuu fi hordofuuf galmaa'aa.",
+    "accountExistsSent": "Yoo herregni <b>{email}</b> jiraate, qajeelfama jecha darbii deebisuu ergineerra.",
+    "firstTimeSignIn": "Al-jalqabaatiif <b>{email}</b> seenaa jirtu."
+  },
+  "common": {
+    "profile": "Profaayilii",
+    "language": "Afaan",
+    "countryCode": "Koodii Biyyaa"
+  },
+  "submitterForms": {
+    "enterFullRegisteredOrganisationName": "Maqaa guutuu dhaabbata galmaa'e galchi",
+    "enterCoopXx2024Xxxx": "COOP-XX-2024-XXXX galchi",
+    "representativeFaydaId": "ID Faydaa Bakka Buusaa",
+    "contactMobile": "Bilbila Bilbilaa Quunnamtii",
+    "contactEmailId": "Teessoo Imeelii Quunnamtii",
+    "enterContactEmailId": "Teessoo imeelii quunnamtii galchi",
+    "youAreSubmittingOnBehalf": "Bakka qonnaan bulaa komii dhiyeessaa jirtu. ID ogeessaa keessanii kayyoo odiitiif galmaa'a. Qonnaan bulaan abbaa komii ijoo ta'ee jiraata.",
+    "farmerNameOnBehalfOf": "Maqaa Qonnaan Bulaa (bakka bu'uun)",
+    "enterFullName": "Maqaa guutuu galchi",
+    "farmerSContactMobile": "Bilbila Quunnamtii Qonnaan Bulaa",
+    "farmerSContactEmailId": "Teessoo Imeelii Quunnamtii Qonnaan Bulaa",
+    "noMatchingOptionsFound": "Filannoon wal fakkaatu hin argamne",
+    "clearSelection": "Filannoo qulqulleessi",
+    "enterFullName2": "Maqaa Guutuu galchi",
+    "contactNumber": "Lakkoofsa Quunnamtii",
+    "enterContactNumber": "Lakkoofsa quunnamtii galchi",
+    "woredaKebeleOfficeName": "Maqaa Waajjira Aanaa / Gandaa",
+    "enterWoredaOrKebeleOffice": "Maqaa waajjira aanaa ykn gandaa galchi",
+    "administrativeZone": "Godina Bulchiinsaa",
+    "enterTheZoneThisOffice": "Godina waajjirri kun bulchu galchi",
+    "responsibleOfficial": "Ogganaa Itti Gaafatamaa",
+    "enterOfficialSFullName": "Maqaa guutuu ogganichaa galchi",
+    "officialSFaydaId": "ID Faydaa Ogganichaa"
+  },
+  "caseDetailPanel": {
+    "infected": "Kan Dhukkubsate",
+    "scanFailed": "Sakatta'insi hin milkoofne",
+    "scanning": "Sakatta'amaa jira…",
+    "attachments": "Maxxansiiwwan",
+    "loadingAttachments": "Maxxansiiwwan fe'amaa jiru…",
+    "couldNotLoadAttachmentsFor": "Maxxansiiwwan dhimma kanaa fe'uu hin dandeenye.",
+    "noAttachmentsOnThisCase": "Dhimma kana irratti maxxansiin hin jiru.",
+    "caseManagement": "Bulchiinsa Dhimmaa",
+    "reassignmentPending": "Ramaddiin eegaa jira",
+    "officerOptional": "Ogeessa (Filannoo)",
+    "reassignmentJustification": "Sababa Ramaddii Jijjiiruu",
+    "juniorOfficerReassignmentRequestsWill": "Gaaffiin ramaddii jijjiiruu ogeessa xiqqaa gara hoggantuu keessanii ilaalchaaf ergama.",
+    "selectCategory": "Ramaddii Filadhu",
+    "provideJustificationForRoutingTo": "Gara ramaddii kanaa darbuuf sababa dhiyeessi...",
+    "commentsCommunication": "Yaadaa fi Walquunnamtii",
+    "updating": "Haaromsaa jira…",
+    "loadingTimelineAndCommunicationThread": "Sararri yeroo fi hidhatni quunnamtii fe'amaa jira…",
+    "noCommunicationActivityRecordedYet": "Hanga ammaatti sochiin quunnamtii hin galmaa'in",
+    "publicMessagesAndOfficerResponses": "Ergaawwan ummataa fi deebii ogeessotaa asitti tartiiba isaaniitiin mul'atu.",
+    "actionTaken": "Tarkaanfii Fudhatame",
+    "resolutionSummary": "Cuunfaa Furmaataa",
+    "noMessageTextRecordedFor": "Taatee kanaaf barreeffamni ergaa hin galmaa'in.",
+    "deferSla": "SLA Dheeressuu",
+    "requiresSupervisorApproval": "Raggaasisuun hoggantuu barbaachisa",
+    "reasonForDeferral": "Sababa Dheeressuu",
+    "deferByAdditionalDays": "Dheeressuu (guyyoota dabalataa)",
+    "maximum30AdditionalDaysSubject": "Guyyoota dabalataa hanga 30. Murtii nama raggaasisuutiin murtaa'a.",
+    "deferralRequestsAreLoggedIn": "Gaaffiin dheeressuu faana odiitii keessatti galmaa'a. Nama raggaasisuuf beeksifni ni ergama; gaaffii sana ifatti raggaasisuu ykn didu qaba. Hanga raggaasifamutti sa'aatiin SLA itti fufa.",
+    "describeWhyTheSlaRequires": "Maaliif SLA dheeressuun barbaachise ibsi — fkn bu'aa laaboraatoorii eegaa, qindoomina dhaabbilee eegaa, sababa yeroo...",
+    "closeDialog": "Daaklaa cufi",
+    "departmentResponse": "Deebii Muummee",
+    "internalNote": "Yaadannoo Keessaa",
+    "internalNotes": "Yaadannoowwan Keessaa",
+    "responseType": "Gosa Deebii",
+    "responseTemplate": "Fakkeenya Deebii",
+    "describeTheSpecificActionTaken": "Tarkaanfii addaa muummeen fudhate ibsi...",
+    "summarizeTheOutcomeForThe": "Bu'aa dhiyeessaaf cuunfi...",
+    "processGapsFollowUpActions": "Hanqina adeemsaa, tarkaanfiiwwan itti aanan, sababoota ol-guddisuu...",
+    "addAnInternalCaseNote": "Yaadannoo dhimmaa keessaa ogeessotaaf qofa mul'atu dabali...",
+    "eGApprovedGivenThe": "Fkn: Hundaa'uu laaboraatoorii irraa kan ka'e raggaasifameera — bu'aan yoo ga'u maxxansi. Yoo didame: ogeessi mara gochuu qabu ibsi...",
+    "eGApprovedReassignmentIs": "Fkn: Raggaasifameera, ramaddiin sirrii dha. Yoo didame: maaliif muummee amma jiru keessa turuu akka qabu ibsi...",
+    "metSla": "SLA Eegameera",
+    "overdue": "Yeroon darbeera",
+    "atRisk": "Balaarra",
+    "onTrack": "Karaa Sirrii Irra",
+    "slaTracker": "Hordoffii SLA",
+    "slaConsumed": "SLA Fayyadame",
+    "dueDate": "Guyyaa Xumuramu",
+    "submitterDetails": "Bal'ina Dhiyeessaa",
+    "type": "Gosa",
+    "unitKebele": "Gareen / Ganda",
+    "threadSummary": "Cuunfaa Hidhata",
+    "departmentResponses": "Deebii muummee",
+    "publicMessages": "Ergaawwan ummataa",
+    "internalNotes2": "Yaadannoowwan keessaa",
+    "clean": "Qulqulluu"
+  },
+  "profile": {
+    "yourAccountDetails": "Bal'ina herrega keessanii.",
+    "loadingProfile": "Profaayilii fe'amaa jira…",
+    "couldNotLoadYourProfile": "Profaayilii keessan amma fe'uu hin dandeenye.",
+    "personalInformation": "Odeeffannoo Dhuunfaa",
+    "editingIsnTAvailableYet": "Gulaaluun amma hin jiru — dirreewwan kun amma dubbisuuf qofa.",
+    "accountInformation": "Odeeffannoo Herregaa",
+    "preferredLanguage": "Afaan Filatamaa",
+    "accountType": "Gosa Herregaa",
+    "role": "Gahee",
+    "administrativeArea": "Naannoo Bulchiinsaa",
+    "administrativeUnit": "Gareen Bulchiinsaa"
+  },
+  "settings": {
+    "settings": "Qindaa'inoota",
+    "systemConfigurationOptionsWillBe": "Filannoon qindaa'ina sirnaa asitti ni argama."
   }
 }

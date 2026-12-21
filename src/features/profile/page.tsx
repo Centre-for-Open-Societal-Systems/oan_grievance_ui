@@ -7,6 +7,7 @@ import { fullNameOf, getFullProfile, mobileOf, resolveFaydaId, type BackendAuthM
 import { logger } from "@/lib/logger";
 import { maskIdKeepLast4 } from "@/lib/maskId";
 import { UserCircle, Loader2, AlertTriangle, Info, Eye, EyeOff } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -76,6 +77,7 @@ function MaskedField({ label, value }: { label: string; value: string | null | u
 }
 
 export default function ProfilePage() {
+  const tUi = useTranslations();
   const user = useAppSelector(selectUser);
   const [profile, setProfile] = useState<BackendAuthMeData | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
@@ -112,22 +114,22 @@ export default function ProfilePage() {
       <div className="bg-white rounded-xl p-6 border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)]">
         <div className="flex items-center gap-3 mb-1">
           <UserCircle className="w-6 h-6 text-[#0b8535]" />
-          <h1 className="text-2xl font-bold text-gray-900">Profile</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{tUi("common.profile")}</h1>
         </div>
-        <p className="text-[15px] text-gray-500 font-medium">Your account details.</p>
+        <p className="text-[15px] text-gray-500 font-medium">{tUi("profile.yourAccountDetails")}</p>
       </div>
 
       {status === "loading" && (
         <div role="status" className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-8 flex flex-col items-center justify-center">
           <Loader2 className="w-8 h-8 text-[#0b8535] animate-spin mb-4" />
-          <p className="text-gray-500 text-sm">Loading profile…</p>
+          <p className="text-gray-500 text-sm">{tUi("profile.loadingProfile")}</p>
         </div>
       )}
 
       {status === "error" && (
         <div role="alert" className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-6 flex items-center gap-3 text-red-600 text-sm">
           <AlertTriangle className="w-5 h-5 shrink-0" />
-          Could not load your profile right now.
+          {tUi("profile.couldNotLoadYourProfile")}
         </div>
       )}
 
@@ -136,10 +138,10 @@ export default function ProfilePage() {
           {/* Personal Information */}
           <section className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm">
             <div className="p-6 pb-5 border-b border-gray-200">
-              <h3 className="text-lg font-bold text-gray-800">Personal Information</h3>
+              <h3 className="text-lg font-bold text-gray-800">{tUi("profile.personalInformation")}</h3>
               <p className="text-sm text-gray-500 mt-1 flex items-center gap-1.5">
                 <Info className="w-3.5 h-3.5 shrink-0" />
-                Editing isn&apos;t available yet — these fields are read-only for now.
+                {tUi("profile.editingIsnTAvailableYet")}
               </p>
             </div>
 
@@ -155,10 +157,10 @@ export default function ProfilePage() {
               </div>
 
               <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-                <Field label="Full Name" value={profile ? fullNameOf(profile) : undefined} />
-                <Field label="Email" value={profile?.login_email} />
-                <Field label="Phone Number" value={mobileNo} />
-                <Field label="Preferred Language" value={grievanceProfile?.preferred_language} />
+                <Field label={tUi("register.account.fullNameLabel")} value={profile ? fullNameOf(profile) : undefined} />
+                <Field label={tUi("admin.notifications.email")} value={profile?.login_email} />
+                <Field label={tUi("auth.phoneNumber")} value={mobileNo} />
+                <Field label={tUi("profile.preferredLanguage")} value={grievanceProfile?.preferred_language} />
               </div>
             </div>
           </section>
@@ -167,21 +169,21 @@ export default function ProfilePage() {
               submitter identity for a submitter, role/scope for staff. */}
           {grievanceProfile && (
             <section className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-6">
-              <h3 className="text-lg font-bold text-gray-800 mb-6">Account Information</h3>
+              <h3 className="text-lg font-bold text-gray-800 mb-6">{tUi("profile.accountInformation")}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
-                <Field label="Account Type" value={grievanceProfile.type} />
-                <Field label="Role" value={grievanceProfile.role} />
-                {faydaId && <MaskedField label="Fayda ID" value={faydaId} />}
+                <Field label={tUi("profile.accountType")} value={grievanceProfile.type} />
+                <Field label={tUi("profile.role")} value={grievanceProfile.role} />
+                {faydaId && <MaskedField label={tUi("submitGrievance.identityStep.farmerLookup.faydaId")} value={faydaId} />}
                 {grievanceProfile.registration_number && (
-                  <Field label="Registration Number" value={grievanceProfile.registration_number} />
+                  <Field label={tUi("organisation.fields.taxId.label")} value={grievanceProfile.registration_number} />
                 )}
-                {grievanceProfile.department && <Field label="Department" value={grievanceProfile.department} />}
-                {grievanceProfile.role_level && <Field label="Role Level" value={grievanceProfile.role_level} />}
+                {grievanceProfile.department && <Field label={tUi("admin.responseTemplates.department")} value={grievanceProfile.department} />}
+                {grievanceProfile.role_level && <Field label={tUi("admin.slaRules.roleLevel")} value={grievanceProfile.role_level} />}
                 {grievanceProfile.administrative_area && (
-                  <Field label="Administrative Area" value={grievanceProfile.administrative_area} />
+                  <Field label={tUi("profile.administrativeArea")} value={grievanceProfile.administrative_area} />
                 )}
                 {grievanceProfile.administrative_unit && (
-                  <Field label="Administrative Unit" value={grievanceProfile.administrative_unit} />
+                  <Field label={tUi("profile.administrativeUnit")} value={grievanceProfile.administrative_unit} />
                 )}
               </div>
             </section>

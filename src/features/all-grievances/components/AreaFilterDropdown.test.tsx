@@ -8,6 +8,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { areasApi } from '@/features/metadata/api/areasApi';
 import type { AreaRef } from '@/features/metadata';
 import type { AdministrativeArea } from '@/features/metadata/types';
+import { NextIntlClientProvider } from 'next-intl';
+import en from '../../../../messages/en.json';
 import { AreaFilterDropdown } from './AreaFilterDropdown';
 
 const fetchAdministrativeAreas = vi.hoisted(() => vi.fn());
@@ -58,7 +60,9 @@ function renderDropdown() {
   const onChange = vi.fn();
   render(
     <Provider store={store}>
-      <Harness onChange={onChange} />
+      <NextIntlClientProvider locale="en" messages={en}>
+        <Harness onChange={onChange} />
+      </NextIntlClientProvider>
     </Provider>
   );
   return { onChange };

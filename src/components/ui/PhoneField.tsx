@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { isEthiopianDialCode, PHONE_NUMBER_LENGTH, toDigitsOnly } from '@/lib/validation/phone';
+import { useTranslations } from "next-intl";
 
 /** The longest local number `GENERIC_LOCAL_PHONE_REGEX` (phone.ts) accepts for a non-Ethiopian country. */
 const GENERIC_LOCAL_PHONE_MAX_LENGTH = 14;
@@ -69,6 +70,7 @@ export function PhoneField({
   describedBy,
   onBlur,
 }: PhoneFieldProps) {
+  const tUi = useTranslations();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
   const effectiveMaxLength =
@@ -128,7 +130,7 @@ export function PhoneField({
         {isOpen && (
           <div
             role="menu"
-            aria-label="Country code"
+            aria-label={tUi("common.countryCode")}
             className="absolute top-full left-0 mt-1 min-w-[160px] bg-white border border-gray-200 rounded-lg shadow-lg z-50 py-1 overflow-hidden"
           >
             <ul className="max-h-48 overflow-y-auto py-1">

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { SCAN_STATUS, type AttachmentRow } from "@/lib/attachments";
+import { useTranslations } from "next-intl";
 
 /** Shared by `AttachmentsList` and `DocumentViewerPopup` so the two can't drift on what "2.4 MB" means. */
 export function formatAttachmentSize(bytes: number): string {
@@ -9,16 +10,21 @@ export function formatAttachmentSize(bytes: number): string {
 }
 
 export function scanStatusBadge(row: Pick<AttachmentRow, "scan_status">): ReactNode {
-  if (row.scan_status === SCAN_STATUS.CLEAN) {
-    return <span className="text-[11px] font-semibold text-[#16A34A] bg-green-50 px-2 py-0.5 rounded-full">Clean</span>;
+  return <ScanStatusBadge status={row.scan_status} />;
+}
+
+function ScanStatusBadge({ status }: { status: AttachmentRow["scan_status"] }) {
+  const tUi = useTranslations();
+  if (status === SCAN_STATUS.CLEAN) {
+    return <span className="text-[11px] font-semibold text-[#16A34A] bg-green-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.clean")}</span>;
   }
-  if (row.scan_status === SCAN_STATUS.INFECTED) {
-    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Infected</span>;
+  if (status === SCAN_STATUS.INFECTED) {
+    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.infected")}</span>;
   }
-  if (row.scan_status === SCAN_STATUS.FAILED) {
-    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">Scan failed</span>;
+  if (status === SCAN_STATUS.FAILED) {
+    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanFailed")}</span>;
   }
-  return <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">Scanning…</span>;
+  return <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanning")}</span>;
 }
 
 /**

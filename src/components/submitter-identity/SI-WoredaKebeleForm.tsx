@@ -2,6 +2,7 @@
 
 import { SIIdField, SIPhoneFormField, SITextField } from "./SI-fields";
 import type { SIFormProps } from "./SI-types";
+import { useTranslations } from "next-intl";
 
 export const FIELDS = [
   { key: "officeName", label: "Woreda / Kebele Office Name", required: true },
@@ -13,46 +14,47 @@ export const FIELDS = [
 ];
 
 export function WoredaKebeleForm({ values, setValue, hiddenFields = [], errors, onFieldBlur }: SIFormProps) {
+  const tUi = useTranslations();
   const field = { values, setValue, errors, onFieldBlur };
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
       <SITextField
         {...field}
         name="officeName"
-        label="Woreda / Kebele Office Name"
+        label={tUi("submitterForms.woredaKebeleOfficeName")}
         required
-        placeholder="Enter Woreda or Kebele office name"
+        placeholder={tUi("submitterForms.enterWoredaOrKebeleOffice")}
       />
 
       <SITextField
         {...field}
         name="adminZone"
-        label="Administrative Zone"
+        label={tUi("submitterForms.administrativeZone")}
         required
-        placeholder="Enter the zone this office administers"
+        placeholder={tUi("submitterForms.enterTheZoneThisOffice")}
       />
 
       <SITextField
         {...field}
         name="responsibleOfficial"
-        label="Responsible Official"
+        label={tUi("submitterForms.responsibleOfficial")}
         required
-        placeholder="Enter official's full name"
+        placeholder={tUi("submitterForms.enterOfficialSFullName")}
       />
 
       <SIIdField
         {...field}
         name="officialFaydaId"
-        label="Official's Fayda ID"
+        label={tUi("submitterForms.officialSFaydaId")}
         required
       />
 
       {!hiddenFields.includes("phoneNumber") && (
-        <SIPhoneFormField {...field} label="Contact Mobile" required />
+        <SIPhoneFormField {...field} label={tUi("submitterForms.contactMobile")} required />
       )}
 
       {!hiddenFields.includes("email") && (
-        <SITextField {...field} name="email" type="email" label="Contact Email ID" required placeholder="Enter Contact Email ID" />
+        <SITextField {...field} name="email" type="email" label={tUi("submitterForms.contactEmailId")} required placeholder={tUi("submitterForms.enterContactEmailId")} />
       )}
     </div>
   );

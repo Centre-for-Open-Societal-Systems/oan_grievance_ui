@@ -71,6 +71,7 @@ export function ProfileStep({
   onBack,
   onSubmit,
 }: ProfileStepProps) {
+  const tUi = useTranslations();
   const IdentityForm = SUBMITTER_TYPE_FORMS[submitterType];
   const collectsNationalId = Boolean(IdentityForm);
   const t = useTranslations('register.profile');
@@ -145,7 +146,7 @@ export function ProfileStep({
           disabled={isSubmitting}
           className="text-gray-600 hover:text-gray-900 disabled:opacity-50 py-3 px-2 font-semibold text-[15px] transition-colors"
         >
-          Back
+          {tUi("organisation.actions.back")}
         </button>
         <button
           type="button"

@@ -62,6 +62,7 @@ export function LoginForm({
   showRegisterLink = true,
   registerHref = '/register',
 }: LoginFormProps) {
+  const tUi = useTranslations();
   const router = useRouter();
   const dispatch = useAppDispatch();
   const t = useTranslations('login');
@@ -288,7 +289,7 @@ export function LoginForm({
 
             <div>
               <label className="flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-[#374151]">Password</span>
+                <span className="text-[14px] font-semibold text-[#374151]">{tUi("auth.password")}</span>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9CA3AF]">
                     <Lock size={18} strokeWidth={2} />
@@ -342,7 +343,7 @@ export function LoginForm({
                 </svg>
               </div>
               <span className="text-[14px] font-medium text-[#4B5563] group-hover:text-[#1F2937] transition-colors">
-                Remember me
+                {tUi("auth.rememberMe")}
               </span>
             </label>
             <button
@@ -350,7 +351,7 @@ export function LoginForm({
               onClick={() => setShowForgotModal(true)}
               className="text-[14px] font-bold text-[#16A34A] hover:underline bg-transparent border-none p-0 cursor-pointer"
             >
-              Forgot Password?
+              {tUi("auth.forgotPassword2")}
             </button>
           </div>
 
@@ -379,7 +380,7 @@ export function LoginForm({
             <div className="text-center text-[14px] font-medium text-[#6B7280]">
               New to the portal?{' '}
               <Link href={registerHref} className="text-[#16A34A] font-bold hover:underline">
-                Register account
+                {tUi("auth.registerAccount")}
               </Link>
             </div>
           )}

@@ -3,6 +3,16 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { OfficerCard } from './OfficerCard';
 import type { Officer } from '../data/officers';
+import { NextIntlClientProvider } from 'next-intl';
+import en from '../../../../messages/en.json';
+
+function renderIntl(ui: React.ReactElement) {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      {ui}
+    </NextIntlClientProvider>
+  );
+}
 
 const BASE_OFFICER: Officer = {
   id: 'off-1',
@@ -30,7 +40,7 @@ const BASE_OFFICER: Officer = {
 
 describe('OfficerCard', () => {
   it('renders the officer profile and an accessible resolution-rate progress bar', () => {
-    render(<OfficerCard officer={BASE_OFFICER} onEdit={vi.fn()} />);
+    renderIntl(<OfficerCard officer={BASE_OFFICER} onEdit={vi.fn()} />);
 
     expect(screen.getByText('Tigist Alemu')).toBeInTheDocument();
     expect(screen.getByText('Active')).toBeInTheDocument();
@@ -42,7 +52,7 @@ describe('OfficerCard', () => {
   });
 
   it('shows the designation, department and who the officer reports to', () => {
-    render(<OfficerCard officer={{ ...BASE_OFFICER, designation: 'Crop DA', reportsTo: 'abebe@isda.gov.et', reportsToName: 'Abebe Bikila' }} onEdit={vi.fn()} />);
+    renderIntl(<OfficerCard officer={{ ...BASE_OFFICER, designation: 'Crop DA', reportsTo: 'abebe@isda.gov.et', reportsToName: 'Abebe Bikila' }} onEdit={vi.fn()} />);
 
     expect(screen.getByText('Designation: Crop DA')).toBeInTheDocument();
     expect(screen.getByText('Department: Inputs Supply & Distribution Agency')).toBeInTheDocument();
@@ -51,7 +61,7 @@ describe('OfficerCard', () => {
   });
 
   it('leaves out designation and reports-to when the officer has none', () => {
-    render(<OfficerCard officer={BASE_OFFICER} onEdit={vi.fn()} />);
+    renderIntl(<OfficerCard officer={BASE_OFFICER} onEdit={vi.fn()} />);
 
     expect(screen.queryByText(/^Designation:/)).toBeNull();
     expect(screen.queryByText(/^Reports to:/)).toBeNull();
@@ -59,7 +69,7 @@ describe('OfficerCard', () => {
 
   it('calls onEdit with the officer when the edit button is clicked', () => {
     const onEdit = vi.fn();
-    render(<OfficerCard officer={BASE_OFFICER} onEdit={onEdit} />);
+    renderIntl(<OfficerCard officer={BASE_OFFICER} onEdit={onEdit} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Edit Tigist Alemu' }));
 
@@ -67,13 +77,13 @@ describe('OfficerCard', () => {
   });
 
   it('hides the edit button when canEdit is false, for a Review Officer viewer', () => {
-    render(<OfficerCard officer={BASE_OFFICER} onEdit={vi.fn()} canEdit={false} />);
+    renderIntl(<OfficerCard officer={BASE_OFFICER} onEdit={vi.fn()} canEdit={false} />);
 
     expect(screen.queryByRole('button', { name: 'Edit Tigist Alemu' })).not.toBeInTheDocument();
   });
 
   it('shows the awaiting-first-sign-in badge only when the officer still holds a temporary password', () => {
-    render(<OfficerCard officer={{ ...BASE_OFFICER, mustChangePassword: true }} onEdit={vi.fn()} />);
+    renderIntl(<OfficerCard officer={{ ...BASE_OFFICER, mustChangePassword: true }} onEdit={vi.fn()} />);
 
     expect(screen.getByText('Awaiting first sign-in')).toBeInTheDocument();
   });

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { performLogout } from '@/features/auth/logout';
 import { selectUser } from '@/features/auth/store/authSlice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { useTranslations } from "next-intl";
 
 /** Generates 1-2 letter initials from full name, falling back to email local part. */
 function initialsFor(fullName?: string, email?: string): string {
@@ -24,6 +25,7 @@ function initialsFor(fullName?: string, email?: string): string {
 }
 
 export function UserProfile() {
+  const tUi = useTranslations();
   const router = useRouter();
   const dispatch = useAppDispatch();
   const user = useAppSelector(selectUser);
@@ -93,7 +95,7 @@ export function UserProfile() {
             className="w-full flex items-center gap-3 px-5 py-3 text-[15px] font-medium text-slate-700 hover:bg-slate-50 transition-colors"
           >
             <User className="w-5 h-5 text-slate-700 stroke-[2]" />
-            Profile
+            {tUi("common.profile")}
           </button>
         </div>
 

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, useId } from "react";
 import { ChevronDown, X } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export interface Option {
   value: string;
@@ -54,6 +55,7 @@ export function AnimatedSelect({
   onQueryChange,
   note,
 }: AnimatedSelectProps) {
+  const tUi = useTranslations();
   const generatedId = useId();
   const controlId = id ?? generatedId;
   const listboxId = `${controlId}-listbox`;
@@ -302,7 +304,7 @@ export function AnimatedSelect({
               type="button"
               tabIndex={-1}
               onClick={handleClear}
-              aria-label="Clear selection"
+              aria-label={tUi("submitterForms.clearSelection")}
               className="p-1 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
             >
               <X className="w-3.5 h-3.5" />
@@ -351,7 +353,7 @@ export function AnimatedSelect({
 
             {filteredOptions.length === 0 ? (
               <li className="px-4 py-3 text-xs text-gray-400 text-center">
-                No matching options found
+                {tUi("submitterForms.noMatchingOptionsFound")}
               </li>
             ) : (
               filteredOptions.map((option, idx) => {

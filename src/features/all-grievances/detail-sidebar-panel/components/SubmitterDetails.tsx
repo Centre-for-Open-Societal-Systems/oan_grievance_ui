@@ -3,6 +3,7 @@
 import { User, Tag, Info, MapPin, Building, Radio, Calendar, Phone, Mail } from 'lucide-react';
 import type { Grievance, GrievanceTimelineData } from '../../types';
 import { getInitials } from '../../utils/mapGrievance';
+import { useTranslations } from "next-intl";
 
 interface SubmitterDetailsProps {
   grievance: Grievance;
@@ -10,6 +11,7 @@ interface SubmitterDetailsProps {
 }
 
 export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsProps) {
+  const tUi = useTranslations();
   const isAnonymous =
     timelineData?.submitter?.is_anonymous !== undefined
       ? Boolean(timelineData.submitter.is_anonymous)
@@ -68,7 +70,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
         <div className="w-6 flex justify-center">
           <User className="h-6 w-6 text-indigo-700 fill-indigo-700" />
         </div>
-        <h3 className="text-md font-bold text-gray-900">Submitter Details</h3>
+        <h3 className="text-md font-bold text-gray-900">{tUi("caseDetailPanel.submitterDetails")}</h3>
       </div>
 
       {/* Content Area */}
@@ -91,7 +93,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
             <div>
               <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 shrink-0" />
-                <span>Phone</span>
+                <span>{tUi("organisation.fields.phone.label")}</span>
               </div>
               <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{contactMobile}</div>
             </div>
@@ -101,7 +103,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
             <div>
               <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Mail className="h-3.5 w-3.5 shrink-0" />
-                <span>Email</span>
+                <span>{tUi("admin.notifications.email")}</span>
               </div>
               <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{contactEmail}</div>
             </div>
@@ -110,7 +112,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
           <div>
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <Tag className="h-3.5 w-3.5 shrink-0" />
-              <span>Category</span>
+              <span>{tUi("reviewPopups.category")}</span>
             </div>
             <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{category}</div>
           </div>
@@ -118,7 +120,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
           <div>
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <Info className="h-3.5 w-3.5 shrink-0" />
-              <span>Type</span>
+              <span>{tUi("caseDetailPanel.type")}</span>
             </div>
             <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{grievanceType}</div>
           </div>
@@ -126,7 +128,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
           <div>
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 shrink-0" />
-              <span>Location</span>
+              <span>{tUi("grievanceList.colLocation")}</span>
             </div>
             <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{location}</div>
           </div>
@@ -135,7 +137,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
             <div>
               <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Building className="h-3.5 w-3.5 shrink-0" />
-                <span>Unit / Kebele</span>
+                <span>{tUi("caseDetailPanel.unitKebele")}</span>
               </div>
               <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{unit}</div>
             </div>
@@ -144,7 +146,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
           <div>
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <Radio className="h-3.5 w-3.5 shrink-0" />
-              <span>Channel</span>
+              <span>{tUi("admin.notifications.channel")}</span>
             </div>
             <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{channel}</div>
           </div>
@@ -152,7 +154,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
           <div>
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 shrink-0" />
-              <span>Submitted</span>
+              <span>{tUi("dashboard.overview.submitted")}</span>
             </div>
             <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{submittedAt}</div>
           </div>

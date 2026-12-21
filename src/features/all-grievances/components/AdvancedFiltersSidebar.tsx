@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
 import { X, SlidersHorizontal, Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
@@ -13,6 +14,13 @@ import { EMPTY_GRIEVANCE_FILTERS, type GrievanceFilters } from '../types';
 
 export type { GrievanceFilters };
 
+const DATE_RANGE_KEYS = {
+  Today: 'today',
+  Yesterday: 'yesterday',
+  'Last 7 Days': 'last7',
+  'Last 30 Days': 'last30',
+} as const;
+
 /** `YYYY-MM-DD` in local time — the format the list API's date filters expect. */
 function toIsoDate(date: Date): string {
   const month = `${date.getMonth() + 1}`.padStart(2, '0');
@@ -20,11 +28,11 @@ function toIsoDate(date: Date): string {
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
-function formatIsoForDisplay(iso: string): string {
+function formatIsoForDisplay(iso: string, locale: string): string {
   if (!iso) return '';
   const [year, month, day] = iso.split('-').map(Number);
   if (!year || !month || !day) return iso;
-  return new Date(year, month - 1, day).toLocaleDateString('en-US', {
+  return new Date(year, month - 1, day).toLocaleDateString(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -44,6 +52,7 @@ function ModernCalendar({
   onClose: () => void;
   align?: 'left' | 'right';
 }) {
+  const locale = useLocale();
   const calRef = useRef<HTMLDivElement>(null);
   const [viewDate, setViewDate] = useState(() => {
     const [year, month] = selectedDate.split('-').map(Number);
@@ -62,7 +71,7 @@ function ModernCalendar({
 
   const year = viewDate.getFullYear();
   const month = viewDate.getMonth();
-  const monthLabel = viewDate.toLocaleString('en-US', { month: 'long' });
+  const monthLabel = viewDate.toLocaleString(locale, { month: 'long' });
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const leadingBlanks = new Date(year, month, 1).getDay();
 
@@ -76,7 +85,7 @@ function ModernCalendar({
         <button onClick={() => shiftMonth(1)} className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-700"><ChevronRight className="h-4 w-4" /></button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center mb-2">
-        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d => (
+        {Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(locale, { weekday: 'short' })).map(d => (
           <div key={d} className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{d}</div>
         ))}
       </div>
@@ -114,6 +123,9 @@ export function AdvancedFiltersSidebar({
   filters: GrievanceFilters;
   setFilters: React.Dispatch<React.SetStateAction<GrievanceFilters>>;
 }) {
+  const t = useTranslations('grievanceList.filters');
+  const tRoot = useTranslations();
+  const locale = useLocale();
   const dispatch = useAppDispatch();
   const statusOptions = useAppSelector(selectStatusFilterOptions);
   const categoryOptions = useAppSelector(selectCategoryFilterOptions);
@@ -178,7 +190,7 @@ export function AdvancedFiltersSidebar({
             <div className="p-1.5 bg-emerald-50 text-emerald-600 rounded-md">
               <SlidersHorizontal className="h-4 w-4" />
             </div>
-            <h3 className="font-bold text-base">Advanced Filters</h3>
+            <h3 className="font-bold text-base">{t('title')}</h3>
           </div>
           <button
             onClick={onClose}
@@ -190,66 +202,66 @@ export function AdvancedFiltersSidebar({
 
         <div className="flex-1 overflow-y-auto px-6 py-5 [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-gray-200 [&::-webkit-scrollbar-thumb]:rounded-full relative">
           <FilterDropdown
-            label="Status"
+            label={tRoot("organisation.status.details.status")}
             options={statusOptions}
             selected={filters.status}
             onChange={(val) => setFilters((f) => ({ ...f, status: val }))}
             isLoading={grievanceStatus === 'loading'}
           />
           <FilterDropdown
-            label="Category"
+            label={tRoot("reviewPopups.category")}
             options={categoryOptions}
             selected={filters.category}
             onChange={(val) => setFilters((f) => ({ ...f, category: val }))}
             isLoading={grievanceStatus === 'loading'}
           />
           <AreaFilterDropdown
-            label="Regions"
+            label={tRoot("dashboard.overview.levels.regions")}
             level="Region"
             selected={filters.regions}
             onChange={(val) => setFilters((f) => setAreaSelection(f, 'regions', val))}
           />
           <AreaFilterDropdown
-            label="Woredas"
+            label={tRoot("dashboard.overview.levels.woredas")}
             level="Woreda"
             parents={filters.regions}
             selected={filters.woredas}
             onChange={(val) => setFilters((f) => setAreaSelection(f, 'woredas', val))}
-            disabledMessage="Select region first"
+            disabledMessage={tRoot("organisation.areas.selectRegionFirst")}
           />
           <AreaFilterDropdown
-            label="Kebeles"
+            label={t('kebeles')}
             level="Kebele"
             parents={filters.woredas}
             selected={filters.kebeles}
             onChange={(val) => setFilters((f) => setAreaSelection(f, 'kebeles', val))}
-            disabledMessage="Select woreda first"
+            disabledMessage={tRoot("organisation.areas.selectWoredaFirst")}
           />
 
           <div className="mt-2 mb-6 relative">
-            <label className="text-sm font-semibold text-gray-700 block mb-3">Date Range</label>
+            <label className="text-sm font-semibold text-gray-700 block mb-3">{t('dateRange')}</label>
             <div className="flex gap-3 mb-4">
               <div className="flex-1 relative">
-                <span className="text-sm text-gray-400 mb-1 block">From</span>
+                <span className="text-sm text-gray-400 mb-1 block">{t('from')}</span>
                 <div
                   className="relative cursor-pointer"
                   onClick={(e) => { e.stopPropagation(); setIsFromCalendarOpen(!isFromCalendarOpen); setIsToCalendarOpen(false); }}
                 >
                   <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                  <input type="text" readOnly value={formatIsoForDisplay(filters.fromDate)} placeholder="Oct 1, 2026" className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-emerald-500 transition-colors hover:border-emerald-300" />
+                  <input type="text" readOnly value={formatIsoForDisplay(filters.fromDate, locale)} placeholder={formatIsoForDisplay('2026-10-01', locale)} className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-emerald-500 transition-colors hover:border-emerald-300" />
                 </div>
                 {isFromCalendarOpen && (
                   <ModernCalendar onSelect={(date) => setFilters((f) => ({ ...f, fromDate: date, dateRange: null }))} selectedDate={filters.fromDate} onClose={() => setIsFromCalendarOpen(false)} />
                 )}
               </div>
               <div className="flex-1 relative">
-                <span className="text-sm text-gray-400 mb-1 block">To</span>
+                <span className="text-sm text-gray-400 mb-1 block">{tRoot("admin.notifications.to")}</span>
                 <div
                   className="relative cursor-pointer"
                   onClick={(e) => { e.stopPropagation(); setIsToCalendarOpen(!isToCalendarOpen); setIsFromCalendarOpen(false); }}
                 >
                   <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                  <input type="text" readOnly value={formatIsoForDisplay(filters.toDate)} placeholder="Oct 31, 2026" className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-emerald-500 transition-colors hover:border-emerald-300" />
+                  <input type="text" readOnly value={formatIsoForDisplay(filters.toDate, locale)} placeholder={formatIsoForDisplay('2026-10-31', locale)} className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-emerald-500 transition-colors hover:border-emerald-300" />
                 </div>
                 {isToCalendarOpen && (
                   <ModernCalendar align="right" onSelect={(date) => setFilters((f) => ({ ...f, toDate: date, dateRange: null }))} selectedDate={filters.toDate} onClose={() => setIsToCalendarOpen(false)} />
@@ -258,7 +270,7 @@ export function AdvancedFiltersSidebar({
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {['Today', 'Yesterday', 'Last 7 Days', 'Last 30 Days'].map((range) => (
+              {(['Today', 'Yesterday', 'Last 7 Days', 'Last 30 Days'] as const).map((range) => (
                 <button
                   key={range}
                   onClick={() => setDateRangePreset(range)}
@@ -267,7 +279,7 @@ export function AdvancedFiltersSidebar({
                     : 'border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300'
                     }`}
                 >
-                  {range}
+                  {t(DATE_RANGE_KEYS[range])}
                 </button>
               ))}
             </div>
@@ -279,13 +291,13 @@ export function AdvancedFiltersSidebar({
             onClick={handleReset}
             className="flex-1 px-4 py-4 bg-white border border-gray-200 rounded-lg text-md font-bold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
           >
-            Reset Filters
+            {t('reset')}
           </button>
           <button
             onClick={onClose}
             className="flex-1 px-4 py-4 bg-[#1E8E3E] text-white rounded-lg text-md font-bold hover:bg-[#177233] transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
-            Apply Filters {totalFilters > 0 && <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">{totalFilters}</span>}
+            {t('apply')} {totalFilters > 0 && <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">{totalFilters}</span>}
           </button>
         </div>
       </div>

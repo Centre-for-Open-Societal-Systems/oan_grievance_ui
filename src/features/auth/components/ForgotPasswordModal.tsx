@@ -9,6 +9,7 @@ import { CheckCircle2, Mail, X } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslations } from "next-intl";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -24,6 +25,7 @@ interface ForgotPasswordModalProps {
  * Starts empty on purpose — it is not seeded from the login form.
  */
 export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
+  const tUi = useTranslations();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -109,12 +111,12 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
       >
         <div className="flex items-center justify-between p-5 border-b border-[#E5E7EB]">
           <h2 id="forgot-password-title" className="text-[18px] font-bold text-[#1F2937]">
-            Forgot Password
+            {tUi("auth.forgotPassword")}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={tUi("admin.responseTemplates.close")}
             className="p-1.5 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
           >
             <X size={20} />
@@ -127,10 +129,9 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle2 className="w-8 h-8 text-green-600" />
               </div>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-2">Check your email</h3>
+              <h3 className="text-[18px] font-bold text-gray-900 mb-2">{tUi("auth.checkYourEmail")}</h3>
               <p className="text-[14px] text-gray-500 mb-6">
-                If an account exists for <span className="font-semibold text-gray-700">{email.trim()}</span>, we&apos;ve
-                sent it password reset instructions.
+                {tUi.rich("auth.accountExistsSent", { email: email.trim(), b: (c) => <span className="font-semibold text-gray-700">{c}</span> })}
               </p>
               <Button
                 type="button"
@@ -141,20 +142,20 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
                   router.push('/reset-password');
                 }}
               >
-                Enter reset key
+                {tUi("auth.enterResetKey")}
               </Button>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5" noValidate>
               <p className="text-[14px] text-gray-500">
-                Enter the email address you sign in with and we&apos;ll send you instructions to reset your password.
+                {tUi("auth.enterTheEmailAddressYou")}
               </p>
 
               {errorMessage && <ErrorAlert>{errorMessage}</ErrorAlert>}
 
               <div>
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[14px] font-bold text-[#1F2937]">Email Address</span>
+                  <span className="text-[14px] font-bold text-[#1F2937]">{tUi("auth.emailAddress")}</span>
                   <div className="relative">
                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                     <input
@@ -171,7 +172,7 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
                       onBlur={() => setEmailError(validateEmail(email))}
                       aria-invalid={emailError ? true : undefined}
                       aria-describedby={emailError ? errorIdFor('forgot-email') : undefined}
-                      placeholder="you@example.com"
+                      placeholder={tUi("auth.youExampleCom")}
                       className={`w-full pl-11 pr-4 py-3 border border-[#D1D5DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] text-[14px] transition-all ${INVALID_INPUT_STYLES}`}
                     />
                   </div>
@@ -185,7 +186,7 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
                 isLoading={isSubmitting}
                 className="w-full py-3 text-[14px]"
               >
-                Send Reset Instructions
+                {tUi("auth.sendResetInstructions")}
               </Button>
             </form>
           )}

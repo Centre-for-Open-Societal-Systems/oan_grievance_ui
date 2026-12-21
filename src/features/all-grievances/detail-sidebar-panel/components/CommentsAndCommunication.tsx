@@ -40,6 +40,7 @@ export function CommentsAndCommunication({
   onRetry,
   grievance,
 }: CommentsAndCommunicationProps) {
+  const tUi = useTranslations();
   const canSeeInternal = canManageCase;
   const t = useTranslations('commentsAndCommunication');
   const [expandedMsgs, setExpandedMsgs] = useState<Record<string, boolean>>({});
@@ -206,14 +207,14 @@ export function CommentsAndCommunication({
               <MessageCircle className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-gray-900 inline-block">Comments & Communication</h3>
+              <h3 className="text-lg font-bold text-gray-900 inline-block">{tUi("caseDetailPanel.commentsCommunication")}</h3>
               <p className="text-sm text-gray-500">{t('messageCount', { count: visibleMessageCount })}</p>
             </div>
           </div>
           {isLoading && (
             <div className="flex items-center gap-1.5 text-xs text-indigo-600 font-medium bg-indigo-50 px-2.5 py-1 rounded-full">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              <span>Updating…</span>
+              <span>{tUi("caseDetailPanel.updating")}</span>
             </div>
           )}
         </div>
@@ -228,20 +229,20 @@ export function CommentsAndCommunication({
                   onClick={onRetry}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-red-200 rounded-lg text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors"
                 >
-                  <RefreshCw className="h-3.5 w-3.5" /> Retry
+                  <RefreshCw className="h-3.5 w-3.5" /> {tUi("dashboard.overview.retry")}
                 </button>
               )}
             </div>
           ) : isLoading && normalizedEvents.length === 0 ? (
             <div className="py-20 flex flex-col items-center justify-center gap-3 text-gray-400">
               <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
-              <p className="text-sm font-medium">Loading timeline and communication thread…</p>
+              <p className="text-sm font-medium">{tUi("caseDetailPanel.loadingTimelineAndCommunicationThread")}</p>
             </div>
           ) : normalizedEvents.length === 0 ? (
             <div className="py-20 text-center flex flex-col items-center justify-center gap-2 text-gray-400">
               <MessageCircle className="h-10 w-10 stroke-1 text-gray-300" />
-              <p className="text-sm font-medium text-gray-600">No communication activity recorded yet</p>
-              <p className="text-xs text-gray-400">Public messages and officer responses will appear here chronologically.</p>
+              <p className="text-sm font-medium text-gray-600">{tUi("caseDetailPanel.noCommunicationActivityRecordedYet")}</p>
+              <p className="text-xs text-gray-400">{tUi("caseDetailPanel.publicMessagesAndOfficerResponses")}</p>
             </div>
           ) : (
             <div className="flex flex-col gap-6 relative">
@@ -310,12 +311,12 @@ export function CommentsAndCommunication({
                           {event.actionTaken ? (
                             <div className="space-y-3">
                               <div>
-                                <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Action Taken</h4>
+                                <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">{tUi("caseDetailPanel.actionTaken")}</h4>
                                 <p className="text-sm text-gray-900 font-medium leading-relaxed whitespace-pre-wrap">{event.actionTaken}</p>
                               </div>
                               {event.resolutionSummary && (
                                 <div>
-                                  <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">Resolution Summary</h4>
+                                  <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">{tUi("caseDetailPanel.resolutionSummary")}</h4>
                                   <p className="text-sm text-gray-900 font-medium leading-relaxed whitespace-pre-wrap">{event.resolutionSummary}</p>
                                 </div>
                               )}
@@ -323,7 +324,7 @@ export function CommentsAndCommunication({
                           ) : event.body ? (
                             <p className="text-sm leading-relaxed whitespace-pre-wrap">{event.body}</p>
                           ) : chipAttachments.length === 0 && voiceNotes.length === 0 ? (
-                            <p className="text-sm italic opacity-70">No message text recorded for this event.</p>
+                            <p className="text-sm italic opacity-70">{tUi("caseDetailPanel.noMessageTextRecordedFor")}</p>
                           ) : null}
 
                           {/* Inline attachments if present for this timeline event */}

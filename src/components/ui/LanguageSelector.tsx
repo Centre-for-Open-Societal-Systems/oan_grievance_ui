@@ -9,12 +9,14 @@ import {
   selectSelectedLanguage,
   setSelectedLanguage,
 } from '@/features/metadata';
+import { useTranslations } from "next-intl";
 
 /**
  * Shared LanguageSelector component used consistently across both the
  * dashboard Header and the Auth PortalShell card.
  */
 export function LanguageSelector() {
+  const tUi = useTranslations();
   const dispatch = useAppDispatch();
   const dynamicLanguages = useAppSelector(selectPreferredLanguageOptions);
   const metadataStatus = useAppSelector((state) => state.metadata.submitterOptionsStatus);
@@ -82,7 +84,7 @@ export function LanguageSelector() {
       {isOpen && languages.length > 0 && (
         <div
           role="menu"
-          aria-label="Language"
+          aria-label={tUi("common.language")}
           className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg overflow-hidden z-50 py-1"
         >
           {languages.map((lang) => (
