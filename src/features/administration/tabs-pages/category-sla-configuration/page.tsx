@@ -39,6 +39,7 @@ function toSlaCategory(
 }
 
 export default function CategorySlaConfigurationPage() {
+    const tUi = useTranslations();
     const t = useTranslations('admin.taxonomy');
     // A Review Officer can read this tab, but the service refuses every write for that role, so the
     // controls are hidden rather than left to fail with a 403 — the same `canManage` pattern as
@@ -143,9 +144,9 @@ export default function CategorySlaConfigurationPage() {
                 {/* Section 2: Per-Category SLA Windows — its own heading, with Add Category here rather than at the page's top. */}
                 <div className="flex items-start justify-between gap-4 pt-2 pb-4 mb-4 border-b border-gray-200">
                     <div>
-                        <h2 className="text-xl font-bold text-gray-900 mb-1">Categories</h2>
+                        <h2 className="text-xl font-bold text-gray-900 mb-1">{tUi("admin.ui.categories")}</h2>
                         <p className="text-sm text-gray-500">
-                            Each service category with its grievance types and base SLA days. Set the SLA rules on the SLA Rules tab.
+                            {tUi("admin.ui.eachServiceCategoryWithIts")}
                         </p>
                     </div>
                     {canManage && (

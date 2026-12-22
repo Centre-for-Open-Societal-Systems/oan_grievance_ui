@@ -4,6 +4,16 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it } from 'vitest';
 import { SubmitterDetails } from './SubmitterDetails';
 import type { Grievance, GrievanceTimelineData } from '../../types';
+import { NextIntlClientProvider } from 'next-intl';
+import en from '../../../../../messages/en.json';
+
+function renderIntl(ui: React.ReactElement) {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      {ui}
+    </NextIntlClientProvider>
+  );
+}
 
 afterEach(cleanup);
 
@@ -42,7 +52,7 @@ describe('SubmitterDetails location priority', () => {
       },
     };
 
-    render(<SubmitterDetails grievance={mockGrievance} timelineData={timelineData} />);
+    renderIntl(<SubmitterDetails grievance={mockGrievance} timelineData={timelineData} />);
 
     expect(screen.getByText('Adama Woreda / Oromia')).toBeInTheDocument();
     expect(screen.queryByText('Old Region / Old Woreda')).not.toBeInTheDocument();
@@ -57,14 +67,14 @@ describe('SubmitterDetails location priority', () => {
       },
     };
 
-    render(<SubmitterDetails grievance={mockGrievance} timelineData={timelineData} />);
+    renderIntl(<SubmitterDetails grievance={mockGrievance} timelineData={timelineData} />);
 
     expect(screen.getByText('Fresh Reassigned Location')).toBeInTheDocument();
     expect(screen.queryByText('Old Region / Old Woreda')).not.toBeInTheDocument();
   });
 
   it('falls back to cached grievance.location when timelineData does not specify location', () => {
-    render(<SubmitterDetails grievance={mockGrievance} timelineData={null} />);
+    renderIntl(<SubmitterDetails grievance={mockGrievance} timelineData={null} />);
 
     expect(screen.getByText('Old Region / Old Woreda')).toBeInTheDocument();
   });

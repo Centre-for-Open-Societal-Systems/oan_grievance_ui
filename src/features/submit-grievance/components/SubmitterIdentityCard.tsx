@@ -100,6 +100,9 @@ export function SubmitterIdentityCard({
 
   const t = useTranslations("submitGrievance.identityStep");
 
+  const tRoot = useTranslations();
+  const tWizard = useTranslations("submitGrievance.wizard");
+
   // The channel list is empty either because the request failed or because it
   // succeeded with nothing in it — both leave a required field with nothing to
   // pick, so both say so (and offer a retry) instead of showing an empty menu.
@@ -180,13 +183,13 @@ export function SubmitterIdentityCard({
             <FileEdit className="w-6 h-6 text-[#0b8535]" />
           </div>
           <div>
-            <h3 className="text-[17px] font-bold text-gray-900">Submitter Identity</h3>
-            <p className="text-sm text-gray-500 mt-0">Provide essential details about your grievance</p>
+            <h3 className="text-[17px] font-bold text-gray-900">{t("title")}</h3>
+            <p className="text-sm text-gray-500 mt-0">{tWizard("subtitle")}</p>
           </div>
         </div>
         <div className="flex-shrink-0">
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-[#0b8535] border border-green-200">
-            Step 1 of 3
+            {tWizard("stepOf", { step: 1, total: 3 })}
           </span>
         </div>
       </div>
@@ -197,12 +200,12 @@ export function SubmitterIdentityCard({
           {/* Submitter Type */}
           <div>
             <label htmlFor="submitter-type" className="block text-sm font-semibold text-gray-800 mb-2">
-              Submitter Type {!submitterTypeLocked && <span className="text-red-500">*</span>}
+              {tRoot("register.profile.submitterTypeLabel")} {!submitterTypeLocked && <span className="text-red-500">*</span>}
             </label>
             <AnimatedSelect
               id="submitter-type"
               options={submitterTypeOptions}
-              placeholder="Select Submitter Type"
+              placeholder={tRoot("register.profile.submitterTypePlaceholder")}
               value={submitterType}
               onChange={handleSubmitterTypeChange}
               disabled={submitterTypeLocked}
@@ -218,12 +221,12 @@ export function SubmitterIdentityCard({
           {/* Submission Channel */}
           <div>
             <label htmlFor="submission-channel" className="block text-sm font-semibold text-gray-800 mb-2">
-              Submission Channel {!isSubmissionChannelLocked && <span className="text-red-500">*</span>}
+              {t("submissionChannel")} {!isSubmissionChannelLocked && <span className="text-red-500">*</span>}
             </label>
             <AnimatedSelect
               id="submission-channel"
               options={submissionChannelOptions}
-              placeholder="Select Submission Channel"
+              placeholder={t("selectSubmissionChannel")}
               value={submissionChannel}
               onChange={handleChannelChange}
               disabled={isSubmissionChannelLocked}
@@ -272,7 +275,7 @@ export function SubmitterIdentityCard({
             {nothingToFill ? (
               <span>{t("readOnlyNote")}</span>
             ) : (
-              <span>All fields marked <span className="text-red-500">*</span> are required</span>
+              <span>{tWizard.rich("requiredNote", { star: () => <span className="text-red-500">*</span> })}</span>
             )}
           </div>
           <div className="flex items-center gap-3">
@@ -280,7 +283,7 @@ export function SubmitterIdentityCard({
               onClick={handleNext}
               className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50"
             >
-              Save & Continue
+              {tWizard("saveContinue")}
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

@@ -81,6 +81,7 @@ export function AccountStep({
   onFieldBlur,
   onSubmit,
 }: AccountStepProps) {
+  const tUi = useTranslations();
   const t = useTranslations('register');
   const tProfile = useTranslations('register.profile');
   const namesOrganisation = onboardsOrganisationAfterSignIn(submitterType);
@@ -153,7 +154,7 @@ export function AccountStep({
 
         <div className="flex flex-col gap-2">
           <label htmlFor={ACCOUNT_FIELD_IDS.email} className="text-[14px] font-bold text-gray-700 flex items-center">
-            Email <span className="ml-1"><RequiredMark /></span>
+            {tUi("admin.notifications.email")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Mail className="w-5 h-5" /></span>
@@ -164,20 +165,20 @@ export function AccountStep({
               maxLength={EMAIL_MAX_LENGTH}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="you@example.com"
+              placeholder={tUi("auth.youExampleCom")}
               className={`${INPUT_CLASS} ${INVALID_INPUT_STYLES}`}
             />
           </div>
           {fieldError('email') ?? (
             <p className="text-[12px] text-gray-500 font-medium">
-              You will sign in with this address.
+              {tUi("auth.youWillSignInWith")}
             </p>
           )}
         </div>
 
         <div className="flex flex-col gap-2">
           <label htmlFor={ACCOUNT_FIELD_IDS.phoneNumber} className="text-[14px] font-bold text-gray-700 flex items-center">
-            Phone Number <span className="ml-1"><RequiredMark /></span>
+            {tUi("auth.phoneNumber")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <PhoneField
             id={ACCOUNT_FIELD_IDS.phoneNumber}
@@ -185,7 +186,7 @@ export function AccountStep({
             setCountryCode={setCountryCode}
             phoneNumber={phoneNumber}
             setPhoneNumber={setPhoneNumber}
-            placeholder="Enter phone number"
+            placeholder={tUi("organisation.fields.phone.placeholder")}
             invalid={!!fieldErrors.phoneNumber}
             describedBy={fieldErrors.phoneNumber ? errorIdFor(ACCOUNT_FIELD_IDS.phoneNumber) : undefined}
             onBlur={() => onFieldBlur('phoneNumber')}
@@ -195,7 +196,7 @@ export function AccountStep({
 
         <div className="flex flex-col gap-2">
           <label htmlFor={ACCOUNT_FIELD_IDS.password} className="text-[14px] font-bold text-gray-700 flex items-center">
-            Password <span className="ml-1"><RequiredMark /></span>
+            {tUi("auth.password")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Lock className="w-5 h-5" /></span>
@@ -215,7 +216,7 @@ export function AccountStep({
 
         <div className="flex flex-col gap-2">
           <label htmlFor={ACCOUNT_FIELD_IDS.confirmPassword} className="text-[14px] font-bold text-gray-700 flex items-center">
-            Confirm Password <span className="ml-1"><RequiredMark /></span>
+            {tUi("auth.confirmPassword")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Lock className="w-5 h-5" /></span>
@@ -247,7 +248,7 @@ export function AccountStep({
       <p className="text-center text-gray-600 font-medium">
         Already have an account?{' '}
         <Link href="/login" className="text-[#16A34A] hover:text-[#15803d] font-bold">
-          Log in
+          {tUi("auth.logIn")}
         </Link>
       </p>
     </>

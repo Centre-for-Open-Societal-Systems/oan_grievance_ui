@@ -15,6 +15,7 @@ import { Eye, EyeOff, KeyRound, Lock } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useTranslations } from "next-intl";
 
 const INPUT_CLASS =
   'w-full pl-10 pr-12 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm';
@@ -54,6 +55,7 @@ function validateResetField(field: ResetField, values: ResetValues): string | nu
  * link, and can be pasted in by hand when it isn't.
  */
 export function ResetPasswordForm() {
+  const tUi = useTranslations();
   const router = useRouter();
 
   const [resetKey, setResetKey] = useState('');
@@ -141,9 +143,9 @@ export function ResetPasswordForm() {
   return (
     <div className="max-w-[460px] mx-auto w-full flex-grow flex flex-col justify-center">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">Reset Password</h2>
+        <h2 className="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">{tUi("auth.resetPassword")}</h2>
         <p className="text-gray-500 text-lg font-medium leading-relaxed px-4">
-          Enter the key from your reset email and choose a new password.
+          {tUi("auth.enterTheKeyFromYour")}
         </p>
       </div>
 
@@ -153,7 +155,7 @@ export function ResetPasswordForm() {
       <form onSubmit={handleSubmit} className="space-y-5 mb-8" autoComplete="off" noValidate>
         <div className="flex flex-col gap-2">
           <label htmlFor={RESET_FIELD_IDS.resetKey} className="text-[14px] font-bold text-gray-700">
-            Reset Key
+            {tUi("auth.resetKey")}
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -166,7 +168,7 @@ export function ResetPasswordForm() {
               spellCheck={false}
               value={resetKey}
               onChange={(e) => changeField('resetKey', e.target.value, setResetKey)}
-              placeholder="Paste the key from your email"
+              placeholder={tUi("auth.pasteTheKeyFromYour")}
               className={`${INPUT_CLASS} ${INVALID_INPUT_STYLES}`}
             />
           </div>
@@ -175,7 +177,7 @@ export function ResetPasswordForm() {
 
         <div className="flex flex-col gap-2">
           <label htmlFor={RESET_FIELD_IDS.newPassword} className="text-[14px] font-bold text-gray-700">
-            New Password
+            {tUi("auth.newPassword")}
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -204,7 +206,7 @@ export function ResetPasswordForm() {
 
         <div className="flex flex-col gap-2">
           <label htmlFor={RESET_FIELD_IDS.confirmPassword} className="text-[14px] font-bold text-gray-700">
-            Confirm New Password
+            {tUi("auth.confirmNewPassword")}
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -233,7 +235,7 @@ export function ResetPasswordForm() {
       <p className="text-center text-gray-600 font-medium">
         Remembered it?{' '}
         <Link href="/login" className="text-[#16A34A] hover:text-[#15803d] font-bold">
-          Back to sign in
+          {tUi("auth.backToSignIn")}
         </Link>
       </p>
     </div>

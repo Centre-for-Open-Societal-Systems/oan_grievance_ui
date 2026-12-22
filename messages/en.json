@@ -224,7 +224,18 @@
       "canRequestMoreInfoLabel": "Officers may contact me for more information about this grievance.",
       "canRequestMoreInfoWarning": "Your contact details will not be saved. Officers cannot reach you and you will not receive notifications about this case.",
       "voiceDescription": "Voice recording attached",
-      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further."
+      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further.",
+      "title": "Review & Submit",
+      "ticketIssued": "Your ticket number is issued when you submit",
+      "ticketIssuedHelp": "You will use it to track this grievance.",
+      "location": "Location",
+      "serviceProvider": "Service Provider / Office",
+      "desiredOutcome": "Desired Outcome",
+      "noFiles": "No files attached",
+      "consent": "I consent to this grievance being shared with the relevant department for resolution. I confirm the information above is true and accurate to the best of my knowledge.",
+      "notProvided": "Not provided",
+      "hideField": "Hide {field}",
+      "showField": "Show {field}"
     },
     "identityStep": {
       "readOnlyNote": "These details come from your account and cannot be changed here.",
@@ -245,7 +256,10 @@
         "name": "Name",
         "filling": "Filling…",
         "fillFailed": "Couldn't get the farmer's contact details. Try again."
-      }
+      },
+      "title": "Submitter Identity",
+      "submissionChannel": "Submission Channel",
+      "selectSubmissionChannel": "Select Submission Channel"
     },
     "detailsStep": {
       "descriptionLabel": "Describe your grievance",
@@ -264,7 +278,24 @@
       "fieldRequired": "This field is required.",
       "documentsHint": "JPG, PNG, PDF or MP3 up to 10MB each · up to {max} files",
       "fileWrongType": "Not attached: {names}. Only PDF, JPG, PNG or MP3 files are accepted.",
-      "fileTooLarge": "Not attached: {names}. Each file can be up to {max}MB."
+      "fileTooLarge": "Not attached: {names}. Each file can be up to {max}MB.",
+      "title": "Grievance Details",
+      "selectGrievanceType": "Select grievance type",
+      "selectRegion": "Select region",
+      "loadingRegions": "Loading regions...",
+      "loadingZones": "Loading zones...",
+      "noZones": "No zones available",
+      "loadingWoredas": "Loading woredas...",
+      "noWoredas": "No woredas available",
+      "loadingKebeles": "Loading kebeles...",
+      "noKebeles": "No kebeles available",
+      "serviceProviderLabel": "Service Provider / Branch / Office Name",
+      "evidenceLabel": "Supporting Documents / Evidence",
+      "uploadOnSubmit": "Will upload when you submit",
+      "closePreview": "Close preview",
+      "loadingPreview": "Loading preview…",
+      "noAudio": "Your browser does not support the audio element.",
+      "noPreview": "Preview not available for this file type."
     },
     "serviceProvider": {
       "placeholder": "Search input store, cooperative, bank, or market (if applicable)",
@@ -278,6 +309,36 @@
       "hint": "Speak in your own words instead of typing. Officers will listen to the recording and route it to the right department.",
       "callout": "Prefer to speak?",
       "attachmentLimit": "You can attach up to {max} files per grievance. Remove one before recording."
+    },
+    "stepper": {
+      "progress": "Progress",
+      "step": "Step {number}",
+      "identity": "Submitter Identity",
+      "details": "Grievance Details",
+      "review": "Review & Submit"
+    },
+    "header": {
+      "title": "Submit a Grievance",
+      "subtitle": "For grievances related to agricultural services — inputs, schemes, payments, credit, and markets."
+    },
+    "wizard": {
+      "subtitle": "Provide essential details about your grievance",
+      "stepOf": "Step {step} of {total}",
+      "requiredNote": "All fields marked <star>*</star> are required",
+      "saveContinue": "Save & Continue"
+    },
+    "submitted": {
+      "title": "Grievance Submitted",
+      "registered": "Your grievance has been registered. Acknowledgement sent via SMS/email.",
+      "alreadySubmitted": "This grievance had already been submitted — here is its ticket.",
+      "ticketNumber": "Ticket Number",
+      "statusPin": "Your status PIN",
+      "pinNote": "Keep this PIN private. You'll get a link by SMS or email; open it and enter this PIN to view your grievance.",
+      "expectedBy": "Expected response by",
+      "similar": "{count, plural, one {You filed a similar grievance} other {You filed # similar grievances}} recently ({tickets}). This one was still registered, and the team will review them together.",
+      "keepNumber": "Keep this number for tracking. You will be notified of all updates.",
+      "viewMine": "View my grievances",
+      "submitAnother": "Submit Another Grievance"
     }
   },
   "commentsAndCommunication": {
@@ -674,6 +735,11 @@
       "areaLoadFailed": "Could not load this list.",
       "areaTruncated": "Showing the first {count}.",
       "areaLookupFailed": "This rule's area ({area}) could not be shown. It is kept unless you pick another."
+    },
+    "ui": {
+      "loadingAdministration": "Loading administration...",
+      "categories": "Categories",
+      "eachServiceCategoryWithIts": "Each service category with its grievance types and base SLA days. Set the SLA rules on the SLA Rules tab."
     }
   },
   "supportingDocuments": {
@@ -927,7 +993,45 @@
     "slaDueSoon": "{days, plural, one {# day left} other {# days left}}",
     "slaOverdue": "{days, plural, one {Breached # day ago} other {Breached # days ago}}",
     "sensitiveChip": "Sensitive",
-    "urgentChip": "Urgent"
+    "urgentChip": "Urgent",
+    "recordsTitle": "Grievance Records",
+    "showingShort": "Showing {start}-{end} of {total}",
+    "showingLong": "Showing <b>{start}-{end}</b> of <b>{total}</b> results",
+    "advancedFilters": "Advanced Filters",
+    "colTicket": "Ticket ID",
+    "colLocation": "Location",
+    "colActions": "Actions",
+    "loadFailed": "Could not load grievances",
+    "noRecords": "No grievance records found",
+    "noRecordsBody": "We couldn't find any grievances matching your criteria right now. Try adjusting your filters or search query.",
+    "rowsPerPage": "Rows per page:",
+    "header": {
+      "title": "All Grievances",
+      "loading": "Loading",
+      "totalUnavailable": "Total unavailable",
+      "total": "{count} Total",
+      "subtitle": "Track, manage and monitor all your submitted grievances in one place."
+    },
+    "summaryLoading": "Loading grievance summary",
+    "summaryLoadFailed": "Could not load grievance summary",
+    "filters": {
+      "title": "Advanced Filters",
+      "kebeles": "Kebeles",
+      "dateRange": "Date Range",
+      "from": "From",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "last7": "Last 7 Days",
+      "last30": "Last 30 Days",
+      "reset": "Reset Filters",
+      "apply": "Apply Filters",
+      "loadingOptions": "Loading options…",
+      "noOptions": "No options available",
+      "all": "All",
+      "select": "Select {label}",
+      "search": "Search {label}",
+      "searchPlaceholder": "Search {label}…"
+    }
   },
   "validation": {
     "required": "required",
@@ -940,7 +1044,8 @@
     "body": "This page ran into a problem and could not be shown. Your work elsewhere is not affected.",
     "reference": "Reference: {id}",
     "retry": "Try again",
-    "home": "Go to dashboard"
+    "home": "Go to dashboard",
+    "thePortalCouldNotBe": "The portal could not be shown. Please try again."
   },
   "userManagement": {
     "add": {
@@ -1021,6 +1126,17 @@
       "categoryNotAdded": "Press + to add the chosen category.",
       "areaListCut": "Showing the first matches. Type to narrow the list.",
       "noDesignations": "No designations are defined for this level yet"
+    },
+    "list": {
+      "awaitingFirstSignIn": "Awaiting first sign-in",
+      "serviceCategories": "Service categories",
+      "avgTime": "Avg Time",
+      "resolutionRate": "Resolution rate",
+      "closeFilters": "Close filters",
+      "selectRegions": "Select Regions",
+      "searchOfficers": "Search officers...",
+      "searchOfficers2": "Search officers",
+      "showingOf": "Showing <b>{pageCount}</b> of <b>{totalCount}</b> {listLabel} lists"
     }
   },
   "guestAccess": {
@@ -1077,5 +1193,152 @@
     "noMicrophone": "No microphone was found. Connect one and try again.",
     "startFailed": "We could not start the recording. Please try again.",
     "starting": "Starting the microphone…"
+  },
+  "auth": {
+    "sidebar": {
+      "resolving": "Resolving",
+      "grievances": "Grievances,",
+      "buildingTrust": "Building Trust",
+      "aTransparentGrievanceRedressalSystem": "A transparent grievance redressal system connecting farmers, field agents, and administrators across Ethiopia's agricultural network.",
+      "activeOfficersHandlingCasesToday": "Active officers handling cases today"
+    },
+    "restoringYourSession": "Restoring your session…",
+    "forgotPassword": "Forgot Password",
+    "checkYourEmail": "Check your email",
+    "enterResetKey": "Enter reset key",
+    "enterTheEmailAddressYou": "Enter the email address you sign in with and we'll send you instructions to reset your password.",
+    "emailAddress": "Email Address",
+    "sendResetInstructions": "Send Reset Instructions",
+    "youExampleCom": "you@example.com",
+    "stillThere": "Still there?",
+    "staySignedIn": "Stay signed in",
+    "password": "Password",
+    "rememberMe": "Remember me",
+    "forgotPassword2": "Forgot Password?",
+    "registerAccount": "Register account",
+    "youWillSignInWith": "You will sign in with this address.",
+    "phoneNumber": "Phone Number",
+    "confirmPassword": "Confirm Password",
+    "logIn": "Log in",
+    "resetPassword": "Reset Password",
+    "enterTheKeyFromYour": "Enter the key from your reset email and choose a new password.",
+    "resetKey": "Reset Key",
+    "newPassword": "New Password",
+    "confirmNewPassword": "Confirm New Password",
+    "backToSignIn": "Back to sign in",
+    "pasteTheKeyFromYour": "Paste the key from your email",
+    "setYourPassword": "Set Your Password",
+    "temporaryPassword": "Temporary Password",
+    "thePasswordYouWereGiven": "The password you were given",
+    "enterTheTemporaryPasswordYou": "Enter the temporary password you were given, then choose one only you know.",
+    "createAccount": "Create Account",
+    "registerToSubmitAndTrack": "Register to submit and track grievances.",
+    "accountExistsSent": "If an account exists for <b>{email}</b>, we've sent it password reset instructions.",
+    "firstTimeSignIn": "You're signing in to <b>{email}</b> for the first time."
+  },
+  "common": {
+    "profile": "Profile",
+    "language": "Language",
+    "countryCode": "Country code"
+  },
+  "submitterForms": {
+    "enterFullRegisteredOrganisationName": "Enter Full registered organisation name",
+    "enterCoopXx2024Xxxx": "Enter COOP-XX-2024-XXXX",
+    "representativeFaydaId": "Representative Fayda ID",
+    "contactMobile": "Contact Mobile",
+    "contactEmailId": "Contact Email ID",
+    "enterContactEmailId": "Enter Contact Email ID",
+    "youAreSubmittingOnBehalf": "You are submitting on behalf of a farmer. Your Officer ID will be recorded for audit purposes. The farmer remains the primary grievance owner.",
+    "farmerNameOnBehalfOf": "Farmer Name (on behalf of)",
+    "enterFullName": "Enter Full name",
+    "farmerSContactMobile": "Farmer's Contact Mobile",
+    "farmerSContactEmailId": "Farmer's Contact Email ID",
+    "noMatchingOptionsFound": "No matching options found",
+    "clearSelection": "Clear selection",
+    "enterFullName2": "Enter Full Name",
+    "contactNumber": "Contact Number",
+    "enterContactNumber": "Enter Contact Number",
+    "woredaKebeleOfficeName": "Woreda / Kebele Office Name",
+    "enterWoredaOrKebeleOffice": "Enter Woreda or Kebele office name",
+    "administrativeZone": "Administrative Zone",
+    "enterTheZoneThisOffice": "Enter the zone this office administers",
+    "responsibleOfficial": "Responsible Official",
+    "enterOfficialSFullName": "Enter official's full name",
+    "officialSFaydaId": "Official's Fayda ID"
+  },
+  "caseDetailPanel": {
+    "infected": "Infected",
+    "scanFailed": "Scan failed",
+    "scanning": "Scanning…",
+    "attachments": "Attachments",
+    "loadingAttachments": "Loading attachments…",
+    "couldNotLoadAttachmentsFor": "Could not load attachments for this case.",
+    "noAttachmentsOnThisCase": "No attachments on this case.",
+    "caseManagement": "Case Management",
+    "reassignmentPending": "Reassignment Pending",
+    "officerOptional": "Officer (Optional)",
+    "reassignmentJustification": "Reassignment Justification",
+    "juniorOfficerReassignmentRequestsWill": "Junior officer reassignment requests will be routed to your supervisor for review.",
+    "selectCategory": "Select Category",
+    "provideJustificationForRoutingTo": "Provide justification for routing to this category...",
+    "commentsCommunication": "Comments & Communication",
+    "updating": "Updating…",
+    "loadingTimelineAndCommunicationThread": "Loading timeline and communication thread…",
+    "noCommunicationActivityRecordedYet": "No communication activity recorded yet",
+    "publicMessagesAndOfficerResponses": "Public messages and officer responses will appear here chronologically.",
+    "actionTaken": "Action Taken",
+    "resolutionSummary": "Resolution Summary",
+    "noMessageTextRecordedFor": "No message text recorded for this event.",
+    "deferSla": "Defer SLA",
+    "requiresSupervisorApproval": "Requires supervisor approval",
+    "reasonForDeferral": "Reason for Deferral",
+    "deferByAdditionalDays": "Defer by (additional days)",
+    "maximum30AdditionalDaysSubject": "Maximum 30 additional days. Subject to approver discretion.",
+    "deferralRequestsAreLoggedIn": "Deferral requests are logged in the audit trail. The approver will be notified and must explicitly approve or reject the request. SLA clock continues until approval is granted.",
+    "describeWhyTheSlaRequires": "Describe why the SLA requires extension — e.g. awaiting lab results, pending inter-agency coordination, seasonal factor...",
+    "closeDialog": "Close dialog",
+    "departmentResponse": "Department Response",
+    "internalNote": "Internal Note",
+    "internalNotes": "Internal Notes",
+    "responseType": "Response Type",
+    "responseTemplate": "Response Template",
+    "describeTheSpecificActionTaken": "Describe the specific action taken by the department...",
+    "summarizeTheOutcomeForThe": "Summarize the outcome for the submitter...",
+    "processGapsFollowUpActions": "Process gaps, follow-up actions, escalation reasons...",
+    "addAnInternalCaseNote": "Add an internal case note visible only to officers...",
+    "eGApprovedGivenThe": "e.g. Approved given the lab dependency — please attach results once received. Or, if rejecting: explain what the officer should do instead...",
+    "eGApprovedReassignmentIs": "e.g. Approved, reassignment is appropriate. Or, if rejecting: explain why it should stay in the current department...",
+    "metSla": "Met SLA",
+    "overdue": "Overdue",
+    "atRisk": "At Risk",
+    "onTrack": "On Track",
+    "slaTracker": "SLA Tracker",
+    "slaConsumed": "SLA Consumed",
+    "dueDate": "Due Date",
+    "submitterDetails": "Submitter Details",
+    "type": "Type",
+    "unitKebele": "Unit / Kebele",
+    "threadSummary": "Thread Summary",
+    "departmentResponses": "Department responses",
+    "publicMessages": "Public messages",
+    "internalNotes2": "Internal notes",
+    "clean": "Clean"
+  },
+  "profile": {
+    "yourAccountDetails": "Your account details.",
+    "loadingProfile": "Loading profile…",
+    "couldNotLoadYourProfile": "Could not load your profile right now.",
+    "personalInformation": "Personal Information",
+    "editingIsnTAvailableYet": "Editing isn't available yet — these fields are read-only for now.",
+    "accountInformation": "Account Information",
+    "preferredLanguage": "Preferred Language",
+    "accountType": "Account Type",
+    "role": "Role",
+    "administrativeArea": "Administrative Area",
+    "administrativeUnit": "Administrative Unit"
+  },
+  "settings": {
+    "settings": "Settings",
+    "systemConfigurationOptionsWillBe": "System configuration options will be available here."
   }
 }

@@ -80,6 +80,7 @@ export default function SubmitGrievancePage() {
   // twice.
   const user = useAppSelector(selectUser);
   const tOrganisation = useTranslations("submitGrievance.organisation");
+  const tRootWizard = useTranslations();
 
   const savedProfile = useMemo(
     () => (user?.email ? loadSubmitterProfile(user.email) : null),
@@ -324,7 +325,7 @@ export default function SubmitGrievancePage() {
             className="flex items-center gap-2 text-gray-600 hover:text-gray-900 font-semibold text-[15px] transition-colors"
           >
             <ArrowLeft className="w-5 h-5 text-gray-600" />
-            Back
+            {tRootWizard("organisation.actions.back")}
           </button>
         </div>
       )}

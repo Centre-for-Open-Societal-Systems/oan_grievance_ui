@@ -138,7 +138,10 @@ export function GrievanceDetailsCard({
   setAttachments,
 }: GrievanceDetailsCardProps) {
   const t = useTranslations("submitGrievance.detailsStep");
+  const tRoot = useTranslations();
   const tDocs = useTranslations("supportingDocuments");
+  const tWizard = useTranslations("submitGrievance.wizard");
+  const tRootWizard = useTranslations();
   const tVoice = useTranslations("submitGrievance.voice");
   const dispatch = useAppDispatch();
   const dynamicServiceCategories = useAppSelector(selectServiceCategoryOptions);
@@ -400,14 +403,14 @@ export function GrievanceDetailsCard({
               <FileText className="w-6 h-6 text-[#0b8535]" />
             </div>
             <div>
-              <h3 className="text-[17px] font-bold text-gray-900">Grievance Details</h3>
-              <p className="text-sm text-gray-500 mt-0">Provide essential details about your grievance</p>
+              <h3 className="text-[17px] font-bold text-gray-900">{t("title")}</h3>
+              <p className="text-sm text-gray-500 mt-0">{tWizard("subtitle")}</p>
             </div>
           </div>
           {!singlePage && (
           <div className="flex-shrink-0">
             <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-[#0b8535] border border-green-200">
-              Step 2 of 3
+              {tWizard("stepOf", { step: 2, total: 3 })}
             </span>
           </div>
           )}
@@ -419,12 +422,12 @@ export function GrievanceDetailsCard({
             {/* Service Category */}
             <div>
               <label htmlFor="service-category" className="block text-sm font-semibold text-gray-800 mb-2">
-                Service Category {!isFarmer && <span className="text-red-500">*</span>}
+                {tRoot("admin.responseTemplates.serviceCategory")} {!isFarmer && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="service-category"
                 options={dynamicServiceCategories}
-                placeholder="Select category"
+                placeholder={tRoot("userManagement.add.categoryPlaceholder")}
                 disabled={isFarmer}
                 clearable={!isFarmer}
                 value={serviceCategory}
@@ -445,12 +448,12 @@ export function GrievanceDetailsCard({
             {/* Grievance Type */}
             <div>
               <label htmlFor="grievance-type" className="block text-sm font-semibold text-gray-800 mb-2">
-                Grievance Type {!isFarmer && <span className="text-red-500">*</span>}
+                {tRoot("caseDetail.grievanceType")} {!isFarmer && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-type"
                 options={dynamicGrievanceTypes}
-                placeholder={serviceCategory ? "Select grievance type" : t("selectCategoryFirst")}
+                placeholder={serviceCategory ? t("selectGrievanceType") : t("selectCategoryFirst")}
                 disabled={isFarmer || !serviceCategory}
                 clearable={!isFarmer}
                 value={grievanceType}
@@ -472,12 +475,12 @@ export function GrievanceDetailsCard({
             {/* Region */}
             <div>
               <label htmlFor="grievance-region" className="block text-sm font-semibold text-gray-800 mb-2">
-                Region {!locationLocked && <span className="text-red-500">*</span>}
+                {tRoot("organisation.fields.region.label")} {!locationLocked && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-region"
                 options={areaOptions(regions.areas)}
-                placeholder={regions.isLoading ? "Loading regions..." : "Select region"}
+                placeholder={regions.isLoading ? t("loadingRegions") : t("selectRegion")}
                 disabled={locationLocked}
                 clearable={!locationLocked}
                 value={region?.id ?? ""}
@@ -499,19 +502,19 @@ export function GrievanceDetailsCard({
             {/* Zone / Sub-city */}
             <div>
               <label htmlFor="grievance-zone" className="block text-sm font-semibold text-gray-800 mb-2">
-                Zone / Sub-city {!locationLocked && <span className="text-red-500">*</span>}
+                {tRoot("organisation.fields.zone.label")} {!locationLocked && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-zone"
                 options={areaOptions(zones.areas)}
                 placeholder={
                   !region
-                    ? "Select region first"
+                    ? tRoot("organisation.areas.selectRegionFirst")
                     : zones.isLoading
-                    ? "Loading zones..."
+                    ? t("loadingZones")
                     : zones.areas.length === 0
-                    ? "No zones available"
-                    : "Select Zone / Sub-city"
+                    ? t("noZones")
+                    : tRoot("organisation.fields.zone.placeholder")
                 }
                 value={zone?.id ?? ""}
                 onChange={(id) => {
@@ -533,19 +536,19 @@ export function GrievanceDetailsCard({
             {/* Woreda */}
             <div>
               <label htmlFor="grievance-woreda" className="block text-sm font-semibold text-gray-800 mb-2">
-                Woreda {!locationLocked && <span className="text-red-500">*</span>}
+                {tRoot("organisation.fields.woreda.label")} {!locationLocked && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-woreda"
                 options={areaOptions(woredas.areas)}
                 placeholder={
                   !zone
-                    ? "Select zone first"
+                    ? tRoot("organisation.areas.selectZoneFirst")
                     : woredas.isLoading
-                    ? "Loading woredas..."
+                    ? t("loadingWoredas")
                     : woredas.areas.length === 0
-                    ? "No woredas available"
-                    : "Select Woreda"
+                    ? t("noWoredas")
+                    : tRoot("organisation.fields.woreda.placeholder")
                 }
                 value={woreda?.id ?? ""}
                 onChange={(id) => {
@@ -566,19 +569,19 @@ export function GrievanceDetailsCard({
             {/* Kebele / Village */}
             <div>
               <label htmlFor="grievance-kebele" className="block text-sm font-semibold text-gray-800 mb-2">
-                Kebele / Village
+                {tRoot("organisation.fields.kebele.label")}
               </label>
               <AnimatedSelect
                 id="grievance-kebele"
                 options={areaOptions(kebeles.areas)}
                 placeholder={
                   !woreda
-                    ? "Select woreda first"
+                    ? tRoot("organisation.areas.selectWoredaFirst")
                     : kebeles.isLoading
-                    ? "Loading kebeles..."
+                    ? t("loadingKebeles")
                     : kebeles.areas.length === 0
-                    ? "No kebeles available"
-                    : "Select Kebele / Village"
+                    ? t("noKebeles")
+                    : tRoot("organisation.fields.kebele.placeholder")
                 }
                 value={kebele?.id ?? ""}
                 onChange={(id) => setKebele(findAreaRef(kebeles.areas, id))}
@@ -593,7 +596,7 @@ export function GrievanceDetailsCard({
           {/* Service Provider / Branch / Office Name */}
           <div>
             <label htmlFor="grievance-service-provider" className="block text-sm font-semibold text-gray-800 mb-2">
-              Service Provider / Branch / Office Name
+              {t("serviceProviderLabel")}
             </label>
             <ServiceProviderCombobox id="grievance-service-provider" value={serviceProvider} onChange={setServiceProvider} />
           </div>
@@ -685,7 +688,7 @@ export function GrievanceDetailsCard({
             <FileDropzone
               label={
                 <span className="text-sm font-semibold text-gray-800">
-                  Supporting Documents / Evidence{" "}
+                  {t("evidenceLabel")}{" "}
                   {attachments.length > 0 && `(${attachments.length}/${MAX_ATTACHMENTS_PER_CASE})`}
                 </span>
               }
@@ -704,7 +707,7 @@ export function GrievanceDetailsCard({
                     <FileRow
                       key={item.key}
                       name={item.fileName}
-                      detail={<span className="text-gray-500">Will upload when you submit</span>}
+                      detail={<span className="text-gray-500">{t("uploadOnSubmit")}</span>}
                       actions={
                         <div className="flex items-center gap-2">
                           <button
@@ -749,17 +752,17 @@ export function GrievanceDetailsCard({
                 className="flex items-center gap-2 px-5 py-3 mr-4 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
               >
                 <ArrowLeft className="w-4 h-4 text-gray-600" />
-                Back
+                {tRootWizard("organisation.actions.back")}
               </button>)}
               <Info className="w-4 h-4 text-blue-600 mr-1.5" />
-              <span>All fields marked <span className="text-red-500">*</span> are required</span>
+              <span>{tWizard.rich("requiredNote", { star: () => <span className="text-red-500">*</span> })}</span>
             </div>
             {!singlePage && (<div className="flex items-center gap-3">
               <button
                 onClick={handleNext}
                 className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50 disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                Save & Continue
+                {tWizard("saveContinue")}
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>)}
@@ -783,7 +786,7 @@ export function GrievanceDetailsCard({
               </h3>
               <button
                 type="button"
-                aria-label="Close preview"
+                aria-label={t("closePreview")}
                 onClick={(e) => {
                   e.stopPropagation();
                   setPreviewItem(null);
@@ -799,7 +802,7 @@ export function GrievanceDetailsCard({
               {previewLoading ? (
                 <div className="py-16 flex flex-col items-center justify-center text-gray-500">
                   <Loader2 className="w-10 h-10 text-[#16A34A] animate-spin mb-3" />
-                  <p className="text-sm font-medium">Loading preview…</p>
+                  <p className="text-sm font-medium">{t("loadingPreview")}</p>
                 </div>
               ) : previewError ? (
                 <div className="py-12 flex flex-col items-center justify-center text-red-600">
@@ -816,7 +819,7 @@ export function GrievanceDetailsCard({
                 ) : isAudio(previewItem) ? (
                   <div className="py-8 w-full flex flex-col items-center justify-center">
                     <audio controls src={previewUrl} className="w-full max-w-md">
-                      Your browser does not support the audio element.
+                      {t("noAudio")}
                     </audio>
                   </div>
                 ) : (
@@ -830,7 +833,7 @@ export function GrievanceDetailsCard({
               ) : (
                 <div className="py-12 flex flex-col items-center justify-center text-gray-500">
                   <FileText className="w-16 h-16 text-gray-300 mb-4" />
-                  <p className="text-sm font-medium">Preview not available for this file type.</p>
+                  <p className="text-sm font-medium">{t("noPreview")}</p>
                 </div>
               )}
             </div>

@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { Link, FileText, EyeOff, Paperclip, MessageSquare } from 'lucide-react';
 import type { GrievanceTimelineData, TimelineEntry, TimelineEventItem } from '../../types';
+import { useTranslations } from "next-intl";
 
 interface ThreadSummaryProps {
   canManageCase: boolean;
@@ -26,6 +27,7 @@ function isInternal(item: RawTimelineItem): boolean {
 }
 
 export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProps) {
+  const tUi = useTranslations();
   const canSeeInternal = canManageCase;
 
   const counts = useMemo(() => {
@@ -63,7 +65,7 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
         <div className="w-6 flex justify-center">
           <Link className="h-6 w-6 text-indigo-700" strokeWidth={2.5} />
         </div>
-        <h3 className="text-xl font-bold text-[#141F2B]">Thread Summary</h3>
+        <h3 className="text-xl font-bold text-[#141F2B]">{tUi("caseDetailPanel.threadSummary")}</h3>
       </div>
 
       {/* Content Area */}
@@ -74,7 +76,7 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
               <div className="p-2.5 bg-orange-50 text-[#E85D04] rounded-xl">
                 <FileText className="h-4 w-4" />
               </div>
-              Department responses
+              {tUi("caseDetailPanel.departmentResponses")}
             </div>
             <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[15px] font-bold rounded-full">
               {counts.deptResponses}
@@ -86,7 +88,7 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
               <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
                 <MessageSquare className="h-4 w-4" />
               </div>
-              Public messages
+              {tUi("caseDetailPanel.publicMessages")}
             </div>
             <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[15px] font-bold rounded-full">
               {counts.publicMessages}
@@ -99,7 +101,7 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
                 <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
                   <EyeOff className="h-4 w-4" />
                 </div>
-                Internal notes
+                {tUi("caseDetailPanel.internalNotes2")}
               </div>
               <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[15px] font-bold rounded-full">
                 {counts.internalNotes}
@@ -112,7 +114,7 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
               <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
                 <Paperclip className="h-4 w-4" />
               </div>
-              Attachments
+              {tUi("caseDetailPanel.attachments")}
             </div>
             <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[14px] font-bold rounded-full">
               {counts.attachmentsCount}

@@ -121,6 +121,8 @@ export function ReviewAndSubmitCard({
   submissionBlockedMessage,
 }: ReviewAndSubmitCardProps) {
   const t = useTranslations("submitGrievance.reviewStep");
+  const tRoot = useTranslations();
+  const tWizard = useTranslations("submitGrievance.wizard");
   const voiceNote = attachments.find((a) => a.kind === "voice") ?? null;
   const [consentChecked, setConsentChecked] = useState(false);
   // Hides the submitter's identity from the handling desks.
@@ -188,7 +190,7 @@ export function ReviewAndSubmitCard({
     }
   };
 
-  const location = [region, zone, woreda, kebele].flatMap((a) => (a ? [a.name] : [])).join(", ") || "Not provided";
+  const location = [region, zone, woreda, kebele].flatMap((a) => (a ? [a.name] : [])).join(", ") || t("notProvided");
   const identityFields = SI_FIELDS_BY_TYPE[submitterType] || [];
 
   return (
@@ -203,13 +205,13 @@ export function ReviewAndSubmitCard({
             <FileText className="w-6 h-6 text-[#0b8535]" />
           </div>
           <div>
-            <h3 className="text-[17px] font-bold text-gray-900">Review & Submit</h3>
-            <p className="text-sm text-gray-500 mt-0">Provide essential details about your grievance</p>
+            <h3 className="text-[17px] font-bold text-gray-900">{t("title")}</h3>
+            <p className="text-sm text-gray-500 mt-0">{tWizard("subtitle")}</p>
           </div>
         </div>
         <div className="flex-shrink-0">
           <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-[#0b8535] border border-green-200">
-            Step 3 of 3
+            {tWizard("stepOf", { step: 3, total: 3 })}
           </span>
         </div>
       </div>
@@ -224,8 +226,8 @@ export function ReviewAndSubmitCard({
               <User className="w-4 h-4 text-[#16A34A]" />
             </div>
             <div>
-              <p className="text-[15px] font-bold text-gray-900 mb-0.5">Your ticket number is issued when you submit</p>
-              <p className="text-sm font-medium text-gray-500">You will use it to track this grievance.</p>
+              <p className="text-[15px] font-bold text-gray-900 mb-0.5">{t("ticketIssued")}</p>
+              <p className="text-sm font-medium text-gray-500">{t("ticketIssuedHelp")}</p>
             </div>
           </div>
 
@@ -233,12 +235,12 @@ export function ReviewAndSubmitCard({
           <div className="border border-gray-200 rounded-xl p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Submitter Type</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(submitterTypes, submitterType) || "Not provided"}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("register.profile.submitterTypeLabel")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{labelFor(submitterTypes, submitterType) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Channel</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(submissionChannels, submissionChannel) || "Not provided"}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("admin.notifications.channel")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{labelFor(submissionChannels, submissionChannel) || t("notProvided")}</p>
               </div>
               {identityFields
                 .filter((field) => field.key !== "phoneCode")
@@ -259,42 +261,42 @@ export function ReviewAndSubmitCard({
                           <button
                             type="button"
                             onClick={() => toggleReveal(field.key)}
-                            aria-label={revealed ? `Hide ${field.label}` : `Show ${field.label}`}
+                            aria-label={revealed ? t("hideField", { field: field.label }) : t("showField", { field: field.label })}
                             className="text-gray-400 hover:text-gray-600 transition-colors"
                           >
                             {revealed ? <EyeOff size={15} /> : <Eye size={15} />}
                           </button>
                         </div>
                       ) : (
-                        <p className="text-[15px] font-semibold text-gray-900">{value || "Not provided"}</p>
+                        <p className="text-[15px] font-semibold text-gray-900">{value || t("notProvided")}</p>
                       )}
                     </div>
                   );
                 })}
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Service Category</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(serviceCategories, serviceCategory) || "Not provided"}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("admin.responseTemplates.serviceCategory")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{labelFor(serviceCategories, serviceCategory) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Grievance Type</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(grievanceTypes, grievanceType) || "Not provided"}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("caseDetail.grievanceType")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{labelFor(grievanceTypes, grievanceType) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Location</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t("location")}</p>
                 <p className="text-[15px] font-semibold text-gray-900">{location}</p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Description</p>
-                <p className="text-[15px] font-semibold text-gray-900">{description || (voiceNote ? t("voiceDescription") : "Not provided")}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("duplicates.description")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{description || (voiceNote ? t("voiceDescription") : t("notProvided"))}</p>
                 {voiceNote && <VoiceNotePreview file={voiceNote.file} label={t("voiceDescription")} />}
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Service Provider / Office</p>
-                <p className="text-[15px] font-semibold text-gray-900">{serviceProvider?.trim() || "Not provided"}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t("serviceProvider")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{serviceProvider?.trim() || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">Desired Outcome</p>
-                <p className="text-[15px] font-semibold text-gray-900">{desiredOutcome?.trim() || "Not provided"}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t("desiredOutcome")}</p>
+                <p className="text-[15px] font-semibold text-gray-900">{desiredOutcome?.trim() || t("notProvided")}</p>
               </div>
               <div className="md:col-span-2">
                 <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
@@ -309,7 +311,7 @@ export function ReviewAndSubmitCard({
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-[15px] font-semibold text-gray-900">No files attached</p>
+                  <p className="text-[15px] font-semibold text-gray-900">{t("noFiles")}</p>
                 )}
               </div>
             </div>
@@ -380,7 +382,7 @@ export function ReviewAndSubmitCard({
               </div>
             </div>
             <span className="text-sm font-medium text-gray-600 leading-relaxed select-none">
-              I consent to this grievance being shared with the relevant department for resolution. I confirm the information above is true and accurate to the best of my knowledge.
+              {t("consent")}
             </span>
           </div>
         </div>
@@ -401,7 +403,7 @@ export function ReviewAndSubmitCard({
               className="flex items-center gap-2 px-5 py-3 mr-4 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ArrowLeft className="w-4 h-4 text-gray-600" />
-              Previous
+              {tRoot("admin.notifications.previous")}
             </button>)}
           </div>
           <div className="flex items-center gap-3">

@@ -18,10 +18,12 @@ import { OfficerPagination } from './OfficerPagination';
 import { OfficerStatsBar } from './OfficerStatsBar';
 import { OfficerTabs } from './OfficerTabs';
 import { OfficerToolbar } from './OfficerToolbar';
+import { useTranslations } from "next-intl";
 
 const PAGE_SIZE = 9;
 
 export function OfficerDirectory() {
+  const tUi = useTranslations();
   const dispatch = useAppDispatch();
   // A Review Officer can read the Admin/Nodal tabs here (route access — see rbac.ts), but
   // the backend refuses to even list Reviewer accounts for that role (STG-443's
@@ -181,7 +183,7 @@ export function OfficerDirectory() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors"
           >
             <RefreshCw size={14} />
-            Retry
+            {tUi("admin.responseTemplates.retry")}
           </button>
         </div>
       ) : apiResult.isLoading ? (

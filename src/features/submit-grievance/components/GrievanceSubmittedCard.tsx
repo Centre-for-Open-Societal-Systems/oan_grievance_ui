@@ -1,4 +1,5 @@
 import { FileText, KeyRound, List, Plus } from "lucide-react";
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { SubmitGrievanceResult } from "../api/submitGrievanceApi";
 import { GuestLinkToast } from "./GuestLinkToast";
@@ -31,6 +32,8 @@ export function GrievanceSubmittedCard({
   onReset,
   ticketNumber: propsTicketNumber,
 }: GrievanceSubmittedCardProps) {
+  const t = useTranslations("submitGrievance.submitted");
+  const tRoot = useTranslations();
   const ticketNumber = result.ticket_number || propsTicketNumber || "";
   const respondBy = formatSlaDate(result.sla_due_date);
   const similar = result.possible_duplicates ?? [];
@@ -46,12 +49,9 @@ export function GrievanceSubmittedCard({
         </div>
         <div>
           <h3 className="text-[17px] font-bold text-gray-900">
-            Grievance Submitted
+            {t("title")}
           </h3>
-          <p className="text-sm text-gray-500 mt-0">
-            Your grievance has been registered. Acknowledgement sent via
-            SMS/email.
-          </p>
+          <p className="text-sm text-gray-500 mt-0">{t("registered")}</p>
         </div>
       </div>
 
@@ -79,18 +79,18 @@ export function GrievanceSubmittedCard({
         </div>
 
         <h2 className="text-[24px] font-bold text-gray-900 mb-3 animate-slide-up delay-200">
-          Grievance Submitted
+          {t("title")}
         </h2>
         <p className="text-gray-500 max-w-[340px] mb-8 text-[15px] leading-relaxed animate-slide-up delay-300">
           {result.duplicate_submission
-            ? "This grievance had already been submitted — here is its ticket."
-            : "Your grievance has been registered. Acknowledgement sent via SMS/email."}
+            ? t("alreadySubmitted")
+            : t("registered")}
         </p>
 
         {/* Ticket Number Box */}
         <div className="bg-[#F1F5F9] rounded-xl p-5 mb-5 min-w-[340px] border border-gray-100 animate-slide-up delay-400 shadow-inner">
           <p className="text-[11px] font-semibold text-gray-400 tracking-widest mb-1.5 uppercase">
-            Ticket Number
+            {t("ticketNumber")}
           </p>
           <p className="text-2xl font-bold text-gray-900 tracking-wide">
             {ticketNumber}
@@ -104,14 +104,13 @@ export function GrievanceSubmittedCard({
           >
             <p className="mb-1.5 flex items-center justify-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-rose-700">
               <KeyRound className="h-3.5 w-3.5" aria-hidden="true" />
-              Your status PIN
+              {t("statusPin")}
             </p>
             <p className="text-2xl font-bold tracking-[0.3em] text-gray-900">
               {result.status_pin}
             </p>
             <p className="mt-2 text-xs text-rose-800">
-              Keep this PIN private. You&apos;ll get a link by SMS or email; open it and
-              enter this PIN to view your grievance.
+              {t("pinNote")}
             </p>
           </div>
         )}
@@ -120,7 +119,7 @@ export function GrievanceSubmittedCard({
           <dl className="mb-5 grid gap-x-8 gap-y-1 text-sm text-gray-600 animate-slide-up delay-400 sm:grid-cols-[auto_auto]">
             {result.status && (
               <>
-                <dt className="font-semibold text-gray-500">Status</dt>
+                <dt className="font-semibold text-gray-500">{tRoot("organisation.status.details.status")}</dt>
                 <dd className="text-left font-medium text-gray-900">
                   {result.status}
                 </dd>
@@ -129,7 +128,7 @@ export function GrievanceSubmittedCard({
             {respondBy && (
               <>
                 <dt className="font-semibold text-gray-500">
-                  Expected response by
+                  {t("expectedBy")}
                 </dt>
                 <dd className="text-left font-medium text-gray-900">
                   {respondBy}
@@ -144,17 +143,12 @@ export function GrievanceSubmittedCard({
             role="status"
             className="mb-5 max-w-[420px] rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-left text-sm text-amber-800 animate-slide-up delay-400"
           >
-            You filed{" "}
-            {similar.length === 1
-              ? "a similar grievance"
-              : `${similar.length} similar grievances`}{" "}
-            recently ({similar.join(", ")}). This one was still registered, and
-            the team will review them together.
+            {t("similar", { count: similar.length, tickets: similar.join(", ") })}
           </p>
         )}
 
         <p className="text-sm text-gray-400 font-medium animate-slide-up delay-500 mb-10">
-          Keep this number for tracking. You will be notified of all updates.
+          {t("keepNumber")}
         </p>
 
         <Link
@@ -162,7 +156,7 @@ export function GrievanceSubmittedCard({
           className="mt-4 flex items-center gap-2 text-[15px] font-semibold text-[#0b8535] hover:underline animate-slide-up delay-500"
         >
           <List className="w-4 h-4" />
-          View my grievances
+          {t("viewMine")}
         </Link>
 
         <button
@@ -170,7 +164,7 @@ export function GrievanceSubmittedCard({
           className="mt-4 flex items-center gap-2 px-6 py-3 bg-[#16A34A] text-white rounded-lg text-[15px] font-bold hover:bg-[#10883c] transition-all duration-200 shadow-[0_4px_12px_rgba(22,163,74,0.3)] hover:shadow-[0_6px_16px_rgba(22,163,74,0.4)] animate-slide-up delay-500 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-[#16A34A]/50"
         >
           <Plus className="w-5 h-5" />
-          Submit Another Grievance
+          {t("submitAnother")}
         </button>
       </div>
       {/* TEMPORARY (STG-518): only while SMS and email are not delivering the link and PIN. */}

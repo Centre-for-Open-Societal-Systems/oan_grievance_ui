@@ -27,6 +27,7 @@ export function SLATracker({
   onDecideDeferral,
   isTerminal: propIsTerminal,
 }: SLATrackerProps) {
+  const tUi = useTranslations();
   const t = useTranslations('caseDetail');
   const [showPopup, setShowPopup] = useState(false);
   const [showViewPopup, setShowViewPopup] = useState(false);
@@ -66,13 +67,13 @@ export function SLATracker({
       if (currentStatus.trim().toLowerCase() === 'rejected') {
         return (
           <span className="px-3 py-1 bg-gray-100 text-gray-700 border border-gray-200 text-xs font-bold rounded-full flex items-center gap-1.5">
-            <CheckCircle2 className="h-3.5 w-3.5" /> Rejected
+            <CheckCircle2 className="h-3.5 w-3.5" /> {tUi("dashboard.overview.statuses.rejected")}
           </span>
         );
       }
       return (
         <span className="px-3 py-1 bg-green-50 text-green-700 border border-green-200 text-xs font-bold rounded-full flex items-center gap-1.5">
-          <CheckCircle2 className="h-3.5 w-3.5" /> Met SLA
+          <CheckCircle2 className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.metSla")}
         </span>
       );
     }
@@ -86,20 +87,20 @@ export function SLATracker({
     if (isOverdue) {
       return (
         <span className="px-3 py-1 bg-red-50 text-red-600 border border-red-200 text-xs font-bold rounded-full flex items-center gap-1.5">
-          <AlertCircle className="h-3.5 w-3.5" /> Overdue
+          <AlertCircle className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.overdue")}
         </span>
       );
     }
     if (isAtRisk) {
       return (
         <span className="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold rounded-full flex items-center gap-1.5">
-          <Clock className="h-3.5 w-3.5" /> At Risk
+          <Clock className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.atRisk")}
         </span>
       );
     }
     return (
       <span className="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold rounded-full flex items-center gap-1.5">
-        <CheckCircle2 className="h-3.5 w-3.5" /> On Track
+        <CheckCircle2 className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.onTrack")}
       </span>
     );
   };
@@ -123,14 +124,14 @@ export function SLATracker({
         >
           <div className="flex items-center gap-2.5">
             <Timer className={`h-5 w-5 ${isOverdue ? 'text-red-500' : 'text-indigo-600'}`} />
-            <h3 className="text-md font-bold text-gray-900">SLA Tracker</h3>
+            <h3 className="text-md font-bold text-gray-900">{tUi("caseDetailPanel.slaTracker")}</h3>
           </div>
           {getStatusBadge()}
         </div>
 
         <div className="p-5 flex flex-col">
           <div className="flex justify-between text-sm font-medium text-gray-500 mb-2">
-            <span>SLA Consumed</span>
+            <span>{tUi("caseDetailPanel.slaConsumed")}</span>
             <span
               className={`font-bold ${
                 isOverdue ? 'text-red-600' : isAtRisk ? 'text-amber-600' : 'text-gray-900'
@@ -149,7 +150,7 @@ export function SLATracker({
 
           <div className="flex gap-3 mb-5">
             <div className="flex-1 bg-gray-50 rounded-lg px-3 py-2 text-center border border-gray-200/80">
-              <div className="text-xs font-medium text-gray-500">Submitted</div>
+              <div className="text-xs font-medium text-gray-500">{tUi("dashboard.overview.submitted")}</div>
               <div className="text-sm font-bold text-gray-900 truncate">{submittedDate}</div>
             </div>
             <div
@@ -160,7 +161,7 @@ export function SLATracker({
               }`}
             >
               <div className={`text-xs font-medium ${isOverdue ? 'text-red-500' : 'text-gray-500'}`}>
-                Due Date
+                {tUi("caseDetailPanel.dueDate")}
               </div>
               <div className="text-sm font-bold truncate">{isPaused ? t('slaOnHold') : dueDate}</div>
             </div>

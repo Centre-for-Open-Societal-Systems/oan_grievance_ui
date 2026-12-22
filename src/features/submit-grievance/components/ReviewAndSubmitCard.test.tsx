@@ -11,6 +11,14 @@ import { ReviewAndSubmitCard } from './ReviewAndSubmitCard';
 
 afterEach(cleanup);
 
+function renderIntl(ui: React.ReactElement) {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      {ui}
+    </NextIntlClientProvider>
+  );
+}
+
 const DESCRIPTION = 'Fertilizer allocated for the season has not reached the kebele store.';
 const CLIENT_UUID = '11111111-2222-3333-4444-555555555555';
 
@@ -243,12 +251,12 @@ describe('Review step → POST /api/v1/grievances', () => {
 
 describe('Submitted screen', () => {
   it('shows the ticket number the backend issued', () => {
-    render(<GrievanceSubmittedCard result={{ ticket_number: 'B-001-0001-0', status: 'Submitted' }} />);
+    renderIntl(<GrievanceSubmittedCard result={{ ticket_number: 'B-001-0001-0', status: 'Submitted' }} />);
     expect(screen.getByText('B-001-0001-0')).toBeInTheDocument();
   });
 
   it('shows the status, and the date a response is expected by', () => {
-    render(
+    renderIntl(
       <GrievanceSubmittedCard
         result={{
           ticket_number: 'B-001-0001-0',
@@ -262,13 +270,13 @@ describe('Submitted screen', () => {
   });
 
   it('leaves out details the backend did not return, rather than showing blanks', () => {
-    render(<GrievanceSubmittedCard result={{ ticket_number: 'B-001-0001-0', status: 'Submitted' }} />);
+    renderIntl(<GrievanceSubmittedCard result={{ ticket_number: 'B-001-0001-0', status: 'Submitted' }} />);
     expect(screen.queryByText('Expected response by')).not.toBeInTheDocument();
     expect(screen.queryByText('Assigned to')).not.toBeInTheDocument();
   });
 
   it('warns about similar grievances filed recently, while making clear this one was registered', () => {
-    render(
+    renderIntl(
       <GrievanceSubmittedCard
         result={{ ticket_number: 'B-001-0001-0', status: 'Submitted', possible_duplicates: ['B-001-0000-1', 'B-001-0000-2'] }}
       />
@@ -280,14 +288,14 @@ describe('Submitted screen', () => {
   });
 
   it('says so when this is a resubmit of a grievance that already exists', () => {
-    render(
+    renderIntl(
       <GrievanceSubmittedCard result={{ ticket_number: 'B-001-0001-0', status: 'Submitted', duplicate_submission: true }} />
     );
     expect(screen.getByText(/had already been submitted/)).toBeInTheDocument();
   });
 
   it('links to the person’s grievance list', () => {
-    render(<GrievanceSubmittedCard result={{ ticket_number: 'B00100010', status: 'Submitted' }} />);
+    renderIntl(<GrievanceSubmittedCard result={{ ticket_number: 'B00100010', status: 'Submitted' }} />);
     expect(screen.getByRole('link', { name: /View my grievances/ })).toHaveAttribute('href', '/all-grievances');
   });
 });

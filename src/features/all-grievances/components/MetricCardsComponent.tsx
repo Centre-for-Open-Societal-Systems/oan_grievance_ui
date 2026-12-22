@@ -147,6 +147,7 @@ export function MetricCardsComponent({
   onRetry?: () => void;
 }) {
   const t = useTranslations('grievanceList');
+  const tRoot = useTranslations();
   const { scrollRef, scrollProgress, canScroll, scrollByPage, handleScroll } = useCarouselScroll({
     enableWheelScroll: true,
   });
@@ -159,7 +160,7 @@ export function MetricCardsComponent({
     return (
       <div
         role="status"
-        aria-label="Loading grievance summary"
+        aria-label={t('summaryLoading')}
         className="flex gap-4 overflow-hidden pb-2 px-1"
       >
         {Array.from({ length: 6 }).map((_, index) => (
@@ -187,7 +188,7 @@ export function MetricCardsComponent({
         <div className="bg-red-50 p-4 rounded-full flex items-center justify-center text-red-500 mb-4">
           <AlertCircle className="h-8 w-8" />
         </div>
-        <p className="text-lg font-semibold text-gray-900">Could not load grievance summary</p>
+        <p className="text-lg font-semibold text-gray-900">{t('summaryLoadFailed')}</p>
         <p className="text-sm text-gray-500 mt-2 max-w-md leading-relaxed">{error}</p>
         {onRetry && (
           <button
@@ -195,7 +196,7 @@ export function MetricCardsComponent({
             onClick={onRetry}
             className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all hover:shadow-sm"
           >
-            Try again
+            {tRoot("organisation.areas.retry")}
           </button>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { BrandLockup } from '@/components/layout/BrandLockup';
+import { useTranslations } from "next-intl";
 
 const activeOfficers = [
   { src: '/bb4a5b79fae40c0a468fa967443678ee9eb31bee.jpg', alt: 'Officer 1' },
@@ -12,6 +13,7 @@ interface LeftSidebarProps {
 }
 
 export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSidebarProps) {
+  const tUi = useTranslations();
   return (
     <div className="w-full md:w-[45%] bg-[#0B6C43] p-6 sm:p-10 md:p-14 flex flex-col relative overflow-hidden">
       <div className="mb-16 relative z-10">
@@ -23,10 +25,10 @@ export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSideb
           {badge}
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-[1.2] tracking-tight">
-          Resolving<br />Grievances,<br />Building Trust
+          {tUi("auth.sidebar.resolving")}<br />{tUi("auth.sidebar.grievances")}<br />{tUi("auth.sidebar.buildingTrust")}
         </h1>
         <p className="text-white/80 text-sm md:text-[15px] leading-relaxed max-w-sm font-medium pr-4">
-          A transparent grievance redressal system connecting farmers, field agents, and administrators across Ethiopia&apos;s agricultural network.
+          {tUi("auth.sidebar.aTransparentGrievanceRedressalSystem")}
         </p>
       </div>
 
@@ -42,7 +44,7 @@ export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSideb
             +2k
           </div>
         </div>
-        <span className="text-xs text-white/70 font-medium">Active officers handling cases today</span>
+        <span className="text-xs text-white/70 font-medium">{tUi("auth.sidebar.activeOfficersHandlingCasesToday")}</span>
       </div>
     </div>
   );

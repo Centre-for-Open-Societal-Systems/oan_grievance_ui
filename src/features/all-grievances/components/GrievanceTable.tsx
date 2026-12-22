@@ -92,6 +92,7 @@ export function GrievanceTable({
   onViewGrievance: (grievance: Grievance) => void;
 }) {
   const t = useTranslations('grievanceList');
+  const tRoot = useTranslations();
   const tDuplicates = useTranslations('duplicates');
   const reminderText = (reminder: SlaReminder) =>
     reminder.kind === 'dueToday'
@@ -115,9 +116,9 @@ export function GrievanceTable({
       {/* Toolbar */}
       <div className="flex flex-col md:flex-row justify-between items-center p-4 border-b border-gray-200 gap-4">
         <div className="flex items-center gap-3">
-          <h2 className="font-semibold text-gray-800 text-base">Grievance Records</h2>
+          <h2 className="font-semibold text-gray-800 text-base">{t('recordsTitle')}</h2>
           <span className="text-xs text-gray-500 bg-gray-100 border border-gray-200 px-2.5 py-1 rounded-full">
-            Showing {rangeStart}-{rangeEnd} of {totalItems}
+            {t('showingShort', { start: rangeStart, end: rangeEnd, total: totalItems })}
           </span>
           {isLoading && <Loader2 className="h-4 w-4 text-emerald-500 animate-spin" />}
         </div>
@@ -140,7 +141,7 @@ export function GrievanceTable({
             className="flex items-center gap-2 px-4 py-3 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap transition-colors"
           >
             <SlidersHorizontal className="h-4 w-4 text-gray-500" />
-            Advanced Filters
+            {t('advancedFilters')}
           </button>
         </div>
       </div>
@@ -159,12 +160,12 @@ export function GrievanceTable({
           </colgroup>
           <thead className="text-xs sm:text-sm text-slate-500 bg-[#F8F9FA] border-b border-gray-200 font-semibold">
             <tr>
-              <th className="px-3.5 py-3 whitespace-nowrap">Ticket ID</th>
-              <th className="px-3.5 py-3">Details</th>
-              <th className="px-3.5 py-3">Location</th>
+              <th className="px-3.5 py-3 whitespace-nowrap">{t('colTicket')}</th>
+              <th className="px-3.5 py-3">{tRoot("duplicates.details")}</th>
+              <th className="px-3.5 py-3">{t('colLocation')}</th>
               <th className="px-3.5 py-3 cursor-pointer hover:text-gray-700 relative">
                 <div className="flex items-center gap-1 group" onClick={() => setOpenFilter(openFilter === 'category' ? null : 'category')}>
-                  <span>Category</span>
+                  <span>{tRoot("reviewPopups.category")}</span>
                   <Filter className={`h-3.5 w-3.5 shrink-0 transition-colors duration-300 ${openFilter === 'category' ? 'text-emerald-500' : 'text-gray-400 group-hover:text-emerald-500'}`} />
                 </div>
                 <FilterPopup
@@ -177,7 +178,7 @@ export function GrievanceTable({
               </th>
               <th className="px-3.5 py-3 cursor-pointer hover:text-gray-700 relative">
                 <div className="flex items-center gap-1 group" onClick={() => setOpenFilter(openFilter === 'status' ? null : 'status')}>
-                  <span>Status</span>
+                  <span>{tRoot("organisation.status.details.status")}</span>
                   <Filter className={`h-3.5 w-3.5 shrink-0 transition-colors duration-300 ${openFilter === 'status' ? 'text-emerald-500' : 'text-gray-400 group-hover:text-emerald-500'}`} />
                 </div>
                 <FilterPopup
@@ -188,8 +189,8 @@ export function GrievanceTable({
                   onClose={() => setOpenFilter(null)}
                 />
               </th>
-              <th className="px-3.5 py-3">Submitted</th>
-              <th className="px-3.5 py-3 text-right">Actions</th>
+              <th className="px-3.5 py-3">{tRoot("dashboard.overview.submitted")}</th>
+              <th className="px-3.5 py-3 text-right">{t('colActions')}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -200,13 +201,13 @@ export function GrievanceTable({
                     <div className="bg-red-50 p-5 rounded-full flex items-center justify-center text-red-500 mb-6">
                       <AlertCircle className="h-10 w-10" />
                     </div>
-                    <p className="text-lg font-semibold text-gray-900">Could not load grievances</p>
+                    <p className="text-lg font-semibold text-gray-900">{t('loadFailed')}</p>
                     <p className="text-sm text-gray-500 mt-2 max-w-md text-center leading-relaxed">{error}</p>
                     <button
                       onClick={onRetry}
                       className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all hover:shadow-sm"
                     >
-                      Try again
+                      {tRoot("organisation.areas.retry")}
                     </button>
                   </div>
                 </td>
@@ -244,7 +245,7 @@ export function GrievanceTable({
                       {grievance.escalated && (
                         <div className="flex items-center gap-1.5 text-orange-600 text-xs mt-0.5 font-medium">
                           <ArrowUpCircle className="h-3.5 w-3.5 shrink-0" />
-                          <span>Escalated</span>
+                          <span>{tRoot("dashboard.overview.kpi.escalated")}</span>
                         </div>
                       )}
                     </div>
@@ -343,16 +344,16 @@ export function GrievanceTable({
                         <FileQuestion className="h-5 w-5 text-gray-400 animate-bounce" />
                       </div>
                     </div>
-                    <p className="text-lg font-semibold text-gray-900">No grievance records found</p>
+                    <p className="text-lg font-semibold text-gray-900">{t('noRecords')}</p>
                     <p className="text-sm text-gray-500 mt-2 max-w-md text-center leading-relaxed">
-                      We couldn&apos;t find any grievances matching your criteria right now. Try adjusting your filters or search query.
+                      {t('noRecordsBody')}
                     </p>
                     <button
                       onClick={() => { onClearFilters(); setOpenFilter(null); }}
                       className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all hover:shadow-sm"
                     >
                       <X className="h-4 w-4" />
-                      Clear filters
+                      {tRoot("analytics.filters.clear")}
                     </button>
                   </div>
                 </td>
@@ -367,7 +368,7 @@ export function GrievanceTable({
         <div className="flex flex-col md:flex-row justify-between items-center p-4 border-t border-gray-200 gap-4 bg-gray-50/30">
           <div className="flex items-center gap-4 text-sm text-gray-600">
             <div className="flex items-center gap-2">
-              <span className="text-gray-500 font-medium">Rows per page:</span>
+              <span className="text-gray-500 font-medium">{t('rowsPerPage')}</span>
               <div className="relative group">
                 <select
                   className="appearance-none bg-white border border-gray-300 rounded-lg pl-3 pr-8 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#1E8E3E]/20 focus:border-[#1E8E3E] hover:border-[#1E8E3E] transition-all duration-300 cursor-pointer shadow-sm group-hover:shadow text-gray-700 font-medium"
@@ -387,7 +388,12 @@ export function GrievanceTable({
               </div>
             </div>
             <span>
-              Showing <span className="font-semibold text-gray-900">{rangeStart}-{rangeEnd}</span> of <span className="font-semibold text-gray-900">{totalItems}</span> results
+              {t.rich('showingLong', {
+                start: rangeStart,
+                end: rangeEnd,
+                total: totalItems,
+                b: (chunks) => <span className="font-semibold text-gray-900">{chunks}</span>,
+              })}
             </span>
           </div>
 
@@ -504,6 +510,7 @@ function FilterPopup({
   isOpen: boolean,
   onClose: () => void,
 }) {
+  const tFilters = useTranslations('grievanceList.filters');
   const popupRef = React.useRef<HTMLDivElement>(null);
 
   React.useEffect(() => {
@@ -541,11 +548,11 @@ function FilterPopup({
     >
       <div className="flex flex-col divide-y divide-gray-100">
         {options.length === 0 ? (
-          <div className="px-4 py-4 text-sm text-gray-400 whitespace-nowrap">No options available</div>
+          <div className="px-4 py-4 text-sm text-gray-400 whitespace-nowrap">{tFilters('noOptions')}</div>
         ) : (
           <>
             <AnimatedCheckbox
-              label="All"
+              label={tFilters('all')}
               checked={isAllSelected}
               onChange={() => onChange([])}
             />

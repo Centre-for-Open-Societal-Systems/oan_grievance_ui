@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { useTranslations } from "next-intl";
 
 interface OfficerPaginationProps {
   page: number;
@@ -26,14 +27,14 @@ function getPageItems(current: number, total: number): Array<number | 'ellipsis'
 }
 
 export function OfficerPagination({ page, totalPages, pageCount, totalCount, listLabel, onPageChange }: OfficerPaginationProps) {
+  const tUi = useTranslations();
   if (totalCount === 0) return null;
   const pageItems = getPageItems(page, totalPages);
 
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
       <span>
-        Showing <span className="font-semibold text-gray-900">{pageCount}</span> of{' '}
-        <span className="font-semibold text-gray-900">{totalCount}</span> {listLabel} lists
+        {tUi.rich("userManagement.list.showingOf", { pageCount, totalCount, listLabel, b: (c) => <span className="font-semibold text-gray-900">{c}</span> })}
       </span>
 
       <div className="flex items-center gap-1">
@@ -44,7 +45,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         >
           <ChevronLeft size={16} />
-          Previous
+          {tUi("admin.notifications.previous")}
         </button>
 
         {pageItems.map((item, idx) =>
@@ -71,7 +72,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
           disabled={page === totalPages}
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         >
-          Next
+          {tUi("admin.notifications.next")}
           <ChevronRight size={16} />
         </button>
       </div>
