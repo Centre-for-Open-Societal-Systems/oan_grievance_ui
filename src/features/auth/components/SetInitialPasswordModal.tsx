@@ -10,6 +10,7 @@ import { focusFirstError, useFieldErrors, type FieldErrors } from '@/lib/validat
 import { Eye, EyeOff, KeyRound, Lock, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useTranslations } from "next-intl";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -70,6 +71,7 @@ interface SetInitialPasswordModalProps {
  * proxy — guest-reachable, no token, the temporary password itself proves identity.
  */
 export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPasswordModalProps) {
+  const tUi = useTranslations();
   const [temporaryPassword, setTemporaryPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -186,12 +188,12 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
       >
         <div className="flex items-center justify-between p-5 border-b border-[#E5E7EB]">
           <h2 id="set-initial-password-title" className="text-[18px] font-bold text-[#1F2937]">
-            Set Your Password
+            {tUi("auth.setYourPassword")}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close"
+            aria-label={tUi("admin.responseTemplates.close")}
             className="p-1.5 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
           >
             <X size={20} />
@@ -200,8 +202,8 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
 
         <div className="p-6 overflow-y-auto">
           <p className="text-[14px] text-gray-500 mb-5">
-            You&apos;re signing in to <span className="font-semibold text-gray-700">{email}</span> for the first time.
-            Enter the temporary password you were given, then choose one only you know.
+            {tUi.rich("auth.firstTimeSignIn", { email, b: (c) => <span className="font-semibold text-gray-700">{c}</span> })}{" "}
+            {tUi("auth.enterTheTemporaryPasswordYou")}
           </p>
 
           {errorMessage && <ErrorAlert className="mb-5">{errorMessage}</ErrorAlert>}
@@ -210,7 +212,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
           <form onSubmit={handleSubmit} className="space-y-5" autoComplete="off" noValidate>
             <div className="flex flex-col gap-2">
               <label htmlFor={FIELD_IDS.temporaryPassword} className="text-[14px] font-bold text-gray-700">
-                Temporary Password
+                {tUi("auth.temporaryPassword")}
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -223,7 +225,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
                   autoFocus
                   value={temporaryPassword}
                   onChange={(e) => changeField('temporaryPassword', e.target.value, setTemporaryPassword)}
-                  placeholder="The password you were given"
+                  placeholder={tUi("auth.thePasswordYouWereGiven")}
                   className={`${INPUT_CLASS} ${INVALID_INPUT_STYLES}`}
                 />
               </div>
@@ -232,7 +234,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
 
             <div className="flex flex-col gap-2">
               <label htmlFor={FIELD_IDS.newPassword} className="text-[14px] font-bold text-gray-700">
-                New Password
+                {tUi("auth.newPassword")}
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
@@ -261,7 +263,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
 
             <div className="flex flex-col gap-2">
               <label htmlFor={FIELD_IDS.confirmPassword} className="text-[14px] font-bold text-gray-700">
-                Confirm New Password
+                {tUi("auth.confirmNewPassword")}
               </label>
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">

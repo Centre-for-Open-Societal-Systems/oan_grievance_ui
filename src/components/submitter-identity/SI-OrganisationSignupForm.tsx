@@ -2,6 +2,7 @@
 
 import { SIIdField } from "./SI-fields";
 import type { SIFormProps } from "./SI-types";
+import { useTranslations } from "next-intl";
 
 /**
  * What an NGO or FPO is asked at sign-up: just its representative's Fayda ID,
@@ -10,6 +11,7 @@ import type { SIFormProps } from "./SI-types";
  * collected once, on the "Complete Registration" screen shown at first sign-in.
  */
 export function OrganisationSignupForm({ values, setValue, errors, onFieldBlur }: SIFormProps) {
+  const tUi = useTranslations();
   return (
     <div className="mt-6">
       <SIIdField
@@ -18,7 +20,7 @@ export function OrganisationSignupForm({ values, setValue, errors, onFieldBlur }
         errors={errors}
         onFieldBlur={onFieldBlur}
         name="representativeFaydaId"
-        label="Representative Fayda ID"
+        label={tUi("submitterForms.representativeFaydaId")}
         required
       />
     </div>

@@ -224,7 +224,18 @@
       "canRequestMoreInfoLabel": "ኃላፊዎች ስለዚህ ቅሬታ ተጨማሪ መረጃ ለማግኘት ሊያነጋግሩኝ ይችላሉ።",
       "canRequestMoreInfoWarning": "የመገኛ መረጃዎ አይቀመጥም። ኃላፊዎች ሊያገኙዎት አይችሉም፣ ስለዚህ ጉዳይም ማሳወቂያ አይደርስዎትም።",
       "voiceDescription": "የድምፅ ቅጂ ተያይዟል",
-      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further."
+      "anonymousNoEditNote": "Kindly ensure all requisite information is shared to ensure the grievance can be addressed. You will not be able to edit it further.",
+      "title": "ገምግም እና አስገባ",
+      "ticketIssued": "የቲኬት ቁጥርዎ የሚሰጠው ሲያስገቡ ነው",
+      "ticketIssuedHelp": "ይህን ቅሬታ ለመከታተል ይጠቀሙበታል።",
+      "location": "አካባቢ",
+      "serviceProvider": "የአገልግሎት ሰጪ / ቢሮ",
+      "desiredOutcome": "የሚፈለግ ውጤት",
+      "noFiles": "ምንም ፋይል አልተያያዘም",
+      "consent": "ይህ ቅሬታ ለመፍትሔ ለሚመለከተው ክፍል እንዲጋራ እስማማለሁ። ከላይ ያለው መረጃ እውነት እና እኔ እስከማውቀው ድረስ ትክክል መሆኑን አረጋግጣለሁ።",
+      "notProvided": "አልቀረበም",
+      "hideField": "{field} ደብቅ",
+      "showField": "{field} አሳይ"
     },
     "identityStep": {
       "readOnlyNote": "እነዚህ ዝርዝሮች ከመለያዎ የተወሰዱ ናቸው፤ እዚህ መቀየር አይቻልም።",
@@ -245,7 +256,10 @@
         "name": "ስም",
         "filling": "በመሙላት ላይ…",
         "fillFailed": "የአርሶ አደሩን የመገናኛ ዝርዝሮች ማግኘት አልተቻለም። እንደገና ይሞክሩ።"
-      }
+      },
+      "title": "የአመልካች ማንነት",
+      "submissionChannel": "የማስገቢያ መንገድ",
+      "selectSubmissionChannel": "የማስገቢያ መንገድ ይምረጡ"
     },
     "detailsStep": {
       "descriptionLabel": "ቅሬታዎን ይግለጹ",
@@ -264,7 +278,24 @@
       "fieldRequired": "ይህ መስክ ያስፈልጋል።",
       "documentsHint": "JPG፣ PNG፣ PDF ወይም MP3 እያንዳንዱ እስከ 10MB · እስከ {max} ፋይሎች",
       "fileWrongType": "አልተያያዘም፦ {names}። PDF፣ JPG፣ PNG ወይም MP3 ፋይሎች ብቻ ተቀባይነት አላቸው።",
-      "fileTooLarge": "አልተያያዘም፦ {names}። እያንዳንዱ ፋይል እስከ {max}MB ሊሆን ይችላል።"
+      "fileTooLarge": "አልተያያዘም፦ {names}። እያንዳንዱ ፋይል እስከ {max}MB ሊሆን ይችላል።",
+      "title": "የቅሬታ ዝርዝር",
+      "selectGrievanceType": "የቅሬታ ዓይነት ይምረጡ",
+      "selectRegion": "ክልል ይምረጡ",
+      "loadingRegions": "ክልሎችን በመጫን ላይ...",
+      "loadingZones": "ዞኖችን በመጫን ላይ...",
+      "noZones": "ምንም ዞን የለም",
+      "loadingWoredas": "ወረዳዎችን በመጫን ላይ...",
+      "noWoredas": "ምንም ወረዳ የለም",
+      "loadingKebeles": "ቀበሌዎችን በመጫን ላይ...",
+      "noKebeles": "ምንም ቀበሌ የለም",
+      "serviceProviderLabel": "የአገልግሎት ሰጪ / ቅርንጫፍ / ቢሮ ስም",
+      "evidenceLabel": "ደጋፊ ሰነዶች / ማስረጃ",
+      "uploadOnSubmit": "ሲያስገቡ ይጫናል",
+      "closePreview": "ቅድመ እይታን ዝጋ",
+      "loadingPreview": "ቅድመ እይታን በመጫን ላይ…",
+      "noAudio": "የእርስዎ አሳሽ የድምጽ አካልን አይደግፍም።",
+      "noPreview": "ለዚህ የፋይል ዓይነት ቅድመ እይታ የለም።"
     },
     "serviceProvider": {
       "placeholder": "የግብዓት መደብር፣ ኅብረት ሥራ ማኅበር፣ ባንክ ወይም ገበያ ይፈልጉ (ካለ)",
@@ -278,6 +309,36 @@
       "hint": "ከመጻፍ ይልቅ በራስዎ ቃላት ይናገሩ። ኃላፊዎች ቅጂውን አዳምጠው ወደ ትክክለኛው ክፍል ያስተላልፉታል።",
       "callout": "መናገር ይመርጣሉ?",
       "attachmentLimit": "በአንድ ቅሬታ እስከ {max} ፋይሎች ማያያዝ ይችላሉ። ከመቅዳትዎ በፊት አንዱን ያስወግዱ።"
+    },
+    "stepper": {
+      "progress": "የሂደት ደረጃ",
+      "step": "ደረጃ {number}",
+      "identity": "የአመልካች ማንነት",
+      "details": "የቅሬታ ዝርዝር",
+      "review": "ገምግም እና አስገባ"
+    },
+    "header": {
+      "title": "ቅሬታ ያስገቡ",
+      "subtitle": "ከግብርና አገልግሎቶች ጋር ለተያያዙ ቅሬታዎች — ግብዓቶች፣ መርሃ ግብሮች፣ ክፍያዎች፣ ብድር እና ገበያዎች።"
+    },
+    "wizard": {
+      "subtitle": "ስለ ቅሬታዎ አስፈላጊ ዝርዝሮችን ያቅርቡ",
+      "stepOf": "ደረጃ {step} ከ{total}",
+      "requiredNote": "<star>*</star> ምልክት የተደረገባቸው መስኮች ሁሉ ያስፈልጋሉ",
+      "saveContinue": "አስቀምጥ እና ቀጥል"
+    },
+    "submitted": {
+      "title": "ቅሬታ ገብቷል",
+      "registered": "ቅሬታዎ ተመዝግቧል። የደረሰኝ ማረጋገጫ በኤስኤምኤስ/ኢሜይል ተልኳል።",
+      "alreadySubmitted": "ይህ ቅሬታ ቀደም ብሎ ገብቷል — ቲኬቱ ይኸውና።",
+      "ticketNumber": "የቲኬት ቁጥር",
+      "statusPin": "የሁኔታ ፒን ቁጥርዎ",
+      "pinNote": "ይህን ፒን በሚስጥር ይያዙ። አገናኝ በኤስኤምኤስ ወይም በኢሜይል ይደርስዎታል፤ ከፍተው ይህን ፒን በማስገባት ቅሬታዎን ይመልከቱ።",
+      "expectedBy": "የሚጠበቀው ምላሽ እስከ",
+      "similar": "{count, plural, one {በቅርቡ ተመሳሳይ ቅሬታ አስገብተዋል} other {በቅርቡ # ተመሳሳይ ቅሬታዎችን አስገብተዋል}} ({tickets})። ይህኛውም ተመዝግቧል፤ ቡድኑ በአንድ ላይ ይገመግማቸዋል።",
+      "keepNumber": "ለመከታተል ይህን ቁጥር ያስቀምጡ። ስለ ሁሉም ዝመናዎች ማሳወቂያ ይደርስዎታል።",
+      "viewMine": "ቅሬታዎቼን ይመልከቱ",
+      "submitAnother": "ሌላ ቅሬታ ያስገቡ"
     }
   },
   "commentsAndCommunication": {
@@ -674,6 +735,11 @@
       "areaLoadFailed": "Could not load this list.",
       "areaTruncated": "Showing the first {count}.",
       "areaLookupFailed": "This rule's area ({area}) could not be shown. It is kept unless you pick another."
+    },
+    "ui": {
+      "loadingAdministration": "አስተዳደርን በመጫን ላይ...",
+      "categories": "ምድቦች",
+      "eachServiceCategoryWithIts": "እያንዳንዱ የአገልግሎት ምድብ ከቅሬታ ዓይነቶቹ እና መሠረታዊ የኤስኤልኤ ቀናት ጋር። የኤስኤልኤ ደንቦችን በኤስኤልኤ ደንቦች ትር ላይ ያዘጋጁ።"
     }
   },
   "supportingDocuments": {
@@ -927,7 +993,45 @@
     "slaDueSoon": "{days, plural, one {# ቀን ይቀራል} other {# ቀናት ይቀራሉ}}",
     "slaOverdue": "{days, plural, one {ከ# ቀን በፊት ተላልፏል} other {ከ# ቀናት በፊት ተላልፏል}}",
     "sensitiveChip": "ሚስጥራዊ",
-    "urgentChip": "አስቸኳይ"
+    "urgentChip": "አስቸኳይ",
+    "recordsTitle": "የቅሬታ መዝገቦች",
+    "showingShort": "{start}-{end} ከ{total} በማሳየት ላይ",
+    "showingLong": "<b>{start}-{end}</b> ከ<b>{total}</b> ውጤቶች በማሳየት ላይ",
+    "advancedFilters": "የላቁ ማጣሪያዎች",
+    "colTicket": "የቲኬት መታወቂያ",
+    "colLocation": "አካባቢ",
+    "colActions": "እርምጃዎች",
+    "loadFailed": "ቅሬታዎችን መጫን አልተቻለም",
+    "noRecords": "ምንም የቅሬታ መዝገብ አልተገኘም",
+    "noRecordsBody": "አሁን ከመስፈርትዎ ጋር የሚመሳሰል ቅሬታ አላገኘንም። ማጣሪያዎችዎን ወይም የፍለጋ ቃልዎን ለማስተካከል ይሞክሩ።",
+    "rowsPerPage": "በገጽ የረድፎች ብዛት፦",
+    "header": {
+      "title": "ሁሉም ቅሬታዎች",
+      "loading": "በመጫን ላይ",
+      "totalUnavailable": "ጠቅላላ አይገኝም",
+      "total": "ጠቅላላ {count}",
+      "subtitle": "ያስገቧቸውን ቅሬታዎች ሁሉ በአንድ ቦታ ይከታተሉ፣ ያስተዳድሩ እና ይቆጣጠሩ።"
+    },
+    "summaryLoading": "የቅሬታ ማጠቃለያ በመጫን ላይ",
+    "summaryLoadFailed": "የቅሬታ ማጠቃለያ መጫን አልተቻለም",
+    "filters": {
+      "title": "የላቁ ማጣሪያዎች",
+      "kebeles": "ቀበሌዎች",
+      "dateRange": "የቀን ክልል",
+      "from": "ከ",
+      "today": "ዛሬ",
+      "yesterday": "ትናንት",
+      "last7": "ያለፉት 7 ቀናት",
+      "last30": "ያለፉት 30 ቀናት",
+      "reset": "ማጣሪያዎችን ዳግም አስጀምር",
+      "apply": "ማጣሪያዎችን ተግብር",
+      "loadingOptions": "አማራጮችን በመጫን ላይ…",
+      "noOptions": "ምንም አማራጭ የለም",
+      "all": "ሁሉም",
+      "select": "{label} ይምረጡ",
+      "search": "{label} ይፈልጉ",
+      "searchPlaceholder": "{label} ይፈልጉ…"
+    }
   },
   "validation": {
     "required": "የግድ ያስፈልጋል",
@@ -940,7 +1044,8 @@
     "body": "ይህ ገጽ ችግር አጋጥሞት ሊታይ አልቻለም። በሌላ ቦታ ያለዎት ሥራ አልተነካም።",
     "reference": "ማጣቀሻ፦ {id}",
     "retry": "እንደገና ይሞክሩ",
-    "home": "ወደ ዳሽቦርድ ሂድ"
+    "home": "ወደ ዳሽቦርድ ሂድ",
+    "thePortalCouldNotBe": "መተላለፊያው ሊታይ አልቻለም። እባክዎ እንደገና ይሞክሩ።"
   },
   "userManagement": {
     "add": {
@@ -1021,6 +1126,17 @@
       "categoryNotAdded": "የተመረጠውን ምድብ ለመጨመር + ን ይጫኑ።",
       "areaListCut": "የመጀመሪያዎቹ ውጤቶች ብቻ ናቸው። ለማጥበብ ይተይቡ።",
       "noDesignations": "ለዚህ ደረጃ እስካሁን ምንም የሥራ ድርሻ አልተገለጸም"
+    },
+    "list": {
+      "awaitingFirstSignIn": "የመጀመሪያ መግቢያን በመጠባበቅ ላይ",
+      "serviceCategories": "የአገልግሎት ምድቦች",
+      "avgTime": "አማካይ ጊዜ",
+      "resolutionRate": "የመፍትሔ መጠን",
+      "closeFilters": "ማጣሪያዎችን ዝጋ",
+      "selectRegions": "ክልሎችን ይምረጡ",
+      "searchOfficers": "ባለሙያዎችን ይፈልጉ...",
+      "searchOfficers2": "ባለሙያዎችን ይፈልጉ",
+      "showingOf": "ከ<b>{totalCount}</b> {listLabel} ዝርዝሮች <b>{pageCount}</b> በማሳየት ላይ"
     }
   },
   "guestAccess": {
@@ -1077,5 +1193,152 @@
     "noMicrophone": "ማይክሮፎን አልተገኘም። ማይክሮፎን ያገናኙና እንደገና ይሞክሩ።",
     "startFailed": "ቀረጻውን መጀመር አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
     "starting": "ማይክሮፎን በማዘጋጀት ላይ…"
+  },
+  "auth": {
+    "sidebar": {
+      "resolving": "የሚፈታ",
+      "grievances": "ቅሬታዎችን፣",
+      "buildingTrust": "እምነትን መገንባት",
+      "aTransparentGrievanceRedressalSystem": "በኢትዮጵያ የግብርና አውታረ መረብ ውስጥ አርሶ አደሮችን፣ የመስክ ወኪሎችን እና አስተዳዳሪዎችን የሚያገናኝ ግልጽ የቅሬታ መፍቻ ሥርዓት።",
+      "activeOfficersHandlingCasesToday": "ዛሬ ጉዳዮችን የሚይዙ ንቁ ባለሙያዎች"
+    },
+    "restoringYourSession": "ክፍለ ጊዜዎን በማስመለስ ላይ…",
+    "forgotPassword": "የይለፍ ቃል ረሳሁ",
+    "checkYourEmail": "ኢሜይልዎን ያረጋግጡ",
+    "enterResetKey": "የዳግም ማስጀመሪያ ቁልፍ ያስገቡ",
+    "enterTheEmailAddressYou": "የሚገቡበትን ኢሜይል አድራሻ ያስገቡ፤ የይለፍ ቃልዎን ዳግም ለማስጀመር መመሪያ እንልካለን።",
+    "emailAddress": "የኢሜይል አድራሻ",
+    "sendResetInstructions": "የዳግም ማስጀመሪያ መመሪያ ላክ",
+    "youExampleCom": "you@example.com",
+    "stillThere": "አሁንም አሉ?",
+    "staySignedIn": "ገብተው ይቆዩ",
+    "password": "የይለፍ ቃል",
+    "rememberMe": "አስታውሰኝ",
+    "forgotPassword2": "የይለፍ ቃል ረሱ?",
+    "registerAccount": "መለያ ይመዝገቡ",
+    "youWillSignInWith": "በዚህ አድራሻ ነው የሚገቡት።",
+    "phoneNumber": "ስልክ ቁጥር",
+    "confirmPassword": "የይለፍ ቃል አረጋግጥ",
+    "logIn": "ግባ",
+    "resetPassword": "የይለፍ ቃል ዳግም አስጀምር",
+    "enterTheKeyFromYour": "ከዳግም ማስጀመሪያ ኢሜይልዎ ቁልፉን ያስገቡ እና አዲስ የይለፍ ቃል ይምረጡ።",
+    "resetKey": "የዳግም ማስጀመሪያ ቁልፍ",
+    "newPassword": "አዲስ የይለፍ ቃል",
+    "confirmNewPassword": "አዲሱን የይለፍ ቃል አረጋግጥ",
+    "backToSignIn": "ወደ መግቢያ ተመለስ",
+    "pasteTheKeyFromYour": "ከኢሜይልዎ ቁልፉን ይለጥፉ",
+    "setYourPassword": "የይለፍ ቃልዎን ያዘጋጁ",
+    "temporaryPassword": "ጊዜያዊ የይለፍ ቃል",
+    "thePasswordYouWereGiven": "የተሰጠዎት የይለፍ ቃል",
+    "enterTheTemporaryPasswordYou": "የተሰጠዎትን ጊዜያዊ የይለፍ ቃል ያስገቡ፣ ከዚያ እርስዎ ብቻ የሚያውቁትን ይምረጡ።",
+    "createAccount": "መለያ ይፍጠሩ",
+    "registerToSubmitAndTrack": "ቅሬታዎችን ለማስገባት እና ለመከታተል ይመዝገቡ።",
+    "accountExistsSent": "<b>{email}</b> መለያ ካለ፣ የይለፍ ቃል ዳግም ማስጀመሪያ መመሪያ ልከንለታል።",
+    "firstTimeSignIn": "ለመጀመሪያ ጊዜ ወደ <b>{email}</b> እየገቡ ነው።"
+  },
+  "common": {
+    "profile": "መገለጫ",
+    "language": "ቋንቋ",
+    "countryCode": "የአገር ኮድ"
+  },
+  "submitterForms": {
+    "enterFullRegisteredOrganisationName": "ሙሉ የተመዘገበ የድርጅት ስም ያስገቡ",
+    "enterCoopXx2024Xxxx": "COOP-XX-2024-XXXX ያስገቡ",
+    "representativeFaydaId": "የተወካይ ፋይዳ መታወቂያ",
+    "contactMobile": "የእውቂያ ሞባይል",
+    "contactEmailId": "የእውቂያ ኢሜይል መታወቂያ",
+    "enterContactEmailId": "የእውቂያ ኢሜይል መታወቂያ ያስገቡ",
+    "youAreSubmittingOnBehalf": "በአርሶ አደር ስም እያስገቡ ነው። የባለሙያ መታወቂያዎ ለኦዲት ዓላማ ይመዘገባል። አርሶ አደሩ የቅሬታው ዋና ባለቤት ሆኖ ይቀራል።",
+    "farmerNameOnBehalfOf": "የአርሶ አደር ስም (ወክለው)",
+    "enterFullName": "ሙሉ ስም ያስገቡ",
+    "farmerSContactMobile": "የአርሶ አደሩ የእውቂያ ሞባይል",
+    "farmerSContactEmailId": "የአርሶ አደሩ የእውቂያ ኢሜይል መታወቂያ",
+    "noMatchingOptionsFound": "የሚመሳሰል አማራጭ አልተገኘም",
+    "clearSelection": "ምርጫን አጽዳ",
+    "enterFullName2": "ሙሉ ስም ያስገቡ",
+    "contactNumber": "የእውቂያ ቁጥር",
+    "enterContactNumber": "የእውቂያ ቁጥር ያስገቡ",
+    "woredaKebeleOfficeName": "የወረዳ / ቀበሌ ጽ/ቤት ስም",
+    "enterWoredaOrKebeleOffice": "የወረዳ ወይም የቀበሌ ጽ/ቤት ስም ያስገቡ",
+    "administrativeZone": "የአስተዳደር ዞን",
+    "enterTheZoneThisOffice": "ይህ ጽ/ቤት የሚያስተዳድረውን ዞን ያስገቡ",
+    "responsibleOfficial": "ኃላፊ ባለሥልጣን",
+    "enterOfficialSFullName": "የባለሥልጣኑን ሙሉ ስም ያስገቡ",
+    "officialSFaydaId": "የባለሥልጣኑ ፋይዳ መታወቂያ"
+  },
+  "caseDetailPanel": {
+    "infected": "የተበከለ",
+    "scanFailed": "ቅኝቱ አልተሳካም",
+    "scanning": "በመቃኘት ላይ…",
+    "attachments": "አባሪዎች",
+    "loadingAttachments": "አባሪዎችን በመጫን ላይ…",
+    "couldNotLoadAttachmentsFor": "የዚህን ጉዳይ አባሪዎች መጫን አልተቻለም።",
+    "noAttachmentsOnThisCase": "በዚህ ጉዳይ ላይ ምንም አባሪ የለም።",
+    "caseManagement": "የጉዳይ አስተዳደር",
+    "reassignmentPending": "ድልድል በመጠባበቅ ላይ",
+    "officerOptional": "ባለሙያ (አማራጭ)",
+    "reassignmentJustification": "የድልድል ማመልከቻ ምክንያት",
+    "juniorOfficerReassignmentRequestsWill": "የጀማሪ ባለሙያ የድልድል ጥያቄዎች ለግምገማ ወደ ተቆጣጣሪዎ ይላካሉ።",
+    "selectCategory": "ምድብ ይምረጡ",
+    "provideJustificationForRoutingTo": "ወደዚህ ምድብ ለማስተላለፍ ምክንያት ያቅርቡ...",
+    "commentsCommunication": "አስተያየቶች እና ግንኙነት",
+    "updating": "በማዘመን ላይ…",
+    "loadingTimelineAndCommunicationThread": "የጊዜ መስመር እና የግንኙነት ክር በመጫን ላይ…",
+    "noCommunicationActivityRecordedYet": "እስካሁን ምንም የግንኙነት እንቅስቃሴ አልተመዘገበም",
+    "publicMessagesAndOfficerResponses": "የሕዝብ መልዕክቶች እና የባለሙያ ምላሾች እዚህ በቅደም ተከተል ይታያሉ።",
+    "actionTaken": "የተወሰደ እርምጃ",
+    "resolutionSummary": "የመፍትሔ ማጠቃለያ",
+    "noMessageTextRecordedFor": "ለዚህ ክስተት ምንም የመልዕክት ጽሑፍ አልተመዘገበም።",
+    "deferSla": "የኤስኤልኤ ማራዘሚያ",
+    "requiresSupervisorApproval": "የተቆጣጣሪ ማጽደቅ ያስፈልጋል",
+    "reasonForDeferral": "የማራዘም ምክንያት",
+    "deferByAdditionalDays": "የሚራዘም (ተጨማሪ ቀናት)",
+    "maximum30AdditionalDaysSubject": "ከፍተኛ 30 ተጨማሪ ቀናት። በአጽዳቂው ውሳኔ ይወሰናል።",
+    "deferralRequestsAreLoggedIn": "የማራዘም ጥያቄዎች በኦዲት ዱካ ውስጥ ይመዘገባሉ። አጽዳቂው ማሳወቂያ ይደርሰዋል፤ ጥያቄውን በግልጽ ማጽደቅ ወይም ውድቅ ማድረግ አለበት። ማጽደቂያው እስኪሰጥ ድረስ የኤስኤልኤ ሰዓት ይቀጥላል።",
+    "describeWhyTheSlaRequires": "SLA ለምን ማራዘም እንደሚያስፈልግ ይግለጹ — ለምሳሌ የላብራቶሪ ውጤት በመጠበቅ ላይ፣ የኤጀንሲዎች ቅንጅት በመጠባበቅ ላይ፣ ወቅታዊ ምክንያት...",
+    "closeDialog": "መገናኛውን ዝጋ",
+    "departmentResponse": "የመምሪያ ምላሽ",
+    "internalNote": "የውስጥ ማስታወሻ",
+    "internalNotes": "የውስጥ ማስታወሻዎች",
+    "responseType": "የምላሽ ዓይነት",
+    "responseTemplate": "የምላሽ አብነት",
+    "describeTheSpecificActionTaken": "መምሪያው የወሰደውን ልዩ እርምጃ ይግለጹ...",
+    "summarizeTheOutcomeForThe": "ውጤቱን ለአመልካቹ ያጠቃልሉ...",
+    "processGapsFollowUpActions": "የሂደት ክፍተቶች፣ ተከታይ እርምጃዎች፣ የማሳደግ ምክንያቶች...",
+    "addAnInternalCaseNote": "ለባለሙያዎች ብቻ የሚታይ የውስጥ የጉዳይ ማስታወሻ ያክሉ...",
+    "eGApprovedGivenThe": "ለምሳሌ፦ የላብራቶሪ ጥገኝነት ስላለ ጸድቋል — ውጤቱ ሲደርስ እባክዎ ያያይዙ። ወይም ውድቅ ከሆነ፦ ባለሙያው በምትኩ ምን ማድረግ እንዳለበት ያብራሩ...",
+    "eGApprovedReassignmentIs": "ለምሳሌ፦ ጸድቋል፤ ድልድሉ ተገቢ ነው። ወይም ውድቅ ከሆነ፦ ለምን አሁን ባለው መምሪያ መቆየት እንዳለበት ያብራሩ...",
+    "metSla": "የኤስኤልኤ ጊዜ ተጠብቋል",
+    "overdue": "ጊዜው አልፏል",
+    "atRisk": "ለአደጋ የተጋለጠ",
+    "onTrack": "በሂደት ላይ በትክክል",
+    "slaTracker": "የኤስኤልኤ መከታተያ",
+    "slaConsumed": "የተጠቀመ የኤስኤልኤ ጊዜ",
+    "dueDate": "የማብቂያ ቀን",
+    "submitterDetails": "የአመልካች ዝርዝር",
+    "type": "ዓይነት",
+    "unitKebele": "ክፍል / ቀበሌ",
+    "threadSummary": "የክር ማጠቃለያ",
+    "departmentResponses": "የመምሪያ ምላሾች",
+    "publicMessages": "የሕዝብ መልዕክቶች",
+    "internalNotes2": "የውስጥ ማስታወሻዎች",
+    "clean": "ንጹህ"
+  },
+  "profile": {
+    "yourAccountDetails": "የመለያዎ ዝርዝሮች።",
+    "loadingProfile": "መገለጫን በመጫን ላይ…",
+    "couldNotLoadYourProfile": "መገለጫዎን አሁን መጫን አልተቻለም።",
+    "personalInformation": "የግል መረጃ",
+    "editingIsnTAvailableYet": "ማረም እስካሁን አይገኝም — እነዚህ መስኮች ለአሁን ለንባብ ብቻ ናቸው።",
+    "accountInformation": "የመለያ መረጃ",
+    "preferredLanguage": "ተመራጭ ቋንቋ",
+    "accountType": "የመለያ ዓይነት",
+    "role": "ሚና",
+    "administrativeArea": "የአስተዳደር አካባቢ",
+    "administrativeUnit": "የአስተዳደር ክፍል"
+  },
+  "settings": {
+    "settings": "ቅንብሮች",
+    "systemConfigurationOptionsWillBe": "የሥርዓት ማዋቀሪያ አማራጮች እዚህ ይገኛሉ።"
   }
 }

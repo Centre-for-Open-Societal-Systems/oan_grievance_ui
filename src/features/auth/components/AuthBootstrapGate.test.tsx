@@ -3,6 +3,16 @@ import { render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SessionEndReason } from '@/lib/api/fetchApi';
 import { AuthBootstrapGate } from './AuthBootstrapGate';
+import { NextIntlClientProvider } from 'next-intl';
+import en from '../../../../messages/en.json';
+
+function renderIntl(ui: React.ReactElement) {
+  return render(
+    <NextIntlClientProvider locale="en" messages={en}>
+      {ui}
+    </NextIntlClientProvider>
+  );
+}
 
 let sessionEnded: ((reason: SessionEndReason) => void) | null = null;
 const dispatch = vi.fn();
@@ -37,7 +47,7 @@ describe('AuthBootstrapGate when a request finds the session over', () => {
   });
 
   it('leaves a protected screen for the login page once, saying why, and wipes the stored profile', () => {
-    render(<AuthBootstrapGate>page</AuthBootstrapGate>);
+    renderIntl(<AuthBootstrapGate>page</AuthBootstrapGate>);
     sessionEnded!('expired');
     sessionEnded!('expired');
     expect(assign).toHaveBeenCalledOnce();
@@ -48,14 +58,14 @@ describe('AuthBootstrapGate when a request finds the session over', () => {
   it('stays put when no one is signed in — a logout is already navigating, or the restore failed', () => {
     state.auth.user = null;
     state.auth.status = 'failed';
-    render(<AuthBootstrapGate>page</AuthBootstrapGate>);
+    renderIntl(<AuthBootstrapGate>page</AuthBootstrapGate>);
     sessionEnded!('expired');
     expect(assign).not.toHaveBeenCalled();
   });
 
   it('stays put on a public screen', () => {
     vi.stubGlobal('location', { ...window.location, pathname: '/login', search: '', assign });
-    render(<AuthBootstrapGate>page</AuthBootstrapGate>);
+    renderIntl(<AuthBootstrapGate>page</AuthBootstrapGate>);
     sessionEnded!('idle');
     expect(assign).not.toHaveBeenCalled();
   });

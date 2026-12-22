@@ -1,4 +1,5 @@
 import { Plus, Search, SlidersHorizontal } from 'lucide-react';
+import { useTranslations } from "next-intl";
 
 interface OfficerToolbarProps {
   searchQuery: string;
@@ -20,6 +21,7 @@ export function OfficerToolbar({
   activeFilterCount,
   canManage = true,
 }: OfficerToolbarProps) {
+  const tUi = useTranslations();
   return (
     <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
       <div className="relative flex-1">
@@ -28,8 +30,8 @@ export function OfficerToolbar({
           type="search"
           value={searchQuery}
           onChange={(e) => onSearchChange(e.target.value)}
-          placeholder="Search officers..."
-          aria-label="Search officers"
+          placeholder={tUi("userManagement.list.searchOfficers")}
+          aria-label={tUi("userManagement.list.searchOfficers2")}
           className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#16A34A] focus:ring-1 focus:ring-[#16A34A] text-gray-700 placeholder:text-gray-400 transition-colors"
         />
       </div>
@@ -43,7 +45,7 @@ export function OfficerToolbar({
           }`}
       >
         <SlidersHorizontal size={16} />
-        Advanced Filters
+        {tUi("grievanceList.advancedFilters")}
         {activeFilterCount > 0 && (
           <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#16A34A] text-white text-[10px] font-bold">
             {activeFilterCount}

@@ -21,6 +21,7 @@ export function ReviewReassignmentPopup({
   onDecide,
   readOnly,
 }: ReviewReassignmentPopupProps) {
+  const tUi = useTranslations();
   const t = useTranslations('reviewPopups');
   const [isOpen, setIsOpen] = useState(true);
   const [comments, setComments] = useState('');
@@ -171,7 +172,7 @@ export function ReviewReassignmentPopup({
                     setComments(e.target.value);
                     setErrorMsg(null);
                   }}
-                  placeholder="e.g. Approved, reassignment is appropriate. Or, if rejecting: explain why it should stay in the current department..."
+                  placeholder={tUi("caseDetailPanel.eGApprovedReassignmentIs")}
                   className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 bg-white resize-none"
                 />
                 <div className="flex items-start justify-between gap-2">

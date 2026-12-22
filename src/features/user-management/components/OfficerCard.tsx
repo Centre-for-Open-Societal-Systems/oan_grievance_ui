@@ -1,5 +1,6 @@
 import { Building2, BadgeCheck, CornerUpRight, KeyRound, Mail, Phone, MapPin, Pencil } from 'lucide-react';
 import { STATUS_STYLES, tagStyleFor, type Officer } from '../data/officers';
+import { useTranslations } from "next-intl";
 
 interface OfficerCardProps {
   officer: Officer;
@@ -11,6 +12,7 @@ interface OfficerCardProps {
 }
 
 export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Region' }: OfficerCardProps) {
+  const tUi = useTranslations();
   const statusStyle = STATUS_STYLES[officer.status];
   const rate = Math.min(100, Math.max(0, officer.resolutionRate));
   const barColor = rate >= 75 ? 'bg-[#16A34A]' : rate >= 50 ? 'bg-amber-500' : 'bg-red-500';
@@ -43,7 +45,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
             {officer.mustChangePassword && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border bg-amber-50 text-amber-700 border-amber-200">
                 <KeyRound size={11} />
-                Awaiting first sign-in
+                {tUi("userManagement.list.awaitingFirstSignIn")}
               </span>
             )}
           </div>
@@ -86,7 +88,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
 
       {officer.tags.length > 0 && (
         <div className="flex flex-col gap-1.5">
-          <span className="text-[11px] font-medium text-gray-500">Service categories</span>
+          <span className="text-[11px] font-medium text-gray-500">{tUi("userManagement.list.serviceCategories")}</span>
           <div className="flex flex-wrap gap-1.5">
           {officer.tags.map((tag) => {
             const style = tagStyleFor(tag);
@@ -103,27 +105,27 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
       <div className="grid grid-cols-3 divide-x divide-gray-100 border-t border-gray-100 pt-3">
         <div className="flex flex-col items-center gap-0.5">
           <span className="text-sm font-bold text-gray-900">{officer.assigned}</span>
-          <span className="text-[11px] text-gray-500">Assigned</span>
+          <span className="text-[11px] text-gray-500">{tUi("dashboard.overview.statuses.assigned")}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
           <span className="text-sm font-bold text-gray-900">{officer.resolved}</span>
-          <span className="text-[11px] text-gray-500">Resolved</span>
+          <span className="text-[11px] text-gray-500">{tUi("dashboard.overview.kpi.resolved")}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
           <span className="text-sm font-bold text-gray-900">{officer.avgTimeDays}d</span>
-          <span className="text-[11px] text-gray-500">Avg Time</span>
+          <span className="text-[11px] text-gray-500">{tUi("userManagement.list.avgTime")}</span>
         </div>
       </div>
 
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between text-[11px] text-gray-500">
-          <span>Resolution Rate</span>
+          <span>{tUi("analytics.kpi.resolution_rate")}</span>
           <span className={`font-semibold ${rateTextColor}`}>{officer.resolutionRate}%</span>
         </div>
         <div
           className="h-1.5 w-full rounded-full bg-gray-100 overflow-hidden"
           role="progressbar"
-          aria-label="Resolution rate"
+          aria-label={tUi("userManagement.list.resolutionRate")}
           aria-valuenow={rate}
           aria-valuemin={0}
           aria-valuemax={100}

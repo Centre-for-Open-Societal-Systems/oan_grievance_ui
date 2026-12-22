@@ -3,6 +3,7 @@ import { X, CalendarClock, AlertTriangle, Send, Loader2, CheckCircle2, AlertCirc
 import type { DeferSLAPayload, GrievanceChangeResponseData } from '../../types';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
+import { useTranslations } from "next-intl";
 
 interface DeferSLAPopupProps {
   /** Bound to the active ticket by `useGrievanceTimeline().deferSLA`, same as CaseManagement's `onReassign`. */
@@ -12,6 +13,7 @@ interface DeferSLAPopupProps {
 }
 
 export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProps) {
+  const tUi = useTranslations();
   const [isOpen, setIsOpen] = useState(false);
   const [reason, setReason] = useState('');
   const [days, setDays] = useState('7');
@@ -84,9 +86,9 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <CalendarClock className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-md font-bold text-gray-900">Defer SLA</h2>
+              <h2 className="text-md font-bold text-gray-900">{tUi("caseDetailPanel.deferSla")}</h2>
             </div>
-            <p className="text-sm text-gray-500">Requires supervisor approval</p>
+            <p className="text-sm text-gray-500">{tUi("caseDetailPanel.requiresSupervisorApproval")}</p>
           </div>
           <button
             type="button"
@@ -116,7 +118,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
 
           {/* Reason */}
           <div className="flex flex-col gap-2">
-            <label htmlFor="defer-reason" className="text-sm font-bold text-gray-700">Reason for Deferral * <span className="text-gray-400 font-normal">(min. 20 characters)</span></label>
+            <label htmlFor="defer-reason" className="text-sm font-bold text-gray-700">{tUi("caseDetailPanel.reasonForDeferral")} <span className="text-gray-400 font-normal">(min. 20 characters)</span></label>
             <textarea
               id="defer-reason"
               rows={3}
@@ -124,7 +126,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
               maxLength={REASON_MAX_LENGTH}
               aria-describedby="defer-reason-count"
               onChange={(e) => setReason(e.target.value)}
-              placeholder="Describe why the SLA requires extension — e.g. awaiting lab results, pending inter-agency coordination, seasonal factor..."
+              placeholder={tUi("caseDetailPanel.describeWhyTheSlaRequires")}
               className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-gray-50/50 resize-none"
             />
             <div className={`text-[11px] font-bold ${reason.trim().length < 20 ? 'text-amber-500' : 'text-emerald-500'}`}>
@@ -135,7 +137,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
 
           {/* Days */}
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-bold text-gray-700">Defer by (additional days) *</label>
+            <label className="text-sm font-bold text-gray-700">{tUi("caseDetailPanel.deferByAdditionalDays")}</label>
             <input
               type="number"
               min={1}
@@ -145,7 +147,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
               className="w-full border border-gray-200 rounded-lg p-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-gray-50/50"
             />
             <div className="text-[11px] text-gray-500">
-              Maximum 30 additional days. Subject to approver discretion.
+              {tUi("caseDetailPanel.maximum30AdditionalDaysSubject")}
             </div>
           </div>
 
@@ -153,7 +155,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
           <div className="mt-2 flex items-start gap-3 p-4 bg-amber-50 rounded-lg border border-amber-200/60 text-sm text-amber-800">
             <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 mt-0.5" />
             <p className="leading-relaxed">
-              Deferral requests are logged in the audit trail. The approver will be notified and must explicitly approve or reject the request. SLA clock continues until approval is granted.
+              {tUi("caseDetailPanel.deferralRequestsAreLoggedIn")}
             </p>
           </div>
         </div>
@@ -166,7 +168,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
             disabled={isSubmitting}
             className="px-6 py-2.5 bg-white border border-gray-200 text-gray-700 font-bold rounded-lg hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
           >
-            Cancel
+            {tUi("admin.responseTemplates.cancel")}
           </button>
           <button
             type="button"

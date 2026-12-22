@@ -7,6 +7,7 @@ import { clearSubmitterProfile } from '@/lib/submitterProfile';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
+import { useTranslations } from "next-intl";
 
 /**
  * Holds the first paint of a dashboard screen until the session has been
@@ -21,6 +22,7 @@ import { useEffect, useRef } from 'react';
  * is left alone — a 401 there just means nobody is signed in.
  */
 export function AuthBootstrapGate({ children }: { children: React.ReactNode }) {
+  const tUi = useTranslations();
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const status = useAppSelector(selectAuthStatus);
@@ -68,7 +70,7 @@ export function AuthBootstrapGate({ children }: { children: React.ReactNode }) {
   if (onProtectedRoute && isRestoring) {
     return (
       <div className="flex min-h-screen w-full items-center justify-center bg-gray-50">
-        <p className="text-sm font-semibold text-gray-500">Restoring your session…</p>
+        <p className="text-sm font-semibold text-gray-500">{tUi("auth.restoringYourSession")}</p>
       </div>
     );
   }

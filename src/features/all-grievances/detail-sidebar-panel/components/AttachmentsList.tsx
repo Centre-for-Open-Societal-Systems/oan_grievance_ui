@@ -6,6 +6,7 @@ import { SCAN_STATUS, type AttachmentRow, type ScanStatus } from "@/lib/attachme
 import type { GrievanceTimelineAttachment } from "../../types";
 import { formatAttachmentSize, scanStatusBadge } from "./attachmentDisplay";
 import { DocumentViewerPopup } from "./DocumentViewerPopup";
+import { useTranslations } from "next-intl";
 
 export interface AttachmentsListProps {
   /** Attachments already provided by the grievance timeline API response. */
@@ -24,6 +25,7 @@ export function AttachmentsList({
   isLoading = false,
   error = null,
 }: AttachmentsListProps): ReactElement {
+  const tUi = useTranslations();
   const [selectedAttachment, setSelectedAttachment] = useState<AttachmentRow | null>(null);
 
   const rows: AttachmentRow[] = useMemo(() => {
@@ -55,26 +57,26 @@ export function AttachmentsList({
         <div className="w-6 flex justify-center">
           <Paperclip className="h-5 w-5 text-indigo-600" strokeWidth={2.5} />
         </div>
-        <h3 className="text-xl font-bold text-[#141F2B]">Attachments</h3>
+        <h3 className="text-xl font-bold text-[#141F2B]">{tUi("caseDetailPanel.attachments")}</h3>
       </div>
 
       <div className="px-5 py-3">
         {isLoading && (
           <div role="status" className="flex items-center gap-2 py-4 text-gray-500 text-sm">
             <Loader2 className="w-4 h-4 animate-spin" />
-            Loading attachments…
+            {tUi("caseDetailPanel.loadingAttachments")}
           </div>
         )}
 
         {!isLoading && error && (
           <div role="alert" className="flex items-center gap-2 py-4 text-red-600 text-sm">
             <AlertTriangle className="w-4 h-4" />
-            Could not load attachments for this case.
+            {tUi("caseDetailPanel.couldNotLoadAttachmentsFor")}
           </div>
         )}
 
         {!isLoading && !error && rows.length === 0 && (
-          <p role="status" className="py-4 text-sm text-gray-500">No attachments on this case.</p>
+          <p role="status" className="py-4 text-sm text-gray-500">{tUi("caseDetailPanel.noAttachmentsOnThisCase")}</p>
         )}
 
         {!isLoading &&

@@ -20,6 +20,7 @@ interface SidebarHeaderProps {
 }
 
 export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, canExport = false, isFullscreen, onToggleFullscreen }: SidebarHeaderProps) {
+  const tUi = useTranslations();
   const t = useTranslations('grievanceList');
   const displayTicket =
     timelineData?.ticket_number_display ||
@@ -69,7 +70,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
           </span>
           {isEscalated && status.trim().toLowerCase() !== 'escalated' && (
             <span className="px-2.5 py-1 bg-orange-50 text-orange-700 border border-orange-200/60 text-xs font-bold rounded-full">
-              Escalated
+              {tUi("dashboard.overview.kpi.escalated")}
             </span>
           )}
           {isSensitive && (
@@ -103,7 +104,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
           type="button"
           onClick={onClose}
           className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all duration-300 hover:rotate-90 hover:scale-110 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-red-500/30"
-          title="Close"
+          title={tUi("admin.responseTemplates.close")}
         >
           <X className="h-6 w-6" />
         </button>

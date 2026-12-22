@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 /** A selectable filter value: `value` goes to the API, `label` is shown to the user. */
 export interface FilterOption {
@@ -74,17 +75,20 @@ export function FilterDropdown({
     }
   };
 
+  const t = useTranslations('grievanceList.filters');
+
+  const tRoot = useTranslations();
   const selectedLabels = selected
     .map(val => uniqueOptions.find(opt => opt.value === val)?.label || val)
     .join(', ');
 
   const summary = isLoading
-    ? 'Loading…'
+    ? tRoot("organisation.areas.loading")
     : disabled && disabledMessage
       ? disabledMessage
       : selected.length > 0
         ? selectedLabels
-        : `Select ${label}`;
+        : t('select', { label });
 
   return (
     <div className="flex flex-col gap-1.5 mb-4 relative" ref={dropdownRef}>
@@ -107,8 +111,8 @@ export function FilterDropdown({
             <div className="p-2 border-b border-gray-100">
               <input
                 type="search"
-                aria-label={`Search ${label}`}
-                placeholder={`Search ${label.toLowerCase()}…`}
+                aria-label={t('search', { label })}
+                placeholder={t('searchPlaceholder', { label: label.toLowerCase() })}
                 value={search.value}
                 onChange={(e) => search.onChange(e.target.value)}
                 className="w-full px-2.5 py-1.5 text-sm border border-gray-200 rounded-md focus:outline-none focus:border-[#1E8E3E] focus:ring-2 focus:ring-[#1E8E3E]/20"
@@ -118,11 +122,11 @@ export function FilterDropdown({
           <div className="overflow-y-auto max-h-48">
             {uniqueOptions.length === 0 ? (
               <div className="px-3 py-3 text-sm text-gray-400 text-center">
-                {isLoading ? 'Loading options…' : 'No options available'}
+                {isLoading ? t('loadingOptions') : t('noOptions')}
               </div>
             ) : (
               [
-                { value: '__all__', label: 'All' },
+                { value: '__all__', label: t('all') },
                 ...uniqueOptions,
               ].map((option, idx) => {
                 const isAllRow = option.value === '__all__';

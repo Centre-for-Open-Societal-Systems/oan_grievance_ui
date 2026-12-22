@@ -143,6 +143,7 @@ export function ResponseForm({
   isTerminal = false,
   caseStatus,
 }: ResponseFormProps) {
+  const tUi = useTranslations();
   const t = useTranslations('responseForm');
   const tDocs = useTranslations('supportingDocuments');
   const [files, setFiles] = useState<File[]>([]);
@@ -331,7 +332,7 @@ export function ResponseForm({
               : 'text-gray-500 hover:bg-gray-50'
           }`}
         >
-          <FileText className="h-4 w-4" /> Department Response
+          <FileText className="h-4 w-4" /> {tUi("caseDetailPanel.departmentResponse")}
         </button>
         <button
           type="button"
@@ -342,7 +343,7 @@ export function ResponseForm({
               : 'text-gray-500 hover:bg-gray-50'
           }`}
         >
-          <AlertCircle className="h-4 w-4" /> Internal Note
+          <AlertCircle className="h-4 w-4" /> {tUi("caseDetailPanel.internalNote")}
         </button>
       </div>
 
@@ -365,7 +366,7 @@ export function ResponseForm({
           <>
             <div className="flex gap-4 z-50">
               <AnimatedDropdown
-                label="Response Type"
+                label={tUi("caseDetailPanel.responseType")}
                 placeholder={actionPlaceholder}
                 options={actionOptions}
                 required
@@ -374,7 +375,7 @@ export function ResponseForm({
                 onChange={handleActionChange}
               />
               <AnimatedDropdown
-                label="Response Template"
+                label={tUi("caseDetailPanel.responseTemplate")}
                 placeholder={templatePlaceholder}
                 options={templateOptions}
                 disabled={isLoadingTemplates || templateOptions.length === 0}
@@ -393,14 +394,14 @@ export function ResponseForm({
                 aria-describedby="response-action-taken-count"
                 value={actionTaken}
                 onChange={(e) => setActionTaken(e.target.value)}
-                placeholder="Describe the specific action taken by the department..."
+                placeholder={tUi("caseDetailPanel.describeTheSpecificActionTaken")}
                 className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white resize-none"
               ></textarea>
               <CharacterCounter id="response-action-taken-count" count={actionTaken.length} max={ACTION_TAKEN_MAX_LENGTH} className="mt-1 text-right" />
             </div>
             <div className="z-10 relative">
               <label htmlFor="response-summary" className="block text-sm font-bold text-gray-700 mb-1.5">
-                Resolution Summary <span className="text-red-500">*</span>
+                {tUi("caseDetailPanel.resolutionSummary")} <span className="text-red-500">*</span>
               </label>
               <textarea
                 id="response-summary"
@@ -409,7 +410,7 @@ export function ResponseForm({
                 maxLength={RESPONSE_TEXT_MAX_LENGTH}
                 aria-describedby="response-summary-count"
                 onChange={(e) => setResolutionSummary(e.target.value)}
-                placeholder="Summarize the outcome for the submitter..."
+                placeholder={tUi("caseDetailPanel.summarizeTheOutcomeForThe")}
                 className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white resize-none"
               ></textarea>
               <CharacterCounter id="response-summary-count" count={resolutionSummary.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
@@ -457,7 +458,7 @@ export function ResponseForm({
                 maxLength={RESPONSE_TEXT_MAX_LENGTH}
                 aria-describedby="response-internal-count"
                 onChange={(e) => setInternalNotesResponse(e.target.value)}
-                placeholder="Process gaps, follow-up actions, escalation reasons..."
+                placeholder={tUi("caseDetailPanel.processGapsFollowUpActions")}
                 className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-[#fff] resize-none"
               ></textarea>
               <CharacterCounter id="response-internal-count" count={internalNotesResponse.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
@@ -483,7 +484,7 @@ export function ResponseForm({
           <div className="flex flex-col flex-1">
             <label htmlFor="internal-note" className="block text-sm font-bold text-[#203628] mb-1.5 flex items-center gap-1.5">
               <EyeOff className="h-4 w-4 text-gray-500" />
-              <span>Internal Notes</span>
+              <span>{tUi("caseDetailPanel.internalNotes")}</span>
               <span className="text-gray-400 font-normal">(not visible to submitter)</span>
             </label>
             <textarea
@@ -493,7 +494,7 @@ export function ResponseForm({
               maxLength={RESPONSE_TEXT_MAX_LENGTH}
               aria-describedby="internal-note-count"
               onChange={(e) => setInternalNoteTab(e.target.value)}
-              placeholder="Add an internal case note visible only to officers..."
+              placeholder={tUi("caseDetailPanel.addAnInternalCaseNote")}
               className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-[#EFA771] focus:ring-1 focus:ring-[#EFA771] bg-[#fff] resize-none"
             ></textarea>
             <CharacterCounter id="internal-note-count" count={internalNoteTab.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />

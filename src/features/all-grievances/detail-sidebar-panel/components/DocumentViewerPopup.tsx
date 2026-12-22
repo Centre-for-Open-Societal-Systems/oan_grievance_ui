@@ -28,6 +28,7 @@ interface DocumentViewerPopupProps {
 }
 
 export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopupProps): ReactElement {
+  const tUi = useTranslations();
   const t = useTranslations("attachmentViewer");
   const [isDownloading, setIsDownloading] = useState(false);
   const [downloadError, setDownloadError] = useState<string | null>(null);
@@ -119,7 +120,7 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <button
         type="button"
-        aria-label="Close"
+        aria-label={tUi("admin.responseTemplates.close")}
         onClick={onClose}
         className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm cursor-default"
       ></button>
@@ -156,7 +157,7 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
               {isDownloading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
             </button>
             <div className="w-px h-6 bg-gray-300 mx-1"></div>
-            <button onClick={onClose} aria-label="Close dialog" className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+            <button onClick={onClose} aria-label={tUi("caseDetailPanel.closeDialog")} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
               <X className="h-6 w-6" />
             </button>
           </div>

@@ -1,3 +1,5 @@
+import { useTranslations } from 'next-intl';
+
 export type SpinnerSize = 'sm' | 'md' | 'lg';
 
 const SIZES: Record<SpinnerSize, string> = {
@@ -12,10 +14,11 @@ interface SpinnerProps {
 }
 
 export function Spinner({ size = 'md', className = '' }: SpinnerProps) {
+  const tUi = useTranslations();
   return (
     <span
       role="status"
-      aria-label="Loading"
+      aria-label={tUi("grievanceList.header.loading")}
       className={`inline-block rounded-full border-white/30 border-t-white animate-spin ${SIZES[size]} ${className}`}
     />
   );

@@ -34,6 +34,7 @@ export function CaseManagement({
   onDecideReassignment,
   isTerminal: propIsTerminal,
 }: CaseManagementProps) {
+  const tUi = useTranslations();
   const activeTicket = ticketNumber || timelineData?.ticket_number || '';
   const optionsData = useAppSelector((state) => state.metadata?.grievanceOptions);
   const categorySelectId = useId();
@@ -203,7 +204,7 @@ export function CaseManagement({
       {/* Header spanning full width */}
       <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white">
         <User className="h-6 w-6 text-blue-700 fill-blue-700" />
-        <h3 className="text-md font-bold text-[#141F2B]">Case Management</h3>
+        <h3 className="text-md font-bold text-[#141F2B]">{tUi("caseDetailPanel.caseManagement")}</h3>
       </div>
 
       {/* Content Area */}
@@ -229,7 +230,7 @@ export function CaseManagement({
           <div className="flex flex-col gap-2 p-3 bg-blue-50 border border-blue-100 rounded-lg mb-2">
             <div className="flex items-center gap-2 text-blue-800 text-sm font-semibold">
               <RefreshCw className="h-4 w-4" />
-              Reassignment Pending
+              {tUi("caseDetailPanel.reassignmentPending")}
             </div>
             <p className="text-xs text-blue-700">
               A request to reassign to {activeReassignment.changes?.find(c => c.fieldname === 'service_category')?.new_value || 'another category'} is pending.
@@ -246,14 +247,14 @@ export function CaseManagement({
         {resolvedIsTerminal ? (
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-semibold text-[#1B362D]">Category</span>
+              <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.category")}</span>
               <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
                 {initialCategory || 'None'}
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-semibold text-[#1B362D]">Officer</span>
+              <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.officer")}</span>
               <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
                 {officerOptions.find((o) => o.value === initialOfficer)?.label || initialOfficerName || (initialOfficer ? t('assignedOfficer') : 'Unassigned')}
               </div>
@@ -267,11 +268,11 @@ export function CaseManagement({
           <>
             <div className="flex flex-col gap-1.5">
               <label htmlFor={categorySelectId} className="text-[13px] font-semibold text-[#1B362D]">
-                Category
+                {tUi("reviewPopups.category")}
               </label>
               <AnimatedSelect
                 id={categorySelectId}
-                placeholder="Select Category"
+                placeholder={tUi("caseDetailPanel.selectCategory")}
                 value={category}
                 onChange={handleCategoryChange}
                 options={categorySelectOptions}
@@ -296,7 +297,7 @@ export function CaseManagement({
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor={officerSelectId} className="text-[13px] font-semibold text-[#1B362D]">
-                Officer (Optional)
+                {tUi("caseDetailPanel.officerOptional")}
               </label>
               <AnimatedSelect
                 id={officerSelectId}
@@ -313,10 +314,10 @@ export function CaseManagement({
               <div className="flex flex-col gap-1.5 p-3 bg-amber-50/70 border border-amber-200 rounded-lg">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
                   <RefreshCw className="h-3.5 w-3.5 text-amber-700" />
-                  <span id="reassign-justification-label">Reassignment Justification</span>
+                  <span id="reassign-justification-label">{tUi("caseDetailPanel.reassignmentJustification")}</span>
                 </div>
                 <p className="text-[11px] text-amber-700 leading-tight">
-                  Junior officer reassignment requests will be routed to your supervisor for review.
+                  {tUi("caseDetailPanel.juniorOfficerReassignmentRequestsWill")}
                 </p>
                 <textarea
                   rows={2}
@@ -325,7 +326,7 @@ export function CaseManagement({
                   maxLength={REASON_MAX_LENGTH}
                   aria-describedby="reassign-reason-count"
                   onChange={(e) => setReassignReason(e.target.value)}
-                  placeholder="Provide justification for routing to this category..."
+                  placeholder={tUi("caseDetailPanel.provideJustificationForRoutingTo")}
                   className="w-full mt-1 border border-amber-200 rounded-md p-2 text-xs text-gray-800 bg-white focus:outline-none focus:ring-1 focus:ring-amber-500 resize-none"
                 />
                 <CharacterCounter id="reassign-reason-count" count={reassignReason.length} max={REASON_MAX_LENGTH} className="text-right" />

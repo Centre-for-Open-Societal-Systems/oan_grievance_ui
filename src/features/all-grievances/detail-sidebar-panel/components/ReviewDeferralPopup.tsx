@@ -23,6 +23,7 @@ export function ReviewDeferralPopup({
   onDecide,
   readOnly = false,
 }: ReviewDeferralPopupProps) {
+  const tUi = useTranslations();
   const t = useTranslations('reviewPopups');
   const [isOpen, setIsOpen] = useState(true);
   const [comments, setComments] = useState('');
@@ -162,7 +163,7 @@ export function ReviewDeferralPopup({
                   setComments(e.target.value);
                   setErrorMsg(null);
                 }}
-                placeholder="e.g. Approved given the lab dependency — please attach results once received. Or, if rejecting: explain what the officer should do instead..."
+                placeholder={tUi("caseDetailPanel.eGApprovedGivenThe")}
                 className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 bg-white resize-none"
               />
               <div className="flex items-start justify-between gap-2">

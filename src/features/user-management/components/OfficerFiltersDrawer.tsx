@@ -3,6 +3,7 @@ import { SlidersHorizontal, X } from 'lucide-react';
 import { useModalA11y } from '@/components/ui/useModalA11y';
 import { AnimatedSelect, type SelectOption } from './AnimatedSelect';
 import { OFFICER_STATUS_OPTIONS, type OfficerStatus } from '../data/officers';
+import { useTranslations } from "next-intl";
 
 export interface OfficerFilters {
   category: string;
@@ -51,6 +52,7 @@ export function OfficerFiltersDrawer({
   availableRegions,
   statusOptions = OFFICER_STATUS_OPTIONS,
 }: OfficerFiltersDrawerProps) {
+  const tUi = useTranslations();
   const dialogRef = useModalA11y<HTMLDivElement>(isOpen, onClose);
   const [draft, setDraft] = useState<OfficerFilters>(applied);
   const [wasOpen, setWasOpen] = useState(isOpen);
@@ -84,44 +86,44 @@ export function OfficerFiltersDrawer({
             <div className="p-1.5 bg-[#16A34A]/10 text-[#16A34A] rounded-md">
               <SlidersHorizontal className="h-4 w-4" />
             </div>
-            <h3 id="officer-filters-title" className="font-bold text-base">Advanced Filters</h3>
+            <h3 id="officer-filters-title" className="font-bold text-base">{tUi("grievanceList.advancedFilters")}</h3>
           </div>
-          <button type="button" onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors" aria-label="Close filters">
+          <button type="button" onClick={onClose} className="p-1 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-full transition-colors" aria-label={tUi("userManagement.list.closeFilters")}>
             <X className="h-5 w-5" />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto px-6 py-5 flex flex-col gap-5">
           <div className="flex flex-col gap-2">
-            <label htmlFor="officer-filter-category" className="text-sm font-semibold text-gray-700">Category</label>
+            <label htmlFor="officer-filter-category" className="text-sm font-semibold text-gray-700">{tUi("reviewPopups.category")}</label>
             <AnimatedSelect
               id="officer-filter-category"
               options={availableCategories}
               value={draft.category}
               onChange={pick('category')}
-              placeholder="Select Category"
+              placeholder={tUi("caseDetailPanel.selectCategory")}
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="officer-filter-region" className="text-sm font-semibold text-gray-700">Regions</label>
+            <label htmlFor="officer-filter-region" className="text-sm font-semibold text-gray-700">{tUi("dashboard.overview.levels.regions")}</label>
             <AnimatedSelect
               id="officer-filter-region"
               options={availableRegions}
               value={draft.region}
               onChange={pick('region')}
-              placeholder="Select Regions"
+              placeholder={tUi("userManagement.list.selectRegions")}
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="officer-filter-status" className="text-sm font-semibold text-gray-700">Status</label>
+            <label htmlFor="officer-filter-status" className="text-sm font-semibold text-gray-700">{tUi("organisation.status.details.status")}</label>
             <AnimatedSelect
               id="officer-filter-status"
               options={statusOptions}
               value={draft.status}
               onChange={pick('status')}
-              placeholder="Select Status"
+              placeholder={tUi("userManagement.add.statusPlaceholder")}
             />
           </div>
         </div>
@@ -135,14 +137,14 @@ export function OfficerFiltersDrawer({
             }}
             className="flex-1 px-4 py-3 bg-white border border-gray-200 rounded-lg text-sm font-bold text-gray-700 hover:bg-gray-50 hover:border-gray-300 transition-colors shadow-sm"
           >
-            Reset Filters
+            {tUi("grievanceList.filters.reset")}
           </button>
           <button
             type="button"
             onClick={() => onApply(draft)}
             className="flex-1 px-4 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
-            Apply Filters
+            {tUi("grievanceList.filters.apply")}
             {draftCount > 0 && (
               <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">{draftCount}</span>
             )}
