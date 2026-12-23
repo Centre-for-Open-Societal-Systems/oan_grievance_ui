@@ -103,7 +103,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
             <div>
               <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
                 <Mail className="h-3.5 w-3.5 shrink-0" />
-                <span>{tUi("admin.notifications.email")}</span>
+                <span>{tUi("common.email")}</span>
               </div>
               <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{contactEmail}</div>
             </div>
@@ -146,7 +146,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
           <div>
             <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
               <Radio className="h-3.5 w-3.5 shrink-0" />
-              <span>{tUi("admin.notifications.channel")}</span>
+              <span>{tUi("common.channel")}</span>
             </div>
             <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{channel}</div>
           </div>

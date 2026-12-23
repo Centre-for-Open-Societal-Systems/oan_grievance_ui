@@ -104,7 +104,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
           type="button"
           onClick={onClose}
           className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all duration-300 hover:rotate-90 hover:scale-110 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-red-500/30"
-          title={tUi("admin.responseTemplates.close")}
+          title={tUi("common.close")}
         >
           <X className="h-6 w-6" />
         </button>

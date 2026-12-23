@@ -1239,7 +1239,18 @@
   "common": {
     "profile": "መገለጫ",
     "language": "ቋንቋ",
-    "countryCode": "የአገር ኮድ"
+    "countryCode": "የአገር ኮድ",
+    "cancel": "ይቅር",
+    "close": "ዝጋ",
+    "retry": "እንደገና ይሞክሩ",
+    "department": "መምሪያ",
+    "serviceCategory": "የአገልግሎት ምድብ",
+    "to": "ለ",
+    "email": "ኢሜይል",
+    "channel": "ቻናል",
+    "previous": "ቀዳሚ",
+    "next": "ቀጣይ",
+    "roleLevel": "Role Level"
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "ሙሉ የተመዘገበ የድርጅት ስም ያስገቡ",

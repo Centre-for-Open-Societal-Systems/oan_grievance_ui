@@ -158,7 +158,7 @@ export default function ProfilePage() {
 
               <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                 <Field label={tUi("register.account.fullNameLabel")} value={profile ? fullNameOf(profile) : undefined} />
-                <Field label={tUi("admin.notifications.email")} value={profile?.login_email} />
+                <Field label={tUi("common.email")} value={profile?.login_email} />
                 <Field label={tUi("auth.phoneNumber")} value={mobileNo} />
                 <Field label={tUi("profile.preferredLanguage")} value={grievanceProfile?.preferred_language} />
               </div>
@@ -177,8 +177,8 @@ export default function ProfilePage() {
                 {grievanceProfile.registration_number && (
                   <Field label={tUi("organisation.fields.taxId.label")} value={grievanceProfile.registration_number} />
                 )}
-                {grievanceProfile.department && <Field label={tUi("admin.responseTemplates.department")} value={grievanceProfile.department} />}
-                {grievanceProfile.role_level && <Field label={tUi("admin.slaRules.roleLevel")} value={grievanceProfile.role_level} />}
+                {grievanceProfile.department && <Field label={tUi("common.department")} value={grievanceProfile.department} />}
+                {grievanceProfile.role_level && <Field label={tUi("common.roleLevel")} value={grievanceProfile.role_level} />}
                 {grievanceProfile.administrative_area && (
                   <Field label={tUi("profile.administrativeArea")} value={grievanceProfile.administrative_area} />
                 )}

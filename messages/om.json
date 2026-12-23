@@ -1239,7 +1239,18 @@
   "common": {
     "profile": "Profaayilii",
     "language": "Afaan",
-    "countryCode": "Koodii Biyyaa"
+    "countryCode": "Koodii Biyyaa",
+    "cancel": "Haqi",
+    "close": "Cufi",
+    "retry": "Irra deebi'aa yaalaa",
+    "department": "Kutaa",
+    "serviceCategory": "Gosa tajaajilaa",
+    "to": "Gara",
+    "email": "Imeelii",
+    "channel": "Sarara",
+    "previous": "Kan Duraa",
+    "next": "Itti Aanu",
+    "roleLevel": "Role Level"
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "Maqaa guutuu dhaabbata galmaa'e galchi",

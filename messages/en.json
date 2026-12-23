@@ -1239,7 +1239,18 @@
   "common": {
     "profile": "Profile",
     "language": "Language",
-    "countryCode": "Country code"
+    "countryCode": "Country code",
+    "cancel": "Cancel",
+    "close": "Close",
+    "retry": "Retry",
+    "department": "Department",
+    "serviceCategory": "Service Category",
+    "to": "To",
+    "email": "Email",
+    "channel": "Channel",
+    "previous": "Previous",
+    "next": "Next",
+    "roleLevel": "Role Level"
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "Enter Full registered organisation name",

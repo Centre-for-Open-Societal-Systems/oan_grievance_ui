@@ -255,7 +255,7 @@ export function AdvancedFiltersSidebar({
                 )}
               </div>
               <div className="flex-1 relative">
-                <span className="text-sm text-gray-400 mb-1 block">{tRoot("admin.notifications.to")}</span>
+                <span className="text-sm text-gray-400 mb-1 block">{tRoot("common.to")}</span>
                 <div
                   className="relative cursor-pointer"
                   onClick={(e) => { e.stopPropagation(); setIsToCalendarOpen(!isToCalendarOpen); setIsFromCalendarOpen(false); }}
