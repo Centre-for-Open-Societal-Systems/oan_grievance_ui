@@ -19,12 +19,34 @@ function sourceFiles(dir: string): string[] {
   });
 }
 
+// Anything that names the admin catalogue, however the call is shaped:
+//  - a string or template literal starting "admin." (a literal key, one held in a
+//    variable, `admin.${x}`, t.rich/t.raw, a call split over several lines);
+//  - useTranslations/getTranslations (or a `namespace` option) scoped to "admin".
+const NAMES_ADMIN = /["'`]admin\.|(?:useTranslations|getTranslations)\(\s*(?:\{[^}]*?namespace:\s*)?["'`]admin\b|namespace:\s*["'`]admin\b/;
+
 describe('admin messages scope', () => {
   it('is only read by the Administration screen', () => {
     const offenders = sourceFiles(SRC)
       .filter((file) => !ALLOWED.some((prefix) => relative(SRC, file).startsWith(prefix)))
-      .filter((file) => /\bt[A-Za-z]*\(\s*["'`]admin\.|useTranslations\(\s*["'`]admin\b/.test(readFileSync(file, 'utf8')))
+      .filter((file) => NAMES_ADMIN.test(readFileSync(file, 'utf8')))
       .map((file) => relative(SRC, file));
     expect(offenders).toEqual([]);
+  });
+
+  it.each([
+    ['a literal key', 't("admin.ui.x")'],
+    ['a key held in a variable', 'const key = "admin.ui.x"; t(key)'],
+    ['a template literal', 't(`admin.${section}.x`)'],
+    ['t.rich', 't.rich("admin.ui.x", {})'],
+    ['a namespaced hook', 'useTranslations("admin.ui")'],
+    ['a hook call split over lines', 'useTranslations(\n  "admin"\n)'],
+    ['a namespace option', 'getTranslations({ locale, namespace: "admin" })'],
+  ])('detects %s', (_name, source) => {
+    expect(NAMES_ADMIN.test(source)).toBe(true);
+  });
+
+  it('ignores unrelated uses of the word', () => {
+    expect(NAMES_ADMIN.test("role === 'admin' && href='/admin/users'")).toBe(false);
   });
 });

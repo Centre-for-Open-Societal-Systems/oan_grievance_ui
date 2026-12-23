@@ -690,7 +690,7 @@
       "next": "Next",
       "serviceCategory": "Service Category",
       "ruleLabel": "Label",
-      "roleLevel": "Role Level",
+      "roleLevel": "የሚና ደረጃ",
       "grievanceType": "Grievance Type",
       "grievanceTypes": "Grievance Types",
       "grievanceTypesHint": "Tick one or more; one rule is kept for each. None ticked applies to every type.",
@@ -1019,6 +1019,7 @@
       "kebeles": "ቀበሌዎች",
       "dateRange": "የቀን ክልል",
       "from": "ከ",
+      "to": "እስከ",
       "today": "ዛሬ",
       "yesterday": "ትናንት",
       "last7": "ያለፉት 7 ቀናት",
@@ -1245,12 +1246,11 @@
     "retry": "እንደገና ይሞክሩ",
     "department": "መምሪያ",
     "serviceCategory": "የአገልግሎት ምድብ",
-    "to": "ለ",
     "email": "ኢሜይል",
     "channel": "ቻናል",
     "previous": "ቀዳሚ",
     "next": "ቀጣይ",
-    "roleLevel": "Role Level"
+    "roleLevel": "የሚና ደረጃ"
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "ሙሉ የተመዘገበ የድርጅት ስም ያስገቡ",
