@@ -154,7 +154,7 @@ export function AccountStep({
 
         <div className="flex flex-col gap-2">
           <label htmlFor={ACCOUNT_FIELD_IDS.email} className="text-[14px] font-bold text-gray-700 flex items-center">
-            {tUi("admin.notifications.email")} <span className="ml-1"><RequiredMark /></span>
+            {tUi("common.email")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
             <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Mail className="w-5 h-5" /></span>

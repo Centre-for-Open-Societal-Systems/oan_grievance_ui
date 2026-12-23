@@ -183,7 +183,7 @@ export function OfficerDirectory() {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors"
           >
             <RefreshCw size={14} />
-            {tUi("admin.responseTemplates.retry")}
+            {tUi("common.retry")}
           </button>
         </div>
       ) : apiResult.isLoading ? (

@@ -168,7 +168,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
             disabled={isSubmitting}
             className="px-6 py-2.5 bg-white border border-gray-200 text-gray-700 font-bold rounded-lg hover:bg-gray-50 transition-colors cursor-pointer disabled:opacity-50"
           >
-            {tUi("admin.responseTemplates.cancel")}
+            {tUi("common.cancel")}
           </button>
           <button
             type="button"

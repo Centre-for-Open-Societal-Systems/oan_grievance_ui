@@ -690,7 +690,7 @@
       "next": "Next",
       "serviceCategory": "Service Category",
       "ruleLabel": "Label",
-      "roleLevel": "Role Level",
+      "roleLevel": "Sadarkaa Gahee",
       "grievanceType": "Grievance Type",
       "grievanceTypes": "Grievance Types",
       "grievanceTypesHint": "Tick one or more; one rule is kept for each. None ticked applies to every type.",
@@ -1019,6 +1019,7 @@
       "kebeles": "Gandoota",
       "dateRange": "Daangaa Guyyaa",
       "from": "Irraa",
+      "to": "Hanga",
       "today": "Har'a",
       "yesterday": "Kaleessa",
       "last7": "Guyyoota 7 darban",
@@ -1239,7 +1240,17 @@
   "common": {
     "profile": "Profaayilii",
     "language": "Afaan",
-    "countryCode": "Koodii Biyyaa"
+    "countryCode": "Koodii Biyyaa",
+    "cancel": "Haqi",
+    "close": "Cufi",
+    "retry": "Irra deebi'aa yaalaa",
+    "department": "Kutaa",
+    "serviceCategory": "Gosa tajaajilaa",
+    "email": "Imeelii",
+    "channel": "Sarara",
+    "previous": "Kan Duraa",
+    "next": "Itti Aanu",
+    "roleLevel": "Sadarkaa Gahee"
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "Maqaa guutuu dhaabbata galmaa'e galchi",
