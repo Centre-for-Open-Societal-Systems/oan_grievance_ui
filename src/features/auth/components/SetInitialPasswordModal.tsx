@@ -193,7 +193,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
           <button
             type="button"
             onClick={onClose}
-            aria-label={tUi("admin.responseTemplates.close")}
+            aria-label={tUi("common.close")}
             className="p-1.5 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
           >
             <X size={20} />

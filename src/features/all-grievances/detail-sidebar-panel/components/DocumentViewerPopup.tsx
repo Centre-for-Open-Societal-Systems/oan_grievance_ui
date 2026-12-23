@@ -120,7 +120,7 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <button
         type="button"
-        aria-label={tUi("admin.responseTemplates.close")}
+        aria-label={tUi("common.close")}
         onClick={onClose}
         className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm cursor-default"
       ></button>

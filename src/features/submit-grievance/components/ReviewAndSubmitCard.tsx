@@ -239,7 +239,7 @@ export function ReviewAndSubmitCard({
                 <p className="text-[15px] font-semibold text-gray-900">{labelFor(submitterTypes, submitterType) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("admin.notifications.channel")}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("common.channel")}</p>
                 <p className="text-[15px] font-semibold text-gray-900">{labelFor(submissionChannels, submissionChannel) || t("notProvided")}</p>
               </div>
               {identityFields
@@ -274,7 +274,7 @@ export function ReviewAndSubmitCard({
                   );
                 })}
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("admin.responseTemplates.serviceCategory")}</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("common.serviceCategory")}</p>
                 <p className="text-[15px] font-semibold text-gray-900">{labelFor(serviceCategories, serviceCategory) || t("notProvided")}</p>
               </div>
               <div>
@@ -403,7 +403,7 @@ export function ReviewAndSubmitCard({
               className="flex items-center gap-2 px-5 py-3 mr-4 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <ArrowLeft className="w-4 h-4 text-gray-600" />
-              {tRoot("admin.notifications.previous")}
+              {tRoot("common.previous")}
             </button>)}
           </div>
           <div className="flex items-center gap-3">

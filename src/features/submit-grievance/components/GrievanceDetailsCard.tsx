@@ -422,7 +422,7 @@ export function GrievanceDetailsCard({
             {/* Service Category */}
             <div>
               <label htmlFor="service-category" className="block text-sm font-semibold text-gray-800 mb-2">
-                {tRoot("admin.responseTemplates.serviceCategory")} {!isFarmer && <span className="text-red-500">*</span>}
+                {tRoot("common.serviceCategory")} {!isFarmer && <span className="text-red-500">*</span>}
               </label>
               <AnimatedSelect
                 id="service-category"

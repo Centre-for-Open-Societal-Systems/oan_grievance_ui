@@ -45,7 +45,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         >
           <ChevronLeft size={16} />
-          {tUi("admin.notifications.previous")}
+          {tUi("common.previous")}
         </button>
 
         {pageItems.map((item, idx) =>
@@ -72,7 +72,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
           disabled={page === totalPages}
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         >
-          {tUi("admin.notifications.next")}
+          {tUi("common.next")}
           <ChevronRight size={16} />
         </button>
       </div>
