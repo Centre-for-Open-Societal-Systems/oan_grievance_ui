@@ -7,10 +7,17 @@ import { Provider } from 'react-redux';
 import { configureStore } from '@reduxjs/toolkit';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CaseManagement } from './CaseManagement';
+import { useGrievanceOptions } from '@/features/metadata/hooks/useMetadata';
 import { metadataReducer, type MetadataState } from '@/features/metadata/store/metadataSlice';
 import type { GrievanceTimelineData } from '../../types';
 
 vi.mock('@/features/metadata/hooks/useMetadata', () => ({
+  useRoleLevelNames: vi.fn().mockReturnValue(
+    new Map([
+      ['nodal_officer', 'Kebele Nodal Officer'],
+      ['senior_nodal_officer', 'Woreda Nodal Officer'],
+    ])
+  ),
   useGrievanceOptions: vi.fn().mockReturnValue({
     data: {
       departments: [],
@@ -120,6 +127,49 @@ describe('CaseManagement', () => {
       { service_category: 'Seeds', ticket_number: 'ET14IN000012026' },
       { skip: false }
     );
+  });
+
+  it('shows each officer with their designation', () => {
+    const officer = (user_id: string, full_name: string, role_level: string) => ({
+      user_id,
+      full_name,
+      role_level,
+      is_primary: true,
+    });
+    const options = {
+      departments: [],
+      submission_channels: [],
+      grievance_types: [],
+      statuses: [],
+      service_categories: [],
+      officers: [
+        officer('abebe@moa.gov.et', 'Abebe Kebede', 'nodal_officer'),
+        officer('kaleb@moa.gov.et', 'Kaleb Tola', 'senior_nodal_officer'),
+        officer('sara@moa.gov.et', 'Sara Bekele', 'unknown_level'),
+      ],
+    };
+    vi.mocked(useGrievanceOptions).mockReturnValue({
+      data: options,
+      isLoading: false,
+      error: null,
+      refetch: vi.fn(),
+    });
+
+    renderWithStore(
+      <CaseManagement
+        canManageCase={true}
+        timelineData={{
+          ...mockTimelineData,
+          assignment: { ...mockTimelineData.assignment, level_name: 'Zonal Head' },
+        }}
+      />
+    );
+    fireEvent.click(screen.getByRole('combobox', { name: /Officer/ }));
+
+    expect(screen.getByRole('option', { name: 'Tigist Alemu (Zonal Head)' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Abebe Kebede (Kebele Nodal Officer)' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Kaleb Tola (Woreda Nodal Officer)' })).toBeInTheDocument();
+    expect(screen.getByRole('option', { name: 'Sara Bekele' })).toBeInTheDocument();
   });
 
   it('shows message when saving without changes', async () => {

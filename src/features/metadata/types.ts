@@ -117,6 +117,12 @@ export interface GrievanceOfficerOption {
   is_primary: boolean;
 }
 
+/** A rung of the escalation chain, from GET /api/v1/role-levels (staff). */
+export interface RoleLevelOption {
+  level_code: string;
+  level_name: string;
+}
+
 export interface GrievanceStatusOption {
   status: string;
   label: string;

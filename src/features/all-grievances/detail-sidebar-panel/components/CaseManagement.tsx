@@ -5,7 +5,7 @@ import { useEffect, useId, useMemo, useState } from 'react';
 import { User, Save, Loader2, CheckCircle2, AlertCircle, RefreshCw } from 'lucide-react';
 import { useAppSelector } from '@/store/hooks';
 // eslint-disable-next-line boundaries/dependencies
-import { useGrievanceOptions } from '@/features/metadata/hooks/useMetadata';
+import { useGrievanceOptions, useRoleLevelNames } from '@/features/metadata/hooks/useMetadata';
 import { AnimatedSelect } from '@/components/submitter-identity/SI-Dropdown';
 import { ReviewReassignmentPopup } from './ReviewReassignmentPopup';
 import type { GrievanceChangeResponseData, GrievanceTimelineData, ReassignGrievancePayload } from '../../types';
@@ -13,6 +13,10 @@ import { isTerminalStatus } from '../../utils/mapGrievance';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
 import { useText } from '@/i18n/useText';
+
+function withDesignation(name: string, designation?: string | null): string {
+  return designation ? `${name} (${designation})` : name;
+}
 
 interface CaseManagementProps {
   canManageCase: boolean;
@@ -58,6 +62,7 @@ export function CaseManagement({
   const initialCategory = timelineData?.summary?.service_category || timelineData?.service_category || '';
   const initialOfficer = timelineData?.assignment?.assigned_to || '';
   const initialOfficerName = timelineData?.assignment?.assigned_to_name || '';
+  const initialOfficerLevel = timelineData?.assignment?.level_name || '';
   const currentDepartment = timelineData?.assignment?.department || '';
   const activeReassignment = timelineData?.assignment?.active_reassignment_request;
   const user = useAppSelector((state) => state.auth?.user);
@@ -96,6 +101,8 @@ export function CaseManagement({
     { skip: !category }
   );
 
+  const roleLevelNames = useRoleLevelNames({ skip: !canManageCase });
+
   const categoryOptions = useMemo(() => {
     return (optionsData?.service_categories ?? [])
       .map((c) => c.category_name)
@@ -123,12 +130,22 @@ export function CaseManagement({
     [categoryOptions, initialCategory]
   );
 
+  // The assigned officer's rung on this case comes with the timeline; anyone else's is
+  // the one on their desk.
   const officerOptions = useMemo(() => {
     return (deptOptions?.officers || []).map((o) => ({
       value: o.user_id,
-      label: o.full_name,
+      label: withDesignation(
+        o.full_name,
+        (o.user_id === initialOfficer && initialOfficerLevel) || roleLevelNames.get(o.role_level)
+      ),
     }));
-  }, [deptOptions]);
+  }, [deptOptions, roleLevelNames, initialOfficer, initialOfficerLevel]);
+
+  const assignedOfficerLabel = withDesignation(
+    initialOfficerName || t('assignedOfficer'),
+    initialOfficerLevel
+  );
 
   // The officers list leaves out the caller and is only loaded per category, so
   // the assigned officer is added from the timeline when it isn't in it. Its
@@ -136,9 +153,9 @@ export function CaseManagement({
   const officerSelectOptions = useMemo(
     () =>
       initialOfficer && category === initialCategory && !officerOptions.some((o) => o.value === initialOfficer)
-        ? [{ value: initialOfficer, label: initialOfficerName || t('assignedOfficer') }, ...officerOptions]
+        ? [{ value: initialOfficer, label: assignedOfficerLabel }, ...officerOptions]
         : officerOptions,
-    [officerOptions, initialOfficer, initialOfficerName, category, initialCategory, t]
+    [officerOptions, initialOfficer, assignedOfficerLabel, category, initialCategory]
   );
 
   if (!canManageCase && !isApprover && !resolvedIsTerminal) return null;
@@ -258,7 +275,7 @@ export function CaseManagement({
             <div className="flex flex-col gap-1.5">
               <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.officer")}</span>
               <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
-                {officerOptions.find((o) => o.value === initialOfficer)?.label || initialOfficerName || (initialOfficer ? t('assignedOfficer') : tx('Unassigned'))}
+                {officerOptions.find((o) => o.value === initialOfficer)?.label || (initialOfficer ? assignedOfficerLabel : tx('Unassigned'))}
               </div>
             </div>
 
