@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   fetchAdministrativeAreaAncestors,
   fetchGrievanceOptions,
+  fetchRoleLevels,
   fetchSubmitterOptions,
 } from '../api/metadataApi';
 import type {
@@ -213,4 +214,30 @@ export function useGrievanceOptions(
   }, [serviceCategory, department, ticketNumber]);
 
   return { data, isLoading, error, refetch };
+}
+
+/**
+ * Role level names by code, to label an officer with their designation. A failed load
+ * gives an empty map: the officers still list, by name alone.
+ */
+export function useRoleLevelNames(options?: { skip?: boolean }): ReadonlyMap<string, string> {
+  const [names, setNames] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const skip = options?.skip;
+
+  useEffect(() => {
+    if (skip) return;
+    const controller = new AbortController();
+
+    fetchRoleLevels({ signal: controller.signal })
+      .then((levels) => {
+        if (!controller.signal.aborted) {
+          setNames(new Map(levels.map((level) => [level.level_code, level.level_name])));
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, [skip]);
+
+  return names;
 }
