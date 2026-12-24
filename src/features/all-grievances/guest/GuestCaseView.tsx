@@ -9,6 +9,7 @@ import { CommentsAndCommunication } from '../detail-sidebar-panel/components/Com
 import type { GuestCase } from './guestApi';
 import { guestTimelineData } from './guestCaseData';
 import { displayTicket } from './PinScreen';
+import { useText } from '@/i18n/useText';
 
 export interface GuestCaseViewProps {
   data: GuestCase;
@@ -26,6 +27,7 @@ export interface GuestCaseViewProps {
  * No reply, actions, case management, submitter details or internal notes.
  */
 export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDone }: GuestCaseViewProps) {
+  const tx = useText();
   const t = useTranslations('guestAccess.case');
   const format = useFormatter();
   const timelineData = useMemo(() => guestTimelineData(data), [data]);
@@ -40,7 +42,7 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
           </h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-gray-600">
             <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
-              {data.status}
+              {tx(data.status)}
             </span>
             {dueDate && !Number.isNaN(dueDate.getTime()) ? (
               <span>{t('expectedBy', { date: format.dateTime(dueDate, { dateStyle: 'medium' }) })}</span>

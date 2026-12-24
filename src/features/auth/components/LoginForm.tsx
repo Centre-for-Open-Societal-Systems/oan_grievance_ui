@@ -21,6 +21,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useText } from '@/i18n/useText';
 
 type LoginField = 'email' | 'password';
 
@@ -62,6 +63,7 @@ export function LoginForm({
   showRegisterLink = true,
   registerHref = '/register',
 }: LoginFormProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -218,15 +220,15 @@ export function LoginForm({
         ) : (
           <ShieldCheck size={18} strokeWidth={2.25} aria-hidden="true" />
         ))}
-      <span className="font-semibold">{redirectingKey === option.key ? 'Redirecting…' : option.label}</span>
+      <span className="font-semibold">{redirectingKey === option.key ? tx('Redirecting…') : option.label}</span>
     </Button>
   ));
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center h-full px-0 sm:px-0 max-w-lg mx-auto w-full">
       <div className="w-full flex flex-col items-center text-center mb-8">
-        <h2 className="text-[28px] sm:text-[32px] font-bold text-[#1F2937] mb-2 tracking-tight">{heading}</h2>
-        <p className="text-[#6B7280] text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">{subtitle}</p>
+        <h2 className="text-[28px] sm:text-[32px] font-bold text-[#1F2937] mb-2 tracking-tight">{tx(heading)}</h2>
+        <p className="text-[#6B7280] text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">{tx(subtitle)}</p>
       </div>
 
       {errorMessage && <ErrorAlert className="mb-6">{errorMessage}</ErrorAlert>}
@@ -262,7 +264,7 @@ export function LoginForm({
           <div className="flex flex-col gap-5">
             <div>
               <label className="flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-[#374151]">{usernameLabel}</span>
+                <span className="text-[14px] font-semibold text-[#374151]">{tx(usernameLabel)}</span>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9CA3AF]">
                     <User size={18} strokeWidth={2} />
@@ -277,7 +279,7 @@ export function LoginForm({
                     onBlur={() => fieldErrors.setError('email', validateEmail(email))}
                     aria-invalid={fieldErrors.errors.email ? true : undefined}
                     aria-describedby={fieldErrors.errors.email ? errorIdFor('login-email') : undefined}
-                    placeholder={usernamePlaceholder}
+                    placeholder={tx(usernamePlaceholder)}
                     className={`w-full pl-10 pr-4 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
                   />
                 </div>
@@ -313,7 +315,7 @@ export function LoginForm({
                       e.preventDefault();
                       setShowPassword(!showPassword);
                     }}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showPassword ? tx('Hide password') : tx('Show password')}
                     className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9CA3AF] hover:text-[#4B5563] transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -361,7 +363,7 @@ export function LoginForm({
             isLoading={isLoading}
             className="w-full py-4 text-[14px] space-x-2 active:scale-[0.98]"
           >
-            <span className="font-semibold">{isLoading ? 'Signing in…' : 'Sign In'}</span>
+            <span className="font-semibold">{isLoading ? tx('Signing in…') : tx('Sign In')}</span>
             {!isLoading && <ArrowRight size={18} strokeWidth={2.5} />}
           </Button>
 
@@ -369,7 +371,7 @@ export function LoginForm({
             <>
               <div className="flex items-center gap-3 text-[13px] font-medium text-[#9CA3AF]" aria-hidden="true">
                 <span className="h-px flex-1 bg-[#E5E7EB]" />
-                or
+                {tx('or')}
                 <span className="h-px flex-1 bg-[#E5E7EB]" />
               </div>
               {iamButtons}
@@ -378,7 +380,7 @@ export function LoginForm({
 
           {showRegisterLink && (
             <div className="text-center text-[14px] font-medium text-[#6B7280]">
-              New to the portal?{' '}
+              {tx('New to the portal?')}{' '}
               <Link href={registerHref} className="text-[#16A34A] font-bold hover:underline">
                 {tUi("auth.registerAccount")}
               </Link>

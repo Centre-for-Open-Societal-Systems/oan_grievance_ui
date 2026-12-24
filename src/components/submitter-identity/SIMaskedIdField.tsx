@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { INVALID_INPUT_STYLES } from "@/components/ui/FieldError";
 import { maskIdKeepLast4 } from "@/lib/maskId";
+import { useText } from '@/i18n/useText';
 
 interface SIMaskedIdFieldProps {
   value: string;
@@ -42,6 +43,7 @@ function canMaskWithCss(): boolean {
  * to save, but the number is never shown in clear text by accident.
  */
 export function SIMaskedIdField({ value, onChange, placeholder, id, invalid, describedBy, onBlur, readOnly }: SIMaskedIdFieldProps) {
+  const tx = useText();
   const [revealed, setRevealed] = useState(false);
   const [focused, setFocused] = useState(false);
   const cssMask = useSyncExternalStore(subscribeNever, canMaskWithCss, () => false);
@@ -80,7 +82,7 @@ export function SIMaskedIdField({ value, onChange, placeholder, id, invalid, des
           onBlur?.();
         }}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder || "Enter ID number"}
+        placeholder={placeholder || tx('Enter ID number')}
         className={`w-full ${readOnly ? "bg-gray-50 cursor-not-allowed" : "bg-white"} border border-gray-300 py-2.5 pl-4 pr-11 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b8535]/20 focus:border-[#0b8535] text-sm transition-colors shadow-sm ${INVALID_INPUT_STYLES} ${showMasked ? "text-transparent select-none" : readOnly ? "text-gray-500" : "text-gray-700"}`}
       />
       {showMasked && (
@@ -94,7 +96,7 @@ export function SIMaskedIdField({ value, onChange, placeholder, id, invalid, des
       <button
         type="button"
         onClick={() => setRevealed((prev) => !prev)}
-        aria-label={revealed ? "Hide ID number" : "Show ID number"}
+        aria-label={revealed ? tx('Hide ID number') : tx('Show ID number')}
         className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
       >
         {revealed ? <EyeOff size={17} /> : <Eye size={17} />}

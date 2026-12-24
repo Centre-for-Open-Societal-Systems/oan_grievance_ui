@@ -12,6 +12,7 @@ import type { GrievanceChangeResponseData, GrievanceTimelineData, ReassignGrieva
 import { isTerminalStatus } from '../../utils/mapGrievance';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
+import { useText } from '@/i18n/useText';
 
 interface CaseManagementProps {
   canManageCase: boolean;
@@ -34,6 +35,7 @@ export function CaseManagement({
   onDecideReassignment,
   isTerminal: propIsTerminal,
 }: CaseManagementProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const activeTicket = ticketNumber || timelineData?.ticket_number || '';
   const optionsData = useAppSelector((state) => state.metadata?.grievanceOptions);
@@ -169,7 +171,7 @@ export function CaseManagement({
         const isPending = result?.change_request?.status === 'Pending';
         const msg = isPending
           ? 'Reassignment request submitted (pending supervisor approval)'
-          : `Case reassigned to ${category}`;
+          : tx('Case reassigned to {officer}', { officer: category });
 
         // Moving the case to a sensitive type sends its anonymous submitter a link and PIN (STG-528).
         setFeedback({
@@ -222,7 +224,7 @@ export function CaseManagement({
             ) : (
               <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
             )}
-            <span>{feedback.message}</span>
+            <span>{tx(feedback.message)}</span>
           </div>
         )}
 
@@ -233,13 +235,13 @@ export function CaseManagement({
               {tUi("caseDetailPanel.reassignmentPending")}
             </div>
             <p className="text-xs text-blue-700">
-              A request to reassign to {activeReassignment.changes?.find(c => c.fieldname === 'service_category')?.new_value || 'another category'} is pending.
+              {tx('A request to reassign to {category} is pending.', { category: activeReassignment.changes?.find(c => c.fieldname === 'service_category')?.new_value || tx('another category') })}
             </p>
             <button
               onClick={() => setShowViewPopup(true)}
               className="mt-1 w-full py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-md transition-colors cursor-pointer"
             >
-              {isApprover ? 'Review Request' : 'View Request'}
+              {isApprover ? tx('Review Request') : tx('View Request')}
             </button>
           </div>
         )}
@@ -249,19 +251,19 @@ export function CaseManagement({
             <div className="flex flex-col gap-1.5">
               <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.category")}</span>
               <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
-                {initialCategory || 'None'}
+                {initialCategory || tx('None')}
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
               <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.officer")}</span>
               <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
-                {officerOptions.find((o) => o.value === initialOfficer)?.label || initialOfficerName || (initialOfficer ? t('assignedOfficer') : 'Unassigned')}
+                {officerOptions.find((o) => o.value === initialOfficer)?.label || initialOfficerName || (initialOfficer ? t('assignedOfficer') : tx('Unassigned'))}
               </div>
             </div>
 
             <div className="text-xs text-gray-500 italic mt-0.5">
-              Case is {currentStatus ? currentStatus.toLowerCase() : 'closed'} and cannot be reassigned.
+              {tx('Case is {status} and cannot be reassigned.', { status: tx(currentStatus || 'Closed').toLowerCase() })}
             </div>
           </div>
         ) : canManageCase ? (
@@ -301,7 +303,7 @@ export function CaseManagement({
               </label>
               <AnimatedSelect
                 id={officerSelectId}
-                placeholder={isLoadingOfficers ? "Loading officers..." : "Select Officer"}
+                placeholder={isLoadingOfficers ? tx('Loading officers...') : tx('Select Officer')}
                 value={targetOfficer}
                 onChange={setTargetOfficer}
                 options={officerSelectOptions}
@@ -340,7 +342,7 @@ export function CaseManagement({
               className="w-full py-2.5 bg-[#1E9E49] hover:bg-[#18803B] text-white font-bold text-sm rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-xs mt-1 cursor-pointer disabled:opacity-60"
             >
               {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
-              {isSaving ? 'Saving…' : isReassignment ? 'Submit Reassignment Request' : 'Save Changes'}
+              {isSaving ? tx('Saving…') : isReassignment ? tx('Submit Reassignment Request') : tx('Save Changes')}
             </button>
           </>
         ) : null}

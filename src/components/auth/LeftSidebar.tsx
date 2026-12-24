@@ -1,5 +1,6 @@
 import { BrandLockup } from '@/components/layout/BrandLockup';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 const activeOfficers = [
   { src: '/bb4a5b79fae40c0a468fa967443678ee9eb31bee.jpg', alt: 'Officer 1' },
@@ -13,6 +14,7 @@ interface LeftSidebarProps {
 }
 
 export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSidebarProps) {
+  const tx = useText();
   const tUi = useTranslations();
   return (
     <div className="w-full md:w-[45%] bg-[#0B6C43] p-6 sm:p-10 md:p-14 flex flex-col relative overflow-hidden">
@@ -22,7 +24,7 @@ export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSideb
 
       <div className="relative z-10 mb-8 md:mb-0">
         <span className="inline-block px-4 py-1.5 bg-white/10 text-white/90 text-[10px] font-bold tracking-wider rounded-full uppercase mb-8 border border-white/10">
-          {badge}
+          {tx(badge)}
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-[1.2] tracking-tight">
           {tUi("auth.sidebar.resolving")}<br />{tUi("auth.sidebar.grievances")}<br />{tUi("auth.sidebar.buildingTrust")}

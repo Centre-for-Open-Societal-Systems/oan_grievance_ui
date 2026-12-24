@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl';
 import { FileText, ChevronDown, Pencil, Archive, RotateCcw } from 'lucide-react';
 import { splitResponseParts } from '@/lib/responseBody';
 import type { ResponseTemplate } from './types';
+import { useText } from '@/i18n/useText';
 
 interface ResponseTemplateRowProps {
     template: ResponseTemplate;
@@ -43,6 +44,7 @@ export function ResponseTemplateRow({
     onRetire,
     onReactivate,
 }: ResponseTemplateRowProps) {
+  const tx = useText();
     const t = useTranslations('admin.responseTemplates');
     const [isExpanded, setIsExpanded] = useState(false);
     // A template not written in two parts shows its whole body as the summary.
@@ -87,7 +89,7 @@ export function ResponseTemplateRow({
                         </span>
                     )}
                     <span className={`px-2.5 py-1 rounded-full text-[12px] font-semibold border ${getStatusStyles(template.action)}`}>
-                        {template.action}
+                        {tx(template.action)}
                     </span>
                     <div className="flex flex-col justify-center">
                         <span className="text-[11px] text-[#717182] font-medium leading-none mb-1">{t('used')}</span>

@@ -26,6 +26,7 @@ import type { FilterOption } from './FilterDropdown';
 import { statusBadgeClass } from '../utils/statusStyles';
 import { formatDate } from '../utils/mapGrievance';
 import { getSlaReminder, slaBadgeClass, slaRowClass, type SlaReminder } from '../utils/slaReminder';
+import { useText } from '@/i18n/useText';
 
 
 function renderSubmittedAt(submittedAt?: string | null) {
@@ -91,6 +92,7 @@ export function GrievanceTable({
   onClearFilters: () => void;
   onViewGrievance: (grievance: Grievance) => void;
 }) {
+  const tx = useText();
   const t = useTranslations('grievanceList');
   const tRoot = useTranslations();
   const tDuplicates = useTranslations('duplicates');
@@ -262,7 +264,7 @@ export function GrievanceTable({
                   </td>
                   <td className="px-3.5 py-4">
                     <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold leading-tight ${statusBadgeClass(grievance.status)}`}>
-                      {grievance.status}
+                      {tx(grievance.status)}
                     </span>
                     {grievance.duplicateOf ? (
                       <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-tight text-slate-700">
@@ -510,6 +512,7 @@ function FilterPopup({
   isOpen: boolean,
   onClose: () => void,
 }) {
+  const tx = useText();
   const tFilters = useTranslations('grievanceList.filters');
   const popupRef = React.useRef<HTMLDivElement>(null);
 
@@ -559,7 +562,7 @@ function FilterPopup({
             {options.map(option => (
               <AnimatedCheckbox
                 key={option.value}
-                label={option.label}
+                label={tx(option.label)}
                 checked={selected.includes(option.value)}
                 onChange={(checked) => handleToggleSingle(option.value, checked)}
               />

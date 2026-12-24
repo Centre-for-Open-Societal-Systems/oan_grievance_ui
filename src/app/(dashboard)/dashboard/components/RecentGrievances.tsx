@@ -4,9 +4,11 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useRecentGrievances } from "@/features/all-grievances/hooks/useRecentGrievances";
 import { statusBadgeClass } from "@/features/all-grievances/utils/statusStyles";
+import { useText } from '@/i18n/useText';
 
 /** The newest grievances the signed-in officer or admin may see, from the same list the All Grievances page reads. */
 export function RecentGrievances() {
+  const tx = useText();
   const t = useTranslations("dashboard.recentGrievances");
   const { grievances, isLoading, error, retry } = useRecentGrievances();
 
@@ -37,7 +39,7 @@ export function RecentGrievances() {
                 <div className="flex justify-between items-start gap-3 mb-1.5">
                   <span className="text-[12px] font-mono text-gray-500">{g.ticketId}</span>
                   <span className={`px-2.5 py-0.5 rounded-full text-[12px] font-semibold tracking-wide shrink-0 ${statusBadgeClass(g.status)}`}>
-                    {g.status}
+                    {tx(g.status)}
                   </span>
                 </div>
                 <h4 className="text-[13.5px] font-bold text-[#111827] mb-1">{g.title}</h4>

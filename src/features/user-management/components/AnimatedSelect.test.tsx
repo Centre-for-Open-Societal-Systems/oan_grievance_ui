@@ -1,7 +1,19 @@
 /** @vitest-environment jsdom */
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render as renderBare, screen, type RenderOptions } from '@testing-library/react';
+import { NextIntlClientProvider } from 'next-intl';
+import messages from '../../../../messages/en.json';
 import { AnimatedSelect } from './AnimatedSelect';
+
+function Intl({ children }: { children: React.ReactNode }) {
+  return (
+    <NextIntlClientProvider locale="en" messages={messages}>
+      {children}
+    </NextIntlClientProvider>
+  );
+}
+
+const render = (ui: React.ReactElement, options?: RenderOptions) => renderBare(ui, { wrapper: Intl, ...options });
 
 describe('AnimatedSelect', () => {
   it('renders a labelled, closed listbox trigger with the placeholder when nothing is selected', () => {

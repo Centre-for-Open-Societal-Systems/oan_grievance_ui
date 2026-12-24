@@ -41,6 +41,7 @@ import {
   type DetailsField,
 } from "../wizardSteps";
 import { randomUuid } from "@/lib/randomUuid";
+import { useText } from '@/i18n/useText';
 
 function isPdf(item: WizardAttachment): boolean {
   return item.file?.type === "application/pdf" || /\.pdf$/i.test(item.fileName);
@@ -137,6 +138,7 @@ export function GrievanceDetailsCard({
   attachments,
   setAttachments,
 }: GrievanceDetailsCardProps) {
+  const tx = useText();
   const t = useTranslations("submitGrievance.detailsStep");
   const tRoot = useTranslations();
   const tDocs = useTranslations("supportingDocuments");
@@ -278,13 +280,13 @@ export function GrievanceDetailsCard({
     // letting the whole batch 400 after submit.
     const remainingSlots = MAX_ATTACHMENTS_PER_CASE - attachments.length;
     if (remainingSlots <= 0) {
-      setLimitNote(`You can attach up to ${MAX_ATTACHMENTS_PER_CASE} files per grievance. Remove one before adding another.`);
+      setLimitNote(tx('You can attach up to {max} files per grievance. Remove one before adding another.', { max: MAX_ATTACHMENTS_PER_CASE }));
       return;
     }
     const filesToStage = files.slice(0, remainingSlots);
     const slotNote =
       files.length > filesToStage.length
-        ? `Only ${remainingSlots} more file(s) could be added (max ${MAX_ATTACHMENTS_PER_CASE} per grievance) — the rest were skipped.`
+        ? tx('Only {count} more file(s) could be added (max {max} per grievance) — the rest were skipped.', { count: remainingSlots, max: MAX_ATTACHMENTS_PER_CASE })
         : null;
     setError(rejectedNotes.join(" ") || null);
     setLimitNote(slotNote);
@@ -716,14 +718,14 @@ export function GrievanceDetailsCard({
                               e.stopPropagation();
                               setPreviewItem(item);
                             }}
-                            aria-label={`Preview ${item.fileName}`}
+                            aria-label={tx('Preview {name}', { name: item.fileName })}
                             className="p-2.5 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <Eye className="w-5 h-5 text-blue-500" />
                           </button>
                           <button
                             onClick={handleRemoveAttachment(item.key)}
-                            aria-label={`Remove ${item.fileName}`}
+                            aria-label={tx('Remove {name}', { name: item.fileName })}
                             className="p-2.5 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <Trash2 className="w-5 h-5 text-red-500" />

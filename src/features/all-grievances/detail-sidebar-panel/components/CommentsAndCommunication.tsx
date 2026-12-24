@@ -22,6 +22,7 @@ import {
 import type { Grievance, GrievanceTimelineData, TimelineEntry, TimelineEventItem } from '../../types';
 import { audioAttachments, VoiceNotePlayer } from './VoiceNotePlayer';
 import { normalizeTimelineEntry, getInitials, type FormattedTimelineEvent, type TimelineContext } from '../../utils/mapGrievance';
+import { useText } from '@/i18n/useText';
 
 interface CommentsAndCommunicationProps {
   canManageCase: boolean;
@@ -40,6 +41,7 @@ export function CommentsAndCommunication({
   onRetry,
   grievance,
 }: CommentsAndCommunicationProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const canSeeInternal = canManageCase;
   const t = useTranslations('commentsAndCommunication');
@@ -72,7 +74,7 @@ export function CommentsAndCommunication({
         timelineData?.summary?.description || grievance?.description || grievance?.title || '';
       const submitterName =
         submitterContext.submitterName ||
-        (submitterContext.submitterType ? `Submitter (${submitterContext.submitterType})` : 'Submitter');
+        (submitterContext.submitterType ? tx('Submitter ({name})', { name: tx(submitterContext.submitterType) }) : tx('Submitter'));
       const submitterRole = submitterContext.submitterType || undefined;
       const createdDate = grievance?.submittedAt || '';
 
@@ -93,7 +95,7 @@ export function CommentsAndCommunication({
 
     // Filter internal notes if caller is not an officer/admin
     return list.filter((e) => !e.isInternal || canSeeInternal);
-  }, [timelineData, grievance, canSeeInternal]);
+  }, [timelineData, grievance, canSeeInternal, tx]);
 
   const visibleMessageCount = normalizedEvents.length;
   const isSubmissionEntry = (event: FormattedTimelineEvent) =>
@@ -281,7 +283,7 @@ export function CommentsAndCommunication({
                             className={`px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider flex items-center gap-1 whitespace-nowrap shrink-0 ${styling.badgeClass}`}
                           >
                             {styling.icon}
-                            <span>{event.typeLabel}</span>
+                            <span>{tx(event.typeLabel)}</span>
                           </span>
                         </div>
                       </div>
@@ -290,7 +292,7 @@ export function CommentsAndCommunication({
                         <button
                           type="button"
                           className="p-1 hover:bg-gray-100 rounded-full transition-colors"
-                          aria-label={expanded ? 'Collapse message' : 'Expand message'}
+                          aria-label={expanded ? tx('Collapse message') : tx('Expand message')}
                         >
                           {expanded ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
                         </button>
@@ -355,7 +357,7 @@ export function CommentsAndCommunication({
                                   <span className="truncate max-w-[200px]">{att.file_name || att.name}</span>
                                   {att.file_size ? (
                                     <span className="text-[10px] text-gray-400 font-normal">
-                                      ({(att.file_size / 1024).toFixed(0)} KB)
+                                      ({(att.file_size / 1024).toFixed(0)} {tx('KB)')}
                                     </span>
                                   ) : null}
                                 </button>
@@ -381,7 +383,7 @@ export function CommentsAndCommunication({
 
                           {event.action && (
                             <span className="px-2 py-0.5 bg-gray-100 border border-gray-200 text-gray-700 font-medium rounded whitespace-nowrap">
-                              {event.action}
+                              {tx(event.action)}
                             </span>
                           )}
 

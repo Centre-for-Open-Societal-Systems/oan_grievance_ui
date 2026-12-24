@@ -19,6 +19,7 @@ import {
 } from "@/features/metadata";
 import { submitErrorMessage, submitGrievance, type SubmitGrievanceResult } from "../api/submitGrievanceApi";
 import type { SubmitFields } from "../submitPayload";
+import { useText } from '@/i18n/useText';
 
 /** The staged voice recording, with a player, so it is visible next to a typed description rather than only in the file list. */
 function VoiceNotePreview({ file, label }: { file: File; label: string }) {
@@ -120,6 +121,7 @@ export function ReviewAndSubmitCard({
   attachments,
   submissionBlockedMessage,
 }: ReviewAndSubmitCardProps) {
+  const tx = useText();
   const t = useTranslations("submitGrievance.reviewStep");
   const tRoot = useTranslations();
   const tWizard = useTranslations("submitGrievance.wizard");
@@ -300,7 +302,7 @@ export function ReviewAndSubmitCard({
               </div>
               <div className="md:col-span-2">
                 <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
-                  Attachments ({attachments.length})
+                  {tx('Attachments (')}{attachments.length})
                 </p>
                 {attachments.length > 0 ? (
                   <ul className="space-y-0.5">

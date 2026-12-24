@@ -19,10 +19,12 @@ import { OfficerStatsBar } from './OfficerStatsBar';
 import { OfficerTabs } from './OfficerTabs';
 import { OfficerToolbar } from './OfficerToolbar';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 const PAGE_SIZE = 9;
 
 export function OfficerDirectory() {
+  const tx = useText();
   const tUi = useTranslations();
   const dispatch = useAppDispatch();
   // A Review Officer can read the Admin/Nodal tabs here (route access — see rbac.ts), but
@@ -147,8 +149,12 @@ export function OfficerDirectory() {
     <div className="flex flex-col gap-6 h-full font-sans">
       <div className="bg-white rounded-xl p-6 border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] flex flex-col gap-5">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 leading-tight">{activeTabConfig.label}</h1>
-          <p className="text-gray-500 text-sm mt-1">{activeTabConfig.description}</p>
+          <h1 className="text-2xl font-bold text-gray-900 leading-tight">{tx(activeTabConfig.label)}</h1>
+          <p className="text-gray-500 text-sm mt-1">
+            {activeTabConfig.role === 'Reviewer'
+              ? tx(activeTabConfig.description)
+              : tx('Manage {role} accounts, the categories and area they cover, and their access.', { role: tx(activeTabConfig.label) })}
+          </p>
         </div>
 
         <OfficerTabs
@@ -164,7 +170,11 @@ export function OfficerDirectory() {
             setSearchQuery(value);
             setPage(1);
           }}
-          addButtonLabel={activeTabConfig.addButtonLabel}
+          addButtonLabel={
+            activeTabConfig.role === 'Reviewer'
+              ? tx(activeTabConfig.addButtonLabel)
+              : tx('Add {role}', { role: tx(activeTabConfig.label) })
+          }
           onAddClick={() => setIsAddOpen(true)}
           onOpenFilters={() => setIsFiltersOpen(true)}
           activeFilterCount={activeFilterCount}
@@ -194,7 +204,7 @@ export function OfficerDirectory() {
         </div>
       ) : displayedOfficers.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#F1F3F4] p-12 flex items-center justify-center text-sm text-gray-500">
-          No {activeTabConfig.listLabel.toLowerCase()} match your search.
+          {tx('No')} {activeTabConfig.listLabel.toLowerCase()} {tx('match your search.')}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -210,7 +220,10 @@ export function OfficerDirectory() {
           totalPages={totalPages}
           pageCount={displayedOfficers.length}
           totalCount={totalCount}
-          listLabel={activeTabConfig.listLabel}
+          listLabel={
+            // English keeps its plural; a translated role name reads the same for one or many.
+            tx(activeTabConfig.label) === activeTabConfig.label ? activeTabConfig.listLabel : tx(activeTabConfig.label)
+          }
           onPageChange={(next) => setPage(Math.min(Math.max(1, next), totalPages))}
         />
       </div>

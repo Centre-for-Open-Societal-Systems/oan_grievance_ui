@@ -9,6 +9,7 @@ import { TemplateBody, TemplateText } from './TemplateBody';
 import { placeholderToken } from '../utils/placeholders';
 import { channelBadgeClass, channelHasSubject } from '../utils/channels';
 import { recipientIdOf, recipientLabelOf, recipientOptionOf } from '../utils/recipients';
+import { useText } from '@/i18n/useText';
 
 interface NotificationRowProps {
     notification: NotificationTemplate;
@@ -26,6 +27,7 @@ function formatEventTitle(name: string, event: string): string {
 }
 
 export function NotificationRow({ notification, isLast, canEdit, onUpdate, placeholders, recipientOptions = [] }: NotificationRowProps) {
+  const tx = useText();
     const t = useTranslations('admin.notifications');
     const OpenIcon = canEdit ? Pencil : Eye;
     const [isExpanded, setIsExpanded] = useState(false);
@@ -274,7 +276,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                                         ? 'bg-[#DCFCE7] text-[#008236] border-[#99E8B5]'
                                                         : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50'}`}
                                                 >
-                                                    {opt.label}
+                                                    {tx(opt.label)}
                                                 </button>
                                             );
                                         })}

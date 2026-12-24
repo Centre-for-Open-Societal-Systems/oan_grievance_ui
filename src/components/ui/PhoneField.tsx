@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { isEthiopianDialCode, PHONE_NUMBER_LENGTH, toDigitsOnly } from '@/lib/validation/phone';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 /** The longest local number `GENERIC_LOCAL_PHONE_REGEX` (phone.ts) accepts for a non-Ethiopian country. */
 const GENERIC_LOCAL_PHONE_MAX_LENGTH = 14;
@@ -70,6 +71,7 @@ export function PhoneField({
   describedBy,
   onBlur,
 }: PhoneFieldProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -107,7 +109,7 @@ export function PhoneField({
           disabled={disabled}
           aria-haspopup="menu"
           aria-expanded={isOpen}
-          aria-label={`Country code, ${active.country} ${active.code}`}
+          aria-label={tx('Country code, {country} {code}', { country: tx(active.country), code: active.code })}
           onClick={() => setIsOpen(!isOpen)}
           className="bg-gray-50 rounded-l-lg px-3 py-2.5 border-r border-gray-300 flex items-center gap-1.5 cursor-pointer h-full hover:bg-gray-100 transition-colors focus:outline-none"
         >
@@ -186,7 +188,7 @@ export function PhoneField({
           }
           setPhoneNumber(digits.slice(0, effectiveMaxLength));
         }}
-        placeholder={placeholder}
+        placeholder={tx(placeholder)}
         className={`min-w-0 flex-1 py-2.5 px-3.5 rounded-r-lg focus:outline-none text-sm placeholder:text-gray-400 font-medium ${
           disabled ? 'bg-gray-50 text-gray-500 cursor-not-allowed' : 'bg-white text-gray-800'
         }`}

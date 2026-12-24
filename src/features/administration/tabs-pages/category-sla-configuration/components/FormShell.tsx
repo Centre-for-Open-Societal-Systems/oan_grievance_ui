@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef } from 'react';
 import { X } from 'lucide-react';
+import { useText } from '@/i18n/useText';
 
 export const inputClass = (hasError?: boolean) =>
   `w-full border rounded-lg px-3 py-2.5 text-sm text-gray-900 bg-white focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-500 ${
@@ -20,13 +21,14 @@ interface FieldProps {
 
 /** A labelled control whose hint and error are tied to it via aria-describedby. */
 export function Field({ label, required, error, hint, children }: FieldProps) {
+  const tx = useText();
   const id = useId();
   const noteId = `${id}-note`;
   const note = error ?? hint;
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold text-gray-700">
-        {label}
+        {tx(label)}
         {required && <span className="text-red-600"> *</span>}
       </label>
       {children(id, note ? noteId : undefined)}
