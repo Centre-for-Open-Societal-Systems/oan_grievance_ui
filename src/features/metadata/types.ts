@@ -137,6 +137,7 @@ export interface GrievanceOptionsData {
 export interface GrievanceOptionsQueryParams {
   service_category?: string;
   department?: string;
+  ticket_number?: string;
 }
 
 /** Standard envelope returned by Frappe / OAN REST endpoints */
