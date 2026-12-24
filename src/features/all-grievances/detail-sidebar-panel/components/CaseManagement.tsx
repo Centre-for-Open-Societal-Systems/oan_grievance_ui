@@ -92,7 +92,7 @@ export function CaseManagement({
   };
 
   const { data: deptOptions, isLoading: isLoadingOfficers } = useGrievanceOptions(
-    { service_category: category },
+    { service_category: category, ticket_number: activeTicket || undefined },
     { skip: !category }
   );
 

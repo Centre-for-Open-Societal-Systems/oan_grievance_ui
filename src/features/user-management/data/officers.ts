@@ -55,10 +55,10 @@ export interface OfficerTabConfig {
   role: OfficerRole;
   level?: OfficerLevel;
   /**
-   * The statistics endpoint only knows L1 and L2, the first two rungs: it is the tier token of those, and
-   * absent for every other tab (it refuses the rest, since they carry no first-line caseload of their own).
+   * The tier token sent to the statistics endpoint (L1, L2, L3, L4, ...) for this rung.
+   * Absent for the Reviewer tab, which carries no officer caseload.
    */
-  statsLevel?: 'L1' | 'L2';
+  statsLevel?: string;
   /** On the first rung only: the rung whose officers it can report to, for the "Reports To" field. */
   supervisorLevel?: OfficerLevel;
   supervisorLabel?: string;
@@ -127,7 +127,7 @@ export function buildOfficerTabs(levels: RoleLevel[]): OfficerTabConfig[] {
     listLabel: plural(level.level_name),
     role: 'Officer',
     level: level.level_code,
-    statsLevel: index === 0 ? 'L1' : index === 1 ? 'L2' : undefined,
+    statsLevel: `L${index + 1}`,
     supervisorLevel: index === 0 ? ladder[1]?.level_code : undefined,
     supervisorLabel: index === 0 ? ladder[1]?.level_name : undefined,
     areaLevel: AREA_LEVELS_TOP_DOWN[ladder.length - 1 - index],

@@ -75,9 +75,10 @@ export interface OfficerRecord {
 export interface OfficerStatisticsRecord {
   user: string;
   full_name: string | null;
-  level: 'L1' | 'L2';
+  level: string;
   role_level: string;
   assigned: number;
+  active_assigned?: number;
   resolved: number;
   avg_resolution_hours: number | null;
   resolution_rate: number;
@@ -139,8 +140,8 @@ export interface ListOfficersParams {
 }
 
 export interface ListOfficerStatisticsParams {
-  /** Statistics only exist for L1/L2 — L3 (department heads) and Reviewers are refused (400). */
-  level?: 'L1' | 'L2';
+  /** Tier token (L1, L2, L3, L4, ...) or active role level code. */
+  level?: string;
   department?: string;
   page?: number;
   page_size?: number;

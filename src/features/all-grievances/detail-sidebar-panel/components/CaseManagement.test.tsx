@@ -107,6 +107,21 @@ describe('CaseManagement', () => {
     expect(screen.getByRole('combobox', { name: 'Category' })).toHaveValue('Seeds');
   });
 
+  it('scopes officer options to the current ticket number', async () => {
+    const { useGrievanceOptions } = await import('@/features/metadata/hooks/useMetadata');
+    renderWithStore(
+      <CaseManagement
+        canManageCase={true}
+        timelineData={mockTimelineData}
+      />
+    );
+
+    expect(useGrievanceOptions).toHaveBeenCalledWith(
+      { service_category: 'Seeds', ticket_number: 'ET14IN000012026' },
+      { skip: false }
+    );
+  });
+
   it('shows message when saving without changes', async () => {
     renderWithStore(
       <CaseManagement
