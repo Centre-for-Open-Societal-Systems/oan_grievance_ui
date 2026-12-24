@@ -3,7 +3,6 @@
 import { Button } from '@/components/ui/Button';
 import { useIdleTimer } from '@/features/auth/hooks/useIdleTimer';
 import { useTranslations } from "next-intl";
-import { useText } from '@/i18n/useText';
 
 function formatCountdown(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60);
@@ -17,7 +16,6 @@ function formatCountdown(totalSeconds: number): string {
  * inactivity, then shows a countdown modal offering to stay signed in.
  */
 export function IdleSessionGuard() {
-  const tx = useText();
   const tUi = useTranslations();
   const { warning, secondsRemaining, stayActive } = useIdleTimer();
 
@@ -35,8 +33,9 @@ export function IdleSessionGuard() {
           {tUi("auth.stillThere")}
         </h2>
         <p className="mt-2 text-sm text-gray-600">
-          {tx('You\'ve been inactive for a while. For your security, you\'ll be signed out in')}{' '}
-          <span className="font-semibold text-gray-900">{formatCountdown(secondsRemaining)}</span> {tx('unless you stay signed in.')}
+          {tUi.rich('auth.idleWarning', {
+            time: () => <span className="font-semibold text-gray-900">{formatCountdown(secondsRemaining)}</span>,
+          })}
         </p>
         <div className="mt-6 flex justify-end">
           <Button type="button" size="md" onClick={stayActive}>

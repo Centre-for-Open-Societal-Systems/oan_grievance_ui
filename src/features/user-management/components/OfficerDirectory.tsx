@@ -204,7 +204,7 @@ export function OfficerDirectory() {
         </div>
       ) : displayedOfficers.length === 0 ? (
         <div className="bg-white rounded-xl border border-[#F1F3F4] p-12 flex items-center justify-center text-sm text-gray-500">
-          {tx('No')} {activeTabConfig.listLabel.toLowerCase()} {tx('match your search.')}
+          {tx('No {role} accounts match your search.', { role: tx(activeTabConfig.label) })}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -220,10 +220,7 @@ export function OfficerDirectory() {
           totalPages={totalPages}
           pageCount={displayedOfficers.length}
           totalCount={totalCount}
-          listLabel={
-            // English keeps its plural; a translated role name reads the same for one or many.
-            tx(activeTabConfig.label) === activeTabConfig.label ? activeTabConfig.listLabel : tx(activeTabConfig.label)
-          }
+          listLabel={tx(activeTabConfig.listLabel)}
           onPageChange={(next) => setPage(Math.min(Math.max(1, next), totalPages))}
         />
       </div>

@@ -171,7 +171,7 @@ export function CaseManagement({
         const isPending = result?.change_request?.status === 'Pending';
         const msg = isPending
           ? 'Reassignment request submitted (pending supervisor approval)'
-          : tx('Case reassigned to {officer}', { officer: category });
+          : tx('Case reassigned to {category}', { category });
 
         // Moving the case to a sensitive type sends its anonymous submitter a link and PIN (STG-528).
         setFeedback({
@@ -263,7 +263,7 @@ export function CaseManagement({
             </div>
 
             <div className="text-xs text-gray-500 italic mt-0.5">
-              {tx('Case is {status} and cannot be reassigned.', { status: tx(currentStatus || 'Closed').toLowerCase() })}
+              {tx('This case cannot be reassigned. Status: {status}', { status: tx(currentStatus || 'Closed') })}
             </div>
           </div>
         ) : canManageCase ? (

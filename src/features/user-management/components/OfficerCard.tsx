@@ -71,19 +71,19 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
         {officer.designation && (
           <div className="flex items-center gap-2 min-w-0">
             <BadgeCheck size={13} className="flex-shrink-0 text-gray-400" />
-            <span className="truncate">{tx('Designation:')} {tx(officer.designation)}</span>
+            <span className="truncate">{tx('Designation: {designation}', { designation: tx(officer.designation) })}</span>
           </div>
         )}
         {officer.department !== '-' && (
           <div className="flex items-center gap-2 min-w-0">
             <Building2 size={13} className="flex-shrink-0 text-gray-400" />
-            <span className="truncate">{tx('Department:')} {officer.department}</span>
+            <span className="truncate">{tx('Department: {department}', { department: officer.department })}</span>
           </div>
         )}
         {(officer.reportsToName || officer.reportsTo) && (
           <div className="flex items-center gap-2 min-w-0">
             <CornerUpRight size={13} className="flex-shrink-0 text-gray-400" />
-            <span className="truncate">{tx('Reports to:')} {officer.reportsToName || officer.reportsTo}</span>
+            <span className="truncate">{tx('Reports to: {name}', { name: officer.reportsToName || officer.reportsTo || '' })}</span>
           </div>
         )}
       </div>

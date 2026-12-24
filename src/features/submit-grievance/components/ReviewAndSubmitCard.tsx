@@ -302,7 +302,7 @@ export function ReviewAndSubmitCard({
               </div>
               <div className="md:col-span-2">
                 <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
-                  {tx('Attachments (')}{attachments.length})
+                  {tx('Attachments ({count})', { count: attachments.length })}
                 </p>
                 {attachments.length > 0 ? (
                   <ul className="space-y-0.5">

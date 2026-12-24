@@ -339,7 +339,8 @@
       "keepNumber": "Keep this number for tracking. You will be notified of all updates.",
       "viewMine": "View my grievances",
       "submitAnother": "Submit Another Grievance"
-    }
+    },
+    "onlyMoreAdded": "Only {count, plural, one {# more file} other {# more files}} could be added (max {max} per grievance) — the rest were skipped."
   },
   "commentsAndCommunication": {
     "messageCount": "{count, plural, one {# message} other {# messages}} in this thread"
@@ -1235,7 +1236,8 @@
     "createAccount": "Create Account",
     "registerToSubmitAndTrack": "Register to submit and track grievances.",
     "accountExistsSent": "If an account exists for <b>{email}</b>, we've sent it password reset instructions.",
-    "firstTimeSignIn": "You're signing in to <b>{email}</b> for the first time."
+    "firstTimeSignIn": "You're signing in to <b>{email}</b> for the first time.",
+    "idleWarning": "You've been inactive for a while. For your security, you'll be signed out in <time>{time}</time> unless you stay signed in."
   },
   "common": {
     "profile": "Profile",
@@ -1250,7 +1252,8 @@
     "channel": "Channel",
     "previous": "Previous",
     "next": "Next",
-    "roleLevel": "Role Level"
+    "roleLevel": "Role Level",
+    "languageChangeFailed": "Could not change the language. Please try again."
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "Enter Full registered organisation name",
@@ -1404,8 +1407,6 @@
     "Choose_a_password_different_from_the_temporary_one": "Choose a password different from the temporary one.",
     "Setting_password_more": "Setting password…",
     "Set_Password": "Set Password",
-    "You_ve_been_inactive_for_a_while_For_your_security_you_ll_be_signed_out_in": "You've been inactive for a while. For your security, you'll be signed out in",
-    "unless_you_stay_signed_in": "unless you stay signed in.",
     "Something_went_wrong": "Something went wrong.",
     "The_portal_could_not_be_shown_Please_try_again": "The portal could not be shown. Please try again.",
     "Reference_colon": "Reference:",
@@ -1427,9 +1428,7 @@
     "Save_Changes": "Save Changes",
     "Collapse_message": "Collapse message",
     "Expand_message": "Expand message",
-    "KB": "KB)",
     "min_20_characters": "(min. 20 characters)",
-    "20_minimum_characters": "/ 20 minimum characters",
     "Submitting_more": "Submitting…",
     "Submit_for_Approval": "Submit for Approval",
     "Download": "Download",
@@ -1448,12 +1447,6 @@
     "Minimize": "Minimize",
     "Full_Screen": "Full Screen",
     "No_role_assigned": "No role assigned",
-    "Attachments": "Attachments (",
-    "Designation_colon": "Designation:",
-    "Department_colon": "Department:",
-    "Reports_to_colon": "Reports to:",
-    "No": "No",
-    "match_your_search": "match your search.",
     "Active": "Active",
     "On_Leave": "On Leave",
     "Inactive": "Inactive",
@@ -1501,7 +1494,6 @@
     "Must_be_at_least_n0_characters": "Must be at least {n0} characters.",
     "No_changes_to_save": "No changes to save",
     "Reassignment_request_submitted_pending_supervisor_approval": "Reassignment request submitted (pending supervisor approval)",
-    "Case_reassigned_to_officer": "Case reassigned to {officer}",
     "Failed_to_request_reassignment": "Failed to request reassignment",
     "Anonymous_Submitter": "Anonymous Submitter",
     "Anonymous": "Anonymous",
@@ -1516,8 +1508,6 @@
     "Failed_to_post_response": "Failed to post response",
     "Internal_note_added_successfully": "Internal note added successfully",
     "Failed_to_add_internal_note": "Failed to add internal note",
-    "Requested_by_role": "Requested by {role}",
-    "Reviewing_request_from_role": "Reviewing request from {role}",
     "Submitted": "Submitted",
     "Grievance_Case": "Grievance Case",
     "Grievance": "Grievance",
@@ -1655,12 +1645,28 @@
     "Enter_the_reset_key_from_your_email": "Enter the reset key from your email.",
     "Enter_the_temporary_password_you_were_given": "Enter the temporary password you were given.",
     "You_can_attach_up_to_max_files_per_grievance_Remove_one_before_adding_another": "You can attach up to {max} files per grievance. Remove one before adding another.",
-    "Only_count_more_file_s_could_be_added_max_max_per_grievance_the_rest_were_skipped": "Only {count} more file(s) could be added (max {max} per grievance) — the rest were skipped.",
     "Edit_name": "Edit {name}",
     "Manage_role_accounts_the_categories_and_area_they_cover_and_their_access": "Manage {role} accounts, the categories and area they cover, and their access.",
     "Add_role": "Add {role}",
     "A_request_to_reassign_to_category_is_pending": "A request to reassign to {category} is pending.",
-    "Case_is_status_and_cannot_be_reassigned": "Case is {status} and cannot be reassigned.",
-    "Content_for_section_is_under_construction": "Content for {section} is under construction."
+    "Content_for_section_is_under_construction": "Content for {section} is under construction.",
+    "size_KB": "{size} KB",
+    "count_20_minimum_characters": "{count} / 20 minimum characters",
+    "Attachments_count": "Attachments ({count})",
+    "Designation_designation": "Designation: {designation}",
+    "Department_department": "Department: {department}",
+    "Reports_to_name": "Reports to: {name}",
+    "count_Active": "{count} Active",
+    "count_On_Leave": "{count} On Leave",
+    "count_Inactive": "{count} Inactive",
+    "No_role_accounts_match_your_search": "No {role} accounts match your search.",
+    "Case_reassigned_to_category": "Case reassigned to {category}",
+    "Requested_by_name": "Requested by {name}",
+    "Reviewing_request_from_name": "Reviewing request from {name}",
+    "This_case_cannot_be_reassigned_Status_status": "This case cannot be reassigned. Status: {status}",
+    "Not_available_yet_a_backend_gap_blocks_file_downloads_through_this_app_s_login_for_now": "Not available yet — a backend gap blocks file downloads through this app's login for now.",
+    "Nodal_Officers": "Nodal Officers",
+    "Senior_Nodal_Officers": "Senior Nodal Officers",
+    "Category_Admins": "Category Admins"
   }
 }

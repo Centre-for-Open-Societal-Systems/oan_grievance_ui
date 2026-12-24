@@ -339,7 +339,8 @@
       "keepNumber": "ለመከታተል ይህን ቁጥር ያስቀምጡ። ስለ ሁሉም ዝመናዎች ማሳወቂያ ይደርስዎታል።",
       "viewMine": "ቅሬታዎቼን ይመልከቱ",
       "submitAnother": "ሌላ ቅሬታ ያስገቡ"
-    }
+    },
+    "onlyMoreAdded": "{count, plural, one {# ተጨማሪ ፋይል} other {# ተጨማሪ ፋይሎች}} ብቻ ሊታከሉ ችለዋል (በአንድ ቅሬታ ቢበዛ {max}) — ቀሪዎቹ ተዘለዋል።"
   },
   "commentsAndCommunication": {
     "messageCount": "{count, plural, one {# መልእክት} other {# መልእክቶች}} በዚህ ክር ውስጥ"
@@ -1235,7 +1236,8 @@
     "createAccount": "መለያ ይፍጠሩ",
     "registerToSubmitAndTrack": "ቅሬታዎችን ለማስገባት እና ለመከታተል ይመዝገቡ።",
     "accountExistsSent": "<b>{email}</b> መለያ ካለ፣ የይለፍ ቃል ዳግም ማስጀመሪያ መመሪያ ልከንለታል።",
-    "firstTimeSignIn": "ለመጀመሪያ ጊዜ ወደ <b>{email}</b> እየገቡ ነው።"
+    "firstTimeSignIn": "ለመጀመሪያ ጊዜ ወደ <b>{email}</b> እየገቡ ነው።",
+    "idleWarning": "ለተወሰነ ጊዜ እንቅስቃሴ አላደረጉም። ገብተው ለመቆየት ካልመረጡ ለደህንነትዎ በ<time>{time}</time> ውስጥ ይወጣሉ።"
   },
   "common": {
     "profile": "መገለጫ",
@@ -1250,7 +1252,8 @@
     "channel": "ቻናል",
     "previous": "ቀዳሚ",
     "next": "ቀጣይ",
-    "roleLevel": "የሚና ደረጃ"
+    "roleLevel": "የሚና ደረጃ",
+    "languageChangeFailed": "ቋንቋውን መቀየር አልተቻለም። እባክዎ እንደገና ይሞክሩ።"
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "ሙሉ የተመዘገበ የድርጅት ስም ያስገቡ",
@@ -1404,8 +1407,6 @@
     "Choose_a_password_different_from_the_temporary_one": "ከጊዜያዊው የተለየ የይለፍ ቃል ይምረጡ።",
     "Setting_password_more": "የይለፍ ቃል በማዘጋጀት ላይ…",
     "Set_Password": "የይለፍ ቃል አዘጋጅ",
-    "You_ve_been_inactive_for_a_while_For_your_security_you_ll_be_signed_out_in": "ለተወሰነ ጊዜ እንቅስቃሴ አላደረጉም። ለደህንነትዎ የሚወጡት በ",
-    "unless_you_stay_signed_in": "ውስጥ ነው፤ ገብተው ለመቆየት ካልመረጡ።",
     "Something_went_wrong": "የሆነ ችግር ተፈጥሯል።",
     "The_portal_could_not_be_shown_Please_try_again": "ፖርታሉን ማሳየት አልተቻለም። እባክዎ እንደገና ይሞክሩ።",
     "Reference_colon": "ማጣቀሻ፦",
@@ -1427,9 +1428,7 @@
     "Save_Changes": "ለውጦችን አስቀምጥ",
     "Collapse_message": "መልእክቱን ሰብስብ",
     "Expand_message": "መልእክቱን ዘርጋ",
-    "KB": "ኪባ)",
     "min_20_characters": "(ቢያንስ 20 ቁምፊዎች)",
-    "20_minimum_characters": "/ 20 ዝቅተኛ ቁምፊዎች",
     "Submitting_more": "በማስገባት ላይ…",
     "Submit_for_Approval": "ለማጽደቅ አቅርብ",
     "Download": "አውርድ",
@@ -1448,12 +1447,6 @@
     "Minimize": "አሳንስ",
     "Full_Screen": "ሙሉ ማያ",
     "No_role_assigned": "ሚና አልተመደበም",
-    "Attachments": "አባሪዎች (",
-    "Designation_colon": "የሥራ መደብ፦",
-    "Department_colon": "መምሪያ፦",
-    "Reports_to_colon": "ተጠሪነቱ፦",
-    "No": "ምንም",
-    "match_your_search": "ከፍለጋዎ ጋር አይዛመዱም።",
     "Active": "ንቁ",
     "On_Leave": "ፈቃድ ላይ",
     "Inactive": "እንቅስቃሴ የሌለው",
@@ -1501,7 +1494,6 @@
     "Must_be_at_least_n0_characters": "ቢያንስ {n0} ቁምፊዎች መሆን አለበት።",
     "No_changes_to_save": "የሚቀመጥ ለውጥ የለም",
     "Reassignment_request_submitted_pending_supervisor_approval": "የዳግም ምደባ ጥያቄ ቀርቧል (የተቆጣጣሪን ማጽደቅ በመጠባበቅ ላይ)",
-    "Case_reassigned_to_officer": "ጉዳዩ ለ{officer} ተመድቧል",
     "Failed_to_request_reassignment": "ዳግም ምደባ መጠየቅ አልተቻለም",
     "Anonymous_Submitter": "ስም ያልተገለጸ አቅራቢ",
     "Anonymous": "ስም ያልተገለጸ",
@@ -1516,8 +1508,6 @@
     "Failed_to_post_response": "ምላሹን መላክ አልተቻለም",
     "Internal_note_added_successfully": "የውስጥ ማስታወሻ በተሳካ ሁኔታ ታክሏል",
     "Failed_to_add_internal_note": "የውስጥ ማስታወሻ ማከል አልተቻለም",
-    "Requested_by_role": "በ{role} የተጠየቀ",
-    "Reviewing_request_from_role": "ከ{role} የቀረበ ጥያቄ በመገምገም ላይ",
     "Submitted": "ቀርቧል",
     "Grievance_Case": "የቅሬታ ጉዳይ",
     "Grievance": "ቅሬታ",
@@ -1655,12 +1645,28 @@
     "Enter_the_reset_key_from_your_email": "ከኢሜይልዎ የዳግም ማስጀመሪያ ቁልፉን ያስገቡ።",
     "Enter_the_temporary_password_you_were_given": "የተሰጠዎትን ጊዜያዊ የይለፍ ቃል ያስገቡ።",
     "You_can_attach_up_to_max_files_per_grievance_Remove_one_before_adding_another": "በአንድ ቅሬታ እስከ {max} ፋይሎች ማያያዝ ይችላሉ። ሌላ ከማከልዎ በፊት አንዱን ያስወግዱ።",
-    "Only_count_more_file_s_could_be_added_max_max_per_grievance_the_rest_were_skipped": "{count} ተጨማሪ ፋይል(ሎች) ብቻ ሊታከሉ ችለዋል (በአንድ ቅሬታ ቢበዛ {max}) — ቀሪዎቹ ተዘለዋል።",
     "Edit_name": "{name} አርትዕ",
     "Manage_role_accounts_the_categories_and_area_they_cover_and_their_access": "የ{role} መለያዎችን፣ የሚሸፍኗቸውን ምድቦችና አካባቢ እንዲሁም መዳረሻቸውን ያስተዳድሩ።",
     "Add_role": "{role} አክል",
     "A_request_to_reassign_to_category_is_pending": "ወደ {category} እንደገና ለመመደብ የቀረበ ጥያቄ በመጠባበቅ ላይ ነው።",
-    "Case_is_status_and_cannot_be_reassigned": "ጉዳዩ {status} ስለሆነ እንደገና ሊመደብ አይችልም።",
-    "Content_for_section_is_under_construction": "የ{section} ይዘት በዝግጅት ላይ ነው።"
+    "Content_for_section_is_under_construction": "የ{section} ይዘት በዝግጅት ላይ ነው።",
+    "size_KB": "{size} ኪባ",
+    "count_20_minimum_characters": "{count} / 20 ዝቅተኛ ቁምፊዎች",
+    "Attachments_count": "አባሪዎች ({count})",
+    "Designation_designation": "የሥራ መደብ፦ {designation}",
+    "Department_department": "መምሪያ፦ {department}",
+    "Reports_to_name": "ተጠሪነቱ፦ {name}",
+    "count_Active": "{count} ንቁ",
+    "count_On_Leave": "{count} ፈቃድ ላይ",
+    "count_Inactive": "{count} እንቅስቃሴ የሌለው",
+    "No_role_accounts_match_your_search": "ከፍለጋዎ ጋር የሚዛመድ የ{role} መለያ የለም።",
+    "Case_reassigned_to_category": "ጉዳዩ ለ{category} ተመድቧል",
+    "Requested_by_name": "በ{name} የተጠየቀ",
+    "Reviewing_request_from_name": "ከ{name} የቀረበ ጥያቄ በመገምገም ላይ",
+    "This_case_cannot_be_reassigned_Status_status": "ይህን ጉዳይ እንደገና መመደብ አይቻልም። ሁኔታ፦ {status}",
+    "Not_available_yet_a_backend_gap_blocks_file_downloads_through_this_app_s_login_for_now": "እስካሁን አይገኝም — በአገልጋዩ ክፍተት ምክንያት ለጊዜው በዚህ መተግበሪያ መግቢያ ፋይሎችን ማውረድ አይቻልም።",
+    "Nodal_Officers": "ተጠሪ ኃላፊዎች",
+    "Senior_Nodal_Officers": "ከፍተኛ ተጠሪ ኃላፊዎች",
+    "Category_Admins": "የምድብ አስተዳዳሪዎች"
   }
 }

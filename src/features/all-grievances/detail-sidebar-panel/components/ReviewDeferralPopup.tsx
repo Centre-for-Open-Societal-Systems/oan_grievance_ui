@@ -93,7 +93,7 @@ export function ReviewDeferralPopup({
               <h2 className="text-md font-bold text-gray-900">{readOnly ? tx('View Deferral Request') : tx('Defer SLA')}</h2>
             </div>
             <p className="text-sm text-gray-500">
-              {readOnly ? tx('Requested by {role}', { role: request.requested_by }) : tx('Reviewing request from {role}', { role: request.requested_by })}
+              {readOnly ? tx('Requested by {name}', { name: request.requested_by }) : tx('Reviewing request from {name}', { name: request.requested_by })}
             </p>
           </div>
           <button

@@ -1,10 +1,11 @@
 'use client';
 
 import { Check, ChevronDown } from 'lucide-react';
+import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
-import { LOCALES, type Locale } from '@/i18n/locales';
+import { DEFAULT_LOCALE, isLocale, LOCALES, type Locale } from '@/i18n/locales';
 
 /**
  * One entry per message catalog in `messages/`, each labelled in its own
@@ -19,8 +20,8 @@ const LANGUAGES: Record<Locale, { label: string; flagUrl: string }> = {
 function Flag({ src }: { src: string }) {
   return (
     <span className="flex items-center justify-center w-5 h-3.5 shrink-0 overflow-hidden rounded-xs">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt="" width={20} height={14} className="w-full h-full object-cover" />
+      {/* A small local SVG: there is nothing for the image optimiser to do. */}
+      <Image src={src} alt="" width={20} height={14} unoptimized className="w-full h-full object-cover" />
     </span>
   );
 }
@@ -35,10 +36,12 @@ function Flag({ src }: { src: string }) {
 export function LanguageSelector() {
   const t = useTranslations('common');
   const router = useRouter();
-  const locale = useLocale() as Locale;
+  const current = useLocale();
+  const locale: Locale = isLocale(current) ? current : DEFAULT_LOCALE;
   const activeLanguage = LANGUAGES[locale];
 
   const [isOpen, setIsOpen] = useState(false);
+  const [hasFailed, setHasFailed] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -51,8 +54,9 @@ export function LanguageSelector() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  async function selectLanguage(code: Locale) {
+  async function handleSelectLanguage(code: Locale) {
     setIsOpen(false);
+    setHasFailed(false);
     if (code === locale) return;
     try {
       const response = await fetch('/api/locale', {
@@ -61,13 +65,15 @@ export function LanguageSelector() {
         body: JSON.stringify({ locale: code }),
       });
       if (response.ok) router.refresh();
+      else setHasFailed(true);
     } catch {
       // Offline: the page stays in the current language and the choice can be made again.
+      setHasFailed(true);
     }
   }
 
   return (
-    <div className="relative inline-block text-left" ref={ref}>
+    <div className="relative inline-block text-start" ref={ref}>
       <button
         type="button"
         aria-haspopup="menu"
@@ -89,11 +95,20 @@ export function LanguageSelector() {
         />
       </button>
 
+      {hasFailed && !isOpen && (
+        <p
+          role="alert"
+          className="absolute end-0 top-full mt-2 w-56 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-700 z-50"
+        >
+          {t('languageChangeFailed')}
+        </p>
+      )}
+
       {isOpen && (
         <div
           role="menu"
           aria-label={t('language')}
-          className="absolute right-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg overflow-hidden z-50 py-1"
+          className="absolute end-0 top-full mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg overflow-hidden z-50 py-1"
         >
           {LOCALES.map((code) => (
             <button
@@ -102,8 +117,8 @@ export function LanguageSelector() {
               role="menuitemradio"
               aria-checked={locale === code}
               lang={code}
-              onClick={() => void selectLanguage(code)}
-              className={`w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer transition-colors ${
+              onClick={() => void handleSelectLanguage(code)}
+              className={`w-full text-start px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer transition-colors ${
                 locale === code ? 'font-bold text-[#16A34A] bg-[#16A34A]/5' : 'text-gray-700'
               }`}
             >

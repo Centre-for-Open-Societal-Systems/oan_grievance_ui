@@ -82,7 +82,7 @@ export function SIMaskedIdField({ value, onChange, placeholder, id, invalid, des
           onBlur?.();
         }}
         onChange={(e) => onChange(e.target.value)}
-        placeholder={placeholder || tx('Enter ID number')}
+        placeholder={tx(placeholder || 'Enter ID number')}
         className={`w-full ${readOnly ? "bg-gray-50 cursor-not-allowed" : "bg-white"} border border-gray-300 py-2.5 pl-4 pr-11 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b8535]/20 focus:border-[#0b8535] text-sm transition-colors shadow-sm ${INVALID_INPUT_STYLES} ${showMasked ? "text-transparent select-none" : readOnly ? "text-gray-500" : "text-gray-700"}`}
       />
       {showMasked && (

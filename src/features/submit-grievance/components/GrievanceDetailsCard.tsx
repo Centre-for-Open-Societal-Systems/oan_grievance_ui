@@ -140,6 +140,7 @@ export function GrievanceDetailsCard({
 }: GrievanceDetailsCardProps) {
   const tx = useText();
   const t = useTranslations("submitGrievance.detailsStep");
+  const tSubmit = useTranslations("submitGrievance");
   const tRoot = useTranslations();
   const tDocs = useTranslations("supportingDocuments");
   const tWizard = useTranslations("submitGrievance.wizard");
@@ -286,7 +287,7 @@ export function GrievanceDetailsCard({
     const filesToStage = files.slice(0, remainingSlots);
     const slotNote =
       files.length > filesToStage.length
-        ? tx('Only {count} more file(s) could be added (max {max} per grievance) — the rest were skipped.', { count: remainingSlots, max: MAX_ATTACHMENTS_PER_CASE })
+        ? tSubmit('onlyMoreAdded', { count: remainingSlots, max: MAX_ATTACHMENTS_PER_CASE })
         : null;
     setError(rejectedNotes.join(" ") || null);
     setLimitNote(slotNote);

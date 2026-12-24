@@ -55,7 +55,28 @@ describe('LanguageSelector', () => {
 
     fireEvent.click(screen.getByRole('menuitemradio', { name: 'Afaan Oromoo' }));
 
-    await waitFor(() => expect(fetchMock).toHaveBeenCalledOnce());
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not change the language');
     expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it('says so when the request cannot be sent', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')));
+    openMenu();
+
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'አማርኛ' }));
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(refresh).not.toHaveBeenCalled();
+  });
+
+  it('only closes the menu when the current language is picked', () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    openMenu();
+
+    fireEvent.click(screen.getByRole('menuitemradio', { name: 'English' }));
+
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

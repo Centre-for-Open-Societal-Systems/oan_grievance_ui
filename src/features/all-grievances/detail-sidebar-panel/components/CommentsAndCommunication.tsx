@@ -357,7 +357,7 @@ export function CommentsAndCommunication({
                                   <span className="truncate max-w-[200px]">{att.file_name || att.name}</span>
                                   {att.file_size ? (
                                     <span className="text-[10px] text-gray-400 font-normal">
-                                      ({(att.file_size / 1024).toFixed(0)} {tx('KB)')}
+                                      ({tx('{size} KB', { size: (att.file_size / 1024).toFixed(0) })})
                                     </span>
                                   ) : null}
                                 </button>

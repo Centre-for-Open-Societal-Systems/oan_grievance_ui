@@ -9,6 +9,25 @@ describe('textKey', () => {
     expect(wrong).toEqual([]);
   });
 
+  it('has the exact sentence filed for every literal passed to `tx`', () => {
+    const sources = import.meta.glob<string>(['../**/*.tsx', '!../**/*.test.tsx'], {
+      query: '?raw',
+      import: 'default',
+      eager: true,
+    });
+    const literal = /\btx\(\s*(?:'((?:[^'\\\n]|\\.)*)'|"((?:[^"\\\n]|\\.)*)")/g;
+    const entries: Record<string, string> = en.text;
+    const wrong: string[] = [];
+    for (const [file, source] of Object.entries(sources)) {
+      for (const match of source.matchAll(literal)) {
+        const sentence = (match[1] ?? match[2] ?? '').replace(/\\(.)/g, '$1');
+        const filed = entries[textKey(sentence)];
+        if (filed !== undefined && filed !== sentence) wrong.push(`${file}: "${sentence}" finds "${filed}"`);
+      }
+    }
+    expect(wrong).toEqual([]);
+  });
+
   it('never looks up text that is already in another script', () => {
     expect(isLatinText('ለNGOዎች')).toBe(false);
     expect(isLatinText('Saving…')).toBe(true);

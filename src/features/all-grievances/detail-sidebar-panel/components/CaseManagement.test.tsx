@@ -59,7 +59,6 @@ function renderWithStore(ui: React.ReactElement, categories = mockCategories, us
     },
     grievanceOptionsStatus: 'succeeded',
     grievanceOptionsError: null,
-    selectedLanguage: 'en',
   };
 
   const store = configureStore({

@@ -149,7 +149,7 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
               disabled={ATTACHMENT_DOWNLOAD_DISABLED || !isClean || isDownloading}
               title={
                 ATTACHMENT_DOWNLOAD_DISABLED
-                  ? ATTACHMENT_BYTES_UNAVAILABLE_REASON
+                  ? tx(ATTACHMENT_BYTES_UNAVAILABLE_REASON)
                   : isClean
                     ? tx('Download')
                     : tx('Not available until the scan completes')

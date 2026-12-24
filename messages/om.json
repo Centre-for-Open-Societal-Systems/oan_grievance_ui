@@ -339,7 +339,8 @@
       "keepNumber": "Hordoffiif lakkoofsa kana qabadhaa. Odeeffannoo haaraa hundaa isiniif beeksifama.",
       "viewMine": "Komiiwwan koo ilaali",
       "submitAnother": "Komii Biraa Ergi"
-    }
+    },
+    "onlyMoreAdded": "{count, plural, one {Faayila dabalataa #} other {Faayiloota dabalataa #}} qofatu dabalamuu danda’e (komii tokkotti baay’ee {max}) — kanneen hafan irra darbamaniiru."
   },
   "commentsAndCommunication": {
     "messageCount": "{count, plural, one {ergaa #} other {ergaawwan #}} guca kana keessatti"
@@ -1235,7 +1236,8 @@
     "createAccount": "Herrega Banaa",
     "registerToSubmitAndTrack": "Komii dhiyeessuu fi hordofuuf galmaa'aa.",
     "accountExistsSent": "Yoo herregni <b>{email}</b> jiraate, qajeelfama jecha darbii deebisuu ergineerra.",
-    "firstTimeSignIn": "Al-jalqabaatiif <b>{email}</b> seenaa jirtu."
+    "firstTimeSignIn": "Al-jalqabaatiif <b>{email}</b> seenaa jirtu.",
+    "idleWarning": "Yeroo muraasaaf hin sochoone. Seentee turuu yoo hin filanne, nageenya keetiif <time>{time}</time> booda ni baata."
   },
   "common": {
     "profile": "Profaayilii",
@@ -1250,7 +1252,8 @@
     "channel": "Sarara",
     "previous": "Kan Duraa",
     "next": "Itti Aanu",
-    "roleLevel": "Sadarkaa Gahee"
+    "roleLevel": "Sadarkaa Gahee",
+    "languageChangeFailed": "Afaan jijjiiruun hin danda’amne. Maaloo irra deebi’ii yaali."
   },
   "submitterForms": {
     "enterFullRegisteredOrganisationName": "Maqaa guutuu dhaabbata galmaa'e galchi",
@@ -1404,8 +1407,6 @@
     "Choose_a_password_different_from_the_temporary_one": "Jecha darbii isa yeroo irraa adda ta'e fili.",
     "Setting_password_more": "Jecha darbii qopheessaa jira…",
     "Set_Password": "Jecha Darbii Qopheessi",
-    "You_ve_been_inactive_for_a_while_For_your_security_you_ll_be_signed_out_in": "Yeroo muraasaaf hin sochoone. Nageenya keetiif kan baatu",
-    "unless_you_stay_signed_in": "booda, seentee turuu yoo filatte malee.",
     "Something_went_wrong": "Rakkoon uumameera.",
     "The_portal_could_not_be_shown_Please_try_again": "Poortaalicha agarsiisuun hin danda'amne. Maaloo irra deebi'ii yaali.",
     "Reference_colon": "Wabii:",
@@ -1427,9 +1428,7 @@
     "Save_Changes": "Jijjiirama Olkaa'i",
     "Collapse_message": "Ergaa walitti qabi",
     "Expand_message": "Ergaa diriirsi",
-    "KB": "KB)",
     "min_20_characters": "(yoo xiqqaate arfiilee 20)",
-    "20_minimum_characters": "/ 20 arfii xiqqaa",
     "Submitting_more": "Galchaa jira…",
     "Submit_for_Approval": "Mirkaneessuuf Galchi",
     "Download": "Buusi",
@@ -1448,12 +1447,6 @@
     "Minimize": "Xiqqeessi",
     "Full_Screen": "Fuula Guutuu",
     "No_role_assigned": "Gaheen hin ramadamne",
-    "Attachments": "Maxxansoota (",
-    "Designation_colon": "Gita hojii:",
-    "Department_colon": "Kutaa:",
-    "Reports_to_colon": "Kan itti gabaasu:",
-    "No": "Hin jiru",
-    "match_your_search": "barbaacha kee wajjin walsimu.",
     "Active": "Hojiirra",
     "On_Leave": "Boqonnaa irra",
     "Inactive": "Hojiin ala",
@@ -1501,7 +1494,6 @@
     "Must_be_at_least_n0_characters": "Yoo xiqqaate arfiilee {n0} ta'uu qaba.",
     "No_changes_to_save": "Jijjiiramni olkaa'amu hin jiru",
     "Reassignment_request_submitted_pending_supervisor_approval": "Gaaffiin irra deebiin ramaduu galeera (mirkaneessa to'ataa eeggachaa jira)",
-    "Case_reassigned_to_officer": "Dhimmichi {officer}f ramadameera",
     "Failed_to_request_reassignment": "Gaaffiin irra deebiin ramaduu hin milkoofne",
     "Anonymous_Submitter": "Dhiheessaa Maqaa Hin Ibsamne",
     "Anonymous": "Maqaa hin ibsamne",
@@ -1516,8 +1508,6 @@
     "Failed_to_post_response": "Deebii erguun hin milkoofne",
     "Internal_note_added_successfully": "Yaadannoon keessoo milkiin dabalameera",
     "Failed_to_add_internal_note": "Yaadannoo keessoo dabaluun hin milkoofne",
-    "Requested_by_role": "{role} dhaan gaafatame",
-    "Reviewing_request_from_role": "Gaaffii {role} irraa dhufe gamaaggamaa jira",
     "Submitted": "Dhihaateera",
     "Grievance_Case": "Dhimma Komii",
     "Grievance": "Komii",
@@ -1655,12 +1645,28 @@
     "Enter_the_reset_key_from_your_email": "Furtuu haaromsaa imeelii kee irraa galchi.",
     "Enter_the_temporary_password_you_were_given": "Jecha darbii yeroo siif kenname galchi.",
     "You_can_attach_up_to_max_files_per_grievance_Remove_one_before_adding_another": "Komii tokkotti hanga faayiloota {max} maxxansuu dandeessa. Kan biraa dabaluu dura tokko haqi.",
-    "Only_count_more_file_s_could_be_added_max_max_per_grievance_the_rest_were_skipped": "Faayiloota dabalataa {count} qofatu dabalamuu danda'e (komii tokkotti baay'ee {max}) — kanneen hafan irra darbamaniiru.",
     "Edit_name": "{name} gulaali",
     "Manage_role_accounts_the_categories_and_area_they_cover_and_their_access": "Herrega {role}, ramaddii fi naannoo isaan haguugan akkasumas hayyama isaanii bulchi.",
     "Add_role": "{role} Dabali",
     "A_request_to_reassign_to_category_is_pending": "Gara {category} tti irra deebiin ramaduuf gaaffiin eeggachaa jira.",
-    "Case_is_status_and_cannot_be_reassigned": "Dhimmichi {status} waan ta'eef irra deebiin ramadamuu hin danda'u.",
-    "Content_for_section_is_under_construction": "Qabiyyeen {section} qophaa'aa jira."
+    "Content_for_section_is_under_construction": "Qabiyyeen {section} qophaa'aa jira.",
+    "size_KB": "KB {size}",
+    "count_20_minimum_characters": "{count} / 20 arfii xiqqaa",
+    "Attachments_count": "Maxxansoota ({count})",
+    "Designation_designation": "Gita hojii: {designation}",
+    "Department_department": "Kutaa: {department}",
+    "Reports_to_name": "Kan itti gabaasu: {name}",
+    "count_Active": "Hojiirra: {count}",
+    "count_On_Leave": "Boqonnaa irra: {count}",
+    "count_Inactive": "Hojiin ala: {count}",
+    "No_role_accounts_match_your_search": "Herregni {role} barbaacha kee wajjin walsimu hin jiru.",
+    "Case_reassigned_to_category": "Dhimmichi {category}f ramadameera",
+    "Requested_by_name": "{name} dhaan gaafatame",
+    "Reviewing_request_from_name": "Gaaffii {name} irraa dhufe gamaaggamaa jira",
+    "This_case_cannot_be_reassigned_Status_status": "Dhimmi kun irra deebiin ramadamuu hin danda’u. Haala: {status}",
+    "Not_available_yet_a_backend_gap_blocks_file_downloads_through_this_app_s_login_for_now": "Ammaaf hin argamu — hanqina seerveraa irraa kan ka’e yeroodhaaf seensa appii kanaatiin faayilii buusuun hin danda’amu.",
+    "Nodal_Officers": "Hojjettoota Qunnamtii",
+    "Senior_Nodal_Officers": "Hojjettoota Qunnamtii Olaanoo",
+    "Category_Admins": "Bulchitoota Ramaddii"
   }
 }

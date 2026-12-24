@@ -82,7 +82,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
             {initials}
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-bold text-gray-900 text-lg tracking-tight truncate">{tx(submitterName)}</span>
+            <span className="font-bold text-gray-900 text-lg tracking-tight truncate">{submitterName === 'Anonymous Submitter' ? tx(submitterName) : submitterName}</span>
             <span className="text-xs text-gray-500 mb-1 truncate">{tx(submitterType)}</span>
             <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full uppercase tracking-wider w-max truncate">
               {timelineData?.ticket_number_display || timelineData?.ticket_number || grievance.ticketId}
@@ -97,7 +97,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
                 <Phone className="h-3.5 w-3.5 shrink-0" />
                 <span>{tUi("organisation.fields.phone.label")}</span>
               </div>
-              <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{contactMobile}</div>
+              <div className="text-[14px] font-semibold text-gray-900 ms-5">{contactMobile}</div>
             </div>
           )}
 
@@ -107,7 +107,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 <span>{tUi("common.email")}</span>
               </div>
-              <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{contactEmail}</div>
+              <div className="text-[14px] font-semibold text-gray-900 ms-5">{contactEmail}</div>
             </div>
           )}
 
@@ -116,7 +116,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
               <Tag className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("reviewPopups.category")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{tx(category)}</div>
+            <div className="text-[14px] font-semibold text-gray-900 ms-5">{tx(category)}</div>
           </div>
 
           <div>
@@ -124,7 +124,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
               <Info className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("caseDetailPanel.type")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{tx(grievanceType)}</div>
+            <div className="text-[14px] font-semibold text-gray-900 ms-5">{tx(grievanceType)}</div>
           </div>
 
           <div>
@@ -132,7 +132,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("grievanceList.colLocation")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{location}</div>
+            <div className="text-[14px] font-semibold text-gray-900 ms-5">{location}</div>
           </div>
 
           {unit !== 'N/A' && (
@@ -141,7 +141,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
                 <Building className="h-3.5 w-3.5 shrink-0" />
                 <span>{tUi("caseDetailPanel.unitKebele")}</span>
               </div>
-              <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{unit}</div>
+              <div className="text-[14px] font-semibold text-gray-900 ms-5">{unit}</div>
             </div>
           )}
 
@@ -150,7 +150,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
               <Radio className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("common.channel")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{tx(channel)}</div>
+            <div className="text-[14px] font-semibold text-gray-900 ms-5">{tx(channel)}</div>
           </div>
 
           <div>
@@ -158,7 +158,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
               <Calendar className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("dashboard.overview.submitted")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ml-[20px]">{submittedAt}</div>
+            <div className="text-[14px] font-semibold text-gray-900 ms-5">{submittedAt}</div>
           </div>
         </div>
       </div>
