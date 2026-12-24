@@ -211,7 +211,7 @@ export function CaseManagement({
       <div className="p-5 flex flex-col gap-4">
         {feedback && (
           <div
-            className={`flex items-center gap-2 p-2.5 rounded-lg text-xs font-medium ${
+            className={`flex items-start gap-2 p-2.5 rounded-lg text-xs font-medium ${
               feedback.type === 'success'
                 ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
                 : 'bg-red-50 text-red-800 border border-red-200'
@@ -222,7 +222,7 @@ export function CaseManagement({
             ) : (
               <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
             )}
-            <span>{feedback.message}</span>
+            <span className="min-w-0 break-words [overflow-wrap:anywhere]">{feedback.message}</span>
           </div>
         )}
 
