@@ -29,7 +29,6 @@ export interface MetadataState {
   grievanceOptionsStatus: 'idle' | 'loading' | 'succeeded' | 'failed';
   grievanceOptionsError: string | null;
 
-  selectedLanguage?: string;
 }
 
 const initialState: MetadataState = {
@@ -41,7 +40,6 @@ const initialState: MetadataState = {
   grievanceOptionsStatus: 'idle',
   grievanceOptionsError: null,
 
-  selectedLanguage: 'en',
 };
 
 export const fetchSubmitterOptionsThunk = createAsyncThunk<
@@ -77,9 +75,6 @@ const metadataSlice = createSlice({
     clearMetadataErrors(state) {
       state.submitterOptionsError = null;
       state.grievanceOptionsError = null;
-    },
-    setSelectedLanguage(state, action: PayloadAction<string>) {
-      state.selectedLanguage = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -117,27 +112,13 @@ const metadataSlice = createSlice({
       state.grievanceOptionsError = action.payload ?? 'Error loading grievance options';
     });
 
-    // Matchers must be added AFTER all addCase calls in Redux Toolkit
-    // User Preferred Language from auth/me or login (matched by action type to preserve feature isolation)
-    builder.addMatcher(
-      (action): action is PayloadAction<{ preferred_language?: string }> =>
-        action.type === 'auth/getMe/fulfilled' || action.type === 'auth/login/fulfilled',
-      (state, action) => {
-        if (action.payload?.preferred_language) {
-          state.selectedLanguage = action.payload.preferred_language;
-        }
-      }
-    );
   },
 });
 
-export const { clearMetadataErrors, setSelectedLanguage } = metadataSlice.actions;
+export const { clearMetadataErrors } = metadataSlice.actions;
 export const metadataReducer = metadataSlice.reducer;
 
 // --- Selectors ---
-
-export const selectSelectedLanguage = (state: MetadataRootState): string =>
-  state.metadata.selectedLanguage || 'en';
 
 /** Normalizes backend submitter type string to internal key if needed */
 export function normalizeSubmitterType(raw: string): string {
@@ -172,40 +153,6 @@ export const selectSubmitterTypeOptions = createSelector(
         value: normalizeSubmitterType(t.type_name || t.code),
         label: t.type_name,
       }));
-    }
-    return [];
-  }
-);
-
-export const selectPreferredLanguageOptions = createSelector(
-  [(state: MetadataRootState) => state.metadata.submitterOptions?.preferred_languages],
-  (backendLangs): Array<{ code: string; label: string; flag: string; flagUrl: string }> => {
-    if (backendLangs && backendLangs.length > 0) {
-      const flagMap: Record<string, string> = {
-        en: '🇺🇸',
-        am: '🇪🇹',
-        om: '🇪🇹',
-        ti: '🇪🇹',
-        so: '🇸🇴',
-        ar: '🇸🇦',
-      };
-      const flagUrlMap: Record<string, string> = {
-        en: '/images/flags/us.svg',
-        am: '/images/flags/et.svg',
-        om: '/images/flags/et.svg',
-        ti: '/images/flags/et.svg',
-        so: '/images/flags/et.svg',
-        ar: '/images/flags/et.svg',
-      };
-      return backendLangs.map((lang) => {
-        const codeLower = lang.code.toLowerCase();
-        return {
-          code: lang.code,
-          label: lang.label,
-          flag: flagMap[codeLower] || '🌐',
-          flagUrl: flagUrlMap[codeLower] || '/images/flags/et.svg',
-        };
-      });
     }
     return [];
   }

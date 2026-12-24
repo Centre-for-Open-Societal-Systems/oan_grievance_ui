@@ -1,6 +1,7 @@
 import { Eye, Shield, ShieldCheck, User } from 'lucide-react';
 import type { OfficerTabConfig, OfficerTabIcon, OfficerTabId } from '../data/officers';
 import { useOfficerCount } from '../hooks/useOfficerCount';
+import { useText } from '@/i18n/useText';
 
 const TAB_ICONS: Record<OfficerTabIcon, typeof ShieldCheck> = {
   first: User,
@@ -25,6 +26,7 @@ function TabCount({ tab, isActive, activeTotal }: { tab: OfficerTabConfig; isAct
 }
 
 export function OfficerTabs({ tabs, activeTab, onChange, activeTotal }: OfficerTabsProps) {
+  const tx = useText();
   return (
     <div role="tablist" className="flex items-center gap-2 overflow-x-auto bg-gray-50 border border-gray-100 rounded-xl p-1.5">
       {tabs.map((tab) => {
@@ -41,7 +43,7 @@ export function OfficerTabs({ tabs, activeTab, onChange, activeTotal }: OfficerT
               }`}
           >
             <Icon size={16} />
-            <span className={isActive ? 'border-b-2 border-[#16A34A] pb-0.5' : ''}>{tab.label}</span>
+            <span className={isActive ? 'border-b-2 border-[#16A34A] pb-0.5' : ''}>{tx(tab.label)}</span>
             <TabCount tab={tab} isActive={isActive} activeTotal={activeTotal} />
           </button>
         );

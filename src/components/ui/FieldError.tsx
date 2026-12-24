@@ -1,8 +1,11 @@
+import { useText } from '@/i18n/useText';
+
 /** The message shown directly under a field that failed validation. */
 export function FieldError({ id, children }: { id: string; children: React.ReactNode }) {
+  const tx = useText();
   return (
     <p id={id} role="alert" className="mt-1.5 text-[12px] font-medium text-red-600">
-      {children}
+      {typeof children === 'string' ? tx(children) : children}
     </p>
   );
 }

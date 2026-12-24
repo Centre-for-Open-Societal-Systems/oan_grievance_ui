@@ -1,8 +1,10 @@
 import { FileText, KeyRound, List, Plus } from "lucide-react";
+import { dateLocale } from '@/i18n/dateLocale';
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 import type { SubmitGrievanceResult } from "../api/submitGrievanceApi";
 import { GuestLinkToast } from "./GuestLinkToast";
+import { useText } from '@/i18n/useText';
 
 interface GrievanceSubmittedCardProps {
   /** What the backend returned for the case just filed. */
@@ -20,7 +22,7 @@ export function formatSlaDate(value: string | null | undefined): string | null {
   if (!value) return null;
   const parsed = new Date(value.replace(" ", "T"));
   if (Number.isNaN(parsed.getTime())) return null;
-  return parsed.toLocaleDateString("en-GB", {
+  return parsed.toLocaleDateString(dateLocale("en-GB"), {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -32,6 +34,7 @@ export function GrievanceSubmittedCard({
   onReset,
   ticketNumber: propsTicketNumber,
 }: GrievanceSubmittedCardProps) {
+  const tx = useText();
   const t = useTranslations("submitGrievance.submitted");
   const tRoot = useTranslations();
   const ticketNumber = result.ticket_number || propsTicketNumber || "";
@@ -121,7 +124,7 @@ export function GrievanceSubmittedCard({
               <>
                 <dt className="font-semibold text-gray-500">{tRoot("organisation.status.details.status")}</dt>
                 <dd className="text-left font-medium text-gray-900">
-                  {result.status}
+                  {tx(result.status)}
                 </dd>
               </>
             )}

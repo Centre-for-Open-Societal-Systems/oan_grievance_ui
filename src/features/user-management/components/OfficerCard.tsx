@@ -1,6 +1,7 @@
 import { Building2, BadgeCheck, CornerUpRight, KeyRound, Mail, Phone, MapPin, Pencil } from 'lucide-react';
 import { STATUS_STYLES, tagStyleFor, type Officer } from '../data/officers';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 interface OfficerCardProps {
   officer: Officer;
@@ -12,6 +13,7 @@ interface OfficerCardProps {
 }
 
 export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Region' }: OfficerCardProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const statusStyle = STATUS_STYLES[officer.status];
   const rate = Math.min(100, Math.max(0, officer.resolutionRate));
@@ -24,7 +26,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
         <button
           type="button"
           onClick={() => onEdit(officer)}
-          aria-label={`Edit ${officer.name}`}
+          aria-label={tx('Edit {name}', { name: officer.name })}
           className="absolute top-4 right-4 text-gray-400 hover:text-[#16A34A] transition-colors p-1 rounded-md hover:bg-gray-50"
         >
           <Pencil size={16} />
@@ -40,7 +42,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
             <h3 className="font-bold text-gray-900 truncate">{officer.name}</h3>
             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${statusStyle.bg} ${statusStyle.text} ${statusStyle.border}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${statusStyle.dot}`} />
-              {officer.status}
+              {tx(officer.status)}
             </span>
             {officer.mustChangePassword && (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border bg-amber-50 text-amber-700 border-amber-200">
@@ -49,7 +51,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
               </span>
             )}
           </div>
-          <p className="text-sm text-gray-700 font-medium truncate">{officer.roleTitle}</p>
+          <p className="text-sm text-gray-700 font-medium truncate">{tx(officer.roleTitle)}</p>
         </div>
       </div>
 
@@ -64,24 +66,24 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
         </div>
         <div className="flex items-center gap-2">
           <MapPin size={13} className="flex-shrink-0 text-gray-400" />
-          <span>{areaLevel}: {officer.region}</span>
+          <span>{tx(areaLevel)}: {officer.region}</span>
         </div>
         {officer.designation && (
           <div className="flex items-center gap-2 min-w-0">
             <BadgeCheck size={13} className="flex-shrink-0 text-gray-400" />
-            <span className="truncate">Designation: {officer.designation}</span>
+            <span className="truncate">{tx('Designation: {designation}', { designation: tx(officer.designation) })}</span>
           </div>
         )}
         {officer.department !== '-' && (
           <div className="flex items-center gap-2 min-w-0">
             <Building2 size={13} className="flex-shrink-0 text-gray-400" />
-            <span className="truncate">Department: {officer.department}</span>
+            <span className="truncate">{tx('Department: {department}', { department: officer.department })}</span>
           </div>
         )}
         {(officer.reportsToName || officer.reportsTo) && (
           <div className="flex items-center gap-2 min-w-0">
             <CornerUpRight size={13} className="flex-shrink-0 text-gray-400" />
-            <span className="truncate">Reports to: {officer.reportsToName || officer.reportsTo}</span>
+            <span className="truncate">{tx('Reports to: {name}', { name: officer.reportsToName || officer.reportsTo || '' })}</span>
           </div>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { GitBranch, Mail, FileText, Timer } from 'lucide-react';
+import { useText } from '@/i18n/useText';
 
 interface AdministrationTabsProps {
   activeTab: string;
@@ -6,6 +7,7 @@ interface AdministrationTabsProps {
 }
 
 export function AdministrationTabs({ activeTab, onTabChange }: AdministrationTabsProps) {
+  const tx = useText();
   const tabs = [
     { name: 'Category Configuration', icon: GitBranch, active: activeTab === 'Category Configuration' },
     { name: 'SLA Rules', icon: Timer, active: activeTab === 'SLA Rules' },
@@ -26,7 +28,7 @@ export function AdministrationTabs({ activeTab, onTabChange }: AdministrationTab
               }`}
           >
             <tab.icon size={22} className={`sm:w-[26px] sm:h-[26px] shrink-0 ${tab.active ? 'text-[#16A34A]' : 'text-gray-500'}`} />
-            <span className={`text-[14px] font-semibold text-left sm:text-center`}>{tab.name}</span>
+            <span className={`text-[14px] font-semibold text-left sm:text-center`}>{tx(tab.name)}</span>
           </button>
         ))}
       </div>

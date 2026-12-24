@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { useText } from '@/i18n/useText';
 
 export interface SelectOption {
   value: string;
@@ -31,6 +32,7 @@ function normalize(option: string | SelectOption): SelectOption {
  * Escape-to-close and returning focus to the trigger, which `PhoneField` doesn't have either.
  */
 export function AnimatedSelect({ options, value, onChange, placeholder, id, disabled = false }: AnimatedSelectProps) {
+  const tx = useText();
   const [isOpen, setIsOpen] = useState(false);
   // A list that empties while open (its options are being reloaded) closes with it, and stays closed when it
   // is enabled again: only the user reopens it.
@@ -99,7 +101,7 @@ export function AnimatedSelect({ options, value, onChange, placeholder, id, disa
                     : 'text-gray-700 hover:bg-gray-50'
                     }`}
                 >
-                  {opt.label}
+                  {tx(opt.label)}
                 </button>
               </li>
             ))}

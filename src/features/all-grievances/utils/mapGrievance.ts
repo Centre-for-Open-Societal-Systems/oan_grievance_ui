@@ -1,3 +1,4 @@
+import { dateLocale } from '@/i18n/dateLocale';
 import type {
   Grievance,
   GrievanceListItem,
@@ -22,7 +23,7 @@ function parseBackendDate(value?: string | null): Date | null {
 export function formatDateTime(value?: string | null): string {
   const date = parseBackendDate(value);
   if (!date) return '';
-  return date.toLocaleString('en-US', {
+  return date.toLocaleString(dateLocale(), {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -34,7 +35,7 @@ export function formatDateTime(value?: string | null): string {
 export function formatDate(value?: string | null): string {
   const date = parseBackendDate(value);
   if (!date) return '';
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString(dateLocale(), { month: 'short', day: 'numeric', year: 'numeric' });
 }
 
 /**

@@ -6,6 +6,7 @@ import { AnimatedSelect, type Option } from "./SI-Dropdown";
 import { SIPhoneField } from "./SI-PhoneField";
 import { SIMaskedIdField } from "./SIMaskedIdField";
 import type { SIFormProps } from "./SI-types";
+import { useText } from '@/i18n/useText';
 
 // The field controls every submitter-identity form is built from. Each wraps
 // the label, the input, and the inline error for one field, so the five
@@ -44,11 +45,12 @@ interface FieldShellProps {
 
 /** The label, control slot and inline error/hint around one field — for a form that needs a control the `SI*Field`s don't cover. */
 export function FieldShell({ name, label, required, error, hint, className, children }: FieldShellProps) {
+  const tx = useText();
   const id = siFieldId(name);
   return (
     <div className={`min-w-0 ${className ?? ""}`}>
       <label htmlFor={id} className="block text-sm font-semibold text-gray-800 mb-2">
-        {label}
+        {typeof label === 'string' ? tx(label) : label}
         {required && (
           <>
             {" "}
@@ -62,7 +64,7 @@ export function FieldShell({ name, label, required, error, hint, className, chil
       ) : (
         hint && (
           <p id={hintIdFor(id)} className="mt-1.5 text-[12px] font-medium text-gray-500">
-            {hint}
+            {typeof hint === 'string' ? tx(hint) : hint}
           </p>
         )
       )}
@@ -96,6 +98,7 @@ export function SITextField({
   type = "text",
   maxLength,
 }: FieldProps & { type?: "text" | "email"; maxLength?: number }) {
+  const tx = useText();
   const id = siFieldId(name);
   const error = errors?.[name];
   const readOnly = !!readOnlyFields?.includes(name);
@@ -112,7 +115,7 @@ export function SITextField({
         onBlur={() => onFieldBlur?.(name)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorIdFor(id) : hint ? hintIdFor(id) : undefined}
-        placeholder={placeholder}
+        placeholder={placeholder && tx(placeholder)}
         className={`${readOnly ? READ_ONLY_INPUT_CLASS : INPUT_CLASS} ${INVALID_INPUT_STYLES}`}
       />
     </FieldShell>
@@ -136,6 +139,7 @@ export function SISelectField({
   className,
   options,
 }: FieldProps & { options: Option[] }) {
+  const tx = useText();
   const id = siFieldId(name);
   const error = errors?.[name];
   return (
@@ -143,7 +147,7 @@ export function SISelectField({
       <AnimatedSelect
         id={id}
         options={options}
-        placeholder={placeholder}
+        placeholder={placeholder && tx(placeholder)}
         value={values[name] || ""}
         onChange={(value) => setValue(name, value)}
         invalid={!!error}
@@ -166,6 +170,7 @@ export function SIIdField({
   placeholder = "Enter 12- or 16-digit Fayda ID",
   className,
 }: FieldProps) {
+  const tx = useText();
   const id = siFieldId(name);
   const error = errors?.[name];
   const readOnly = !!readOnlyFields?.includes(name);
@@ -179,7 +184,7 @@ export function SIIdField({
         onBlur={() => onFieldBlur?.(name)}
         invalid={!!error}
         describedBy={error ? errorIdFor(id) : undefined}
-        placeholder={placeholder}
+        placeholder={placeholder && tx(placeholder)}
       />
     </FieldShell>
   );

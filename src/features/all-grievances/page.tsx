@@ -17,8 +17,10 @@ import { GrievanceDetailSidebar } from './detail-sidebar-panel/page';
 import { useGrievanceList } from './hooks/useGrievanceList';
 import { useGrievanceMetrics } from './hooks/useGrievanceMetrics';
 import { EMPTY_GRIEVANCE_FILTERS, type Grievance, type GrievanceFilters } from './types';
+import { useText } from '@/i18n/useText';
 
 export default function AllGrievancesPage() {
+  const tx = useText();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const pathname = usePathname();
@@ -164,7 +166,7 @@ export default function AllGrievancesPage() {
   const user = useAppSelector((state) => state.auth.user);
   const userRoles = user?.roles ?? [];
   const userPermissions = user?.permissions;
-  const pageTitle = canViewAllGrievances(userRoles, userPermissions) ? 'All Grievances' : 'My Grievances';
+  const pageTitle = canViewAllGrievances(userRoles, userPermissions) ? tx('All Grievances') : tx('My Grievances');
   // Submitted is the submitter's own view; staff work cases from Assigned onwards, so the card is left out for them.
   const visibleCards = hidesSubmittedQueue(userRoles, userPermissions)
     ? cards.filter((card) => card.status.trim().toLowerCase() !== 'submitted')

@@ -10,8 +10,10 @@ import { useAppSelector } from "@/store/hooks";
 import { UserProfile } from "./UserProfile";
 import { NotificationBell } from "./NotificationBell";
 import { LanguageSelector } from "@/components/ui/LanguageSelector";
+import { useText } from '@/i18n/useText';
 
 export function Header() {
+  const tx = useText();
   const { toggleSidebar } = useSidebar();
   const pathname = usePathname();
   const user = useAppSelector(selectUser);
@@ -48,7 +50,7 @@ export function Header() {
         >
           <Menu className="w-6 h-6 stroke-[2.5]" />
         </button>
-        <h2 className="text-[22px] font-bold text-[#1e293b] tracking-tight">{title}</h2>
+        <h2 className="text-[22px] font-bold text-[#1e293b] tracking-tight">{tx(title)}</h2>
       </div>
 
       {/* Right Section */}

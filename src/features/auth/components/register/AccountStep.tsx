@@ -14,6 +14,7 @@ import { RequiredMark } from '@/components/ui/RequiredMark';
 import { Lock, Mail, User } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import Link from 'next/link';
+import { useText } from '@/i18n/useText';
 
 export interface AccountStepProps {
   /** Chosen on this step because an organisation's account is named for the organisation, not a person. */
@@ -81,6 +82,7 @@ export function AccountStep({
   onFieldBlur,
   onSubmit,
 }: AccountStepProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('register');
   const tProfile = useTranslations('register.profile');
@@ -241,12 +243,12 @@ export function AccountStep({
           disabled={isLoading}
           className="w-full bg-[#16A34A] hover:bg-[#15803d] text-white py-4 rounded-2xl font-extrabold text-[15px] transition-all transform active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 flex justify-center items-center mt-4 shadow-sm"
         >
-          {isLoading ? <Spinner size="sm" /> : 'Continue'}
+          {isLoading ? <Spinner size="sm" /> : tx('Continue')}
         </button>
       </form>
 
       <p className="text-center text-gray-600 font-medium">
-        Already have an account?{' '}
+        {tx('Already have an account?')}{' '}
         <Link href="/login" className="text-[#16A34A] hover:text-[#15803d] font-bold">
           {tUi("auth.logIn")}
         </Link>

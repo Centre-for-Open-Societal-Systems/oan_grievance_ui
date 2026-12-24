@@ -12,6 +12,7 @@ import { ArrowLeft, ArrowRight, Building2, CheckCircle, LogOut, ShieldCheck, Tra
 import type { LucideIcon } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
+import { useText } from '@/i18n/useText';
 
 export interface RoleChoice {
   id: string;
@@ -76,6 +77,7 @@ export interface RoleChooserProps {
 }
 
 export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
+  const tx = useText();
   const t = useTranslations('login');
   const [role, setRole] = useState(ROLE_CHOICES[0]!.id);
   const [isRedirecting, setIsRedirecting] = useState(false);
@@ -249,7 +251,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
           isLoading={isRedirecting}
           className="w-full py-4 text-[14px] space-x-2 active:scale-[0.98]"
         >
-          <span className="font-semibold">{isRedirecting ? 'Redirecting…' : t('nextStep')}</span>
+          <span className="font-semibold">{isRedirecting ? tx('Redirecting…') : t('nextStep')}</span>
           {!isRedirecting && <ArrowRight size={18} strokeWidth={2.5} />}
         </Button>
       </form>

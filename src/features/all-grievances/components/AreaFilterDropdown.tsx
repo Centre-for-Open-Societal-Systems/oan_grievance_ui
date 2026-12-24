@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useDebouncedValue } from '@/lib/useDebouncedValue';
 import { toAreaRef, useAreas, type AreaLevel, type AreaRef } from '@/features/metadata';
 import { FilterDropdown, type FilterOption } from './FilterDropdown';
+import { useText } from '@/i18n/useText';
 
 const SEARCH_DEBOUNCE_MS = 300;
 
@@ -32,6 +33,7 @@ export function AreaFilterDropdown({
   onChange: (next: AreaRef[]) => void;
   disabledMessage?: string;
 }) {
+  const tx = useText();
   const [search, setSearch] = useState('');
   const debouncedSearch = useDebouncedValue(search, SEARCH_DEBOUNCE_MS);
   const disabled = parents !== undefined && parents.length === 0;
@@ -76,7 +78,7 @@ export function AreaFilterDropdown({
       disabled={disabled}
       disabledMessage={disabledMessage}
       search={{ value: search, onChange: setSearch }}
-      note={isTruncated ? `Showing the first ${areas.length} — search to narrow.` : undefined}
+      note={isTruncated ? tx('Showing the first {count} — search to narrow.', { count: areas.length }) : undefined}
     />
   );
 }

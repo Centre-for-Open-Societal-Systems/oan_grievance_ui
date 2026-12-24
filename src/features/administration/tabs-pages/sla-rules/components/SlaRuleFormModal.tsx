@@ -8,6 +8,7 @@ import { ErrorAlert } from '@/components/ui/ErrorAlert';
 import { Field, FormShell, inputClass } from '../../category-sla-configuration/components/FormShell';
 import { SlaAreaSelect } from './SlaAreaSelect';
 import type { CreateSlaRulePayload, SlaRule, UpdateSlaRuleClusterPayload } from './types';
+import { useText } from '@/i18n/useText';
 
 export interface SelectOption {
   value: string;
@@ -50,6 +51,7 @@ export function SlaRuleFormModal({
   onUpdate,
   onClose,
 }: SlaRuleFormModalProps) {
+  const tx = useText();
   const t = useTranslations('admin.slaRules');
   const rule = rules?.[0] ?? null;
   const isEdit = !!rule;
@@ -212,7 +214,7 @@ export function SlaRuleFormModal({
                       }
                       className="h-4 w-4 accent-[#16A34A]"
                     />
-                    {option.label}
+                    {tx(option.label)}
                   </label>
                 ))
               )}
