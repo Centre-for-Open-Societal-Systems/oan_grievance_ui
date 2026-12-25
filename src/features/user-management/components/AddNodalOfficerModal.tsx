@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Save, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -11,15 +11,15 @@ import { useModalA11y } from '@/components/ui/useModalA11y';
 import type { AreaLevel } from '@/features/metadata';
 import { AnimatedSelect } from './AnimatedSelect';
 import { ReportsToSelect } from './ReportsToSelect';
-import { AreaSelect, type AreaChoice } from './AreaSelect';
+import { AreaSelect, parentPathOf, type AreaChoice } from './AreaSelect';
 import { CategoryCoverageField, type CategoryCoverage } from './CategoryCoverageField';
 import { UserSearchField } from './UserSearchField';
-import { createOfficer } from '../api/officerApi';
+import { createOfficer, fetchDirectoryPrefill } from '../api/officerApi';
 import { useDepartmentOptions } from '../hooks/useDepartmentOptions';
 import { useDesignations } from '../hooks/useDesignations';
 import { useL2OfficerOptions } from '../hooks/useL2OfficerOptions';
 import { useServiceCategoryOptions } from '../hooks/useServiceCategoryOptions';
-import type { OfficerBackendStatus, OfficerCandidate, OfficerLevel, OfficerRole } from '../types';
+import type { DirectoryPrefillData, OfficerBackendStatus, OfficerLevel, OfficerPick, OfficerRole, RegistryPrefill } from '../types';
 
 type FormField = 'user' | 'location' | 'serviceCategories';
 
@@ -69,7 +69,10 @@ export function AddNodalOfficerModal({
   const t = useTranslations('userManagement.add');
   const isReviewer = role === 'Reviewer';
 
-  const [user, setUser] = useState<OfficerCandidate | null>(null);
+  const [user, setUser] = useState<OfficerPick | null>(null);
+  const [prefill, setPrefill] = useState<RegistryPrefill | null>(null);
+  const [registryStatus, setRegistryStatus] = useState<'loading' | DirectoryPrefillData['registry_status'] | null>(null);
+  const prefillRequest = useRef<AbortController | null>(null);
   const [designation, setDesignation] = useState('');
   const [department, setDepartment] = useState(NO_DEPARTMENT);
   const [location, setLocation] = useState<AreaChoice>(NO_CHOICE);
@@ -100,7 +103,14 @@ export function AddNodalOfficerModal({
   // Every category there is, whether or not it has a desk yet; once a department is chosen, only the ones it has a desk for.
   const { options: categoryList, isLoading: isCategoriesLoading } = useServiceCategoryOptions(undefined, department || undefined);
 
+  const clearPrefill = () => {
+    prefillRequest.current?.abort();
+    setPrefill(null);
+    setRegistryStatus(null);
+  };
+
   const resetForm = () => {
+    clearPrefill();
     setUser(null);
     setDesignation('');
     setDepartment(NO_DEPARTMENT);
@@ -122,9 +132,37 @@ export function AddNodalOfficerModal({
 
   if (!isOpen) return null;
 
-  const pickUser = (candidate: OfficerCandidate | null) => {
+  /** Fills the form with what the Staff registry holds; the admin can change any of it. */
+  const loadPrefill = async (keycloakId: string) => {
+    const controller = new AbortController();
+    prefillRequest.current = controller;
+    setRegistryStatus('loading');
+    try {
+      const data = await fetchDirectoryPrefill(keycloakId, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      setRegistryStatus(data.registry_status);
+      const found = data.prefill;
+      if (!found) return;
+      setPrefill(found);
+      setUser((current) => (current ? { ...current, phone: found.phone || current.phone } : current));
+      if (!isReviewer) setDesignation(found.designation ?? '');
+      setDepartment(found.department ?? NO_DEPARTMENT);
+      const area = areaLevel ? found.areas[areaLevel] : undefined;
+      if (area && needsLocation) {
+        setLocation({ area: { id: area.id, name: area.name, pathCode: area.path_code }, parentPath: parentPathOf(area.path_code) });
+      }
+      setReportsTo(found.reports_to ?? '');
+    } catch {
+      // The form still works by hand.
+      if (!controller.signal.aborted) setRegistryStatus('unavailable');
+    }
+  };
+
+  const pickUser = (candidate: OfficerPick | null) => {
+    clearPrefill();
     setUser(candidate);
     setErrors((prev) => ({ ...prev, user: undefined }));
+    if (candidate?.keycloakId) void loadPrefill(candidate.keycloakId);
     if (!candidate) {
       // What was chosen below belonged to that person.
       setDesignation('');
@@ -158,6 +196,18 @@ export function AddNodalOfficerModal({
     if (next.length > 0) setErrors((prev) => ({ ...prev, serviceCategories: undefined }));
   };
 
+  // Positions are per rung: a registry designation the rung does not have is not sent.
+  const chosenDesignation = designations.includes(designation) ? designation : '';
+  const fromRegistry = (matches: boolean) =>
+    matches ? <span className="ml-2 text-[11px] font-medium text-[#15803d] bg-[#16A34A]/10 rounded px-1.5 py-0.5">{t('fromRegistry')}</span> : null;
+  const prefillArea = areaLevel ? prefill?.areas[areaLevel] : undefined;
+  const unmatched = [
+    ...Object.values(prefill?.unmatched ?? {}),
+    ...(!isReviewer && prefill?.designation && designations.length > 0 && !designations.includes(prefill.designation)
+      ? [prefill.designation]
+      : []),
+  ];
+
   const handleAdd = async () => {
     const found: Partial<Record<FormField, string>> = {};
     if (!user) found.user = t('userRequired');
@@ -171,7 +221,7 @@ export function AddNodalOfficerModal({
       if (first) document.getElementById(FIELD_IDS[first])?.focus();
       return;
     }
-    if (!user) return;
+    if (!user || registryStatus === 'loading') return;
 
     setIsSubmitting(true);
     setFormError(null);
@@ -185,7 +235,8 @@ export function AddNodalOfficerModal({
         // The service places an officer on whole categories; the type picks only narrow what the admin intended.
         service_categories: coverage.map((entry) => entry.category),
         phone: user.phone || null,
-        designation: designation || null,
+        designation: chosenDesignation || null,
+        ...(user.createFromKeycloak && user.keycloakId ? { keycloak_id: user.keycloakId } : {}),
         region: location.area?.id ?? null,
         // A new officer always starts Active; an admin changes it later from Edit.
         status: 'Active' satisfies OfficerBackendStatus,
@@ -240,20 +291,27 @@ export function AddNodalOfficerModal({
                 describedBy={errors.user ? errorIdFor(FIELD_IDS.user) : undefined}
               />
               {fieldError('user')}
+              {registryStatus && (
+                <p role="status" className={`text-xs ${registryStatus === 'unavailable' ? 'text-amber-700' : 'text-gray-500'}`}>
+                  {t(`registry_${registryStatus}`)}
+                  {unmatched.length > 0 ? ` ${t('registryUnmatched', { values: unmatched.join(', ') })}` : ''}
+                </p>
+              )}
             </div>
 
-            {user && (
+            {user && registryStatus !== 'loading' && (
               <>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                   {!isReviewer && (
                     <div className="flex flex-col gap-2 md:col-span-2">
                       <label htmlFor="add-officer-designation" className="text-sm font-bold text-gray-900">
                         {t('designation')}
+                        {fromRegistry(!!chosenDesignation && chosenDesignation === prefill?.designation)}
                       </label>
                       <AnimatedSelect
                         id="add-officer-designation"
                         options={designations}
-                        value={designation}
+                        value={chosenDesignation}
                         onChange={setDesignation}
                         placeholder={designations.length > 0 ? t('designationPlaceholder') : t('noDesignations')}
                       />
@@ -263,6 +321,7 @@ export function AddNodalOfficerModal({
                   <div className="flex flex-col gap-2 md:col-span-2">
                     <label htmlFor="add-officer-department" className="text-sm font-bold text-gray-900">
                       {t('department')}
+                      {fromRegistry(!!department && department === prefill?.department)}
                     </label>
                     <AnimatedSelect
                       id="add-officer-department"
@@ -278,8 +337,10 @@ export function AddNodalOfficerModal({
                     <div className="flex flex-col gap-2 md:col-span-2">
                       <label htmlFor={FIELD_IDS.location} className="text-sm font-bold text-gray-900">
                         {t(`area${areaLevel}`)} <RequiredMark />
+                        {fromRegistry(!!prefillArea && location.area?.id === prefillArea.id)}
                       </label>
                       <AreaSelect
+                        initial={location.area}
                         id={FIELD_IDS.location}
                         level={areaLevel}
                         onChange={changeLocation}
@@ -318,6 +379,9 @@ export function AddNodalOfficerModal({
                   <div className="flex flex-col gap-2">
                     <label htmlFor="add-officer-reports-to" className="text-sm font-bold text-gray-900">
                       {t('reportsTo', { supervisor: supervisorLabel ?? '' })}
+                      {fromRegistry(
+                        !!reportsTo && reportsTo === prefill?.reports_to && supervisorOptions.some((option) => option.value === reportsTo)
+                      )}
                     </label>
                     <ReportsToSelect
                       id="add-officer-reports-to"
@@ -343,7 +407,7 @@ export function AddNodalOfficerModal({
             </button>
             <button
               type="submit"
-              disabled={isSubmitting}
+              disabled={isSubmitting || registryStatus === 'loading'}
               className="px-6 py-2.5 bg-[#16A34A] hover:bg-[#15803d] text-white rounded-lg text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-60"
             >
               <Save size={18} />

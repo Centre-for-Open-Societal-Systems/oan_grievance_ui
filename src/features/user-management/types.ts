@@ -107,6 +107,48 @@ export interface OfficerCandidateData {
   candidates: OfficerCandidate[];
 }
 
+/** A Keycloak account, from `GET /api/v1/officers/directory`. */
+export interface DirectoryUser {
+  keycloak_id: string;
+  username: string;
+  full_name: string;
+  email: string;
+  phone: string;
+  officer_role: OfficerRole | null;
+}
+
+export interface DirectoryData {
+  users: DirectoryUser[];
+}
+
+/** One entry of the Find user list: a Keycloak account, a Grievance account, or both. */
+export interface OfficerPick extends OfficerCandidate {
+  source: 'keycloak' | 'grievance';
+  /** Set when Keycloak knows the person: what the Staff registry prefill is asked for. */
+  keycloakId?: string;
+  /** Sent on create, so the service makes the login and gives the role in Keycloak. */
+  createFromKeycloak?: boolean;
+  officerRole?: OfficerRole | null;
+}
+
+export interface RegistryPrefill {
+  full_name: string;
+  phone: string;
+  designation: string | null;
+  department: string | null;
+  /** By area level (`Kebele`, `Woreda`, ...). */
+  areas: Record<string, { id: string; name: string; path_code: string }>;
+  reports_to: string | null;
+  /** Registry values the service could not match to anything here, by field. */
+  unmatched: Record<string, string>;
+}
+
+export interface DirectoryPrefillData {
+  user: DirectoryUser;
+  registry_status: 'found' | 'not_found' | 'unavailable';
+  prefill: RegistryPrefill | null;
+}
+
 export interface OfficerListData {
   officers: OfficerRecord[];
   pagination: OfficerListPagination;
@@ -166,6 +208,8 @@ export interface OfficerStatusCounts {
 }
 
 export interface CreateOfficerPayload {
+  /** The Keycloak account picked, when it is where the person comes from. */
+  keycloak_id?: string;
   /** Defaults to `'Officer'` server-side. */
   role?: OfficerRole;
   full_name: string;

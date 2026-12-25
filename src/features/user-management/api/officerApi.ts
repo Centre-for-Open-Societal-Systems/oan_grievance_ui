@@ -2,6 +2,8 @@ import { fetchApi } from '@/lib/api';
 import type {
   CategoryAssignmentListData,
   CreateOfficerPayload,
+  DirectoryData,
+  DirectoryPrefillData,
   ListCategoryAssignmentsParams,
   ListOfficersParams,
   ListOfficerStatisticsParams,
@@ -68,6 +70,30 @@ export async function fetchOfficerCandidates(
   options: RequestOptions = {}
 ): Promise<OfficerCandidateData> {
   return fetchApi<OfficerCandidateData>(`/api/v1/officers/candidates${buildQuery(params)}`, {
+    method: 'GET',
+    signal: options.signal,
+  });
+}
+
+/**
+ * Keycloak accounts matching a name, email or username.
+ *
+ * Corresponding REST endpoint: GET /api/v1/officers/directory
+ */
+export async function searchDirectory(q: string, options: RequestOptions = {}): Promise<DirectoryData> {
+  return fetchApi<DirectoryData>(`/api/v1/officers/directory${buildQuery({ q })}`, {
+    method: 'GET',
+    signal: options.signal,
+  });
+}
+
+/**
+ * What the Staff registry holds about one Keycloak account, as grievance values.
+ *
+ * Corresponding REST endpoint: GET /api/v1/officers/directory/:keycloak_id
+ */
+export async function fetchDirectoryPrefill(keycloakId: string, options: RequestOptions = {}): Promise<DirectoryPrefillData> {
+  return fetchApi<DirectoryPrefillData>(`/api/v1/officers/directory/${encodeURIComponent(keycloakId)}`, {
     method: 'GET',
     signal: options.signal,
   });
