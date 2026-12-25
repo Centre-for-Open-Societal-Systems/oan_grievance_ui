@@ -118,7 +118,7 @@ describe('AddNodalOfficerModal', () => {
     expect(screen.queryByText('Service Categories')).toBeNull();
 
     await pickUser();
-    await waitFor(() => expect(fetchOfficerCandidates).toHaveBeenCalledWith({ role: 'Officer', q: 'abebe' }, expect.anything()));
+    await waitFor(() => expect(fetchOfficerCandidates).toHaveBeenCalledWith({ role: 'Officer', level: 'department_head', q: 'abebe' }, expect.anything()));
     expect(screen.getByText('Service Categories')).toBeInTheDocument();
   });
 
