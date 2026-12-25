@@ -287,6 +287,7 @@ export function AddNodalOfficerModal({
               <UserSearchField
                 id={FIELD_IDS.user}
                 role={role}
+                level={isReviewer ? undefined : level}
                 selected={user}
                 onSelect={pickUser}
                 invalid={!!errors.user}

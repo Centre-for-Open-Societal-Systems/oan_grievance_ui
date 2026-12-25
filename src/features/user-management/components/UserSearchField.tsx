@@ -5,7 +5,7 @@ import { Search, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useDebouncedValue } from '@/lib/useDebouncedValue';
 import { fetchOfficerCandidates } from '../api/officerApi';
-import type { OfficerCandidate, OfficerRole } from '../types';
+import type { OfficerCandidate, OfficerLevel, OfficerRole } from '../types';
 
 const SEARCH_DEBOUNCE_MS = 300;
 /** Nothing is listed until the admin has typed this much, so focusing the box shows no one. */
@@ -14,6 +14,8 @@ const MIN_QUERY_LENGTH = 2;
 interface UserSearchFieldProps {
   id: string;
   role: OfficerRole;
+  /** The level being added, which decides who Keycloak offers. */
+  level?: OfficerLevel;
   /** The chosen account; the search box turns into a card showing who it is. */
   selected: OfficerCandidate | null;
   onSelect: (candidate: OfficerCandidate | null) => void;
@@ -25,7 +27,7 @@ interface UserSearchFieldProps {
  * Finds a person in Keycloak or Grievance by name, email or username (`GET /api/v1/officers/candidates?q=`),
  * so the admin picks instead of typing their details. Their name, email and phone come from the account.
  */
-export function UserSearchField({ id, role, selected, onSelect, invalid, describedBy }: UserSearchFieldProps) {
+export function UserSearchField({ id, role, level, selected, onSelect, invalid, describedBy }: UserSearchFieldProps) {
   const t = useTranslations('userManagement.add');
   const listId = useId();
   const [query, setQuery] = useState('');
@@ -42,7 +44,7 @@ export function UserSearchField({ id, role, selected, onSelect, invalid, describ
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsLoading(true);
     setFailed(false);
-    fetchOfficerCandidates({ role, q: searched || undefined }, { signal: controller.signal })
+    fetchOfficerCandidates({ role, level, q: searched || undefined }, { signal: controller.signal })
       .then((data) => {
         if (controller.signal.aborted) return;
         setResults(data.candidates ?? []);
@@ -57,7 +59,7 @@ export function UserSearchField({ id, role, selected, onSelect, invalid, describ
         if (!controller.signal.aborted) setIsLoading(false);
       });
     return () => controller.abort();
-  }, [role, searched, isOpen, selected]);
+  }, [role, level, searched, isOpen, selected]);
 
   const showList = isOpen && query.trim().length >= MIN_QUERY_LENGTH;
 
