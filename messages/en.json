@@ -1062,7 +1062,6 @@
       "sourceGrievance": "Grievance",
       "alreadyOfficer": "Already an officer or reviewer",
       "noEmail": "No email address in Keycloak",
-      "directoryFailed": "Keycloak search failed.",
       "localOnly": "Showing accounts already in Grievance only.",
       "fromRegistry": "From registry",
       "registry_loading": "Looking up the Staff registry…",

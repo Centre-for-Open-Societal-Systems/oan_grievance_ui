@@ -14,12 +14,12 @@ import { ReportsToSelect } from './ReportsToSelect';
 import { AreaSelect, parentPathOf, type AreaChoice } from './AreaSelect';
 import { CategoryCoverageField, type CategoryCoverage } from './CategoryCoverageField';
 import { UserSearchField } from './UserSearchField';
-import { createOfficer, fetchDirectoryPrefill } from '../api/officerApi';
+import { createOfficer, fetchOfficerCandidates } from '../api/officerApi';
 import { useDepartmentOptions } from '../hooks/useDepartmentOptions';
 import { useDesignations } from '../hooks/useDesignations';
 import { useL2OfficerOptions } from '../hooks/useL2OfficerOptions';
 import { useServiceCategoryOptions } from '../hooks/useServiceCategoryOptions';
-import type { DirectoryPrefillData, OfficerBackendStatus, OfficerLevel, OfficerPick, OfficerRole, RegistryPrefill } from '../types';
+import type { OfficerBackendStatus, OfficerCandidate, OfficerLevel, OfficerRole, RegistryPrefill } from '../types';
 
 type FormField = 'user' | 'location' | 'serviceCategories';
 
@@ -69,9 +69,9 @@ export function AddNodalOfficerModal({
   const t = useTranslations('userManagement.add');
   const isReviewer = role === 'Reviewer';
 
-  const [user, setUser] = useState<OfficerPick | null>(null);
+  const [user, setUser] = useState<OfficerCandidate | null>(null);
   const [prefill, setPrefill] = useState<RegistryPrefill | null>(null);
-  const [registryStatus, setRegistryStatus] = useState<'loading' | DirectoryPrefillData['registry_status'] | null>(null);
+  const [registryStatus, setRegistryStatus] = useState<'loading' | NonNullable<OfficerCandidate['registry_status']> | null>(null);
   const prefillRequest = useRef<AbortController | null>(null);
   const [designation, setDesignation] = useState('');
   const [department, setDepartment] = useState(NO_DEPARTMENT);
@@ -138,10 +138,11 @@ export function AddNodalOfficerModal({
     prefillRequest.current = controller;
     setRegistryStatus('loading');
     try {
-      const data = await fetchDirectoryPrefill(keycloakId, { signal: controller.signal });
+      const data = await fetchOfficerCandidates({ role, keycloak_id: keycloakId }, { signal: controller.signal });
       if (controller.signal.aborted) return;
-      setRegistryStatus(data.registry_status);
-      const found = data.prefill;
+      const [person] = data.candidates;
+      setRegistryStatus(person?.registry_status ?? 'unavailable');
+      const found = person?.prefill;
       if (!found) return;
       setPrefill(found);
       setUser((current) => (current ? { ...current, phone: found.phone || current.phone } : current));
@@ -158,11 +159,11 @@ export function AddNodalOfficerModal({
     }
   };
 
-  const pickUser = (candidate: OfficerPick | null) => {
+  const pickUser = (candidate: OfficerCandidate | null) => {
     clearPrefill();
     setUser(candidate);
     setErrors((prev) => ({ ...prev, user: undefined }));
-    if (candidate?.keycloakId) void loadPrefill(candidate.keycloakId);
+    if (candidate?.keycloak_id) void loadPrefill(candidate.keycloak_id);
     if (!candidate) {
       // What was chosen below belonged to that person.
       setDesignation('');
@@ -236,7 +237,8 @@ export function AddNodalOfficerModal({
         service_categories: coverage.map((entry) => entry.category),
         phone: user.phone || null,
         designation: chosenDesignation || null,
-        ...(user.createFromKeycloak && user.keycloakId ? { keycloak_id: user.keycloakId } : {}),
+        // A Grievance account with its own password is placed as it is.
+        ...(user.delegated && user.keycloak_id ? { keycloak_id: user.keycloak_id } : {}),
         region: location.area?.id ?? null,
         // A new officer always starts Active; an admin changes it later from Edit.
         status: 'Active' satisfies OfficerBackendStatus,

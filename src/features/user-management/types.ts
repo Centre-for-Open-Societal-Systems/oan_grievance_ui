@@ -101,38 +101,17 @@ export interface OfficerCandidate {
   phone?: string | null;
   /** Signs in through an identity provider, which owns their roles. */
   delegated: boolean;
+  source?: 'keycloak' | 'grievance';
+  /** Set when Keycloak knows the person. */
+  keycloak_id?: string | null;
+  officer_role?: OfficerRole | null;
+  /** Only when one person is asked for by `keycloak_id`. */
+  registry_status?: 'found' | 'not_found' | 'unavailable';
+  prefill?: RegistryPrefill | null;
 }
 
-export interface OfficerCandidateData {
-  candidates: OfficerCandidate[];
-}
-
-/** A Keycloak account, from `GET /api/v1/officers/directory`. */
-export interface DirectoryUser {
-  keycloak_id: string;
-  username: string;
-  full_name: string;
-  email: string;
-  phone: string;
-  officer_role: OfficerRole | null;
-}
-
-export interface DirectoryData {
-  users: DirectoryUser[];
-}
-
-/** One entry of the Find user list: a Keycloak account, a Grievance account, or both. */
-export interface OfficerPick extends OfficerCandidate {
-  source: 'keycloak' | 'grievance';
-  /** Set when Keycloak knows the person: what the Staff registry prefill is asked for. */
-  keycloakId?: string;
-  /** Sent on create, so the service makes the login and gives the role in Keycloak. */
-  createFromKeycloak?: boolean;
-  officerRole?: OfficerRole | null;
-}
-
+/** What the Staff registry holds about a person, as grievance values. */
 export interface RegistryPrefill {
-  full_name: string;
   phone: string;
   designation: string | null;
   department: string | null;
@@ -143,10 +122,9 @@ export interface RegistryPrefill {
   unmatched: Record<string, string>;
 }
 
-export interface DirectoryPrefillData {
-  user: DirectoryUser;
-  registry_status: 'found' | 'not_found' | 'unavailable';
-  prefill: RegistryPrefill | null;
+export interface OfficerCandidateData {
+  candidates: OfficerCandidate[];
+  keycloak_error?: string | null;
 }
 
 export interface OfficerListData {

@@ -1062,7 +1062,6 @@
       "sourceGrievance": "ቅሬታ",
       "alreadyOfficer": "አስቀድሞ ኦፊሰር ወይም ገምጋሚ ነው",
       "noEmail": "በKeycloak ውስጥ የኢሜይል አድራሻ የለም",
-      "directoryFailed": "የKeycloak ፍለጋ አልተሳካም።",
       "localOnly": "በቅሬታ ስርዓት ውስጥ ያሉ መለያዎች ብቻ ይታያሉ።",
       "fromRegistry": "ከመዝገብ",
       "registry_loading": "የሰራተኞች መዝገብ እየተፈለገ ነው…",
