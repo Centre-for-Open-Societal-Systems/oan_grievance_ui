@@ -1,3 +1,5 @@
+import { useText } from '@/i18n/useText';
+
 export const BRAND_NAME = 'Ethiopia OpenAgriNet';
 export const BRAND_PRODUCT = 'Grievance Management';
 
@@ -12,6 +14,7 @@ interface BrandLockupProps {
  * the dashboard sidebar. Both sit on the brand green, so it is drawn light.
  */
 export function BrandLockup({ compact = false, size = 'md' }: BrandLockupProps) {
+  const tx = useText();
   const logoHeight = size === 'lg' ? 'h-[28px] sm:h-[34px]' : 'h-[30px]';
 
   return (
@@ -27,7 +30,7 @@ export function BrandLockup({ compact = false, size = 'md' }: BrandLockupProps) 
       {!compact && (
         <div className="flex flex-col border-l-2 border-white/30 pl-3 overflow-hidden whitespace-nowrap">
           <span className="text-[13px] font-bold text-white leading-tight tracking-wide">{BRAND_NAME}</span>
-          <span className="text-[11px] text-white/80 font-medium leading-tight tracking-wide">{BRAND_PRODUCT}</span>
+          <span className="text-[11px] text-white/80 font-medium leading-tight tracking-wide">{tx(BRAND_PRODUCT)}</span>
         </div>
       )}
     </div>

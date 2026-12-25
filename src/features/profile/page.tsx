@@ -8,6 +8,7 @@ import { logger } from "@/lib/logger";
 import { maskIdKeepLast4 } from "@/lib/maskId";
 import { UserCircle, Loader2, AlertTriangle, Info, Eye, EyeOff } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 function initialsFor(name: string): string {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -27,11 +28,12 @@ function displayValue(value: string | null | undefined): string {
 const lockedFieldClass = "w-full px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-600";
 
 function Field({ label, value }: { label: string; value: string | null | undefined }) {
+  const tx = useText();
   const id = useId();
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-medium text-gray-900 mb-1.5">{label}</label>
-      <input id={id} type="text" value={displayValue(value)} readOnly className={lockedFieldClass} />
+      <input id={id} type="text" value={tx(displayValue(value))} readOnly className={lockedFieldClass} />
     </div>
   );
 }
@@ -47,6 +49,7 @@ function Field({ label, value }: { label: string; value: string | null | undefin
  * a plain input, not SIMaskedIdField.
  */
 function MaskedField({ label, value }: { label: string; value: string | null | undefined }) {
+  const tx = useText();
   const id = useId();
   const [revealed, setRevealed] = useState(false);
   const hasValue = Boolean(value && value.trim());
@@ -65,7 +68,7 @@ function MaskedField({ label, value }: { label: string; value: string | null | u
           <button
             type="button"
             onClick={() => setRevealed((prev) => !prev)}
-            aria-label={revealed ? `Hide ${label}` : `Show ${label}`}
+            aria-label={revealed ? tx('Hide {label}', { label }) : tx('Show {label}', { label })}
             className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 transition-colors"
           >
             {revealed ? <EyeOff size={16} /> : <Eye size={16} />}
@@ -77,6 +80,7 @@ function MaskedField({ label, value }: { label: string; value: string | null | u
 }
 
 export default function ProfilePage() {
+  const tx = useText();
   const tUi = useTranslations();
   const user = useAppSelector(selectUser);
   const [profile, setProfile] = useState<BackendAuthMeData | null>(null);
@@ -101,7 +105,7 @@ export default function ProfilePage() {
   }, []);
 
   const grievanceProfile = profile?.profiles?.grievance;
-  const displayName = (profile && fullNameOf(profile)) || user?.email || "User";
+  const displayName = (profile && fullNameOf(profile)) || user?.email || tx("User");
   const initials = initialsFor(displayName);
   // Same fallback authApi.ts's getMe() uses for Redux's `user.mobile_no` —
   // kept in sync so this page doesn't show "Not provided" for a value the
@@ -152,7 +156,7 @@ export default function ProfilePage() {
                 </div>
                 <h4 className="mt-4 font-bold text-gray-900 text-center">{displayName}</h4>
                 <p className="text-xs text-gray-500 mt-1 text-center">
-                  {user && user.roles.length > 0 ? user.roles.join(", ") : "No role assigned"}
+                  {user && user.roles.length > 0 ? user.roles.map((role) => tx(role)).join(", ") : tx('No role assigned')}
                 </p>
               </div>
 

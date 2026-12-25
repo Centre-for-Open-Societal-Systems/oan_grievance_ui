@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   fetchAdministrativeAreaAncestors,
   fetchGrievanceOptions,
+  fetchRoleLevels,
   fetchSubmitterOptions,
 } from '../api/metadataApi';
 import type {
@@ -158,6 +159,7 @@ export function useGrievanceOptions(
 
   const serviceCategory = params?.service_category;
   const department = params?.department;
+  const ticketNumber = params?.ticket_number;
   const skip = options?.skip;
 
   useEffect(() => {
@@ -173,6 +175,7 @@ export function useGrievanceOptions(
     fetchGrievanceOptions({
       service_category: serviceCategory,
       department: department,
+      ticket_number: ticketNumber,
     })
       .then((result) => {
         if (!ignore) {
@@ -191,7 +194,7 @@ export function useGrievanceOptions(
     return () => {
       ignore = true;
     };
-  }, [serviceCategory, department, skip]);
+  }, [serviceCategory, department, ticketNumber, skip]);
 
   const refetch = useCallback(async () => {
     setIsLoading(true);
@@ -200,6 +203,7 @@ export function useGrievanceOptions(
       const result = await fetchGrievanceOptions({
         service_category: serviceCategory,
         department: department,
+        ticket_number: ticketNumber,
       });
       setData(result);
     } catch (err) {
@@ -207,7 +211,33 @@ export function useGrievanceOptions(
     } finally {
       setIsLoading(false);
     }
-  }, [serviceCategory, department]);
+  }, [serviceCategory, department, ticketNumber]);
 
   return { data, isLoading, error, refetch };
+}
+
+/**
+ * Role level names by code, to label an officer with their designation. A failed load
+ * gives an empty map: the officers still list, by name alone.
+ */
+export function useRoleLevelNames(options?: { skip?: boolean }): ReadonlyMap<string, string> {
+  const [names, setNames] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const skip = options?.skip;
+
+  useEffect(() => {
+    if (skip) return;
+    const controller = new AbortController();
+
+    fetchRoleLevels({ signal: controller.signal })
+      .then((levels) => {
+        if (!controller.signal.aborted) {
+          setNames(new Map(levels.map((level) => [level.level_code, level.level_name])));
+        }
+      })
+      .catch(() => {});
+
+    return () => controller.abort();
+  }, [skip]);
+
+  return names;
 }

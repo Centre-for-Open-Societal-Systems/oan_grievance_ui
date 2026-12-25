@@ -11,6 +11,7 @@ import { Eye, EyeOff, KeyRound, Lock, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -71,6 +72,7 @@ interface SetInitialPasswordModalProps {
  * proxy — guest-reachable, no token, the temporary password itself proves identity.
  */
 export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPasswordModalProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const [temporaryPassword, setTemporaryPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -252,7 +254,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
                 <button
                   type="button"
                   onClick={() => setShowPasswords((shown) => !shown)}
-                  aria-label={showPasswords ? 'Hide passwords' : 'Show passwords'}
+                  aria-label={showPasswords ? tx('Hide passwords') : tx('Show passwords')}
                   className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9CA3AF] hover:text-[#4B5563] transition-colors"
                 >
                   {showPasswords ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -285,7 +287,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
             <PasswordRequirements password={newPassword} />
 
             <Button type="submit" size="none" isLoading={isSubmitting} className="w-full py-3 text-[14px]">
-              <span className="font-semibold">{isSubmitting ? 'Setting password…' : 'Set Password'}</span>
+              <span className="font-semibold">{isSubmitting ? tx('Setting password…') : tx('Set Password')}</span>
             </Button>
           </form>
         </div>

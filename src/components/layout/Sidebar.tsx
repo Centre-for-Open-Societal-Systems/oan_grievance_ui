@@ -19,6 +19,7 @@ import {
   Users,
   ShieldCheck,
 } from "lucide-react";
+import { useText } from '@/i18n/useText';
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -30,6 +31,7 @@ const navItems = [
 ];
 
 export function Sidebar() {
+  const tx = useText();
   const pathname = usePathname();
   const { isSidebarCollapsed } = useSidebar();
   const user = useAppSelector(selectUser);
@@ -77,7 +79,7 @@ export function Sidebar() {
         <ul className="space-y-2 px-4">
           {visibleNavItems.map((item) => {
             const Icon = item.icon;
-            const label = item.href === "/analytics-reporting" ? tAnalytics("title") : item.name;
+            const label = item.href === "/analytics-reporting" ? tAnalytics("title") : tx(item.name);
             // Determine active state (matching dashboard route for visual demonstration)
             const isActive = pathname === item.href || (item.name === "Dashboard" && pathname?.includes("dashboard"));
 

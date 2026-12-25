@@ -582,11 +582,11 @@ describe('Step 2 — the attachment-limit note', () => {
     renderStep({ ...COMPLETE, extraAttachments: 8 });
 
     pick(['a.png', 'b.png', 'c.png']);
-    expect(screen.getByText(/Only 2 more file\(s\) could be added/)).toBeInTheDocument();
+    expect(screen.getByText(/Only 2 more files could be added/)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: 'Remove a.png' }));
 
-    expect(screen.queryByText(/Only 2 more file\(s\) could be added/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Only 2 more files could be added/)).not.toBeInTheDocument();
   });
 
   it('drops the note when the recording is deleted', () => {
@@ -594,10 +594,10 @@ describe('Step 2 — the attachment-limit note', () => {
 
     fireEvent.click(screen.getByText('mock-record'));
     pick(['a.png', 'b.png', 'c.png']);
-    expect(screen.getByText(/Only 2 more file\(s\) could be added/)).toBeInTheDocument();
+    expect(screen.getByText(/Only 2 more files could be added/)).toBeInTheDocument();
     fireEvent.click(screen.getByText('mock-remove'));
 
-    expect(screen.queryByText(/Only 2 more file\(s\) could be added/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Only 2 more files could be added/)).not.toBeInTheDocument();
   });
 });
 

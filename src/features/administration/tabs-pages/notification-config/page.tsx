@@ -22,8 +22,10 @@ import type {
     PlaceholderItem,
     UpdateNotificationTemplatePayload,
 } from './components/types';
+import { useText } from '@/i18n/useText';
 
 export default function NotificationConfigPage() {
+  const tx = useText();
     const t = useTranslations('admin.notifications');
     // A Review Officer can view this tab (route access — see rbac.ts) but PR #47/STG-434
     // refuses it every write server-side, so the edit controls are hidden rather than left
@@ -246,7 +248,7 @@ export default function NotificationConfigPage() {
                             <option value="All">{t('allRecipients')}</option>
                             {recipientOptions.map((r) => (
                                 <option key={r.id} value={r.id}>
-                                    {r.label}
+                                    {tx(r.label)}
                                 </option>
                             ))}
                         </select>

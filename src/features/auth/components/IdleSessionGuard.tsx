@@ -33,9 +33,9 @@ export function IdleSessionGuard() {
           {tUi("auth.stillThere")}
         </h2>
         <p className="mt-2 text-sm text-gray-600">
-          You&apos;ve been inactive for a while. For your security, you&apos;ll be signed out in{' '}
-          <span className="font-semibold text-gray-900">{formatCountdown(secondsRemaining)}</span> unless you stay
-          signed in.
+          {tUi.rich('auth.idleWarning', {
+            time: () => <span className="font-semibold text-gray-900">{formatCountdown(secondsRemaining)}</span>,
+          })}
         </p>
         <div className="mt-6 flex justify-end">
           <Button type="button" size="md" onClick={stayActive}>

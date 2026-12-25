@@ -7,6 +7,7 @@ import { performLogout } from '@/features/auth/logout';
 import { selectUser } from '@/features/auth/store/authSlice';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 /** Generates 1-2 letter initials from full name, falling back to email local part. */
 function initialsFor(fullName?: string, email?: string): string {
@@ -25,6 +26,7 @@ function initialsFor(fullName?: string, email?: string): string {
 }
 
 export function UserProfile() {
+  const tx = useText();
   const tUi = useTranslations();
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -48,8 +50,8 @@ export function UserProfile() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const displayName = user?.full_name || user?.email || 'Not signed in';
-  const userType = user?.type || (user && user.roles.length > 0 ? user.roles.join(', ') : '');
+  const displayName = user?.full_name || user?.email || tx('Not signed in');
+  const userType = user?.type ? tx(user.type) : (user?.roles ?? []).map((role) => tx(role)).join(', ');
 
   return (
     <div className="relative" ref={dropdownRef}>
@@ -106,7 +108,7 @@ export function UserProfile() {
             className="w-full flex items-center gap-3 px-5 py-3 text-[15px] font-medium text-red-500 hover:bg-red-50 transition-colors disabled:opacity-50"
           >
             <LogOut className="w-5 h-5 stroke-[2]" />
-            {isLoggingOut ? 'Logging out…' : 'Logout'}
+            {isLoggingOut ? tx('Logging out…') : tx('Logout')}
           </button>
         </div>
       </div>

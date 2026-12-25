@@ -7,6 +7,7 @@ import { audioAttachments } from './VoiceNotePlayer';
 import { deriveTitle } from '../../utils/mapGrievance';
 import { statusBadgeClass } from '../../utils/statusStyles';
 import type { Grievance, GrievanceTimelineData } from '../../types';
+import { useText } from '@/i18n/useText';
 
 interface SidebarHeaderProps {
   ticketNumber: string;
@@ -20,6 +21,7 @@ interface SidebarHeaderProps {
 }
 
 export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, canExport = false, isFullscreen, onToggleFullscreen }: SidebarHeaderProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('grievanceList');
   const displayTicket =
@@ -66,7 +68,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
             {displayTicket}
           </span>
           <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold leading-tight ${statusBadgeClass(status)}`}>
-            {status}
+            {tx(status)}
           </span>
           {isEscalated && status.trim().toLowerCase() !== 'escalated' && (
             <span className="px-2.5 py-1 bg-orange-50 text-orange-700 border border-orange-200/60 text-xs font-bold rounded-full">
@@ -95,7 +97,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
             type="button"
             onClick={onToggleFullscreen}
             className="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-full transition-all duration-300 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-gray-300/50"
-            title={isFullscreen ? "Minimize" : "Full Screen"}
+            title={isFullscreen ? tx('Minimize') : tx('Full Screen')}
           >
             {isFullscreen ? <Minimize className="h-5 w-5" /> : <Maximize className="h-5 w-5" />}
           </button>

@@ -9,6 +9,7 @@ import { ErrorAlert } from "@/components/ui/ErrorAlert";
 import { StarRating } from "@/components/ui/StarRating";
 import { SupportingDocumentsField } from "./SupportingDocumentsField";
 import type { GrievanceActionPayload, GrievanceAvailableAction } from "../../types";
+import { useText } from '@/i18n/useText';
 
 /** The action that confirms a resolution; the only one that takes a rating (GrievanceActionRequest.rating). */
 export const CLOSE_CASE_ACTION = "Close Case";
@@ -90,6 +91,7 @@ export const createCaseActionSchema = ({
  * action's `requires_reason`.
  */
 export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute }: CaseActionsPanelProps) {
+  const tx = useText();
   const t = useTranslations("caseActions");
   const tDocs = useTranslations("supportingDocuments");
   const reasonId = useId();
@@ -245,7 +247,7 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                     : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
                 }`}
               >
-                {a.label}
+                {tx(a.label)}
               </button>
             );
           })}

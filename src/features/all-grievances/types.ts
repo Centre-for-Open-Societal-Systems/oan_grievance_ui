@@ -273,6 +273,8 @@ export interface GrievanceTimelineAssignment {
   assigned_to?: string | null;
   /** The assigned officer's full name; staff only. */
   assigned_to_name?: string | null;
+  /** The rung the assigned officer holds on the case; staff only. */
+  level_name?: string | null;
   routed_automatically?: boolean;
   active_reassignment_request?: ChangeRequestData | null;
 }

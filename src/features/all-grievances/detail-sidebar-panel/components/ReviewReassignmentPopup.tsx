@@ -7,6 +7,7 @@ import type { ChangeRequestData } from '../../types';
 import { formatDate } from '../../utils/mapGrievance';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
+import { useText } from '@/i18n/useText';
 
 interface ReviewReassignmentPopupProps {
   request: ChangeRequestData;
@@ -21,6 +22,7 @@ export function ReviewReassignmentPopup({
   onDecide,
   readOnly,
 }: ReviewReassignmentPopupProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('reviewPopups');
   const [isOpen, setIsOpen] = useState(true);
@@ -96,7 +98,7 @@ export function ReviewReassignmentPopup({
           {errorMsg && (
             <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-red-800 text-sm rounded-lg font-medium">
               <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
-              <span>{errorMsg}</span>
+              <span>{tx(errorMsg)}</span>
             </div>
           )}
 
@@ -145,7 +147,7 @@ export function ReviewReassignmentPopup({
             <label className="text-sm font-bold text-gray-700">{t('requestedBy')}</label>
             <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100">
               <div className="w-8 h-8 rounded-full bg-blue-800 text-white flex items-center justify-center text-xs font-bold shrink-0">
-                GO
+                {tx('GO')}
               </div>
               <div className="flex flex-col">
                 <div className="text-sm text-gray-700">

@@ -5,6 +5,7 @@ import type {
   AdministrativeAreasQueryParams,
   GrievanceOptionsData,
   GrievanceOptionsQueryParams,
+  RoleLevelOption,
   SubmitterOptionsData,
   SubmitterOptionsQueryParams,
 } from '../types';
@@ -114,6 +115,14 @@ export async function fetchAdministrativeAreaAncestors(
  *
  * Corresponding REST endpoint: GET /api/v1/grievances/options
  */
+export async function fetchRoleLevels(options: RequestOptions = {}): Promise<RoleLevelOption[]> {
+  const data = await fetchApi<{ role_levels?: RoleLevelOption[] }>(
+    '/api/v1/role-levels?is_active=true&page_size=100',
+    { method: 'GET', signal: options.signal }
+  );
+  return data?.role_levels ?? [];
+}
+
 export async function fetchGrievanceOptions(
   params: GrievanceOptionsQueryParams = {},
   options: RequestOptions = {}
@@ -121,6 +130,7 @@ export async function fetchGrievanceOptions(
   const query = buildQueryString({
     service_category: params.service_category,
     department: params.department,
+    ticket_number: params.ticket_number,
   });
 
   return fetchApi<GrievanceOptionsData>(`/api/v1/grievances/options${query}`, {

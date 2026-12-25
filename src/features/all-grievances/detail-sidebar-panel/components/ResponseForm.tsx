@@ -23,6 +23,7 @@ import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { VoiceRecorder } from '@/components/voice/VoiceRecorder';
 import { MAX_ATTACHMENTS_PER_CASE } from '@/lib/attachments';
 import { ACTION_TAKEN_MAX_LENGTH, RESPONSE_TEXT_MAX_LENGTH } from '@/lib/validation/lengthLimits';
+import { useText } from '@/i18n/useText';
 
 interface DropdownOption {
   value: string;
@@ -48,6 +49,7 @@ const AnimatedDropdown = ({
   value: string;
   onChange: (val: string) => void;
 }) => {
+  const tx = useText();
   const selected = options.find((opt) => opt.value === value);
 
   const [isOpen, setIsOpen] = useState(false);
@@ -75,7 +77,7 @@ const AnimatedDropdown = ({
         className="w-full border rounded-lg px-3 py-2.5 text-sm flex justify-between items-center transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500 border-gray-300 bg-white disabled:bg-gray-50 disabled:cursor-not-allowed"
       >
         <span className={`truncate ${selected ? 'text-gray-900' : 'text-gray-400'}`}>
-          {selected?.label || placeholder}
+          {tx(selected?.label || placeholder)}
         </span>
         <ChevronDown
           className={`h-4 w-4 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
@@ -100,7 +102,7 @@ const AnimatedDropdown = ({
                 value === opt.value ? 'bg-emerald-50 text-emerald-700 font-medium' : 'text-gray-700'
               }`}
             >
-              {opt.label}
+              {tx(opt.label)}
             </button>
           ))}
         </div>
@@ -143,6 +145,7 @@ export function ResponseForm({
   isTerminal = false,
   caseStatus,
 }: ResponseFormProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('responseForm');
   const tDocs = useTranslations('supportingDocuments');
@@ -385,7 +388,7 @@ export function ResponseForm({
             </div>
             <div className="z-10 relative">
               <label htmlFor="response-action-taken" className="block text-sm font-bold text-gray-700 mb-1.5">
-                Action Taken{requiresActionTaken && <span className="text-red-500"> *</span>}
+                {tx('Action Taken')}{requiresActionTaken && <span className="text-red-500"> *</span>}
               </label>
               <textarea
                 id="response-action-taken"
@@ -448,8 +451,8 @@ export function ResponseForm({
             )}
             <div className="z-10 relative">
               <label htmlFor="response-internal-notes" className="block text-sm font-bold text-[#203628] mb-1.5 flex items-center gap-1.5">
-                <EyeOff className="h-4 w-4 text-gray-500" /> Internal Notes{' '}
-                <span className="text-gray-400 font-normal">(not visible to submitter)</span>
+                <EyeOff className="h-4 w-4 text-gray-500" /> {tx('Internal Notes')}{' '}
+                <span className="text-gray-400 font-normal">{tx('(not visible to submitter)')}</span>
               </label>
               <textarea
                 id="response-internal-notes"
@@ -476,7 +479,7 @@ export function ResponseForm({
                 }`}
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                {isSubmitting ? 'Submitting…' : 'Submit Response'}
+                {isSubmitting ? tx('Submitting…') : tx('Submit Response')}
               </button>
             </div>
           </>
@@ -485,7 +488,7 @@ export function ResponseForm({
             <label htmlFor="internal-note" className="block text-sm font-bold text-[#203628] mb-1.5 flex items-center gap-1.5">
               <EyeOff className="h-4 w-4 text-gray-500" />
               <span>{tUi("caseDetailPanel.internalNotes")}</span>
-              <span className="text-gray-400 font-normal">(not visible to submitter)</span>
+              <span className="text-gray-400 font-normal">{tx('(not visible to submitter)')}</span>
             </label>
             <textarea
               id="internal-note"
@@ -511,7 +514,7 @@ export function ResponseForm({
                 }`}
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                {isSubmitting ? 'Adding…' : 'Add Note'}
+                {isSubmitting ? tx('Adding…') : tx('Add Note')}
               </button>
             </div>
           </div>
