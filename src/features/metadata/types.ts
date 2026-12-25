@@ -144,6 +144,8 @@ export interface GrievanceOptionsQueryParams {
   service_category?: string;
   department?: string;
   ticket_number?: string;
+  /** With `ticket_number`, the type the case is moving to; drops officers who cannot take it. */
+  grievance_type?: string;
 }
 
 /** Standard envelope returned by Frappe / OAN REST endpoints */
