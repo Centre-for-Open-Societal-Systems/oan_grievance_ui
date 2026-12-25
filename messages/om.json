@@ -276,7 +276,7 @@
       "missingFields": "Gabateewwan barbaachisan hin guutamne: {fields}.",
       "descriptionTooShort": "Ibsi yoo xiqqaate qubee {min} qabaachuu qaba (ammatti {count}).",
       "fieldRequired": "Gabateen kun barbaachisaadha.",
-      "documentsHint": "JPG, PNG, PDF ykn MP3 tokkoon tokkoon hanga 10MB · hanga faayiloota {max}",
+      "documentsHint": "JPG, PNG, PDF ykn MP3 tokkoon tokkoon hanga 5MB · hanga faayiloota {max}",
       "fileWrongType": "Hin maxxanfamne: {names}. Faayiloonni PDF, JPG, PNG yookaan MP3 qofa fudhatama.",
       "fileTooLarge": "Hin maxxanfamne: {names}. Faayiliin tokkoon tokkoon isaa hanga {max}MB ta'uu danda'a.",
       "title": "Bal'ina Komii",
@@ -425,7 +425,8 @@
       "callout": "Deebii sagalee dabaluu barbaaddaa?",
       "hint": "Warra sagalee dhaggeeffachuu filataniif bu'aa isaa waraabaa. Tarkaanfiin fudhatame fi Cuunfaan furmaataa ammas barbaachisoodha.",
       "record": "Deebii sagalee waraabi",
-      "attachmentLimit": "Dhimmi tokko hanga faayilii {max} qabachuu danda'a; dhimmi kun deebii sagaleetiif bakka hin qabu."
+      "attachmentLimit": "Dhimmi tokko hanga faayilii {max} qabachuu danda'a; dhimmi kun deebii sagaleetiif bakka hin qabu.",
+      "uploadLimit": "Yeroo tokkotti faayiloota hanga {max} erguu dandeessu. Waraabuu dura tokko haqaa."
     }
   },
   "admin": {
@@ -746,8 +747,8 @@
   "supportingDocuments": {
     "label": "Sanadoota Deeggarsaa",
     "prompt": "<strong>Fe'uuf cuqaasi</strong> ykn harkisii buusi",
-    "hint": "PDF, JPG ykn PNG tokkoon tokkoon hanga 10MB",
-    "rejected": "Faayiloonni tokko tokko darbamaniiru. Faayiloota PDF, JPG ykn PNG hanga 10MB qofatu walqabsiifama.",
+    "hint": "PDF, JPG ykn PNG tokkoon tokkoon hanga 5MB",
+    "rejected": "Faayiloonni tokko tokko darbamaniiru. Faayiloota PDF, JPG ykn PNG hanga 5MB qofatu walqabsiifama.",
     "remove": "{name} haqi",
     "uploadFailed": "Sanadoonni fe'amuu waan hin dandeenyeef deebiin hin ergamne. Maaloo irra deebi'ii yaali."
   },

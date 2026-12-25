@@ -23,7 +23,7 @@ import {
 } from "@/features/metadata";
 import { AnimatedSelect } from "@/components/submitter-identity/SI-Dropdown";
 import {
-  MAX_ATTACHMENTS_PER_CASE,
+  MAX_FILES_PER_UPLOAD,
   MAX_ATTACHMENT_BYTES,
   screenAttachments,
   WIZARD_ATTACHMENT_EXTENSIONS,
@@ -276,18 +276,18 @@ export function GrievanceDetailsCard({
       return;
     }
 
-    // The backend caps a case at MAX_ATTACHMENTS_PER_CASE total — trim a
+    // The backend takes at most MAX_FILES_PER_UPLOAD files with a submission — trim a
     // bulk selection that would blow past it rather than sending it and
     // letting the whole batch 400 after submit.
-    const remainingSlots = MAX_ATTACHMENTS_PER_CASE - attachments.length;
+    const remainingSlots = MAX_FILES_PER_UPLOAD - attachments.length;
     if (remainingSlots <= 0) {
-      setLimitNote(tx('You can attach up to {max} files per grievance. Remove one before adding another.', { max: MAX_ATTACHMENTS_PER_CASE }));
+      setLimitNote(tx('You can attach up to {max} files per grievance. Remove one before adding another.', { max: MAX_FILES_PER_UPLOAD }));
       return;
     }
     const filesToStage = files.slice(0, remainingSlots);
     const slotNote =
       files.length > filesToStage.length
-        ? tSubmit('onlyMoreAdded', { count: remainingSlots, max: MAX_ATTACHMENTS_PER_CASE })
+        ? tSubmit('onlyMoreAdded', { count: remainingSlots, max: MAX_FILES_PER_UPLOAD })
         : null;
     setError(rejectedNotes.join(" ") || null);
     setLimitNote(slotNote);
@@ -301,7 +301,7 @@ export function GrievanceDetailsCard({
   // The case is at its attachment limit once the non-voice files fill it; a replacement recording swaps the old
   // one out, so only a first recording is blocked.
   const otherAttachmentCount = attachments.filter((item) => item.kind !== "voice").length;
-  const voiceBlockedByLimit = !hasVoiceNote && otherAttachmentCount >= MAX_ATTACHMENTS_PER_CASE;
+  const voiceBlockedByLimit = !hasVoiceNote && otherAttachmentCount >= MAX_FILES_PER_UPLOAD;
 
   // Whether the category/type now showing are the "Other" a recording filled in (not picked by the submitter), so
   // deleting the recording can take them back out again. Cleared as soon as the submitter picks either field.
@@ -349,7 +349,7 @@ export function GrievanceDetailsCard({
 
   const handleVoiceRecorded = (file: File) => {
     if (voiceBlockedByLimit) {
-      setLimitNote(tVoice("attachmentLimit", { max: MAX_ATTACHMENTS_PER_CASE }));
+      setLimitNote(tVoice("attachmentLimit", { max: MAX_FILES_PER_UPLOAD }));
       return;
     }
     setError(null);
@@ -621,7 +621,7 @@ export function GrievanceDetailsCard({
               onRecorded={handleVoiceRecorded}
               onRemove={handleRemoveVoice}
               disabled={voiceBlockedByLimit}
-              disabledReason={tVoice("attachmentLimit", { max: MAX_ATTACHMENTS_PER_CASE })}
+              disabledReason={tVoice("attachmentLimit", { max: MAX_FILES_PER_UPLOAD })}
             >
               {voiceOnly ? null : (<>
                 <textarea
@@ -692,16 +692,16 @@ export function GrievanceDetailsCard({
               label={
                 <span className="text-sm font-semibold text-gray-800">
                   {t("evidenceLabel")}{" "}
-                  {attachments.length > 0 && `(${attachments.length}/${MAX_ATTACHMENTS_PER_CASE})`}
+                  {attachments.length > 0 && `(${attachments.length}/${MAX_FILES_PER_UPLOAD})`}
                 </span>
               }
               prompt={tDocs.rich("prompt", {
                 strong: (chunks) => <span className="font-bold text-emerald-700">{chunks}</span>,
               })}
-              hint={t("documentsHint", { max: MAX_ATTACHMENTS_PER_CASE })}
+              hint={t("documentsHint", { max: MAX_FILES_PER_UPLOAD })}
               inputLabel={tDocs("label")}
               accept={WIZARD_ATTACHMENT_EXTENSIONS}
-              disabled={attachments.length >= MAX_ATTACHMENTS_PER_CASE}
+              disabled={attachments.length >= MAX_FILES_PER_UPLOAD}
               onFiles={handleFiles}
             >
               {documentAttachments.length > 0 && (

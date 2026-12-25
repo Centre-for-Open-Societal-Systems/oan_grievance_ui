@@ -276,7 +276,7 @@
       "missingFields": "Missing required field{count, plural, one {} other {s}}: {fields}.",
       "descriptionTooShort": "Description must be at least {min} characters (currently {count}).",
       "fieldRequired": "This field is required.",
-      "documentsHint": "JPG, PNG, PDF or MP3 up to 10MB each · up to {max} files",
+      "documentsHint": "JPG, PNG, PDF or MP3 up to 5MB each · up to {max} files",
       "fileWrongType": "Not attached: {names}. Only PDF, JPG, PNG or MP3 files are accepted.",
       "fileTooLarge": "Not attached: {names}. Each file can be up to {max}MB.",
       "title": "Grievance Details",
@@ -425,7 +425,8 @@
       "callout": "Add a voice response?",
       "hint": "Record the outcome so submitters who prefer audio can listen to it. Action Taken and Resolution Summary are still required.",
       "record": "Record voice response",
-      "attachmentLimit": "A case can hold up to {max} files, and this one has no room left for a voice response."
+      "attachmentLimit": "A case can hold up to {max} files, and this one has no room left for a voice response.",
+      "uploadLimit": "You can send up to {max} files at a time. Remove one before recording."
     }
   },
   "admin": {
@@ -746,8 +747,8 @@
   "supportingDocuments": {
     "label": "Supporting Documents",
     "prompt": "<strong>Click to upload</strong> or drag and drop",
-    "hint": "PDF, JPG or PNG up to 10MB each",
-    "rejected": "Some files were skipped. Only PDF, JPG or PNG files up to 10MB can be attached.",
+    "hint": "PDF, JPG or PNG up to 5MB each",
+    "rejected": "Some files were skipped. Only PDF, JPG or PNG files up to 5MB can be attached.",
     "remove": "Remove {name}",
     "uploadFailed": "The documents could not be uploaded, so the response was not sent. Please try again."
   },
