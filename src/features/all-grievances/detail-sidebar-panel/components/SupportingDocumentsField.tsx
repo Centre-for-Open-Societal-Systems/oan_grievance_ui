@@ -5,7 +5,7 @@ import { X } from "lucide-react";
 import { FileDropzone, FileRow } from "@/components/ui/FileDropzone";
 
 import {
-  MAX_ATTACHMENTS_PER_CASE,
+  MAX_FILES_PER_UPLOAD,
   MAX_ATTACHMENT_BYTES,
   ACCEPTED_ATTACHMENT_MIME_TYPES,
   ACCEPTED_ATTACHMENT_EXTENSIONS,
@@ -30,7 +30,7 @@ export function SupportingDocumentsField({
   onChange,
   onRejected,
   disabled,
-  maxFiles = MAX_ATTACHMENTS_PER_CASE,
+  maxFiles = MAX_FILES_PER_UPLOAD,
 }: SupportingDocumentsFieldProps) {
   const t = useTranslations("supportingDocuments");
   const format = useFormatter();

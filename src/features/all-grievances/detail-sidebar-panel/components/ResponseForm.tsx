@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { VoiceRecorder } from '@/components/voice/VoiceRecorder';
-import { MAX_ATTACHMENTS_PER_CASE } from '@/lib/attachments';
+import { MAX_ATTACHMENTS_PER_CASE, MAX_FILES_PER_UPLOAD } from '@/lib/attachments';
 import { ACTION_TAKEN_MAX_LENGTH, RESPONSE_TEXT_MAX_LENGTH } from '@/lib/validation/lengthLimits';
 import { useText } from '@/i18n/useText';
 
@@ -256,9 +256,16 @@ export function ResponseForm({
 
   // The case's files, the documents picked here and the recording share one per-case limit. A recording already
   // staged can still be replaced (it swaps itself), so only a new one is blocked when the case is full.
-  const voiceBlockedByLimit =
-    voiceResponse === null && existingAttachmentCount + files.length >= MAX_ATTACHMENTS_PER_CASE;
-  const documentSlots = Math.max(0, MAX_ATTACHMENTS_PER_CASE - existingAttachmentCount - (voiceResponse ? 1 : 0));
+  // One response also has its own, smaller limit on how many files it sends.
+  const caseFull = existingAttachmentCount + files.length >= MAX_ATTACHMENTS_PER_CASE;
+  const voiceBlockedByLimit = voiceResponse === null && (caseFull || files.length >= MAX_FILES_PER_UPLOAD);
+  const voiceLimitNote = caseFull
+    ? t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE })
+    : t('voice.uploadLimit', { max: MAX_FILES_PER_UPLOAD });
+  const documentSlots = Math.max(
+    0,
+    Math.min(MAX_FILES_PER_UPLOAD, MAX_ATTACHMENTS_PER_CASE - existingAttachmentCount) - (voiceResponse ? 1 : 0)
+  );
 
   if (!canManageCase) return null;
 
@@ -431,11 +438,11 @@ export function ResponseForm({
                 }}
                 onRemove={() => setVoiceResponse(null)}
                 disabled={voiceBlockedByLimit || isSubmitting}
-                disabledReason={voiceBlockedByLimit ? t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE }) : undefined}
+                disabledReason={voiceBlockedByLimit ? voiceLimitNote : undefined}
               />
             )}
             {acceptsFiles && voiceBlockedByLimit && (
-              <p className="-mt-3 text-xs text-gray-500">{t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE })}</p>
+              <p className="-mt-3 text-xs text-gray-500">{voiceLimitNote}</p>
             )}
             {acceptsFiles && (
               <SupportingDocumentsField
