@@ -8,7 +8,7 @@ import { ApiError } from '@/lib/api/fetchApi';
 // that.
 
 // fetchApi's 15s default is sized for JSON calls. A multipart file upload
-// (up to the backend's documented 10MB limit) can legitimately take longer
+// (up to 25MB in one request) can legitimately take longer
 // than that on a slow connection — this app targets Ethiopia OpenAgriNet,
 // not a fast/reliable link — so uploads get a longer allowance instead of
 // aborting a request the backend would otherwise have accepted.
@@ -53,8 +53,14 @@ export type ScanStatus = (typeof SCAN_STATUS)[keyof typeof SCAN_STATUS];
 /** Mirrors the backend's `MAX_ATTACHMENTS_PER_CASE` (attachment.py) — a case may carry at most this many files. */
 export const MAX_ATTACHMENTS_PER_CASE = 10;
 
-/** Mirrors the backend's 10MB per-file upload limit (attachment.py). */
-export const MAX_ATTACHMENT_BYTES = 10 * 1024 * 1024;
+/**
+ * Mirrors the backend's `MAX_FILES_PER_UPLOAD` (attachment.py): the most one submission, reply or
+ * upload request may carry. With the per-file limit, a request never exceeds 25MB.
+ */
+export const MAX_FILES_PER_UPLOAD = 5;
+
+/** Mirrors the backend's 5MB per-file upload limit (grievance_attachment.py). */
+export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
 
 export const ACCEPTED_ATTACHMENT_MIME_TYPES = [
   'application/pdf',
@@ -108,7 +114,7 @@ export interface ScreenedAttachments {
 }
 
 /**
- * Splits picked files by the backend's own per-file rules (type allow-list, 10MB),
+ * Splits picked files by the backend's own per-file rules (type allow-list, 5MB),
  * so a file it would refuse is caught when picked rather than after the ticket
  * exists. A file of the wrong type is reported as that even if it is also too big.
  */
