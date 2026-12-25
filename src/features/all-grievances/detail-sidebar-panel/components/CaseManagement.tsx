@@ -97,7 +97,12 @@ export function CaseManagement({
   };
 
   const { data: deptOptions, isLoading: isLoadingOfficers } = useGrievanceOptions(
-    { service_category: category, ticket_number: activeTicket || undefined },
+    {
+      service_category: category,
+      ticket_number: activeTicket || undefined,
+      // The type decides whether the case turns sensitive, which narrows the officers.
+      grievance_type: category !== initialCategory ? targetGrievanceType || undefined : undefined,
+    },
     { skip: !category }
   );
 

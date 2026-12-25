@@ -160,6 +160,7 @@ export function useGrievanceOptions(
   const serviceCategory = params?.service_category;
   const department = params?.department;
   const ticketNumber = params?.ticket_number;
+  const grievanceType = params?.grievance_type;
   const skip = options?.skip;
 
   useEffect(() => {
@@ -176,6 +177,7 @@ export function useGrievanceOptions(
       service_category: serviceCategory,
       department: department,
       ticket_number: ticketNumber,
+      grievance_type: grievanceType,
     })
       .then((result) => {
         if (!ignore) {
@@ -194,7 +196,7 @@ export function useGrievanceOptions(
     return () => {
       ignore = true;
     };
-  }, [serviceCategory, department, ticketNumber, skip]);
+  }, [serviceCategory, department, ticketNumber, grievanceType, skip]);
 
   const refetch = useCallback(async () => {
     setIsLoading(true);
@@ -204,6 +206,7 @@ export function useGrievanceOptions(
         service_category: serviceCategory,
         department: department,
         ticket_number: ticketNumber,
+        grievance_type: grievanceType,
       });
       setData(result);
     } catch (err) {
@@ -211,7 +214,7 @@ export function useGrievanceOptions(
     } finally {
       setIsLoading(false);
     }
-  }, [serviceCategory, department, ticketNumber]);
+  }, [serviceCategory, department, ticketNumber, grievanceType]);
 
   return { data, isLoading, error, refetch };
 }
