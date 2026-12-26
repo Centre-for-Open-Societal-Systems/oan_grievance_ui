@@ -6,7 +6,7 @@ import { errorIdFor, FieldError, INVALID_INPUT_STYLES } from '@/components/ui/Fi
 import { ForgotPasswordModal } from '@/features/auth/components/ForgotPasswordModal';
 import { SetInitialPasswordModal } from '@/features/auth/components/SetInitialPasswordModal';
 import { performLogout } from '@/features/auth/logout';
-import { homeRouteForUser } from '@/features/auth/rbac';
+import { homeRouteForUser } from '@/features/auth/permissions';
 import { loginThunk } from '@/features/auth/store/authSlice';
 import { AUTH_MESSAGES } from '@/lib/authMessages';
 import { organisationKindOf } from '@/lib/organisationKind';
@@ -52,6 +52,8 @@ export interface LoginFormProps {
   usernamePlaceholder?: string;
   showRegisterLink?: boolean;
   registerHref?: string;
+  /** The login card this form was opened from. */
+  portal?: string | undefined;
 }
 
 export function LoginForm({
@@ -62,6 +64,7 @@ export function LoginForm({
   usernamePlaceholder = 'you@example.com',
   showRegisterLink = true,
   registerHref = '/register',
+  portal,
 }: LoginFormProps) {
   const tx = useText();
   const tUi = useTranslations();
@@ -150,7 +153,7 @@ export function LoginForm({
     setIsLoading(true);
     setErrorMessage(null);
 
-    const result = await dispatch(loginThunk({ usr: email.trim(), pwd: password, rememberMe }));
+    const result = await dispatch(loginThunk({ usr: email.trim(), pwd: password, rememberMe, ...(portal ? { portal } : {}) }));
 
     if (loginThunk.fulfilled.match(result)) {
       const returnUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('returnUrl') : null;
@@ -159,7 +162,7 @@ export function LoginForm({
       // decided by who signed in, not by which form they used.
       const user = result.payload;
       router.push(
-        safeReturnPath(returnUrl) || homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation), user.permissions)
+        safeReturnPath(returnUrl) || homeRouteForUser(user, organisationKindOf(user), Boolean(user.organisation))
       );
       return;
     }

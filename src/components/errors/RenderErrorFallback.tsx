@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/Button';
-import { homeRouteForUser } from '@/features/auth/rbac';
+import { homeRouteForUser } from '@/features/auth/permissions';
 import { reportClientEvent } from '@/lib/clientLogger';
 import { organisationKindOf } from '@/lib/organisationKind';
 import { newRequestId } from '@/lib/requestId';
@@ -29,7 +29,7 @@ export function RenderErrorFallback({ error, reset }: RenderErrorFallbackProps) 
     reportClientEvent({ event: 'render.error', requestId: reference, errorName: error.name });
   }, [error, reference]);
 
-  const home = user ? homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation), user.permissions) : '/login';
+  const home = user ? homeRouteForUser(user, organisationKindOf(user), Boolean(user.organisation)) : '/login';
 
   return (
     <div role="alert" className="mx-auto mt-16 max-w-md rounded-lg bg-white p-6 text-center shadow">

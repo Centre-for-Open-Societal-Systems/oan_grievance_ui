@@ -9,6 +9,8 @@ import { mapGrievanceListItem } from '../utils/mapGrievance';
 const SEARCH_DEBOUNCE_MS = 350;
 
 export interface UseGrievanceListArgs {
+  /** Only the caller's own cases (the submitter view). */
+  mine?: boolean;
   filters: GrievanceFilters;
   search: string;
   page: number;
@@ -46,6 +48,7 @@ export function useGrievanceList({
   search,
   page,
   pageSize,
+  mine = false,
 }: UseGrievanceListArgs): UseGrievanceListResult {
   const debouncedSearch = useDebouncedValue(search, SEARCH_DEBOUNCE_MS);
   const [result, setResult] = useState<ListResult | null>(null);
@@ -67,9 +70,10 @@ export function useGrievanceList({
         search: debouncedSearch.trim(),
         page,
         pageSize,
+        mine,
         reloadToken,
       }),
-    [filters, debouncedSearch, page, pageSize, reloadToken]
+    [filters, debouncedSearch, page, pageSize, mine, reloadToken]
   );
 
   useEffect(() => {
@@ -84,6 +88,7 @@ export function useGrievanceList({
       search: string;
       page: number;
       pageSize: number;
+      mine: boolean;
     };
 
     abortRef.current?.abort();
@@ -102,6 +107,7 @@ export function useGrievanceList({
         from_date: params.fromDate || undefined,
         to_date: params.toDate || undefined,
         search: params.search || undefined,
+        ...(params.mine ? { mine: true } : {}),
       },
       { signal: controller.signal }
     )

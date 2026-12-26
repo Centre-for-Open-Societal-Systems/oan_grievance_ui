@@ -57,6 +57,7 @@ function buildListQuery(params: GrievanceListQueryParams): string {
   setMulti('submission_channel', params.submission_channel);
   setScalar('from_date', params.from_date);
   setScalar('to_date', params.to_date);
+  setScalar('mine', params.mine ? 1 : undefined);
   setScalar('search', params.search?.trim());
   setScalar('sort_by', params.sort_by);
   setScalar('sort_order', params.sort_order);
@@ -104,9 +105,9 @@ export async function fetchGrievances(
  * Corresponding REST endpoint: GET /api/v1/grievances/summary
  */
 export async function fetchGrievanceSummary(
-  options: RequestOptions = {}
+  options: RequestOptions & { mine?: boolean } = {}
 ): Promise<GrievanceSummaryData> {
-  return fetchApi<GrievanceSummaryData>('/api/v1/grievances/summary', {
+  return fetchApi<GrievanceSummaryData>(`/api/v1/grievances/summary${options.mine ? '?mine=1' : ''}`, {
     method: 'GET',
     signal: options.signal,
   });

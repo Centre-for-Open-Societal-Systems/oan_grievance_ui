@@ -4,7 +4,7 @@ import { checkCsrf } from '@/lib/csrf';
 import { logger } from '@/lib/logger';
 import { BackendAuthError, callBackendAuth, type TokenPair } from '@/lib/oanAuthBackend';
 import { buildRateLimitKey, checkRateLimit, rateLimitedResponse, RATE_LIMITS } from '@/lib/rateLimit';
-import { setSessionCookies } from '@/lib/session';
+import { setPortalCookie, setSessionCookies } from '@/lib/session';
 import { relativeRedirect } from '@/lib/relativeRedirect';
 import { NextResponse } from 'next/server';
 
@@ -30,6 +30,8 @@ export async function POST(request: Request) {
   const usr = body?.usr;
   const pwd = body?.pwd;
   const rememberMe = body?.rememberMe === true;
+  // The card the form was opened from; the form on its own is the `local` option.
+  const portal = typeof body?.portal === 'string' && /^[\w-]{1,40}$/.test(body.portal) ? body.portal : 'local';
 
   if (!usr || !pwd) {
     return NextResponse.json({ message: 'Missing credentials in request' }, { status: 400 });
@@ -65,6 +67,7 @@ export async function POST(request: Request) {
       refreshToken: pair.refresh_token,
       rememberMe,
     });
+    setPortalCookie(nextResponse, portal);
 
     return nextResponse;
   } catch (error) {
