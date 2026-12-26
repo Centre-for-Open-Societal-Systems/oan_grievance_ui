@@ -46,6 +46,12 @@ export interface SubmitterOptionsData {
   service_categories: ServiceCategoryOption[];
   grievance_types: GrievanceTypeOption[];
   phone_extensions?: PhoneExtensionOption[];
+  upload_limits?: {
+    max_files: number;
+    max_file_bytes: number;
+    max_total_bytes: number;
+    extensions: string[];
+  };
 }
 
 export interface SubmitterOptionsQueryParams {

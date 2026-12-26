@@ -276,7 +276,7 @@
       "missingFields": "የሚያስፈልጉ መስኮች ጠፍተዋል፦ {fields}።",
       "descriptionTooShort": "መግለጫው ቢያንስ {min} ፊደላት ሊኖረው ይገባል (አሁን {count})።",
       "fieldRequired": "ይህ መስክ ያስፈልጋል።",
-      "documentsHint": "JPG፣ PNG፣ PDF ወይም MP3 እያንዳንዱ እስከ 5MB · እስከ {max} ፋይሎች",
+      "documentsHint": "JPG፣ PNG፣ PDF ወይም MP3 እያንዳንዱ እስከ {size}MB · እስከ {max} ፋይሎች",
       "fileWrongType": "አልተያያዘም፦ {names}። PDF፣ JPG፣ PNG ወይም MP3 ፋይሎች ብቻ ተቀባይነት አላቸው።",
       "fileTooLarge": "አልተያያዘም፦ {names}። እያንዳንዱ ፋይል እስከ {max}MB ሊሆን ይችላል።",
       "title": "የቅሬታ ዝርዝር",
@@ -425,7 +425,6 @@
       "callout": "የድምፅ ምላሽ ማከል ይፈልጋሉ?",
       "hint": "ድምፅ ማዳመጥ ለሚመርጡ አቅራቢዎች ውጤቱን ይቅዱ። የተወሰደው እርምጃ እና የመፍትሄ ማጠቃለያ አሁንም ያስፈልጋሉ።",
       "record": "የድምፅ ምላሽ ቅዳ",
-      "attachmentLimit": "አንድ ጉዳይ እስከ {max} ፋይሎች መያዝ ይችላል፤ ይህ ጉዳይ ለድምፅ ምላሽ ቦታ የለውም።",
       "uploadLimit": "በአንድ ጊዜ እስከ {max} ፋይሎች መላክ ይችላሉ። ከመቅዳትዎ በፊት አንዱን ያስወግዱ።"
     }
   },
@@ -747,8 +746,8 @@
   "supportingDocuments": {
     "label": "ደጋፊ ሰነዶች",
     "prompt": "<strong>ለመስቀል ይጫኑ</strong> ወይም ጎትተው ይጣሉ",
-    "hint": "PDF፣ JPG ወይም PNG እያንዳንዱ እስከ 5MB",
-    "rejected": "አንዳንድ ፋይሎች ተዘለዋል። እስከ 5MB የሆኑ PDF፣ JPG ወይም PNG ፋይሎች ብቻ ሊያያዙ ይችላሉ።",
+    "hint": "PDF፣ JPG ወይም PNG እያንዳንዱ እስከ {max}MB",
+    "rejected": "አንዳንድ ፋይሎች ተዘለዋል። እስከ {max}MB የሆኑ PDF፣ JPG ወይም PNG ፋይሎች ብቻ ሊያያዙ ይችላሉ።",
     "remove": "{name}ን አስወግድ",
     "uploadFailed": "ሰነዶቹ ሊሰቀሉ ስላልቻሉ ምላሹ አልተላከም። እባክዎ እንደገና ይሞክሩ።"
   },
