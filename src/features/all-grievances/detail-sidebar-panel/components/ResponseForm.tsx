@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { VoiceRecorder } from '@/components/voice/VoiceRecorder';
-import { MAX_ATTACHMENTS_PER_CASE } from '@/lib/attachments';
+import { useUploadLimits } from '@/lib/useUploadLimits';
 import { ACTION_TAKEN_MAX_LENGTH, RESPONSE_TEXT_MAX_LENGTH } from '@/lib/validation/lengthLimits';
 import { useText } from '@/i18n/useText';
 
@@ -125,8 +125,6 @@ interface ResponseFormProps {
   onAddNote?: (note: string, isInternal: boolean) => Promise<unknown>;
   /** Shows the supporting-documents picker and the voice recorder; the files travel with the action request. */
   acceptsFiles?: boolean;
-  /** Files already on the case: they count towards MAX_ATTACHMENTS_PER_CASE with the ones added here. */
-  existingAttachmentCount?: number;
   isSubmitting?: boolean;
   isTerminal?: boolean;
   caseStatus?: string;
@@ -140,7 +138,6 @@ export function ResponseForm({
   onExecuteAction,
   onAddNote,
   acceptsFiles,
-  existingAttachmentCount = 0,
   isSubmitting: isExecuting = false,
   isTerminal = false,
   caseStatus,
@@ -149,6 +146,7 @@ export function ResponseForm({
   const tUi = useTranslations();
   const t = useTranslations('responseForm');
   const tDocs = useTranslations('supportingDocuments');
+  const limits = useUploadLimits();
   const [files, setFiles] = useState<File[]>([]);
   // One recording per response, sent as an MP3 next to the documents. It adds to the written response, never replaces it.
   const [voiceResponse, setVoiceResponse] = useState<File | null>(null);
@@ -254,11 +252,12 @@ export function ResponseForm({
     resolutionSummary.trim() !== '';
   const isInternalValid = internalNoteTab.trim() !== '';
 
-  // The case's files, the documents picked here and the recording share one per-case limit. A recording already
-  // staged can still be replaced (it swaps itself), so only a new one is blocked when the case is full.
-  const voiceBlockedByLimit =
-    voiceResponse === null && existingAttachmentCount + files.length >= MAX_ATTACHMENTS_PER_CASE;
-  const documentSlots = Math.max(0, MAX_ATTACHMENTS_PER_CASE - existingAttachmentCount - (voiceResponse ? 1 : 0));
+  // The documents picked here and the recording share the limit on one response. The files already on the case do
+  // not count: a status change has an allowance of its own. A recording already staged can still be replaced (it
+  // swaps itself), so only a new one is blocked when the response is full.
+  const voiceBlockedByLimit = voiceResponse === null && files.length >= limits.maxFiles;
+  const voiceLimitNote = t('voice.uploadLimit', { max: limits.maxFiles });
+  const documentSlots = Math.max(0, limits.maxFiles - (voiceResponse ? 1 : 0));
 
   if (!canManageCase) return null;
 
@@ -431,11 +430,11 @@ export function ResponseForm({
                 }}
                 onRemove={() => setVoiceResponse(null)}
                 disabled={voiceBlockedByLimit || isSubmitting}
-                disabledReason={voiceBlockedByLimit ? t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE }) : undefined}
+                disabledReason={voiceBlockedByLimit ? voiceLimitNote : undefined}
               />
             )}
             {acceptsFiles && voiceBlockedByLimit && (
-              <p className="-mt-3 text-xs text-gray-500">{t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE })}</p>
+              <p className="-mt-3 text-xs text-gray-500">{voiceLimitNote}</p>
             )}
             {acceptsFiles && (
               <SupportingDocumentsField
@@ -444,7 +443,7 @@ export function ResponseForm({
                   setFiles(next);
                   setSubmitError(null);
                 }}
-                onRejected={() => setSubmitError(tDocs('rejected'))}
+                onRejected={() => setSubmitError(tDocs('rejected', { max: Math.floor(limits.maxFileBytes / (1024 * 1024)) }))}
                 disabled={isSubmitting}
                 maxFiles={documentSlots}
               />

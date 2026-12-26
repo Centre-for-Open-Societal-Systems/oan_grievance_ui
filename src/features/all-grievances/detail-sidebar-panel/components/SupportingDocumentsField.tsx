@@ -4,9 +4,8 @@ import { useFormatter, useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { FileDropzone, FileRow } from "@/components/ui/FileDropzone";
 
+import { useUploadLimits } from "@/lib/useUploadLimits";
 import {
-  MAX_ATTACHMENTS_PER_CASE,
-  MAX_ATTACHMENT_BYTES,
   ACCEPTED_ATTACHMENT_MIME_TYPES,
   ACCEPTED_ATTACHMENT_EXTENSIONS,
 } from "@/lib/attachments";
@@ -30,25 +29,33 @@ export function SupportingDocumentsField({
   onChange,
   onRejected,
   disabled,
-  maxFiles = MAX_ATTACHMENTS_PER_CASE,
+  maxFiles: maxFilesProp,
 }: SupportingDocumentsFieldProps) {
   const t = useTranslations("supportingDocuments");
   const format = useFormatter();
+  const limits = useUploadLimits();
+  const maxFiles = maxFilesProp ?? limits.maxFiles;
+  const maxMb = Math.floor(limits.maxFileBytes / (1024 * 1024));
 
   const addFiles = (picked: File[]) => {
     const remainingSlots = Math.max(0, maxFiles - files.length);
     const valid = picked.filter(
-      (f) => (ACCEPTED_ATTACHMENT_MIME_TYPES as readonly string[]).includes(f.type) && f.size <= MAX_ATTACHMENT_BYTES
+      (f) => (ACCEPTED_ATTACHMENT_MIME_TYPES as readonly string[]).includes(f.type) && f.size <= limits.maxFileBytes
     );
     const unique = valid.filter((f) => !files.some((p) => p.name === f.name && p.size === f.size));
-    const toAdd = unique.slice(0, remainingSlots);
+    let total = files.reduce((sum, f) => sum + f.size, 0);
+    const toAdd = unique.slice(0, remainingSlots).filter((f) => {
+      if (total + f.size > limits.maxTotalBytes) return false;
+      total += f.size;
+      return true;
+    });
 
     if (toAdd.length > 0) {
       onChange([...files, ...toAdd]);
     }
 
     // Trigger rejection feedback if files were filtered out or capped by available slots.
-    if (valid.length < picked.length || unique.length > remainingSlots) {
+    if (valid.length < picked.length || toAdd.length < unique.length) {
       onRejected();
     }
   };
@@ -66,7 +73,7 @@ export function SupportingDocumentsField({
       prompt={t.rich("prompt", {
         strong: (chunks) => <span className="font-bold text-emerald-700">{chunks}</span>,
       })}
-      hint={t("hint")}
+      hint={t("hint", { max: maxMb })}
       inputLabel={t("label")}
       accept={ACCEPTED_ATTACHMENT_EXTENSIONS}
       disabled={disabled || isFull}

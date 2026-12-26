@@ -500,7 +500,7 @@ describe('Step 2 — voice recording', () => {
   });
 
   it('can still replace a recording when the case is full', () => {
-    renderStep({ ...AREAS, extraAttachments: 9 });
+    renderStep({ ...AREAS, extraAttachments: 4 });
 
     fireEvent.click(screen.getByText('mock-record'));
     expect(screen.getByText('mock-record')).not.toBeDisabled();
@@ -513,7 +513,7 @@ describe('Step 2 — voice recording', () => {
 
     expect(screen.queryByText('voice.mp3')).not.toBeInTheDocument();
     // ...but it still counts toward the attachment limit
-    expect(screen.getByText(/Supporting Documents.*\(1\/10\)/)).toBeInTheDocument();
+    expect(screen.getByText(/Supporting Documents.*\(1\/5\)/)).toBeInTheDocument();
   });
 
   it('files under Other once the category options finish loading, if the recording was made before they did', async () => {
@@ -579,7 +579,7 @@ describe('Step 2 — the attachment-limit note', () => {
     });
 
   it('drops the "only N more files" note once a file is removed', () => {
-    renderStep({ ...COMPLETE, extraAttachments: 8 });
+    renderStep({ ...COMPLETE, extraAttachments: 3 });
 
     pick(['a.png', 'b.png', 'c.png']);
     expect(screen.getByText(/Only 2 more files could be added/)).toBeInTheDocument();
@@ -590,7 +590,7 @@ describe('Step 2 — the attachment-limit note', () => {
   });
 
   it('drops the note when the recording is deleted', () => {
-    renderStep({ ...COMPLETE, extraAttachments: 7 });
+    renderStep({ ...COMPLETE, extraAttachments: 2 });
 
     fireEvent.click(screen.getByText('mock-record'));
     pick(['a.png', 'b.png', 'c.png']);

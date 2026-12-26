@@ -97,7 +97,12 @@ export function CaseManagement({
   };
 
   const { data: deptOptions, isLoading: isLoadingOfficers } = useGrievanceOptions(
-    { service_category: category, ticket_number: activeTicket || undefined },
+    {
+      service_category: category,
+      ticket_number: activeTicket || undefined,
+      // The type decides whether the case turns sensitive, which narrows the officers.
+      grievance_type: category !== initialCategory ? targetGrievanceType || undefined : undefined,
+    },
     { skip: !category }
   );
 
@@ -219,9 +224,9 @@ export function CaseManagement({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm overflow-hidden flex flex-col">
+    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm flex flex-col">
       {/* Header spanning full width */}
-      <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white">
+      <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white rounded-t-xl">
         <User className="h-6 w-6 text-blue-700 fill-blue-700" />
         <h3 className="text-md font-bold text-[#141F2B]">{tUi("caseDetailPanel.caseManagement")}</h3>
       </div>

@@ -131,6 +131,7 @@ export async function fetchGrievanceOptions(
     service_category: params.service_category,
     department: params.department,
     ticket_number: params.ticket_number,
+    grievance_type: params.grievance_type,
   });
 
   return fetchApi<GrievanceOptionsData>(`/api/v1/grievances/options${query}`, {
