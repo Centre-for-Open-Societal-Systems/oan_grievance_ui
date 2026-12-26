@@ -16,6 +16,13 @@ export const REFRESH_TOKEN_COOKIE = 'refresh_token';
  */
 export const SESSION_REMEMBER_COOKIE = 'session_remember';
 
+/** The login card the user pressed; `/auth/me` answers the view (`user_type`) for it. */
+export const PORTAL_COOKIE = 'portal';
+/** The routes the user may open, for `proxy.ts` (see `routeAccess.ts`). */
+export const ROUTE_ACCESS_COOKIE = 'route_access';
+/** As long as an access token, so changed permissions reach the route guard with the next one. */
+const ROUTE_ACCESS_MAX_AGE = 15 * 60;
+
 /** Default session lifetime: 1 day. */
 export const DEFAULT_SESSION_MAX_AGE = 24 * 60 * 60;
 /** Session lifetime with "Remember me" ticked: 30 days. */
@@ -71,6 +78,7 @@ export function setSessionCookies(
   // At most one session kind at a time: a local session replaces any IAM
   // login option the browser recorded.
   clearLoginOptionCookie(response);
+  clearRouteAccessCookie(response);
 }
 
 // `lax`, unlike the cookies above: it is set before the browser leaves for the
@@ -87,6 +95,24 @@ const loginOptionCookieOptions = {
 /** Records the IAM login option the browser's session belongs to (see `loginOption.ts`). */
 export function setLoginOptionCookie(response: NextResponse, option: LoginOption): void {
   response.cookies.set(LOGIN_OPTION_COOKIE, encodeLoginOption(option), loginOptionCookieOptions);
+  clearRouteAccessCookie(response);
+}
+
+// Its own cookie: `login_option` is rewritten on every renewal and dropped by a password session.
+export function setPortalCookie(response: NextResponse, portal: string): void {
+  response.cookies.set(PORTAL_COOKIE, portal, { ...loginOptionCookieOptions, maxAge: REMEMBERED_SESSION_MAX_AGE });
+}
+
+export function clearPortalCookie(response: NextResponse): void {
+  response.cookies.set(PORTAL_COOKIE, '', { ...loginOptionCookieOptions, maxAge: 0 });
+}
+
+export function setRouteAccessCookie(response: NextResponse, value: string): void {
+  response.cookies.set(ROUTE_ACCESS_COOKIE, value, { ...sessionCookieOptions, maxAge: ROUTE_ACCESS_MAX_AGE });
+}
+
+export function clearRouteAccessCookie(response: NextResponse): void {
+  response.cookies.set(ROUTE_ACCESS_COOKIE, '', { ...sessionCookieOptions, maxAge: 0 });
 }
 
 export function clearLoginOptionCookie(response: NextResponse): void {
@@ -124,6 +150,8 @@ export function clearLocalSessionCookies(response: NextResponse): void {
 export function clearSessionCookies(response: NextResponse): void {
   clearLocalSessionCookies(response);
   clearLoginOptionCookie(response);
+  clearPortalCookie(response);
+  clearRouteAccessCookie(response);
   clearActivityCookie(response);
 }
 

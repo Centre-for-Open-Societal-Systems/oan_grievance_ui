@@ -27,9 +27,25 @@ vi.mock('@/features/auth/api/authApi', async (importOriginal) => ({
 import { makeStore } from '@/store';
 import { LoginForm } from './LoginForm';
 
-const SUBMITTER = 'Grievance Submitter';
+const SUBMITTER = {
+  roles: ['Grievance Submitter'],
+  userType: 'submitter',
+  permissions: ['Grievance:read', 'Grievance:create', 'Grievance Organization:create'],
+};
+const ADMIN = {
+  roles: ['Grievance Admin'],
+  userType: 'staff',
+  permissions: ['Grievance:read', 'Grievance:report', 'Grievance SLA Rule:write'],
+};
 
-async function signInAs(user: { email: string; roles: string[]; type?: string; organisation?: { legalName: string } }) {
+async function signInAs(user: {
+  email: string;
+  roles: string[];
+  userType: string;
+  permissions: string[];
+  type?: string;
+  organisation?: { legalName: string };
+}) {
   loginUser.mockResolvedValue(user);
   getMe.mockResolvedValue(user);
   render(
@@ -55,37 +71,37 @@ describe('where signing in lands', () => {
   });
 
   it('sends an NGO representative to /ngo and an FPO representative to /fpo, by the type the backend reports', async () => {
-    expect(await signInAs({ email: 'rep@ngo.org', roles: [SUBMITTER], type: 'NGO' })).toBe('/ngo');
+    expect(await signInAs({ email: 'rep@ngo.org', ...SUBMITTER, type: 'NGO' })).toBe('/ngo');
     cleanup();
     push.mockClear();
-    expect(await signInAs({ email: 'rep@fpo.org', roles: [SUBMITTER], type: 'FPO' })).toBe('/fpo');
+    expect(await signInAs({ email: 'rep@fpo.org', ...SUBMITTER, type: 'FPO' })).toBe('/fpo');
   });
 
   it('lands a newly signed-up NGO on /ngo at its first sign-in, before any organisation is registered, on any browser', async () => {
     // Nothing in localStorage: the type comes from the account (registered as NGO at sign-up).
     expect(localStorage.length).toBe(0);
-    expect(await signInAs({ email: 'new@ngo.org', roles: [SUBMITTER], type: 'NGO' })).toBe('/ngo');
+    expect(await signInAs({ email: 'new@ngo.org', ...SUBMITTER, type: 'NGO' })).toBe('/ngo');
   });
 
   it('lands an NGO / FPO representative on Submit Grievance once the organisation is registered, whatever its status', async () => {
     const organisation = { legalName: 'Farmer Production Pvt. Ltd' };
-    expect(await signInAs({ email: 'rep@fpo.org', roles: [SUBMITTER], type: 'FPO', organisation })).toBe(
+    expect(await signInAs({ email: 'rep@fpo.org', ...SUBMITTER, type: 'FPO', organisation })).toBe(
       '/submit-grievance'
     );
     cleanup();
     push.mockClear();
-    expect(await signInAs({ email: 'rep@ngo.org', roles: [SUBMITTER], type: 'NGO', organisation })).toBe(
+    expect(await signInAs({ email: 'rep@ngo.org', ...SUBMITTER, type: 'NGO', organisation })).toBe(
       '/submit-grievance'
     );
   });
 
   it('keeps farmers on Submit Grievance', async () => {
-    expect(await signInAs({ email: 'farmer@example.com', roles: [SUBMITTER], type: 'Individual Farmer' })).toBe(
+    expect(await signInAs({ email: 'farmer@example.com', ...SUBMITTER, type: 'Individual Farmer' })).toBe(
       '/submit-grievance'
     );
   });
 
   it('keeps staff on their own home, whatever their profile type says', async () => {
-    expect(await signInAs({ email: 'admin@example.com', roles: ['Grievance Admin'], type: 'NGO' })).toBe('/dashboard');
+    expect(await signInAs({ email: 'admin@example.com', ...ADMIN, type: 'NGO' })).toBe('/dashboard');
   });
 });

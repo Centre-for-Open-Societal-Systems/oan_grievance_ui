@@ -4,7 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search, Info, RefreshCw, Loader2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { ErrorAlert } from '@/components/ui/ErrorAlert';
-import { useCanManageNotifications } from '@/features/auth/hooks/useCanManageNotifications';
+import { useAccess } from '@/features/auth/hooks/useAccess';
+import { ACCESS } from '@/features/auth/permissions';
 import { NotificationCard } from './components/NotificationCard';
 import { resolveRecipientOptions, templateGoesTo } from './utils/recipients';
 import { resolveChannels } from './utils/channels';
@@ -27,10 +28,10 @@ import { useText } from '@/i18n/useText';
 export default function NotificationConfigPage() {
   const tx = useText();
     const t = useTranslations('admin.notifications');
-    // A Review Officer can view this tab (route access — see rbac.ts) but PR #47/STG-434
+    // A Review Officer can view this tab (route access — see permissions.ts) but PR #47/STG-434
     // refuses it every write server-side, so the edit controls are hidden rather than left
     // to fail with a 403 — the same `canManage` pattern as the other Administration tabs.
-    const canManage = useCanManageNotifications();
+    const canManage = useAccess(ACCESS.manageNotifications);
     const [templates, setTemplates] = useState<NotificationTemplate[]>([]);
     const [placeholders, setPlaceholders] = useState<PlaceholderItem[]>([]);
     const [serviceChannels, setServiceChannels] = useState<string[]>([]);

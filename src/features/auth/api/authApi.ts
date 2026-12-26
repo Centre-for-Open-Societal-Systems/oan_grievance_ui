@@ -1,3 +1,4 @@
+import { resolveUserType } from '@/features/auth/permissions';
 import { AUTH_MESSAGES } from '@/lib/authMessages';
 import { fetchApi } from '@/lib/api';
 import { logger } from '@/lib/logger';
@@ -8,6 +9,8 @@ interface LoginCredentials {
   usr: string;
   pwd: string;
   rememberMe?: boolean;
+  /** The login card the form was opened from. */
+  portal?: string;
 }
 
 /** `profiles.grievance.organization` in `/auth/me`. */
@@ -32,6 +35,10 @@ export interface BackendAuthMeData {
   country_code?: string;
   phone_number?: string;
   roles?: string[];
+  /** `<DocType>:<right>` pairs the user holds. */
+  permissions?: string[] | null;
+  /** The view of the login card named by `?portal=`; null when it names none. */
+  user_type?: string | null;
   profiles?: {
     grievance?: {
       active?: number;
@@ -55,7 +62,6 @@ export interface BackendAuthMeData {
       role?: string | null;
       role_level?: string | null;
       type?: string | null;
-      permissions?: string[] | null;
       /** An NGO / FPO representative's registered organisation — absent until it is registered. */
       organization?: BackendOrganization | null;
       /** The backend submitter type name, e.g. `Individual Farmer` — same value as `type` for a submitter. */
@@ -96,12 +102,12 @@ export function resolveOrganisationNumber(
   return identities?.find((i) => i.scheme === 'org')?.value ?? undefined;
 }
 
-export async function loginUser({ usr, pwd, rememberMe = false }: LoginCredentials): Promise<User> {
+export async function loginUser({ usr, pwd, rememberMe = false, portal }: LoginCredentials): Promise<User> {
   const res = await fetch('/api/auth/login', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     credentials: 'include',
-    body: JSON.stringify({ usr, pwd, rememberMe }),
+    body: JSON.stringify({ usr, pwd, rememberMe, portal }),
   });
 
   const data = (await res.json().catch(() => ({}))) as { message?: string; user?: User };
@@ -329,13 +335,16 @@ export function mapMeToUser(d: BackendAuthMeData): User {
   // An IAM user (eSignet) has no login email: their `user` id is a synthetic address, so the
   // profile's own contact email comes before it.
   const email = d.login_email || grievanceProfile?.contact_email || d.user || '';
-  const type = grievanceProfile?.type || d.roles?.[0] || 'Grievance Submitter';
+  const permissions = Array.isArray(d.permissions) ? d.permissions : undefined;
+  const userType = permissions ? resolveUserType(d.user_type, permissions) : undefined;
+  const type = grievanceProfile?.type || (userType === 'staff' ? undefined : 'Grievance Submitter');
 
   return {
     user_id: d.user || undefined,
     email,
     roles: d.roles || [],
-    permissions: Array.isArray(grievanceProfile?.permissions) ? grievanceProfile.permissions : undefined,
+    permissions,
+    userType,
     full_name: fullName,
     first_name: d.first_name || undefined,
     last_name: d.last_name || undefined,

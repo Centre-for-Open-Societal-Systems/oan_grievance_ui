@@ -3,9 +3,8 @@
 import dynamic from "next/dynamic";
 import { useRef,useState, useSyncExternalStore, type ReactElement } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { isAdmin } from "@/features/auth/rbac";
-import { selectUser } from "@/features/auth/store/authSlice";
-import { useAppSelector } from "@/store/hooks";
+import { useAccess } from "@/features/auth/hooks/useAccess";
+import { ACCESS } from "@/features/auth/permissions";
 import { useAnalyticsFilterOptions } from "./hooks/useAnalyticsFilterOptions";
 import { useAnalyticsReport } from "./hooks/useAnalyticsReport";
 import { currentMonth } from "./utils/months";
@@ -119,9 +118,9 @@ export function AnalyticsReportingPage(): ReactElement {
   const [pickedMonth, setPickedMonth] = useState<string | null>(null);
   const month = pickedMonth ?? maxMonth;
   const [filters, setFilters] = useState<AnalyticsFilters>(NO_FILTERS);
-  // Only an admin can narrow by department: the service answers 404 for that list to anyone else.
-  const userIsAdmin = isAdmin(useAppSelector(selectUser)?.roles ?? []);
-  const filterOptions = useAnalyticsFilterOptions(userIsAdmin);
+  // The service answers 404 for the department list without this permission.
+  const userSeesAllDepartments = useAccess(ACCESS.allDepartments);
+  const filterOptions = useAnalyticsFilterOptions(userSeesAllDepartments);
   const state = useAnalyticsReport(month, filters, locale);
   const bodyRef = useRef<HTMLDivElement>(null);
 

@@ -15,7 +15,7 @@ import { useGrievanceTimeline } from '../hooks/useGrievanceTimeline';
 import type { ConfirmDuplicatePayload, DismissDuplicatePayload, Grievance } from '../types';
 import { grievanceFromTimeline, isTerminalStatus } from '../utils/mapGrievance';
 import { useAppSelector } from '@/store/hooks';
-import { canExportCase, isOfficerOrAdmin, isSubmitterOnly } from '@/features/auth/rbac';
+import { ACCESS, allows } from '@/features/auth/permissions';
 
 export function GrievanceDetailSidebar({
   ticketNumber,
@@ -31,7 +31,6 @@ export function GrievanceDetailSidebar({
 }) {
   const activeTicket = ticketNumber || selectedGrievance?.ticketNumber || selectedGrievance?.ticketId || null;
   const user = useAppSelector((state) => state.auth.user);
-  const userRoles = user?.roles ?? [];
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Load live timeline, conversation, and case state from Redux
@@ -84,8 +83,8 @@ export function GrievanceDetailSidebar({
   // the submitter's. Which actions a staff member may take on this case —
   // escalated or not, assigned to them or not — is the backend's call, made
   // through `available_actions`; none offered means none shown.
-  const canManageCase = isOfficerOrAdmin(userRoles, user?.permissions);
-  const showCaseManagement = !isSubmitterOnly(userRoles, user?.permissions);
+  const canManageCase = allows(user, ACCESS.manageCase);
+  const showCaseManagement = user?.userType === 'staff';
 
   const statusOptions = useAppSelector((state) => state.metadata?.grievanceOptions?.statuses);
   // The duplicate flag carries the main ticket's type as an id ("GTYPE-00003"); the officer should read its name.
@@ -104,7 +103,10 @@ export function GrievanceDetailSidebar({
   // An officer takes every action through the department response form
   // (action, then the response type mapped onto it). A submitter has no
   // response form, so their actions get the panel in its place.
-  const availableActions = timelineData?.available_actions ?? [];
+  // Only the current view's actions: someone who is both a submitter and an officer gets one set.
+  const availableActions = (timelineData?.available_actions ?? []).filter(
+    (action) => !action.user_type || action.user_type === user?.userType
+  );
 
   return (
     <>
@@ -126,7 +128,7 @@ export function GrievanceDetailSidebar({
           timelineData={timelineData}
           grievance={grievance}
           onClose={onClose}
-          canExport={canExportCase(userRoles, user?.permissions)}
+          canExport={allows(user, ACCESS.exportCase)}
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
         />

@@ -1,4 +1,3 @@
-import { homeRouteForRoles } from '@/features/auth/rbac';
 import { getClientIp } from '@/lib/clientIp';
 import { isAccessTokenDropped, lookupIamUser, readIamSession, readLoginOption } from '@/lib/iamSession';
 import { safeReturnPath } from '@/lib/returnPath';
@@ -52,8 +51,8 @@ export async function GET(request: NextRequest) {
     return response;
   }
 
-  const target =
-    safeReturnPath(request.nextUrl.searchParams.get('returnUrl')) ?? homeRouteForRoles(lookup.option.roles);
+  // `/` is sent on to the user's home by `proxy.ts`, which reads their view and permissions.
+  const target = safeReturnPath(request.nextUrl.searchParams.get('returnUrl')) ?? '/';
   const href = escapeHtml(target);
 
   const response = new NextResponse(

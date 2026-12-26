@@ -91,6 +91,8 @@ export interface GrievanceSummaryData {
 }
 
 export interface GrievanceListQueryParams {
+  /** Only the caller's own cases: filed by them, for their profile, or assisted by them. */
+  mine?: boolean;
   page?: number;
   page_size?: number;
   /** Multi-select filters are sent comma-separated, as the backend expects. */
@@ -285,6 +287,8 @@ export interface GrievanceAvailableAction {
   requires_reason: boolean;
   action_code?: string;
   requires_rating?: boolean;
+  /** The view the action belongs to. */
+  user_type?: 'submitter' | 'staff';
 }
 
 export interface GrievanceTimelineAttachment {

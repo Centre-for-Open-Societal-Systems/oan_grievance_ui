@@ -3,6 +3,8 @@ import { isSessionIdleExpired, readActiveSession } from '@/lib/activeSession';
 import { isValidMe, mapMeToUser, type BackendAuthMeData } from '@/features/auth/api/authApi';
 import type { User } from '@/features/auth/store/authSlice';
 import { backendUrl } from '@/lib/env';
+import { mePath } from '@/lib/routeAccess';
+import { PORTAL_COOKIE } from '@/lib/session';
 import { isExpired } from '@/lib/jwt';
 import { logger } from '@/lib/logger';
 import { newRequestId, REQUEST_ID_HEADER } from '@/lib/requestId';
@@ -29,7 +31,7 @@ export async function loadInitialUser(): Promise<User | null> {
     if (!session || session.kind !== 'local' || !session.token || !session.claims) return null;
     if (isExpired(session.claims) || isSessionIdleExpired(session, cookieReader)) return null;
 
-    const response = await fetch(backendUrl('/api/v1/auth/me'), {
+    const response = await fetch(backendUrl(mePath(cookieReader.cookies.get(PORTAL_COOKIE)?.value ?? '')), {
       method: 'GET',
       headers: {
         Accept: 'application/json',

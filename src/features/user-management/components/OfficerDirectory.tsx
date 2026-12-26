@@ -27,7 +27,7 @@ export function OfficerDirectory() {
   const tx = useText();
   const tUi = useTranslations();
   const dispatch = useAppDispatch();
-  // A Review Officer can read the Admin/Nodal tabs here (route access — see rbac.ts), but
+  // A Review Officer can read the Admin/Nodal tabs here (route access — see permissions.ts), but
   // the backend refuses to even list Reviewer accounts for that role (STG-443's
   // `REVIEWER_READ_ROLES` is an admin-only set) — see this file's `visibleTabs` below — and
   // refuses every create/edit/password-reset call regardless of tab, so those controls are
