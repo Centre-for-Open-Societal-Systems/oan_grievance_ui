@@ -1,5 +1,5 @@
 // Which organisation onboarding screen (NGO or FPO) a user belongs to. Plain
-// module (no React, no Redux, no browser APIs) so `features/auth/rbac.ts` —
+// module (no React, no Redux, no browser APIs) so `features/auth/permissions.ts` —
 // which `proxy.ts` imports — can use the route table without pulling client
 // code into it.
 

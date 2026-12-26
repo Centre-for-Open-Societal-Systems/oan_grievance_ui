@@ -14,7 +14,7 @@ import {
   type RenewResult,
 } from '@/lib/activeSession';
 import { isExpired } from '@/lib/jwt';
-import { clearIdleSessionCookies, clearSessionCookies } from '@/lib/session';
+import { clearIdleSessionCookies, clearSessionCookies, PORTAL_COOKIE } from '@/lib/session';
 import { NextRequest, NextResponse } from 'next/server';
 
 /** Responses whose failure `relay` already logged with its cause, so `handleProxy` does not log them again. */
@@ -82,7 +82,13 @@ async function relay(request: NextRequest, pathArray: string[], requestId: strin
   }
 
   const targetPath = pathArray.join('/');
-  const search = request.nextUrl.search;
+  let search = request.nextUrl.search;
+  const portal = request.cookies.get(PORTAL_COOKIE)?.value;
+  if (portal && targetPath.endsWith('v1/auth/me')) {
+    const params = new URLSearchParams(search);
+    params.set('portal', portal);
+    search = `?${params}`;
+  }
   const targetUrl = `${backendUrl(targetPath)}${search}`;
 
   // Read the body once — it can't be re-read from `request` a second time,

@@ -84,7 +84,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [noAccess, setNoAccess] = useState(false);
   // A role the backend offers no identity-provider login for signs in with email and password.
-  const [passwordLogin, setPasswordLogin] = useState(false);
+  const [passwordLogin, setPasswordLogin] = useState<string | null>(null);
   const [isSwitchingAccount, setIsSwitchingAccount] = useState(false);
   const dispatch = useAppDispatch();
 
@@ -136,7 +136,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
     // listing we did get) has no identity provider to send the user to, so fall back to the form too.
     if (choice.key === 'local' || !offered(resolvedKey)) {
       setIsRedirecting(false);
-      setPasswordLogin(true);
+      setPasswordLogin(resolvedKey);
       return;
     }
 
@@ -154,10 +154,10 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
   if (passwordLogin) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center max-w-lg mx-auto w-full">
-        <LoginForm providers={null} />
+        <LoginForm providers={null} portal={passwordLogin} />
         <button
           type="button"
-          onClick={() => setPasswordLogin(false)}
+          onClick={() => setPasswordLogin(null)}
           className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-[#6B7280] hover:text-[#1F2937] focus:outline-none focus-visible:underline"
         >
           <ArrowLeft size={16} aria-hidden="true" />

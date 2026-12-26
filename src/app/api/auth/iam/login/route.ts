@@ -3,7 +3,7 @@ import { startIamLogin } from '@/lib/iamSession';
 import { logger } from '@/lib/logger';
 import { buildRateLimitKey, checkRateLimit, RATE_LIMITS } from '@/lib/rateLimit';
 import { safeReturnPath } from '@/lib/returnPath';
-import { setLoginOptionCookie } from '@/lib/session';
+import { setLoginOptionCookie, setPortalCookie } from '@/lib/session';
 import { relativeRedirect } from '@/lib/relativeRedirect';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
@@ -71,5 +71,6 @@ export async function GET(request: NextRequest) {
 
   const response = NextResponse.redirect(started.redirectUrl, 303);
   setLoginOptionCookie(response, started.option);
+  setPortalCookie(response, key);
   return response;
 }
