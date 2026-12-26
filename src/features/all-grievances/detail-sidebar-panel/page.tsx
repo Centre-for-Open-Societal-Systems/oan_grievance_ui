@@ -163,7 +163,6 @@ export function GrievanceDetailSidebar({
                 onExecuteAction={executeAction}
                 onAddNote={addNote}
                 acceptsFiles
-                existingAttachmentCount={timelineData?.attachments?.length ?? 0}
                 isSubmitting={isSubmitting}
                 isTerminal={isTerminal}
                 caseStatus={currentStatus}

@@ -50,16 +50,14 @@ export const SCAN_STATUS = {
 
 export type ScanStatus = (typeof SCAN_STATUS)[keyof typeof SCAN_STATUS];
 
-/** Mirrors the backend's `MAX_ATTACHMENTS_PER_CASE` (attachment.py) — a case may carry at most this many files. */
-export const MAX_ATTACHMENTS_PER_CASE = 10;
-
 /**
- * Mirrors the backend's `MAX_FILES_PER_UPLOAD` (attachment.py): the most one submission, reply or
- * upload request may carry. With the per-file limit, a request never exceeds 25MB.
+ * The backend's default limits for one submission, reply or status change. A site can change them,
+ * so the pickers read the served values through `useUploadLimits` and use these until then.
  */
 export const MAX_FILES_PER_UPLOAD = 5;
+export const MAX_UPLOAD_TOTAL_BYTES = 25 * 1024 * 1024;
 
-/** Mirrors the backend's 5MB per-file upload limit (grievance_attachment.py). */
+/** The backend's default per-file upload limit. */
 export const MAX_ATTACHMENT_BYTES = 5 * 1024 * 1024;
 
 export const ACCEPTED_ATTACHMENT_MIME_TYPES = [
@@ -114,18 +112,19 @@ export interface ScreenedAttachments {
 }
 
 /**
- * Splits picked files by the backend's own per-file rules (type allow-list, 5MB),
+ * Splits picked files by the backend's own per-file rules (type allow-list, size),
  * so a file it would refuse is caught when picked rather than after the ticket
  * exists. A file of the wrong type is reported as that even if it is also too big.
  */
 export function screenAttachments(
   files: File[],
-  allowedMimeTypes: readonly string[] = ACCEPTED_ATTACHMENT_MIME_TYPES
+  allowedMimeTypes: readonly string[] = ACCEPTED_ATTACHMENT_MIME_TYPES,
+  maxBytes: number = MAX_ATTACHMENT_BYTES
 ): ScreenedAttachments {
   const result: ScreenedAttachments = { accepted: [], wrongType: [], tooLarge: [] };
   for (const file of files) {
     if (!allowedMimeTypes.includes(effectiveMimeType(file))) result.wrongType.push(file);
-    else if (file.size > MAX_ATTACHMENT_BYTES) result.tooLarge.push(file);
+    else if (file.size > maxBytes) result.tooLarge.push(file);
     else result.accepted.push(file);
   }
   return result;
@@ -195,8 +194,8 @@ export interface AttachmentDownloadInfo {
  * `files` may hold more than one file — the backend accepts several under
  * repeated `file` fields in one multipart request (`get_uploaded_files`),
  * validates and stores them together, and always responds with one result
- * per file, in the same order. Capped server-side at
- * `MAX_ATTACHMENTS_PER_CASE` per case.
+ * per file, in the same order. Capped server-side per status of the case
+ * (`upload_limits`).
  */
 export async function uploadAttachments(params: {
   files: File[];
