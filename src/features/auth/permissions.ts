@@ -2,9 +2,12 @@ import { ORGANISATION_ROUTE, type OrganisationKind } from '@/lib/organisationKin
 
 /**
  * What the signed-in person is shown, in two levels:
- *   1. `userType` picks the view. `/auth/me` answers it from the login card that was pressed.
+ *   1. The key of the login option that was pressed (`OAN IAM Service` id) picks the view.
  *   2. Permissions (`"<DocType>:<right>"`, `/auth/me`'s `data.permissions`) refine screens,
  *      the sidebar and buttons.
+ *
+ * The list also carries `capability:<app>.<name>`: facts the backend derives from its own records,
+ * checked like any other permission.
  *
  * Display only: the backend checks the user's permissions on every call, whatever view is shown.
  */
@@ -25,10 +28,17 @@ export interface Access {
 export const ACCESS = {
   submitGrievance: { userType: 'submitter', anyOf: ['Grievance:create'] },
   manageCase: { userType: 'staff', anyOf: ['Grievance:write'] },
+  /** Either view: a Development Agent answers a case from the agent portal when the backend offers the action. */
+  respondToCase: { anyOf: ['Grievance:write'] },
   exportCase: { anyOf: ['Grievance:export'] },
   manageNotifications: { userType: 'staff', anyOf: ['Notification:write'] },
   allDepartments: { anyOf: ['Grievance:view_all_departments'] },
 } as const satisfies Record<string, Access>;
+
+/** What a view needs before anything in it is shown: the staff view is for those on an officer desk. */
+const VIEW_ACCESS: Partial<Record<UserType, readonly string[]>> = {
+  staff: ['capability:grievance.officer_desk'],
+};
 
 const organisationScreen: Access = { userType: 'submitter', anyOf: ['Grievance Organization:create'] };
 
@@ -69,15 +79,26 @@ const HOME_ROUTES: Record<UserType, readonly { route: string; permission: string
 
 const NO_HOME_ROUTE = '/no-access';
 
-/** The view when no login card was recorded (`/auth/me` answers `user_type: null`). */
-export function resolveUserType(userType: unknown, permissions: readonly string[]): UserType {
-  if (userType === 'submitter' || userType === 'staff') return userType;
+/** The view of each login option key. `bene` is the farmer card's key when no option is listed for it. */
+const LOGIN_VIEWS: ReadonlyMap<unknown, UserType> = new Map<unknown, UserType>([
+  ['agent', 'submitter'],
+  ['beneficiary', 'submitter'],
+  ['bene', 'submitter'],
+  ['staff', 'staff'],
+]);
+
+/** The view of `loginKey`; with no or an unknown key (`local`), the view follows the permissions. */
+export function resolveUserType(loginKey: unknown, permissions: readonly string[]): UserType {
+  const view = LOGIN_VIEWS.get(loginKey);
+  if (view) return view;
   return permissions.includes(STAFF_PERMISSION) ? 'staff' : 'submitter';
 }
 
 export function allows(viewer: Viewer | null | undefined, access: Access): boolean {
   if (!viewer) return false;
   if (access.userType && access.userType !== viewer.userType) return false;
+  const viewNeeds = viewer.userType ? (VIEW_ACCESS[viewer.userType] ?? []) : [];
+  if (!viewNeeds.every((permission) => viewer.permissions?.includes(permission))) return false;
   return access.anyOf.some((permission) => viewer.permissions?.includes(permission));
 }
 

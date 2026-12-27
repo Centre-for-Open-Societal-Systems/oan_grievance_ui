@@ -27,6 +27,7 @@ const officer: Viewer = {
     "Grievance:write",
     "Grievance:report",
     "Grievance RBAC Assignment:read",
+    "capability:grievance.officer_desk",
   ],
 };
 const admin: Viewer = {
@@ -44,7 +45,7 @@ const admin: Viewer = {
 
 describe("resolveUserType", () => {
   it("takes the view of the login card", () => {
-    expect(resolveUserType("submitter", admin.permissions!)).toBe("submitter");
+    expect(resolveUserType("agent", admin.permissions!)).toBe("submitter");
     expect(resolveUserType("staff", submitter.permissions!)).toBe("staff");
   });
 
