@@ -261,11 +261,6 @@ export async function getAttachmentDownloadInfo(attachment: string): Promise<Att
   return fetchApi<AttachmentDownloadInfo>(`api/v1/attachments/${attachment}/download`, { method: 'GET' });
 }
 
-/** DELETE /api/v1/attachments/<attachment> — only while the case is still open. */
-export async function deleteAttachment(attachment: string): Promise<void> {
-  await fetchApi(`api/v1/attachments/${attachment}`, { method: 'DELETE' });
-}
-
 /**
  * Returns the authenticated proxy URL to stream an attachment's bytes inline or as download.
  * Backend route: GET /api/v1/attachments/<id>/view(?download=1)
