@@ -1300,6 +1300,7 @@
     "loadingAttachments": "Loading attachments…",
     "couldNotLoadAttachmentsFor": "Could not load attachments for this case.",
     "noAttachmentsOnThisCase": "No attachments on this case.",
+    "sharedEarlier": "Shared earlier",
     "caseManagement": "Case Management",
     "reassignmentPending": "Reassignment Pending",
     "officerOptional": "Officer (Optional)",

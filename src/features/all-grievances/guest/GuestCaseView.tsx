@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/Button';
 import { FileText, LogOut, Paperclip, RefreshCw } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
-import { formatAttachmentSize } from '../detail-sidebar-panel/components/attachmentDisplay';
+import { formatAttachmentSize, SharedEarlierLabel } from '../detail-sidebar-panel/components/attachmentDisplay';
 import { CommentsAndCommunication } from '../detail-sidebar-panel/components/CommentsAndCommunication';
 import type { GuestCase } from './guestApi';
 import { guestTimelineData } from './guestCaseData';
@@ -94,7 +94,10 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
                       <span className="block truncate text-sm font-semibold text-gray-900">
                         {file.file_name || file.name}
                       </span>
-                      <span className="text-xs text-gray-500">{formatAttachmentSize(file.file_size ?? 0)}</span>
+                      <span className="flex items-center gap-2 text-xs text-gray-500">
+                        {formatAttachmentSize(file.file_size ?? 0)}
+                        <SharedEarlierLabel duplicateOf={file.duplicate_of} />
+                      </span>
                     </span>
                   </li>
                 ))}
