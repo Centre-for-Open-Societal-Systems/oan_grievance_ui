@@ -194,6 +194,8 @@ export interface AttachmentRow {
   uploaded_by_user: string | null;
   uploaded_by_submitter: string | null;
   creation: string;
+  /** Earlier attachment on the case with the same content. */
+  duplicate_of?: string | null;
 }
 
 export interface UploadAttachmentResult {
@@ -204,6 +206,7 @@ export interface UploadAttachmentResult {
   checksum_sha256: string;
   /** Always Pending fresh off upload — no `file_url` comes back until a scanner clears it (see `download`). */
   scan_status: ScanStatus;
+  duplicate_of?: string | null;
 }
 
 export interface AttachmentDownloadInfo {

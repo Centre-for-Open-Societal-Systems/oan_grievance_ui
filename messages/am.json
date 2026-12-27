@@ -1300,6 +1300,7 @@
     "loadingAttachments": "አባሪዎችን በመጫን ላይ…",
     "couldNotLoadAttachmentsFor": "የዚህን ጉዳይ አባሪዎች መጫን አልተቻለም።",
     "noAttachmentsOnThisCase": "በዚህ ጉዳይ ላይ ምንም አባሪ የለም።",
+    "sharedEarlier": "ቀደም ሲል ተጋርቷል",
     "caseManagement": "የጉዳይ አስተዳደር",
     "reassignmentPending": "ድልድል በመጠባበቅ ላይ",
     "officerOptional": "ባለሙያ (አማራጭ)",

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import type { Grievance, GrievanceTimelineData, TimelineEntry, TimelineEventItem } from '../../types';
 import { audioAttachments, VoiceNotePlayer } from './VoiceNotePlayer';
+import { SharedEarlierLabel } from './attachmentDisplay';
 import { normalizeTimelineEntry, getInitials, type FormattedTimelineEvent, type TimelineContext } from '../../utils/mapGrievance';
 import { useText } from '@/i18n/useText';
 
@@ -360,6 +361,7 @@ export function CommentsAndCommunication({
                                       ({tx('{size} KB', { size: (att.file_size / 1024).toFixed(0) })})
                                     </span>
                                   ) : null}
+                                  <SharedEarlierLabel duplicateOf={att.duplicate_of} />
                                 </button>
                               ))}
                             </div>
