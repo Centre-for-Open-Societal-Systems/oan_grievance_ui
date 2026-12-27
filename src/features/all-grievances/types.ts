@@ -306,6 +306,8 @@ export interface GrievanceTimelineAttachment {
   uploaded_by_user?: string | null;
   uploaded_by_submitter?: string | null;
   creation?: string | null;
+  /** Earlier attachment on the case with the same content. */
+  duplicate_of?: string | null;
   is_private?: number | boolean;
 }
 

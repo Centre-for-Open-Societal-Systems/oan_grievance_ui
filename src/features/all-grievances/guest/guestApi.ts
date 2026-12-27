@@ -46,6 +46,7 @@ const attachmentSchema = z.object({
   document_type: z.string().nullish(),
   scan_status: z.string().nullish(),
   creation: z.string().nullish(),
+  duplicate_of: z.string().nullish(),
 });
 export type GuestAttachment = z.infer<typeof attachmentSchema>;
 

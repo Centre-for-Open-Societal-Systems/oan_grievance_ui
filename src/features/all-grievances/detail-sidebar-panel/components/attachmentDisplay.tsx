@@ -27,6 +27,13 @@ function ScanStatusBadge({ status }: { status: AttachmentRow["scan_status"] }) {
   return <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanning")}</span>;
 }
 
+/** Marks a file whose content was already attached to the case: the service sends `duplicate_of`. */
+export function SharedEarlierLabel({ duplicateOf }: { duplicateOf?: string | null }): ReactNode {
+  const tUi = useTranslations();
+  if (!duplicateOf) return null;
+  return <span className="text-[11px] font-semibold text-gray-600 bg-gray-100 px-2 py-0.5 rounded-full whitespace-nowrap">{tUi("caseDetailPanel.sharedEarlier")}</span>;
+}
+
 /**
  * `fetchAttachmentBlobUrl` always 401s right now — a documented backend gap
  * (see its own doc comment in `@/lib/attachments`): `file_url` points at
