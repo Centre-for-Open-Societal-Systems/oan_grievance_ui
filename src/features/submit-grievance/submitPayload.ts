@@ -28,6 +28,8 @@ export interface SubmitFields {
   desired_outcome?: string;
   is_anonymous?: number;
   can_request_more_info?: number;
+  /** Sent as true when the grievance is raised with a voice note so duplicate detection is skipped. */
+  skip_duplicate_check?: boolean;
 }
 
 /**
@@ -170,5 +172,6 @@ export function buildSubmitFields(input: BuildSubmitFieldsInput): SubmitFields {
     associated_service_provider: input.associatedServiceProvider?.trim() ?? "",
     description: resolveDescription(input.description, input.hasVoiceNote),
     desired_outcome: input.desiredOutcome?.trim() ?? "",
+    ...(input.hasVoiceNote ? { skip_duplicate_check: true } : {}),
   };
 }
