@@ -7,17 +7,17 @@ import { CARD_HOVER, CARD_WHITE } from "./cardStyles";
 
 /** Series and status colours. */
 export const CHART_COLORS = {
-  received: "#3b82f6",
-  resolved: "#10b981",
-  resolvedStroke: "#16a34a",
-  receivedFill: "#eef6fd",
-  axisText: "#6B7280",
-  axisTextSlate: "#64748b",
-  grid: "#F1F3F4",
-  cursorFill: "#f8fafc",
-  cursorStroke: "#e2e8f0",
-  polarGrid: "#E5E7EB",
-  legendText: "#475569",
+  received: "var(--color-chart-blue)",
+  resolved: "var(--color-emerald)",
+  resolvedStroke: "var(--color-brand-green)",
+  receivedFill: "var(--color-chart-blue-wash)",
+  axisText: "var(--color-muted)",
+  axisTextSlate: "var(--color-muted-cool)",
+  grid: "var(--color-line-soft)",
+  cursorFill: "var(--color-surface)",
+  cursorStroke: "var(--color-line-slate)",
+  polarGrid: "var(--color-line)",
+  legendText: "var(--color-ink-slate-soft)",
 } as const;
 
 /** Entry-animation lengths, in milliseconds. Not played at all when the viewer prefers reduced motion. */
@@ -29,13 +29,13 @@ export const ANIMATION_MS = {
 /** The frame of a chart card, with the lift it shares on hover. */
 export const CHART_CARD = `${CARD_WHITE} ${CARD_HOVER} flex flex-col h-full`;
 
-export const CHART_CARD_HEADER = "px-6 py-5 border-b border-[#E5E7EB]";
-export const CHART_CARD_TITLE = "text-[16px] font-bold text-gray-900 tracking-tight";
+export const CHART_CARD_HEADER = "px-6 py-5 border-b border-line";
+export const CHART_CARD_TITLE = "text-[16px] font-bold text-ink tracking-tight";
 
 /** The floating box a chart shows on hover. */
 export const TOOLTIP_BOX =
-  "bg-white p-3 border border-[#F1F3F4] rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] min-w-35 z-50";
-export const TOOLTIP_TITLE = "text-gray-900 font-semibold text-[13px] mb-2 pb-2 border-b border-[#F1F3F4]";
+  "bg-white p-3 border border-line-soft rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] min-w-35 z-50";
+export const TOOLTIP_TITLE = "text-ink font-semibold text-[13px] mb-2 pb-2 border-b border-line-soft";
 
 /** Room a chart is given. */
 export const CHART_MIN_HEIGHT = "min-h-95";

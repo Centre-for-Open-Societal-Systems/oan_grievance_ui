@@ -138,8 +138,8 @@ describe('GrievanceTable', () => {
 
     expect(view.getByText(/days? left|Due today/)).toBeTruthy();
     expect(view.getByText(/Breached 3 days ago/)).toBeTruthy();
-    expect(view.getByText('T-SOON').closest('tr')?.className).toMatch(/bg-(amber|orange)-50/);
-    expect(view.getByText('T-LATE').closest('tr')?.className).not.toMatch(/bg-(amber|orange|red)-50/);
+    expect(view.getByText('T-SOON').closest('tr')?.className).toMatch(/\bbg-gold\b/);
+    expect(view.getByText('T-LATE').closest('tr')?.className).not.toMatch(/\bbg-gold\b|bg-(orange|red)-50/);
   });
 
   it('renders empty state when there are no records', () => {

@@ -37,7 +37,7 @@ export function StarRating({
   return (
     <fieldset aria-describedby={describedBy} disabled={disabled} className="min-w-0">
       <legend className="block text-sm font-bold text-gray-700 mb-1.5">
-        {label} {required && <span className="text-red-500" aria-hidden="true">*</span>}
+        {label} {required && <span className="text-danger" aria-hidden="true">*</span>}
       </legend>
       <div className="flex items-center gap-1">
         {Array.from({ length: max }, (_, index) => {
@@ -58,12 +58,12 @@ export function StarRating({
               />
               <label
                 htmlFor={id}
-                className="block cursor-pointer rounded p-0.5 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 peer-disabled:cursor-not-allowed"
+                className="block cursor-pointer rounded p-0.5 peer-focus-visible:ring-2 peer-focus-visible:ring-success peer-disabled:cursor-not-allowed"
               >
                 <Star
                   aria-hidden="true"
                   className={`h-7 w-7 transition-colors ${
-                    filled ? "fill-amber-400 text-amber-400" : "fill-transparent text-gray-300 hover:text-amber-300"
+                    filled ? "fill-amber text-amber" : "fill-transparent text-gray-300 hover:text-amber"
                   }`}
                 />
                 <span className="sr-only">{optionLabel(starValue)}</span>

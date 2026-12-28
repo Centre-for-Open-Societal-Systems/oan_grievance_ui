@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { BrandLockup } from "@/components/layout/BrandLockup";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { canAccessRoute, canViewAllGrievances } from "@/features/auth/rbac";
 import { selectUser } from "@/features/auth/store/authSlice";
@@ -65,12 +64,13 @@ export function Sidebar() {
   }, [user]);
 
   return (
-    <div className={`h-screen bg-[#0e3b25] flex flex-col flex-shrink-0 font-sans shadow-xl z-40 relative transition-all duration-300 ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
+    <div className={`h-screen bg-sidebar flex flex-col flex-shrink-0 font-sans shadow-xl z-40 relative transition-all duration-300 ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
 
-      {/* Logo Section */}
-      <div className={`pt-6 pb-6 flex items-center border-b border-[#184d31] transition-all duration-300 ${isSidebarCollapsed ? 'px-4 justify-center' : 'px-6 gap-3.5'}`}>
-        <BrandLockup compact={isSidebarCollapsed} />
-      </div>
+      {/* Logo Section — white like the header, left empty for the portal logo. Same height as the header (h-16) so the two line up. */}
+      <div
+        data-slot="sidebar-logo"
+        className={`h-16 shrink-0 bg-white border-b border-line flex items-center transition-all duration-300 ${isSidebarCollapsed ? 'px-4 justify-center' : 'px-6'}`}
+      />
 
       {/* Navigation Section */}
       <nav className="flex-1 py-3">
@@ -85,14 +85,14 @@ export function Sidebar() {
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className={`flex items-center py-3 rounded-lg text-[15px] font-medium transition-all duration-200 ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-4 px-4'
+                  className={`group flex items-center py-3 rounded-lg text-[15px] font-medium transition-all duration-200 ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-4 px-4'
                     } ${isActive
-                      ? "bg-[#0b8535] text-white shadow-sm font-semibold"
-                      : "text-[#a3cca8] hover:bg-[#144f33] hover:text-white"
+                      ? "bg-brand-green-dark text-white shadow-sm font-semibold"
+                      : "text-sidebar-text hover:bg-sidebar-hover hover:text-ink"
                     }`}
                   title={isSidebarCollapsed ? label : undefined}
                 >
-                  <Icon className={`w-[22px] h-[22px] shrink-0 stroke-[1.5] ${isActive ? "text-white" : "text-[#a3cca8]"}`} />
+                  <Icon className={`w-[22px] h-[22px] shrink-0 stroke-[1.5] ${isActive ? "text-white" : "text-sidebar-text group-hover:text-ink"}`} />
                   {!isSidebarCollapsed && (
                     <span className="whitespace-nowrap overflow-hidden transition-all duration-300">
                       {label}

@@ -31,19 +31,19 @@ export function EscalationBanner(props: EscalationBannerProps) {
   if (props.count === 0) return null;
 
   return (
-    <div className={`${CARD_BASE} ${CARD_HOVER} flex items-center justify-between bg-[#fffcf0] px-5 py-3.5 text-sm`}>
+    <div className={`${CARD_BASE} ${CARD_HOVER} flex items-center justify-between bg-amber px-5 py-3.5 text-sm`}>
       <div className="flex items-center gap-3">
-        <div className="rounded-md bg-[#fef3c7] p-1.5">
-          <AlertTriangle aria-hidden="true" className="h-[18px] w-[18px] stroke-[2.5] text-[#d97706]" />
+        <div className="rounded-md bg-amber p-1.5">
+          <AlertTriangle aria-hidden="true" className="h-[18px] w-[18px] stroke-[2.5] text-ink" />
         </div>
-        <span className="text-[#92400e]">
+        <span className="text-ink">
           {t.rich("escalatedBanner", {
             count: props.count,
-            strong: (chunks) => <span className="font-semibold text-[#b45309]">{chunks}</span>,
+            strong: (chunks) => <span className="font-semibold text-ink">{chunks}</span>,
           })}
         </span>
       </div>
-      <Link href="/all-grievances" className="flex items-center gap-1.5 font-bold text-[#d97706] transition-colors hover:text-[#b45309]">
+      <Link href="/all-grievances" className="flex items-center gap-1.5 font-bold text-ink transition-colors hover:text-ink">
         {t("viewAll")} <ArrowRight aria-hidden="true" className="h-4 w-4 stroke-[2.5]" />
       </Link>
     </div>

@@ -129,14 +129,14 @@ export function OfficerDirectory() {
   if (!levelsLoaded) {
     return (
       <div className="flex flex-col gap-6 h-full font-sans" aria-busy="true">
-        <div className="bg-white rounded-xl p-6 border border-[#F1F3F4] flex flex-col gap-5 animate-pulse">
+        <div className="bg-white rounded-xl p-6 border border-line-soft flex flex-col gap-5 animate-pulse">
           <div className="h-7 w-56 rounded bg-gray-100" />
           <div className="h-4 w-96 max-w-full rounded bg-gray-100" />
           <div className="h-12 rounded-xl bg-gray-100" />
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {Array.from({ length: PAGE_SIZE }, (_, i) => (
-            <div key={i} className="bg-white rounded-xl border border-[#F1F3F4] p-5 h-64 animate-pulse" />
+            <div key={i} className="bg-white rounded-xl border border-line-soft p-5 h-64 animate-pulse" />
           ))}
         </div>
       </div>
@@ -145,9 +145,9 @@ export function OfficerDirectory() {
 
   return (
     <div className="flex flex-col gap-6 h-full font-sans">
-      <div className="bg-white rounded-xl p-6 border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] flex flex-col gap-5">
+      <div className="bg-white rounded-xl p-6 border border-line-soft shadow-card flex flex-col gap-5">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 leading-tight">{activeTabConfig.label}</h1>
+          <h1 className="text-2xl font-bold text-ink leading-tight">{activeTabConfig.label}</h1>
           <p className="text-gray-500 text-sm mt-1">{activeTabConfig.description}</p>
         </div>
 
@@ -176,24 +176,24 @@ export function OfficerDirectory() {
 
       {apiResult.error ? (
         <div className="bg-white rounded-xl border border-red-200 p-12 flex flex-col items-center justify-center gap-3 text-center">
-          <p className="text-sm text-red-600 max-w-md">{apiResult.error}</p>
+          <p className="text-sm text-danger max-w-md">{apiResult.error}</p>
           <button
             type="button"
             onClick={apiResult.refetch}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-200 text-sm font-medium text-gray-600 hover:bg-gray-50 transition-colors"
           >
             <RefreshCw size={14} />
-            {tUi("admin.responseTemplates.retry")}
+            {tUi("common.retry")}
           </button>
         </div>
       ) : apiResult.isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {Array.from({ length: PAGE_SIZE }, (_, i) => (
-            <div key={i} className="bg-white rounded-xl border border-[#F1F3F4] p-5 h-64 animate-pulse" />
+            <div key={i} className="bg-white rounded-xl border border-line-soft p-5 h-64 animate-pulse" />
           ))}
         </div>
       ) : displayedOfficers.length === 0 ? (
-        <div className="bg-white rounded-xl border border-[#F1F3F4] p-12 flex items-center justify-center text-sm text-gray-500">
+        <div className="bg-white rounded-xl border border-line-soft p-12 flex items-center justify-center text-sm text-gray-500">
           No {activeTabConfig.listLabel.toLowerCase()} match your search.
         </div>
       ) : (
@@ -204,7 +204,7 @@ export function OfficerDirectory() {
         </div>
       )}
 
-      <div className="bg-white rounded-xl border border-[#F1F3F4] px-5 py-4">
+      <div className="bg-white rounded-xl border border-line-soft px-5 py-4">
         <OfficerPagination
           page={currentPage}
           totalPages={totalPages}

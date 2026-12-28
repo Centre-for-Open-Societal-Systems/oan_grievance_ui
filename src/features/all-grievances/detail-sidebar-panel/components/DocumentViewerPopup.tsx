@@ -120,7 +120,7 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6">
       <button
         type="button"
-        aria-label={tUi("admin.responseTemplates.close")}
+        aria-label={tUi("common.close")}
         onClick={onClose}
         className="absolute inset-0 bg-gray-900/60 backdrop-blur-sm cursor-default"
       ></button>
@@ -132,7 +132,7 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
               <FileText className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-bold text-gray-900 text-lg leading-tight truncate">{attachment.file_name}</h3>
+              <h3 className="font-bold text-ink text-lg leading-tight truncate">{attachment.file_name}</h3>
               <div className="flex items-center gap-2 mt-0.5">
                 <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">
                   {formatAttachmentSize(attachment.size_bytes)}
@@ -157,14 +157,14 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
               {isDownloading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
             </button>
             <div className="w-px h-6 bg-gray-300 mx-1"></div>
-            <button onClick={onClose} aria-label={tUi("caseDetailPanel.closeDialog")} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+            <button onClick={onClose} aria-label={tUi("caseDetailPanel.closeDialog")} className="p-2 text-gray-400 hover:text-danger-ink hover:bg-red-50 rounded-lg transition-colors">
               <X className="h-6 w-6" />
             </button>
           </div>
         </div>
 
         {downloadError && (
-          <div role="alert" className="px-6 py-2 bg-red-50 text-red-600 text-sm border-b border-red-100">
+          <div role="alert" className="px-6 py-2 bg-red-50 text-danger-ink text-sm border-b border-red-100">
             {downloadError}
           </div>
         )}

@@ -62,17 +62,17 @@ export function MultiSelectDropdown({ id, options, values, onChange, placeholder
         aria-controls={listboxId}
         onClick={() => setIsOpen((prev) => !prev)}
         className={`w-full border rounded-lg px-4 py-2.5 text-sm text-left flex justify-between items-center gap-2 transition-all duration-200 focus:outline-none focus:ring-1 disabled:bg-gray-50 disabled:cursor-not-allowed ${
-          open ? 'border-[#16A34A] ring-1 ring-[#16A34A]' : 'border-gray-200 hover:border-gray-300 focus:border-[#16A34A] focus:ring-[#16A34A]'
+          open ? 'border-brand-green ring-1 ring-brand-green' : 'border-gray-200 hover:border-gray-300 focus:border-brand-green focus:ring-brand-green'
         }`}
       >
-        <span className={`truncate ${summary ? 'text-gray-700' : 'text-gray-400'}`}>{summary || placeholder}</span>
+        <span className={`truncate ${summary ? 'text-gray-700' : 'text-subtle'}`}>{summary || placeholder}</span>
         <ChevronDown size={16} className={`shrink-0 text-gray-500 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} />
       </button>
 
       {open && (
         <div className="absolute z-50 w-full top-full mt-2 bg-white border border-gray-100 rounded-lg shadow-xl overflow-hidden">
           {options.length === 0 ? (
-            <p className="px-4 py-3 text-sm text-gray-400">{emptyLabel}</p>
+            <p className="px-4 py-3 text-sm text-subtle">{emptyLabel}</p>
           ) : (
             <ul id={listboxId} role="listbox" aria-multiselectable="true" aria-label={placeholder} className="max-h-60 overflow-auto py-1">
               {options.map((option) => {
@@ -85,10 +85,10 @@ export function MultiSelectDropdown({ id, options, values, onChange, placeholder
                       aria-selected={selected}
                       onClick={() => toggle(option)}
                       className={`w-full px-4 py-2.5 text-sm text-left flex items-center gap-2 transition-colors ${
-                        selected ? 'bg-[#16A34A]/10 text-[#16A34A] font-medium' : 'text-gray-700 hover:bg-gray-50'
+                        selected ? 'bg-brand-green/10 text-brand-green-dark font-medium' : 'text-gray-700 hover:bg-gray-50'
                       }`}
                     >
-                      <span className={`flex h-4 w-4 items-center justify-center rounded border ${selected ? 'bg-[#16A34A] border-[#16A34A]' : 'border-gray-300'}`}>
+                      <span className={`flex h-4 w-4 items-center justify-center rounded border ${selected ? 'bg-brand-green border-brand-green' : 'border-gray-300'}`}>
                         {selected && <Check size={12} className="text-white" aria-hidden="true" />}
                       </span>
                       {option}

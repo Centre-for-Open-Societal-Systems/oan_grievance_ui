@@ -4,16 +4,16 @@
  * known aliases onto one colour; anything new falls back to neutral.
  */
 const STATUS_BADGE: Record<string, string> = {
-  submitted: 'bg-sky-50 text-sky-700 border border-sky-200/70',
-  assigned: 'bg-indigo-50 text-indigo-700 border border-indigo-200/70',
-  'in progress': 'bg-green-50 text-green-700 border border-green-200/70',
-  'under investigation': 'bg-green-50 text-green-700 border border-green-200/70',
-  'under review': 'bg-violet-50 text-violet-700 border border-violet-200/70',
-  'require more info': 'bg-pink-50 text-pink-700 border border-pink-200/70',
-  resolved: 'bg-teal-50 text-teal-800 border border-teal-200/70',
-  closed: 'bg-gray-100 text-gray-700 border border-gray-300/70',
-  rejected: 'bg-red-50 text-red-700 border border-red-200/70',
-  duplicate: 'bg-slate-100 text-slate-700 border border-slate-300/70',
+  submitted: 'bg-info text-ink border border-info',
+  assigned: 'bg-indigo-50 text-icon-violet border border-icon-violet/25',
+  'in progress': 'bg-green-50 text-brand-green-dark border border-brand-green-dark/25',
+  'under investigation': 'bg-green-50 text-brand-green-dark border border-brand-green-dark/25',
+  'under review': 'bg-violet-50 text-icon-violet border border-icon-violet/25',
+  'require more info': 'bg-pink-50 text-icon-red border border-icon-red/25',
+  resolved: 'bg-teal-50 text-icon-cyan border border-icon-cyan/25',
+  closed: 'bg-gray-100 text-icon-slate border border-icon-slate/25',
+  rejected: 'bg-red-50 text-icon-red border border-icon-red/25',
+  duplicate: 'bg-slate-100 text-icon-slate border border-icon-slate/25',
 };
 
 const STATUS_ALIASES: Record<string, string> = {

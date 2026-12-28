@@ -48,21 +48,16 @@ export function getSlaReminder(
   return null;
 }
 
-function isUrgent(reminder: SlaReminder): boolean {
-  return reminder.kind === 'dueToday' || (reminder.kind === 'dueSoon' && reminder.days === 1);
-}
 
-/** Row background and left accent for a case about to breach: amber while days remain, orange when due tomorrow or today. */
+/** Whole-row highlight for a case about to breach: the ATI Gold accent with dark text on top. */
 export function slaRowClass(reminder: SlaReminder | null): string {
   // A breached case keeps the plain row; only its badge says so.
   if (!reminder || reminder.kind === 'overdue') return 'hover:bg-gray-50/80';
-  if (isUrgent(reminder)) return 'bg-orange-50 hover:bg-orange-100/70 shadow-[inset_4px_0_0_#ea580c]';
-  return 'bg-amber-50 hover:bg-amber-100/70 shadow-[inset_4px_0_0_#f59e0b]';
+  return 'bg-gold hover:brightness-95 [&_.text-gray-500]:text-ink';
 }
 
 /** Colours for the reminder badge, matching `slaRowClass`. */
 export function slaBadgeClass(reminder: SlaReminder): string {
-  if (reminder.kind === 'overdue') return 'bg-red-100 text-red-700 border-red-200';
-  if (isUrgent(reminder)) return 'bg-orange-100 text-orange-700 border-orange-200';
-  return 'bg-amber-100 text-amber-800 border-amber-200';
+  if (reminder.kind === 'overdue') return 'bg-white text-danger border-danger';
+  return 'bg-white text-ink border-ink';
 }

@@ -10,7 +10,7 @@ export default async function NoAccessPage() {
   return (
     <div className="flex h-full items-center justify-center">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-bold text-gray-900">{t("heading")}</h1>
+        <h1 className="text-xl font-bold text-ink">{t("heading")}</h1>
         <p className="mt-2 text-sm text-gray-600">{t("body")}</p>
       </div>
     </div>

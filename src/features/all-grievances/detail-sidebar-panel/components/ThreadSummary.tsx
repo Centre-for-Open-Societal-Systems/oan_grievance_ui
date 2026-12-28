@@ -59,64 +59,64 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
   }, [timelineData]);
 
   return (
-    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm overflow-hidden flex flex-col">
+    <div className="bg-white rounded-xl border border-line-soft shadow-sm overflow-hidden flex flex-col">
       {/* Header spanning full width */}
       <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white">
         <div className="w-6 flex justify-center">
           <Link className="h-6 w-6 text-indigo-700" strokeWidth={2.5} />
         </div>
-        <h3 className="text-xl font-bold text-[#141F2B]">{tUi("caseDetailPanel.threadSummary")}</h3>
+        <h3 className="text-xl font-bold text-ink-night">{tUi("caseDetailPanel.threadSummary")}</h3>
       </div>
 
       {/* Content Area */}
       <div className="px-5 py-3 flex flex-col">
         <div className="flex flex-col">
           <div className="flex items-center justify-between py-3 border-b border-gray-200">
-            <div className="flex items-center gap-4 text-[16px] text-[#475467]">
-              <div className="p-2.5 bg-orange-50 text-[#E85D04] rounded-xl">
+            <div className="flex items-center gap-4 text-[16px] text-ink-cool">
+              <div className="p-2.5 bg-amber text-ink rounded-xl">
                 <FileText className="h-4 w-4" />
               </div>
               {tUi("caseDetailPanel.departmentResponses")}
             </div>
-            <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[15px] font-bold rounded-full">
+            <span className="px-3 py-1 bg-line-soft text-ink-cool text-[15px] font-bold rounded-full">
               {counts.deptResponses}
             </span>
           </div>
 
           <div className="flex items-center justify-between py-3 border-b border-gray-200">
-            <div className="flex items-center gap-4 text-[16px] text-[#475467]">
+            <div className="flex items-center gap-4 text-[16px] text-ink-cool">
               <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
                 <MessageSquare className="h-4 w-4" />
               </div>
               {tUi("caseDetailPanel.publicMessages")}
             </div>
-            <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[15px] font-bold rounded-full">
+            <span className="px-3 py-1 bg-line-soft text-ink-cool text-[15px] font-bold rounded-full">
               {counts.publicMessages}
             </span>
           </div>
 
           {canSeeInternal && (
             <div className="flex items-center justify-between py-3 border-b border-gray-200">
-              <div className="flex items-center gap-4 text-[16px] text-[#475467]">
-                <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl">
+              <div className="flex items-center gap-4 text-[16px] text-ink-cool">
+                <div className="p-2.5 bg-amber text-ink rounded-xl">
                   <EyeOff className="h-4 w-4" />
                 </div>
                 {tUi("caseDetailPanel.internalNotes2")}
               </div>
-              <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[15px] font-bold rounded-full">
+              <span className="px-3 py-1 bg-line-soft text-ink-cool text-[15px] font-bold rounded-full">
                 {counts.internalNotes}
               </span>
             </div>
           )}
 
           <div className="flex items-center justify-between py-3">
-            <div className="flex items-center gap-4 text-[16px] text-[#475467]">
+            <div className="flex items-center gap-4 text-[16px] text-ink-cool">
               <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
                 <Paperclip className="h-4 w-4" />
               </div>
               {tUi("caseDetailPanel.attachments")}
             </div>
-            <span className="px-3 py-1 bg-[#F1F3F4] text-[#475467] text-[14px] font-bold rounded-full">
+            <span className="px-3 py-1 bg-line-soft text-ink-cool text-[14px] font-bold rounded-full">
               {counts.attachmentsCount}
             </span>
           </div>

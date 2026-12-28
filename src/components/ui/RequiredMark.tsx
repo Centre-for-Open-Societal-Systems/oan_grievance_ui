@@ -12,7 +12,7 @@ interface RequiredMarkProps {
   className?: string;
 }
 
-export function RequiredMark({ className = 'text-red-500' }: RequiredMarkProps): React.JSX.Element {
+export function RequiredMark({ className = 'text-danger' }: RequiredMarkProps): React.JSX.Element {
   const t = useTranslations('validation');
   return (
     <>

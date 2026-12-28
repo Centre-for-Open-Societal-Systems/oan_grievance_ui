@@ -15,17 +15,17 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
   const tUi = useTranslations();
   const statusStyle = STATUS_STYLES[officer.status];
   const rate = Math.min(100, Math.max(0, officer.resolutionRate));
-  const barColor = rate >= 75 ? 'bg-[#16A34A]' : rate >= 50 ? 'bg-amber-500' : 'bg-red-500';
-  const rateTextColor = rate >= 75 ? 'text-[#16A34A]' : rate >= 50 ? 'text-amber-600' : 'text-red-600';
+  const barColor = rate >= 75 ? 'bg-brand-green' : rate >= 50 ? 'bg-amber' : 'bg-danger';
+  const rateTextColor = rate >= 75 ? 'text-brand-green' : rate >= 50 ? 'text-ink' : 'text-danger';
 
   return (
-    <div className="group relative bg-white rounded-xl border border-[#F1F3F4] p-5 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
+    <div className="group relative bg-white rounded-xl border border-line-soft p-5 shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 flex flex-col gap-4">
       {canEdit && (
         <button
           type="button"
           onClick={() => onEdit(officer)}
           aria-label={`Edit ${officer.name}`}
-          className="absolute top-4 right-4 text-gray-400 hover:text-[#16A34A] transition-colors p-1 rounded-md hover:bg-gray-50"
+          className="absolute top-4 right-4 text-gray-400 hover:text-brand-green transition-colors p-1 rounded-md hover:bg-gray-50"
         >
           <Pencil size={16} />
         </button>
@@ -37,13 +37,13 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
         </div>
         <div className="flex flex-col gap-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="font-bold text-gray-900 truncate">{officer.name}</h3>
+            <h3 className="font-bold text-ink truncate">{officer.name}</h3>
             <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border ${statusStyle.bg} ${statusStyle.text} ${statusStyle.border}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${statusStyle.dot}`} />
               {officer.status}
             </span>
             {officer.mustChangePassword && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border bg-amber-50 text-amber-700 border-amber-200">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border bg-amber text-ink border-amber">
                 <KeyRound size={11} />
                 {tUi("userManagement.list.awaitingFirstSignIn")}
               </span>
@@ -104,15 +104,15 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
 
       <div className="grid grid-cols-3 divide-x divide-gray-100 border-t border-gray-100 pt-3">
         <div className="flex flex-col items-center gap-0.5">
-          <span className="text-sm font-bold text-gray-900">{officer.assigned}</span>
+          <span className="text-sm font-bold text-ink">{officer.assigned}</span>
           <span className="text-[11px] text-gray-500">{tUi("dashboard.overview.statuses.assigned")}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
-          <span className="text-sm font-bold text-gray-900">{officer.resolved}</span>
+          <span className="text-sm font-bold text-ink">{officer.resolved}</span>
           <span className="text-[11px] text-gray-500">{tUi("dashboard.overview.kpi.resolved")}</span>
         </div>
         <div className="flex flex-col items-center gap-0.5">
-          <span className="text-sm font-bold text-gray-900">{officer.avgTimeDays}d</span>
+          <span className="text-sm font-bold text-ink">{officer.avgTimeDays}d</span>
           <span className="text-[11px] text-gray-500">{tUi("userManagement.list.avgTime")}</span>
         </div>
       </div>

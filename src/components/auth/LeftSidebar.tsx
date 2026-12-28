@@ -15,19 +15,19 @@ interface LeftSidebarProps {
 export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSidebarProps) {
   const tUi = useTranslations();
   return (
-    <div className="w-full md:w-[45%] bg-[#0B6C43] p-6 sm:p-10 md:p-14 flex flex-col relative overflow-hidden">
+    <div className="w-full md:w-[45%] bg-brand-green md:border-r border-b md:border-b-0 border-brand-green-dark p-6 sm:p-10 md:p-14 flex flex-col relative overflow-hidden">
       <div className="mb-16 relative z-10">
-        <BrandLockup size="lg" />
+        <BrandLockup size="lg" tone="light" />
       </div>
 
       <div className="relative z-10 mb-8 md:mb-0">
-        <span className="inline-block px-4 py-1.5 bg-white/10 text-white/90 text-[10px] font-bold tracking-wider rounded-full uppercase mb-8 border border-white/10">
+        <span className="inline-block px-4 py-1.5 bg-brand-tint text-brand-green-dark text-[10px] font-bold tracking-wider rounded-full uppercase mb-8 border border-brand-green-dark/25">
           {badge}
         </span>
         <h1 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-[1.2] tracking-tight">
           {tUi("auth.sidebar.resolving")}<br />{tUi("auth.sidebar.grievances")}<br />{tUi("auth.sidebar.buildingTrust")}
         </h1>
-        <p className="text-white/80 text-sm md:text-[15px] leading-relaxed max-w-sm font-medium pr-4">
+        <p className="text-white text-sm md:text-[15px] leading-relaxed max-w-sm font-medium pr-4">
           {tUi("auth.sidebar.aTransparentGrievanceRedressalSystem")}
         </p>
       </div>
@@ -35,16 +35,16 @@ export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSideb
       <div className="mt-8 md:mt-auto relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-3">
         <div className="flex -space-x-3">
           {activeOfficers.map((officer, index) => (
-            <div key={index} className="w-10 h-10 rounded-full border-2 border-[#0B6C43] overflow-hidden flex items-center justify-center bg-white z-[3]">
+            <div key={index} className="w-10 h-10 rounded-full border-2 border-white overflow-hidden flex items-center justify-center bg-white z-[3]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={officer.src} alt={officer.alt} width={80} height={80} className="w-full h-full object-cover" />
             </div>
           ))}
-          <div className="w-10 h-10 rounded-full bg-[#1F2937] border-2 border-[#0B6C43] flex items-center justify-center text-[10px] font-bold text-white z-[0]">
+          <div className="w-10 h-10 rounded-full bg-ink border-2 border-white flex items-center justify-center text-[10px] font-bold text-white z-[0]">
             +2k
           </div>
         </div>
-        <span className="text-xs text-white/70 font-medium">{tUi("auth.sidebar.activeOfficersHandlingCasesToday")}</span>
+        <span className="text-xs text-white font-medium">{tUi("auth.sidebar.activeOfficersHandlingCasesToday")}</span>
       </div>
     </div>
   );

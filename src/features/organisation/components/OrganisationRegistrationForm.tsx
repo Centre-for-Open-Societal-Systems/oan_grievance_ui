@@ -48,7 +48,7 @@ const FIELD_ORDER = ORGANISATION_FIELDS.map((key) => ({ key, id: siFieldId(key) 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="bg-white rounded-2xl shadow-sm border border-gray-100">
-      <h2 className="px-6 py-4 border-b border-gray-100 bg-gray-50/70 rounded-t-2xl text-[15px] font-bold text-gray-900">
+      <h2 className="px-6 py-4 border-b border-gray-100 bg-gray-50/70 rounded-t-2xl text-[15px] font-bold text-ink">
         {title}
       </h2>
       <div className="p-6 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">{children}</div>
@@ -329,8 +329,8 @@ export function OrganisationRegistrationForm({
         <label className="md:col-span-2 flex items-start gap-3 cursor-pointer group mt-1">
           <span className="relative mt-0.5 shrink-0">
             <span
-              className={`w-5 h-5 rounded flex items-center justify-center transition-all duration-300 border-2 group-focus-within:ring-2 group-focus-within:ring-[#16A34A]/30 ${
-                consent ? 'bg-[#16A34A] border-[#16A34A]' : 'border-gray-300 bg-white group-hover:border-[#16A34A]'
+              className={`w-5 h-5 rounded flex items-center justify-center transition-all duration-300 border-2 group-focus-within:ring-2 group-focus-within:ring-brand-green/30 ${
+                consent ? 'bg-brand-green border-brand-green' : 'border-gray-300 bg-white group-hover:border-brand-green'
               }`}
             >
               <Check

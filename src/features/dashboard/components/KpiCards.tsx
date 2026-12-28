@@ -6,16 +6,16 @@ import type { KpiCard, KpiMetric } from "../types";
 import { CARD_HOVER, CARD_WHITE } from "./cardStyles";
 
 const ICONS: Record<KpiMetric, React.ReactNode> = {
-  total: <FileText className="w-8 h-8 text-blue-600 stroke-[2] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />,
-  awaiting_action: <Clock className="w-8 h-8 text-amber-500 stroke-[2] transition-transform duration-500 ease-in-out group-hover:rotate-[180deg]" />,
-  resolved: <CheckCircle2 className="w-8 h-8 text-emerald-500 stroke-[2] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />,
-  duplicates: <Copy className="w-8 h-8 text-slate-600 stroke-[2] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />,
-  escalated: <AlertTriangle className="w-8 h-8 text-purple-600 stroke-[2] transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1" />,
+  total: <FileText className="w-8 h-8 text-icon-blue stroke-[2] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />,
+  awaiting_action: <Clock className="w-8 h-8 text-icon-gold stroke-[2] transition-transform duration-500 ease-in-out group-hover:rotate-[180deg]" />,
+  resolved: <CheckCircle2 className="w-8 h-8 text-brand-green-dark stroke-[2] transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />,
+  duplicates: <Copy className="w-8 h-8 text-icon-slate stroke-[2] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6" />,
+  escalated: <AlertTriangle className="w-8 h-8 text-icon-violet stroke-[2] transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1" />,
 };
 
 const BACKGROUNDS: Record<KpiMetric, string> = {
   total: "bg-blue-50",
-  awaiting_action: "bg-amber-50",
+  awaiting_action: "bg-gold-wash",
   resolved: "bg-emerald-50",
   escalated: "bg-purple-50",
   duplicates: "bg-slate-100",
@@ -29,8 +29,8 @@ const BACKGROUNDS: Record<KpiMetric, string> = {
  */
 const DELTAS: Partial<Record<KpiMetric, { caption: "fromLastMonth" | "newThisWeek" | "resolvedThisWeek"; tone: string }>> = {
   total: { caption: "fromLastMonth", tone: "text-slate-600" },
-  awaiting_action: { caption: "newThisWeek", tone: "text-amber-600" },
-  resolved: { caption: "resolvedThisWeek", tone: "text-emerald-600" },
+  awaiting_action: { caption: "newThisWeek", tone: "text-ink" },
+  resolved: { caption: "resolvedThisWeek", tone: "text-brand-green-dark" },
 };
 const NEUTRAL_TONE = "text-slate-500";
 

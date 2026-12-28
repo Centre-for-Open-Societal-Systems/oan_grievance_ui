@@ -35,8 +35,8 @@ export const ROLE_CHOICES: readonly RoleChoice[] = [
     id: 'farmer',
     key: 'bene',
     icon: Tractor,
-    iconWrapper: 'bg-[#E8F8EE]',
-    iconColor: 'text-[#16A34A]',
+    iconWrapper: 'bg-role-green-wash',
+    iconColor: 'text-brand-green-dark',
     titleKey: 'roleFarmerTitle',
     descriptionKey: 'roleFarmerDesc',
   },
@@ -45,7 +45,7 @@ export const ROLE_CHOICES: readonly RoleChoice[] = [
     key: 'local',
     icon: Building2,
     iconWrapper: 'bg-blue-50',
-    iconColor: 'text-blue-600',
+    iconColor: 'text-icon-blue',
     titleKey: 'roleOrgTitle',
     descriptionKey: 'roleOrgDesc',
   },
@@ -53,8 +53,8 @@ export const ROLE_CHOICES: readonly RoleChoice[] = [
     id: 'dev-agent',
     key: 'agent',
     icon: Users,
-    iconWrapper: 'bg-[#FFF4E5]',
-    iconColor: 'text-orange-500',
+    iconWrapper: 'bg-role-orange-wash',
+    iconColor: 'text-icon-orange',
     titleKey: 'roleAgentTitle',
     descriptionKey: 'roleAgentDesc',
   },
@@ -62,8 +62,8 @@ export const ROLE_CHOICES: readonly RoleChoice[] = [
     id: 'staff',
     key: 'staff',
     icon: ShieldCheck,
-    iconWrapper: 'bg-[#F5F3FF]',
-    iconColor: 'text-purple-600',
+    iconWrapper: 'bg-violet-wash',
+    iconColor: 'text-icon-violet',
     titleKey: 'roleStaffTitle',
     descriptionKey: 'roleStaffDesc',
   },
@@ -156,7 +156,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
         <button
           type="button"
           onClick={() => setPasswordLogin(false)}
-          className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-[#6B7280] hover:text-[#1F2937] focus:outline-none focus-visible:underline"
+          className="mt-6 inline-flex items-center gap-2 text-[14px] font-semibold text-muted hover:text-ink focus:outline-none focus-visible:underline"
         >
           <ArrowLeft size={16} aria-hidden="true" />
           {t('backToRoles')}
@@ -172,7 +172,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
       {errorMessage && <ErrorAlert className="mb-6">{errorMessage}</ErrorAlert>}
       {noAccess && (
         <div className="w-full mb-6 flex flex-col gap-3">
-          <p className="text-[13px] text-[#6B7280]">{t('switchAccountHint')}</p>
+          <p className="text-[13px] text-muted">{t('switchAccountHint')}</p>
           <Button
             type="button"
             variant="outline"
@@ -188,10 +188,10 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
       )}
 
       <div className="w-full flex flex-col items-center text-center mb-8">
-        <h2 className="text-[28px] sm:text-[32px] font-bold text-[#1F2937] mb-2 tracking-tight">
+        <h2 className="text-[28px] sm:text-[32px] font-bold text-ink mb-2 tracking-tight">
           {t('welcomeTitle')}
         </h2>
-        <p className="text-[#6B7280] text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">
+        <p className="text-muted text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">
           {t('welcomeSubtitle')}
         </p>
       </div>
@@ -207,9 +207,9 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
           return (
             <label
               key={choice.id}
-              className={`flex items-center p-4 border rounded-xl cursor-pointer transition-all duration-200 group focus-within:border-[#16A34A] focus-within:ring-1 focus-within:ring-[#16A34A] ${
+              className={`flex items-center p-4 border rounded-xl cursor-pointer transition-all duration-200 group focus-within:border-brand-green focus-within:ring-1 focus-within:ring-brand-green ${
                 isSelected
-                  ? 'border-[#16A34A] bg-white ring-1 ring-[#16A34A]'
+                  ? 'border-brand-green bg-white ring-1 ring-brand-green'
                   : 'border-gray-200 hover:border-gray-300 bg-white'
               }`}
             >
@@ -219,7 +219,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
                 <Icon className={`w-6 h-6 ${choice.iconColor}`} aria-hidden="true" />
               </div>
               <div className="flex-grow">
-                <div className="font-bold text-gray-900 text-[15px]">{title}</div>
+                <div className="font-bold text-ink text-[15px]">{title}</div>
                 <div className="text-[14px] text-gray-500 font-medium mt-0.5">{description}</div>
               </div>
               <input
@@ -232,7 +232,7 @@ export function RoleChooser({ providers, onLogin }: RoleChooserProps = {}) {
               />
               <div className="relative w-6 h-6 flex items-center justify-center shrink-0" aria-hidden="true">
                 {isSelected ? (
-                  <CheckCircle className="w-6 h-6 text-[#16A34A] transition-transform duration-200 scale-100" />
+                  <CheckCircle className="w-6 h-6 text-brand-green transition-transform duration-200 scale-100" />
                 ) : (
                   <div className="w-6 h-6 rounded-full border-2 border-gray-200 transition-colors duration-200" />
                 )}

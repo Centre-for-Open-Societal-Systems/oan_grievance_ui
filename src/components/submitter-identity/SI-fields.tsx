@@ -21,7 +21,7 @@ export function siFieldId(name: string): string {
 }
 
 const INPUT_CLASS =
-  "w-full bg-white border border-gray-300 text-gray-700 py-2.5 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b8535]/20 focus:border-[#0b8535] text-sm transition-colors shadow-sm";
+  "w-full bg-white border border-gray-300 text-gray-700 py-2.5 px-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green-bright/20 focus:border-brand-green-bright text-sm transition-colors shadow-sm";
 
 /** A field that is shown but cannot be edited: greyed, so it does not look like something to fill in. */
 const READ_ONLY_INPUT_CLASS = `${INPUT_CLASS.replace("bg-white", "bg-gray-50").replace("text-gray-700", "text-gray-500")} cursor-not-allowed`;
@@ -47,7 +47,7 @@ export function FieldShell({ name, label, required, error, hint, className, chil
   const id = siFieldId(name);
   return (
     <div className={`min-w-0 ${className ?? ""}`}>
-      <label htmlFor={id} className="block text-sm font-semibold text-gray-800 mb-2">
+      <label htmlFor={id} className="block text-sm font-semibold text-ink mb-2">
         {label}
         {required && (
           <>

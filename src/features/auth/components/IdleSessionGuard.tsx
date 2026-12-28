@@ -29,12 +29,12 @@ export function IdleSessionGuard() {
       className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4"
     >
       <div className="w-full max-w-sm rounded-xl bg-white p-6 shadow-xl">
-        <h2 id="idle-warning-title" className="text-lg font-bold text-gray-900">
+        <h2 id="idle-warning-title" className="text-lg font-bold text-ink">
           {tUi("auth.stillThere")}
         </h2>
         <p className="mt-2 text-sm text-gray-600">
           You&apos;ve been inactive for a while. For your security, you&apos;ll be signed out in{' '}
-          <span className="font-semibold text-gray-900">{formatCountdown(secondsRemaining)}</span> unless you stay
+          <span className="font-semibold text-ink">{formatCountdown(secondsRemaining)}</span> unless you stay
           signed in.
         </p>
         <div className="mt-6 flex justify-end">

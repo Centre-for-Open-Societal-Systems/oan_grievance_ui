@@ -75,26 +75,26 @@ export function FarmerLookup({ faydaId, setIdentityValue, onFarmerAreas }: Farme
         type="button"
         onClick={() => void handleSearch()}
         disabled={!canSearch}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#16A34A] text-sm font-semibold text-[#0b8535] hover:bg-green-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-brand-green text-sm font-semibold text-brand-green-bright hover:bg-green-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Search className="w-4 h-4" />
         {status === "searching" ? t("searching") : t("search")}
       </button>
 
       {status === "notFound" && (
-        <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+        <p role="alert" className="mt-2 text-sm font-medium text-danger">
           {t("notFound")}
         </p>
       )}
       {status === "failed" && (
-        <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+        <p role="alert" className="mt-2 text-sm font-medium text-danger">
           {t("failed")}
         </p>
       )}
 
       {status === "found" && farmer && (
         <div className="mt-3 rounded-lg border border-green-200 bg-green-50/50 p-4">
-          <p className="flex items-center gap-2 text-sm font-semibold text-[#0b8535]">
+          <p className="flex items-center gap-2 text-sm font-semibold text-brand-green-bright">
             <UserCheck className="w-4 h-4" />
             {t("found")}
           </p>
@@ -102,7 +102,7 @@ export function FarmerLookup({ faydaId, setIdentityValue, onFarmerAreas }: Farme
             {details.map(([label, value]) => (
               <div key={label} className="flex gap-2">
                 <dt className="text-gray-500">{label}</dt>
-                <dd className="font-medium text-gray-900">{value || "—"}</dd>
+                <dd className="font-medium text-ink">{value || "—"}</dd>
               </div>
             ))}
           </dl>
@@ -110,12 +110,12 @@ export function FarmerLookup({ faydaId, setIdentityValue, onFarmerAreas }: Farme
             type="button"
             onClick={() => void handleUse()}
             disabled={filling}
-            className="mt-3 px-4 py-2 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors disabled:opacity-50"
+            className="mt-3 px-4 py-2 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-dark transition-colors disabled:opacity-50"
           >
             {filling ? t("filling") : t("useDetails")}
           </button>
           {fillFailed && (
-            <p role="alert" className="mt-2 text-sm font-medium text-red-600">
+            <p role="alert" className="mt-2 text-sm font-medium text-danger">
               {t("fillFailed")}
             </p>
           )}

@@ -73,10 +73,10 @@ export function AnimatedSelect({ options, value, onChange, placeholder, id, disa
         aria-controls={listboxId}
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
-        className={`w-full border rounded-lg px-4 py-2.5 text-sm text-left transition-all duration-200 cursor-pointer flex justify-between items-center focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-gray-50 ${isOpen ? 'border-[#16A34A] ring-1 ring-[#16A34A]' : 'border-gray-200 hover:border-gray-300 focus:border-[#16A34A] focus:ring-[#16A34A]'
+        className={`w-full border rounded-lg px-4 py-2.5 text-sm text-left transition-all duration-200 cursor-pointer flex justify-between items-center focus:outline-none focus:ring-1 disabled:cursor-not-allowed disabled:bg-gray-50 ${isOpen ? 'border-brand-green ring-1 ring-brand-green' : 'border-gray-200 hover:border-gray-300 focus:border-brand-green focus:ring-brand-green'
           }`}
       >
-        <span className={selectedLabel ? 'text-gray-700' : 'text-gray-400'}>{selectedLabel || placeholder}</span>
+        <span className={selectedLabel ? 'text-gray-700' : 'text-subtle'}>{selectedLabel || placeholder}</span>
         <ChevronDown size={16} className={`text-gray-500 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
@@ -95,7 +95,7 @@ export function AnimatedSelect({ options, value, onChange, placeholder, id, disa
                     triggerRef.current?.focus();
                   }}
                   className={`w-full px-4 py-2.5 text-sm text-left cursor-pointer transition-colors ${value === opt.value
-                    ? 'bg-[#16A34A]/10 text-[#16A34A] font-medium'
+                    ? 'bg-brand-green/10 text-brand-green-dark font-medium'
                     : 'text-gray-700 hover:bg-gray-50'
                     }`}
                 >

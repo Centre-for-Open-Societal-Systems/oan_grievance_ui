@@ -45,7 +45,7 @@ function renderTooltip(
     <div className={TOOLTIP_BOX}>
       <p className={TOOLTIP_TITLE}>{label}</p>
       <div className="flex flex-col gap-1.5 text-[13px]">
-        <span className="text-gray-900 font-bold">{t("avgDaysValue", { days: formatDays(row.days) })}</span>
+        <span className="text-ink font-bold">{t("avgDaysValue", { days: formatDays(row.days) })}</span>
         <span className="text-gray-500">{t("casesBehind", { count: row.resolved })}</span>
       </div>
     </div>

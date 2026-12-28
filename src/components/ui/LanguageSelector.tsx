@@ -61,7 +61,7 @@ export function LanguageSelector() {
         }}
         className={`flex items-center gap-2 border rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 cursor-pointer shadow-xs focus:outline-none ${
           isOpen
-            ? 'border-[#16A34A] bg-[#16A34A]/5 text-[#16A34A]'
+            ? 'border-brand-green bg-brand-green/5 text-brand-green'
             : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-300'
         }`}
       >
@@ -76,7 +76,7 @@ export function LanguageSelector() {
         <span className="text-sm font-medium">{activeLanguage.label}</span>
         <ChevronDown
           className={`w-4 h-4 text-gray-400 shrink-0 transition-transform duration-200 ${
-            isOpen ? 'rotate-180 text-[#16A34A]' : ''
+            isOpen ? 'rotate-180 text-brand-green' : ''
           }`}
         />
       </button>
@@ -98,7 +98,7 @@ export function LanguageSelector() {
                 setIsOpen(false);
               }}
               className={`w-full text-left px-4 py-2.5 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer transition-colors ${
-                activeLanguage.code === lang.code ? 'font-bold text-[#16A34A] bg-[#16A34A]/5' : 'text-gray-700'
+                activeLanguage.code === lang.code ? 'font-bold text-brand-green bg-brand-green/5' : 'text-gray-700'
               }`}
             >
               <span className="flex items-center gap-2.5">
@@ -112,7 +112,7 @@ export function LanguageSelector() {
                 </span>
                 <span>{lang.label}</span>
               </span>
-              {activeLanguage.code === lang.code && <Check className="w-4 h-4 text-[#16A34A]" />}
+              {activeLanguage.code === lang.code && <Check className="w-4 h-4 text-brand-green" />}
             </button>
           ))}
         </div>

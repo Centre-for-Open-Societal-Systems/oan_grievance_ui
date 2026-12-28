@@ -214,8 +214,8 @@ export function AddNodalOfficerModal({
         className="bg-white rounded-xl shadow-xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
       >
         <div className="px-6 py-5 border-b border-gray-200 flex justify-between items-center">
-          <h2 id="add-nodal-officer-title" className="text-xl font-bold text-gray-900">{t('addTitle', { tab: tabLabel })}</h2>
-          <button type="button" onClick={handleClose} className="text-gray-400 hover:text-red-500 transition-all duration-300 p-1.5 rounded-full hover:bg-red-50 hover:rotate-90 hover:scale-110">
+          <h2 id="add-nodal-officer-title" className="text-xl font-bold text-ink">{t('addTitle', { tab: tabLabel })}</h2>
+          <button type="button" onClick={handleClose} className="text-gray-400 hover:text-danger-ink transition-all duration-300 p-1.5 rounded-full hover:bg-red-50 hover:rotate-90 hover:scale-110">
             <X size={20} />
           </button>
         </div>
@@ -224,11 +224,11 @@ export function AddNodalOfficerModal({
         <form className="contents" onSubmit={(e) => { e.preventDefault(); void handleAdd(); }} noValidate>
           <div className="p-8 overflow-y-auto min-h-0 flex-1 flex flex-col gap-6">
             {formError && (
-              <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{formError}</div>
+              <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-danger-ink">{formError}</div>
             )}
 
             <div className="flex flex-col gap-2">
-              <label htmlFor={FIELD_IDS.user} className="text-sm font-bold text-gray-900">
+              <label htmlFor={FIELD_IDS.user} className="text-sm font-bold text-ink">
                 {t('findUser')} <RequiredMark />
               </label>
               <UserSearchField
@@ -247,7 +247,7 @@ export function AddNodalOfficerModal({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                   {!isReviewer && (
                     <div className="flex flex-col gap-2 md:col-span-2">
-                      <label htmlFor="add-officer-designation" className="text-sm font-bold text-gray-900">
+                      <label htmlFor="add-officer-designation" className="text-sm font-bold text-ink">
                         {t('designation')}
                       </label>
                       <AnimatedSelect
@@ -261,7 +261,7 @@ export function AddNodalOfficerModal({
                   )}
 
                   <div className="flex flex-col gap-2 md:col-span-2">
-                    <label htmlFor="add-officer-department" className="text-sm font-bold text-gray-900">
+                    <label htmlFor="add-officer-department" className="text-sm font-bold text-ink">
                       {t('department')}
                     </label>
                     <AnimatedSelect
@@ -276,7 +276,7 @@ export function AddNodalOfficerModal({
 
                   {needsLocation && areaLevel && (
                     <div className="flex flex-col gap-2 md:col-span-2">
-                      <label htmlFor={FIELD_IDS.location} className="text-sm font-bold text-gray-900">
+                      <label htmlFor={FIELD_IDS.location} className="text-sm font-bold text-ink">
                         {t(`area${areaLevel}`)} <RequiredMark />
                       </label>
                       <AreaSelect
@@ -299,7 +299,7 @@ export function AddNodalOfficerModal({
                   aria-describedby={errors.serviceCategories ? errorIdFor(FIELD_IDS.serviceCategories) : undefined}
                   className="flex flex-col gap-2"
                 >
-                  <span id={`${FIELD_IDS.serviceCategories}-label`} className="text-sm font-bold text-gray-900">
+                  <span id={`${FIELD_IDS.serviceCategories}-label`} className="text-sm font-bold text-ink">
                     {t('serviceCategories')} <RequiredMark />
                   </span>
                   <CategoryCoverageField
@@ -316,7 +316,7 @@ export function AddNodalOfficerModal({
 
                 {supervisorLevel && (
                   <div className="flex flex-col gap-2">
-                    <label htmlFor="add-officer-reports-to" className="text-sm font-bold text-gray-900">
+                    <label htmlFor="add-officer-reports-to" className="text-sm font-bold text-ink">
                       {t('reportsTo', { supervisor: supervisorLabel ?? '' })}
                     </label>
                     <ReportsToSelect
@@ -338,13 +338,13 @@ export function AddNodalOfficerModal({
           </div>
 
           <div className="px-8 py-5 flex justify-end gap-4 mt-4 border-t border-gray-100">
-            <button type="button" onClick={handleClose} disabled={isSubmitting} className="px-8 py-2.5 border border-[#1e293b] text-[#1e293b] rounded-lg text-sm font-bold hover:bg-gray-50 transition-colors disabled:opacity-50">
+            <button type="button" onClick={handleClose} disabled={isSubmitting} className="px-8 py-2.5 border border-ink-slate text-ink-slate rounded-lg text-sm font-bold hover:bg-gray-50 transition-colors disabled:opacity-50">
               {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 bg-[#16A34A] hover:bg-[#15803d] text-white rounded-lg text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-60"
             >
               <Save size={18} />
               {isSubmitting ? t('adding') : t('add')}

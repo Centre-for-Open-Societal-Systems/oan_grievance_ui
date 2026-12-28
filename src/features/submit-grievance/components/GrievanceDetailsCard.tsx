@@ -395,21 +395,21 @@ export function GrievanceDetailsCard({
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ">
+      <div className="bg-white rounded-xl border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ">
         {/* Card Header */}
         <div className="p-6 pb-4 border-b border-gray-200 flex items-start justify-between">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-[#078930]/10 flex items-center justify-center border border-[#078930]/20 flex-shrink-0">
-              <FileText className="w-6 h-6 text-[#0b8535]" />
+            <div className="w-12 h-12 rounded-xl bg-brand-green-flag/10 flex items-center justify-center border border-brand-green-flag/20 flex-shrink-0">
+              <FileText className="w-6 h-6 text-brand-green-dark" />
             </div>
             <div>
-              <h3 className="text-[17px] font-bold text-gray-900">{t("title")}</h3>
+              <h3 className="text-[17px] font-bold text-ink">{t("title")}</h3>
               <p className="text-sm text-gray-500 mt-0">{tWizard("subtitle")}</p>
             </div>
           </div>
           {!singlePage && (
           <div className="flex-shrink-0">
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-[#0b8535] border border-green-200">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green-dark border border-brand-green-dark/25">
               {tWizard("stepOf", { step: 2, total: 3 })}
             </span>
           </div>
@@ -421,8 +421,8 @@ export function GrievanceDetailsCard({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Service Category */}
             <div>
-              <label htmlFor="service-category" className="block text-sm font-semibold text-gray-800 mb-2">
-                {tRoot("admin.responseTemplates.serviceCategory")} {!isFarmer && <span className="text-red-500">*</span>}
+              <label htmlFor="service-category" className="block text-sm font-semibold text-ink mb-2">
+                {tRoot("common.serviceCategory")} {!isFarmer && <span className="text-danger">*</span>}
               </label>
               <AnimatedSelect
                 id="service-category"
@@ -447,8 +447,8 @@ export function GrievanceDetailsCard({
 
             {/* Grievance Type */}
             <div>
-              <label htmlFor="grievance-type" className="block text-sm font-semibold text-gray-800 mb-2">
-                {tRoot("caseDetail.grievanceType")} {!isFarmer && <span className="text-red-500">*</span>}
+              <label htmlFor="grievance-type" className="block text-sm font-semibold text-ink mb-2">
+                {tRoot("caseDetail.grievanceType")} {!isFarmer && <span className="text-danger">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-type"
@@ -474,8 +474,8 @@ export function GrievanceDetailsCard({
             {!singlePage && (<>
             {/* Region */}
             <div>
-              <label htmlFor="grievance-region" className="block text-sm font-semibold text-gray-800 mb-2">
-                {tRoot("organisation.fields.region.label")} {!locationLocked && <span className="text-red-500">*</span>}
+              <label htmlFor="grievance-region" className="block text-sm font-semibold text-ink mb-2">
+                {tRoot("organisation.fields.region.label")} {!locationLocked && <span className="text-danger">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-region"
@@ -501,8 +501,8 @@ export function GrievanceDetailsCard({
 
             {/* Zone / Sub-city */}
             <div>
-              <label htmlFor="grievance-zone" className="block text-sm font-semibold text-gray-800 mb-2">
-                {tRoot("organisation.fields.zone.label")} {!locationLocked && <span className="text-red-500">*</span>}
+              <label htmlFor="grievance-zone" className="block text-sm font-semibold text-ink mb-2">
+                {tRoot("organisation.fields.zone.label")} {!locationLocked && <span className="text-danger">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-zone"
@@ -535,8 +535,8 @@ export function GrievanceDetailsCard({
 
             {/* Woreda */}
             <div>
-              <label htmlFor="grievance-woreda" className="block text-sm font-semibold text-gray-800 mb-2">
-                {tRoot("organisation.fields.woreda.label")} {!locationLocked && <span className="text-red-500">*</span>}
+              <label htmlFor="grievance-woreda" className="block text-sm font-semibold text-ink mb-2">
+                {tRoot("organisation.fields.woreda.label")} {!locationLocked && <span className="text-danger">*</span>}
               </label>
               <AnimatedSelect
                 id="grievance-woreda"
@@ -568,7 +568,7 @@ export function GrievanceDetailsCard({
 
             {/* Kebele / Village */}
             <div>
-              <label htmlFor="grievance-kebele" className="block text-sm font-semibold text-gray-800 mb-2">
+              <label htmlFor="grievance-kebele" className="block text-sm font-semibold text-ink mb-2">
                 {tRoot("organisation.fields.kebele.label")}
               </label>
               <AnimatedSelect
@@ -595,7 +595,7 @@ export function GrievanceDetailsCard({
           {!singlePage && (<>
           {/* Service Provider / Branch / Office Name */}
           <div>
-            <label htmlFor="grievance-service-provider" className="block text-sm font-semibold text-gray-800 mb-2">
+            <label htmlFor="grievance-service-provider" className="block text-sm font-semibold text-ink mb-2">
               {t("serviceProviderLabel")}
             </label>
             <ServiceProviderCombobox id="grievance-service-provider" value={serviceProvider} onChange={setServiceProvider} />
@@ -604,8 +604,8 @@ export function GrievanceDetailsCard({
 
           {/* Description */}
           <div>
-            <label htmlFor="grievance-description" className="block text-sm font-semibold text-gray-800">
-              {voiceOnly ? t("voiceOnlyLabel") : t("descriptionLabel")} {(voiceOnly || !hasVoiceNote) && <span className="text-red-500">*</span>}
+            <label htmlFor="grievance-description" className="block text-sm font-semibold text-ink">
+              {voiceOnly ? t("voiceOnlyLabel") : t("descriptionLabel")} {(voiceOnly || !hasVoiceNote) && <span className="text-danger">*</span>}
             </label>
             <p id="grievance-description-help" className="mt-0.5 mb-2 text-[13px] text-gray-500">
               {voiceOnly ? t("voiceOnlyHelp") : t("descriptionHelp")}
@@ -641,7 +641,7 @@ export function GrievanceDetailsCard({
                       .join(" ")
                   }
                   placeholder={t("descriptionPlaceholder")}
-                  className={`w-full bg-white border border-gray-300 text-gray-900 py-3 px-4 rounded-lg focus:outline-none focus:border-[#0b8535] focus:ring-2 focus:ring-[#0b8535]/20 transition-all shadow-sm text-sm resize-y ${INVALID_INPUT_STYLES}`}
+                  className={`w-full bg-white border border-gray-300 text-ink py-3 px-4 rounded-lg focus:outline-none focus:border-brand-green-bright focus:ring-2 focus:ring-brand-green-bright/20 transition-all shadow-sm text-sm resize-y ${INVALID_INPUT_STYLES}`}
                 />
                 <CharacterCounter
                   id="grievance-description-count"
@@ -658,9 +658,9 @@ export function GrievanceDetailsCard({
 
           {/* Desired Outcome */}
           {!singlePage && (<div>
-            <label htmlFor="grievance-desired-outcome" className="flex items-center gap-2 text-sm font-semibold text-gray-800">
+            <label htmlFor="grievance-desired-outcome" className="flex items-center gap-2 text-sm font-semibold text-ink">
               {t("desiredOutcomeLabel")}
-              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-500">{t("optional")}</span>
+              <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-icon-slate border border-icon-slate/25">{t("optional")}</span>
             </label>
             <p id="grievance-desired-outcome-help" className="mt-0.5 mb-2 text-[13px] text-gray-500">
               {t("desiredOutcomeHelp")}
@@ -673,7 +673,7 @@ export function GrievanceDetailsCard({
               maxLength={DESIRED_OUTCOME_MAX_LENGTH}
               aria-describedby="grievance-desired-outcome-help grievance-desired-outcome-count"
               placeholder={t("desiredOutcomePlaceholder")}
-              className="w-full bg-white border border-gray-300 text-gray-900 py-3 px-4 rounded-lg focus:outline-none focus:border-[#0b8535] focus:ring-2 focus:ring-[#0b8535]/20 transition-all shadow-sm text-sm resize-y"
+              className="w-full bg-white border border-gray-300 text-ink py-3 px-4 rounded-lg focus:outline-none focus:border-brand-green-bright focus:ring-2 focus:ring-brand-green-bright/20 transition-all shadow-sm text-sm resize-y"
             />
             <CharacterCounter
               id="grievance-desired-outcome-count"
@@ -687,13 +687,13 @@ export function GrievanceDetailsCard({
           <div>
             <FileDropzone
               label={
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-sm font-semibold text-ink">
                   {t("evidenceLabel")}{" "}
                   {attachments.length > 0 && `(${attachments.length}/${MAX_ATTACHMENTS_PER_CASE})`}
                 </span>
               }
               prompt={tDocs.rich("prompt", {
-                strong: (chunks) => <span className="font-bold text-emerald-700">{chunks}</span>,
+                strong: (chunks) => <span className="font-bold text-brand-green-dark">{chunks}</span>,
               })}
               hint={t("documentsHint", { max: MAX_ATTACHMENTS_PER_CASE })}
               inputLabel={tDocs("label")}
@@ -726,7 +726,7 @@ export function GrievanceDetailsCard({
                             aria-label={`Remove ${item.fileName}`}
                             className="p-2.5 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
-                            <Trash2 className="w-5 h-5 text-red-500" />
+                            <Trash2 className="w-5 h-5 text-danger" />
                           </button>
                         </div>
                       }
@@ -739,7 +739,7 @@ export function GrievanceDetailsCard({
         </div>
 
         {/* Card Footer */}
-        <div className="bg-[#F3F4F8]/50 p-4 border-t border-[#E5E7EB] rounded-b-xl">
+        <div className="bg-page-cool/50 p-4 border-t border-line rounded-b-xl">
           {(error || limitNote) && (
             <ErrorAlert id="grievance-details-error" className="mb-4">
               {[error, limitNote].filter(Boolean).join(" ")}
@@ -755,12 +755,12 @@ export function GrievanceDetailsCard({
                 {tRootWizard("organisation.actions.back")}
               </button>)}
               <Info className="w-4 h-4 text-blue-600 mr-1.5" />
-              <span>{tWizard.rich("requiredNote", { star: () => <span className="text-red-500">*</span> })}</span>
+              <span>{tWizard.rich("requiredNote", { star: () => <span className="text-danger">*</span> })}</span>
             </div>
             {!singlePage && (<div className="flex items-center gap-3">
               <button
                 onClick={handleNext}
-                className="flex items-center gap-2 px-5 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#10883c] transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-[#0b8535]/50 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center gap-2 px-5 py-3 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-dark transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green-bright/50 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {tWizard("saveContinue")}
                 <ArrowRight className="w-4 h-4" />
@@ -781,7 +781,7 @@ export function GrievanceDetailsCard({
           <div className="bg-white rounded-2xl shadow-xl w-full max-w-3xl flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             {/* Modal Header */}
             <div className="flex items-center justify-between p-4 border-b border-gray-100">
-              <h3 id="preview-modal-title" className="text-lg font-bold text-gray-900 truncate pr-4">
+              <h3 id="preview-modal-title" className="text-lg font-bold text-ink truncate pr-4">
                 {previewItem.fileName}
               </h3>
               <button
@@ -801,12 +801,12 @@ export function GrievanceDetailsCard({
             <div className="p-4 bg-gray-50/50 flex justify-center items-center overflow-auto max-h-[75vh]">
               {previewLoading ? (
                 <div className="py-16 flex flex-col items-center justify-center text-gray-500">
-                  <Loader2 className="w-10 h-10 text-[#16A34A] animate-spin mb-3" />
+                  <Loader2 className="w-10 h-10 text-brand-green animate-spin mb-3" />
                   <p className="text-sm font-medium">{t("loadingPreview")}</p>
                 </div>
               ) : previewError ? (
-                <div className="py-12 flex flex-col items-center justify-center text-red-600">
-                  <AlertTriangle className="w-12 h-12 mb-3 text-red-500" />
+                <div className="py-12 flex flex-col items-center justify-center text-danger">
+                  <AlertTriangle className="w-12 h-12 mb-3 text-danger" />
                   <p className="text-sm font-semibold">{previewError}</p>
                 </div>
               ) : previewUrl ? (

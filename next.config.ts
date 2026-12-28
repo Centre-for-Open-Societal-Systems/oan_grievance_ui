@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
     "grievance.openg2p.localtest.me",
     "*.openg2p.localtest.me",
     "*.localtest.me",
+    "grv-local.qa.oanstaging.com",
   ],
   poweredByHeader: false,
   images: {

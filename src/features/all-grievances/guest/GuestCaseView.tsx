@@ -32,14 +32,14 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
   const dueDate = data.sla?.sla_due_date ? new Date(data.sla.sla_due_date) : null;
 
   return (
-    <main className="min-h-screen bg-[#F8F9FA]">
+    <main className="min-h-screen bg-surface-alt">
       <header className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-4">
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold text-gray-900">
+          <h1 className="truncate text-lg font-bold text-ink">
             {t('title', { ticket: displayTicket(data.ticket_number) })}
           </h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-gray-600">
-            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-indigo-700">
+            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-icon-violet border border-icon-violet/25">
               {data.status}
             </span>
             {dueDate && !Number.isNaN(dueDate.getTime()) ? (
@@ -64,7 +64,7 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
       </p>
 
       {refreshError ? (
-        <p role="alert" className="mx-6 mt-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">
+        <p role="alert" className="mx-6 mt-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-danger-ink">
           {refreshError}
         </p>
       ) : null}
@@ -73,8 +73,8 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
         <div className="lg:col-span-2">
           <CommentsAndCommunication canManageCase={false} timelineData={timelineData} />
         </div>
-        <section className="flex flex-col overflow-hidden rounded-xl border border-[#F1F3F4] bg-white shadow-sm">
-          <h2 className="flex items-center gap-3 border-b border-gray-200 p-5 text-xl font-bold text-[#141F2B]">
+        <section className="flex flex-col overflow-hidden rounded-xl border border-line-soft bg-white shadow-sm">
+          <h2 className="flex items-center gap-3 border-b border-gray-200 p-5 text-xl font-bold text-ink-night">
             <Paperclip className="h-5 w-5 text-indigo-600" strokeWidth={2.5} aria-hidden="true" />
             {t('files')}
           </h2>
@@ -89,7 +89,7 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
                       <FileText className="h-4 w-4" aria-hidden="true" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block truncate text-sm font-semibold text-gray-900">
+                      <span className="block truncate text-sm font-semibold text-ink">
                         {file.file_name || file.name}
                       </span>
                       <span className="text-xs text-gray-500">{formatAttachmentSize(file.file_size ?? 0)}</span>

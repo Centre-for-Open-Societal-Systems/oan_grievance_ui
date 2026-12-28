@@ -119,100 +119,100 @@ export function CommentsAndCommunication({
     const type = event.entryType.toLowerCase();
     if (event.isInternal) {
       return {
-        badgeClass: 'bg-amber-100 text-amber-800 border border-amber-200',
+        badgeClass: 'bg-amber text-ink border border-amber',
         icon: <AlertCircle className="h-3 w-3 shrink-0" />,
-        avatarBg: 'bg-amber-600 text-white',
-        cardBg: 'bg-[#FFF9E5] border border-amber-200/70 text-amber-950',
+        avatarBg: 'bg-amber text-ink-strong',
+        cardBg: 'bg-note-wash border border-amber text-ink',
       };
     }
     if (type === 'resolution' || type.includes('resol')) {
       return {
-        badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+        badgeClass: 'bg-emerald-50 text-brand-green-dark border border-brand-green-dark/25',
         icon: <CheckCircle2 className="h-3 w-3 shrink-0" />,
-        avatarBg: 'bg-emerald-600 text-white',
-        cardBg: 'bg-emerald-50/40 border border-emerald-100 text-gray-800',
+        avatarBg: 'bg-brand-green text-white',
+        cardBg: 'bg-emerald-50/40 border border-emerald-100 text-ink',
       };
     }
     if (type === 'rejection' || type.includes('reject')) {
       return {
-        badgeClass: 'bg-rose-50 text-rose-700 border border-rose-200',
+        badgeClass: 'bg-rose-50 text-icon-red border border-icon-red/25',
         icon: <XCircle className="h-3 w-3 shrink-0" />,
-        avatarBg: 'bg-rose-600 text-white',
-        cardBg: 'bg-rose-50/40 border border-rose-100 text-gray-800',
+        avatarBg: 'bg-danger text-white',
+        cardBg: 'bg-rose-50/40 border border-rose-100 text-ink',
       };
     }
     if (type === 'response' || type.includes('dept')) {
       return {
-        badgeClass: 'bg-green-50 text-green-700 border border-green-200',
+        badgeClass: 'bg-green-50 text-brand-green-dark border border-brand-green-dark/25',
         icon: <FileText className="h-3 w-3 shrink-0" />,
-        avatarBg: 'bg-emerald-700 text-white',
-        cardBg: 'bg-green-50/50 border border-green-200/60 text-gray-800',
+        avatarBg: 'bg-brand-green-dark text-white',
+        cardBg: 'bg-green-50/50 border border-green-200/60 text-ink',
       };
     }
     if (type === 'status_change' || type.includes('status')) {
       return {
-        badgeClass: 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+        badgeClass: 'bg-indigo-50 text-icon-violet border border-icon-violet/25',
         icon: <TrendingUp className="h-3 w-3 shrink-0" />,
         avatarBg: 'bg-indigo-600 text-white',
-        cardBg: 'bg-indigo-50/40 border border-indigo-100 text-gray-800',
+        cardBg: 'bg-indigo-50/40 border border-indigo-100 text-ink',
       };
     }
     if (type === 'info_request') {
       return {
-        badgeClass: 'bg-purple-50 text-purple-700 border border-purple-200',
+        badgeClass: 'bg-purple-50 text-icon-violet border border-icon-violet/25',
         icon: <HelpCircle className="h-3 w-3 shrink-0" />,
         avatarBg: 'bg-purple-700 text-white',
-        cardBg: 'bg-purple-50/40 border border-purple-100 text-gray-800',
+        cardBg: 'bg-purple-50/40 border border-purple-100 text-ink',
       };
     }
     if (type === 'assignment') {
       return {
-        badgeClass: 'bg-cyan-50 text-cyan-700 border border-cyan-200',
+        badgeClass: 'bg-info text-ink border border-info',
         icon: <UserCheck className="h-3 w-3 shrink-0" />,
         avatarBg: 'bg-cyan-700 text-white',
-        cardBg: 'bg-cyan-50/40 border border-cyan-100 text-gray-800',
+        cardBg: 'bg-info/40 border border-info text-ink',
       };
     }
     if (type === 'escalation') {
       return {
-        badgeClass: 'bg-orange-50 text-orange-700 border border-orange-200',
+        badgeClass: 'bg-amber text-ink border border-amber',
         icon: <AlertCircle className="h-3 w-3 shrink-0" />,
         avatarBg: 'bg-orange-600 text-white',
-        cardBg: 'bg-orange-50/40 border border-orange-100 text-gray-800',
+        cardBg: 'bg-amber/40 border border-amber text-ink',
       };
     }
     if (type === 'submission') {
       return {
-        badgeClass: 'bg-slate-100 text-slate-700 border border-slate-200',
+        badgeClass: 'bg-slate-100 text-icon-slate border border-icon-slate/25',
         icon: null,
         avatarBg: 'bg-gray-800 text-white',
-        cardBg: 'bg-gray-50 border border-gray-200/80 text-gray-800',
+        cardBg: 'bg-gray-50 border border-gray-200/80 text-ink',
       };
     }
     // Default public message
     return {
-      badgeClass: 'bg-blue-50 text-blue-700 border border-blue-200',
+      badgeClass: 'bg-blue-50 text-icon-blue border border-icon-blue/25',
       icon: <Send className="h-3 w-3 shrink-0" />,
-      avatarBg: event.authorType === 'officer' ? 'bg-emerald-700 text-white' : 'bg-gray-800 text-white',
-      cardBg: 'bg-gray-50 border border-gray-200 text-gray-800',
+      avatarBg: event.authorType === 'officer' ? 'bg-brand-green-dark text-white' : 'bg-gray-800 text-white',
+      cardBg: 'bg-gray-50 border border-gray-200 text-ink',
     };
   };
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm flex flex-col min-h-[500px]">
+      <div className="bg-white rounded-xl border border-line-soft shadow-sm flex flex-col min-h-[500px]">
         <div className="flex items-center justify-between px-6 py-3 border-b border-gray-200 shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
               <MessageCircle className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-lg font-bold text-gray-900 inline-block">{tUi("caseDetailPanel.commentsCommunication")}</h3>
+              <h3 className="text-lg font-bold text-ink inline-block">{tUi("caseDetailPanel.commentsCommunication")}</h3>
               <p className="text-sm text-gray-500">{t('messageCount', { count: visibleMessageCount })}</p>
             </div>
           </div>
           {isLoading && (
-            <div className="flex items-center gap-1.5 text-xs text-indigo-600 font-medium bg-indigo-50 px-2.5 py-1 rounded-full">
+            <div className="flex items-center gap-1.5 text-xs text-icon-violet border border-icon-violet/25 font-medium bg-indigo-50 px-2.5 py-1 rounded-full">
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
               <span>{tUi("caseDetailPanel.updating")}</span>
             </div>
@@ -222,12 +222,12 @@ export function CommentsAndCommunication({
         <div className="p-6 overflow-y-auto flex-1 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
           {error ? (
             <div className="p-6 text-center flex flex-col items-center justify-center gap-3 bg-red-50/50 rounded-xl border border-red-100">
-              <AlertCircle className="h-8 w-8 text-red-500" />
-              <p className="text-sm font-medium text-red-800">{error}</p>
+              <AlertCircle className="h-8 w-8 text-danger" />
+              <p className="text-sm font-medium text-danger">{error}</p>
               {onRetry && (
                 <button
                   onClick={onRetry}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-red-200 rounded-lg text-xs font-semibold text-red-700 hover:bg-red-50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-red-200 rounded-lg text-xs font-semibold text-danger-ink hover:bg-red-50 transition-colors"
                 >
                   <RefreshCw className="h-3.5 w-3.5" /> {tUi("dashboard.overview.retry")}
                 </button>
@@ -242,7 +242,7 @@ export function CommentsAndCommunication({
             <div className="py-20 text-center flex flex-col items-center justify-center gap-2 text-gray-400">
               <MessageCircle className="h-10 w-10 stroke-1 text-gray-300" />
               <p className="text-sm font-medium text-gray-600">{tUi("caseDetailPanel.noCommunicationActivityRecordedYet")}</p>
-              <p className="text-xs text-gray-400">{tUi("caseDetailPanel.publicMessagesAndOfficerResponses")}</p>
+              <p className="text-xs text-subtle">{tUi("caseDetailPanel.publicMessagesAndOfficerResponses")}</p>
             </div>
           ) : (
             <div className="flex flex-col gap-6 relative">
@@ -269,7 +269,7 @@ export function CommentsAndCommunication({
                           {event.initials}
                         </div>
                         <div className="flex items-center gap-2 flex-nowrap min-w-0 overflow-hidden">
-                          <span className="font-bold text-gray-900 whitespace-nowrap truncate">
+                          <span className="font-bold text-ink whitespace-nowrap truncate">
                             {event.authorName}
                           </span>
                           {event.authorRole && event.authorRole !== event.authorName && (
@@ -312,12 +312,12 @@ export function CommentsAndCommunication({
                             <div className="space-y-3">
                               <div>
                                 <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">{tUi("caseDetailPanel.actionTaken")}</h4>
-                                <p className="text-sm text-gray-900 font-medium leading-relaxed whitespace-pre-wrap">{event.actionTaken}</p>
+                                <p className="text-sm text-ink font-medium leading-relaxed whitespace-pre-wrap">{event.actionTaken}</p>
                               </div>
                               {event.resolutionSummary && (
                                 <div>
                                   <h4 className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-1">{tUi("caseDetailPanel.resolutionSummary")}</h4>
-                                  <p className="text-sm text-gray-900 font-medium leading-relaxed whitespace-pre-wrap">{event.resolutionSummary}</p>
+                                  <p className="text-sm text-ink font-medium leading-relaxed whitespace-pre-wrap">{event.resolutionSummary}</p>
                                 </div>
                               )}
                             </div>
@@ -354,7 +354,7 @@ export function CommentsAndCommunication({
                                   <Paperclip className="h-3 w-3 text-gray-400 group-hover:text-indigo-600" />
                                   <span className="truncate max-w-[200px]">{att.file_name || att.name}</span>
                                   {att.file_size ? (
-                                    <span className="text-[10px] text-gray-400 font-normal">
+                                    <span className="text-[10px] text-subtle font-normal">
                                       ({(att.file_size / 1024).toFixed(0)} KB)
                                     </span>
                                   ) : null}
@@ -376,7 +376,7 @@ export function CommentsAndCommunication({
                       {(event.fromStatus || event.toStatus || event.action) && (
                         <div className="ml-[60px] mt-2.5 flex items-center gap-2 text-xs font-medium text-gray-500 flex-wrap">
                           <div className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
-                            <ChevronRight className="h-3 w-3 text-gray-400" />
+                            <ChevronRight className="h-3 w-3 text-icon-slate" />
                           </div>
 
                           {event.action && (
@@ -386,7 +386,7 @@ export function CommentsAndCommunication({
                           )}
 
                           {event.action && (event.fromStatus || event.toStatus) && (
-                            <span className="text-gray-400 mx-0.5">•</span>
+                            <span className="text-subtle mx-0.5">•</span>
                           )}
 
                           {event.fromStatus && (
@@ -394,7 +394,7 @@ export function CommentsAndCommunication({
                               {event.fromStatus}
                             </span>
                           )}
-                          {event.fromStatus && event.toStatus && <span className="text-gray-400">→</span>}
+                          {event.fromStatus && event.toStatus && <span className="text-subtle">→</span>}
                           {event.toStatus && (
                             <span className="px-2 py-0.5 bg-indigo-50 text-indigo-600 rounded font-medium whitespace-nowrap">
                               {event.toStatus}

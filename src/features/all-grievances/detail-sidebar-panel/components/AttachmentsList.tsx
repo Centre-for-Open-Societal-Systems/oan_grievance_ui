@@ -52,12 +52,12 @@ export function AttachmentsList({
   }, [attachments]);
 
   return (
-    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm overflow-hidden flex flex-col">
+    <div className="bg-white rounded-xl border border-line-soft shadow-sm overflow-hidden flex flex-col">
       <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white">
         <div className="w-6 flex justify-center">
           <Paperclip className="h-5 w-5 text-indigo-600" strokeWidth={2.5} />
         </div>
-        <h3 className="text-xl font-bold text-[#141F2B]">{tUi("caseDetailPanel.attachments")}</h3>
+        <h3 className="text-xl font-bold text-ink-night">{tUi("caseDetailPanel.attachments")}</h3>
       </div>
 
       <div className="px-5 py-3">
@@ -69,7 +69,7 @@ export function AttachmentsList({
         )}
 
         {!isLoading && error && (
-          <div role="alert" className="flex items-center gap-2 py-4 text-red-600 text-sm">
+          <div role="alert" className="flex items-center gap-2 py-4 text-danger text-sm">
             <AlertTriangle className="w-4 h-4" />
             {tUi("caseDetailPanel.couldNotLoadAttachmentsFor")}
           </div>
@@ -92,7 +92,7 @@ export function AttachmentsList({
                 <FileText className="h-4 w-4" />
               </div>
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-gray-900 truncate">{row.file_name}</p>
+                <p className="text-sm font-semibold text-ink truncate">{row.file_name}</p>
                 <div className="flex items-center gap-2 mt-0.5">
                   <span className="text-xs text-gray-500">{formatAttachmentSize(row.size_bytes)}</span>
                   {scanStatusBadge(row)}

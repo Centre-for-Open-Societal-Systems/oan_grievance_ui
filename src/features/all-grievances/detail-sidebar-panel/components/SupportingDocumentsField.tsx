@@ -64,7 +64,7 @@ export function SupportingDocumentsField({
     <FileDropzone
       label={t("label")}
       prompt={t.rich("prompt", {
-        strong: (chunks) => <span className="font-bold text-emerald-700">{chunks}</span>,
+        strong: (chunks) => <span className="font-bold text-brand-green-dark">{chunks}</span>,
       })}
       hint={t("hint")}
       inputLabel={t("label")}
@@ -85,7 +85,7 @@ export function SupportingDocumentsField({
                   onClick={() => onChange(files.filter((f) => f !== file))}
                   aria-label={t("remove", { name: file.name })}
                   disabled={disabled}
-                  className="rounded p-1 text-gray-400 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  className="rounded p-1 text-gray-400 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-success"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>

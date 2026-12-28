@@ -483,6 +483,7 @@ Tailwind v4 is configured entirely in CSS — there is no `tailwind.config.js`/`
 ```
 
 - All design tokens (color, spacing, radius, type scale) are declared once in `@theme` and consumed as Tailwind utilities (`bg-brand-500`) — never as raw hex/px values sprinkled through components.
+- **Colours live in `src/app/globals.css` only** (the `@theme inline` block: `brand-*`, `ink*`, `muted`, `line*`, `surface*`, status/tag tokens). Use token classes (`bg-brand-green`, `text-ink`, `border-line-soft`); in non-class code (Recharts props, colour maps) use `var(--color-…)`. Never write a raw hex in a class name, a string or a `style` prop — a new colour gets a token first.
 - Content detection is automatic in v4 — do not add a manual `content: [...]` array back.
 - `@apply` is allowed only inside `shared/ui` primitives for genuinely repeated utility clusters; feature code composes utility classes directly in JSX.
 - **lucide-react**: import only the icons used (`import { AlertCircle } from 'lucide-react'`) — never `import * as Icons`.

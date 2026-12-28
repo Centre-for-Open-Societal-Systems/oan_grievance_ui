@@ -82,8 +82,8 @@ export function OfficerFiltersDrawer({
         className={`fixed inset-y-0 right-0 w-95 bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-2 text-gray-800">
-            <div className="p-1.5 bg-[#16A34A]/10 text-[#16A34A] rounded-md">
+          <div className="flex items-center gap-2 text-ink">
+            <div className="p-1.5 bg-brand-green/10 text-brand-green rounded-md">
               <SlidersHorizontal className="h-4 w-4" />
             </div>
             <h3 id="officer-filters-title" className="font-bold text-base">{tUi("grievanceList.advancedFilters")}</h3>
@@ -142,7 +142,7 @@ export function OfficerFiltersDrawer({
           <button
             type="button"
             onClick={() => onApply(draft)}
-            className="flex-1 px-4 py-3 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors flex items-center justify-center gap-2 shadow-sm"
+            className="flex-1 px-4 py-3 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-hover transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             {tUi("grievanceList.filters.apply")}
             {draftCount > 0 && (

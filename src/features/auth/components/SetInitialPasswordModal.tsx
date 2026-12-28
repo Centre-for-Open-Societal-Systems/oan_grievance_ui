@@ -16,7 +16,7 @@ const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const INPUT_CLASS =
-  'w-full pl-10 pr-12 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm';
+  'w-full pl-10 pr-12 py-3 bg-white border border-line-strong rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm';
 
 type SetPasswordField = 'temporaryPassword' | 'newPassword' | 'confirmPassword';
 
@@ -186,14 +186,14 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
         aria-labelledby="set-initial-password-title"
         className="bg-white rounded-2xl shadow-2xl w-full max-w-[460px] flex flex-col overflow-hidden max-h-[90vh]"
       >
-        <div className="flex items-center justify-between p-5 border-b border-[#E5E7EB]">
-          <h2 id="set-initial-password-title" className="text-[18px] font-bold text-[#1F2937]">
+        <div className="flex items-center justify-between p-5 border-b border-line">
+          <h2 id="set-initial-password-title" className="text-[18px] font-bold text-ink">
             {tUi("auth.setYourPassword")}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            aria-label={tUi("admin.responseTemplates.close")}
+            aria-label={tUi("common.close")}
             className="p-1.5 text-gray-400 hover:text-gray-600 rounded-full hover:bg-gray-100 transition-colors"
           >
             <X size={20} />
@@ -215,7 +215,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
                 {tUi("auth.temporaryPassword")}
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle">
                   <KeyRound className="w-5 h-5" />
                 </span>
                 <input
@@ -237,7 +237,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
                 {tUi("auth.newPassword")}
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle">
                   <Lock className="w-5 h-5" />
                 </span>
                 <input
@@ -253,7 +253,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
                   type="button"
                   onClick={() => setShowPasswords((shown) => !shown)}
                   aria-label={showPasswords ? 'Hide passwords' : 'Show passwords'}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9CA3AF] hover:text-[#4B5563] transition-colors"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-subtle hover:text-ink-soft transition-colors"
                 >
                   {showPasswords ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -266,7 +266,7 @@ export function SetInitialPasswordModal({ email, onClose, onDone }: SetInitialPa
                 {tUi("auth.confirmNewPassword")}
               </label>
               <div className="relative">
-                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle">
                   <Lock className="w-5 h-5" />
                 </span>
                 <input

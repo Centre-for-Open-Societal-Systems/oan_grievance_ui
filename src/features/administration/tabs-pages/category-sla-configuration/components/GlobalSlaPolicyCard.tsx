@@ -17,7 +17,7 @@ function booleanFromApproval(value: DeferralApproval): boolean {
 }
 
 const inputClass =
-    'w-full bg-white border border-gray-200 rounded-lg py-2.5 px-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent disabled:bg-gray-50 disabled:text-gray-400';
+    'w-full bg-white border border-gray-200 rounded-lg py-2.5 px-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent disabled:bg-gray-50 disabled:text-gray-400';
 
 /** The installation-wide SLA policy (GET/PATCH /api/v1/sla-policy). */
 export function GlobalSlaPolicyCard({
@@ -120,24 +120,24 @@ export function GlobalSlaPolicyCard({
                     onChange={() => setDeferralPolicy(value)}
                     className="peer sr-only"
                 />
-                <div className="w-5 h-5 border border-gray-300 rounded-full group-hover:border-[#16A34A] peer-checked:border-[#16A34A] peer-focus-visible:ring-2 peer-focus-visible:ring-[#16A34A] transition-colors"></div>
-                {deferralPolicy === value && <div className="absolute w-2.5 h-2.5 bg-[#16A34A] rounded-full"></div>}
+                <div className="w-5 h-5 border border-gray-300 rounded-full group-hover:border-brand-green peer-checked:border-brand-green peer-focus-visible:ring-2 peer-focus-visible:ring-brand-green transition-colors"></div>
+                {deferralPolicy === value && <div className="absolute w-2.5 h-2.5 bg-brand-green rounded-full"></div>}
             </div>
-            <span className="text-sm font-medium text-gray-800">{label}</span>
+            <span className="text-sm font-medium text-ink">{label}</span>
         </label>
     );
 
     return (
-        <div className="bg-white border border-gray-200 rounded-xl shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 mb-6">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 mb-6">
             <div className="p-6 pb-4 border-b border-gray-200">
-                <h2 className="text-base font-semibold text-gray-900 mb-1">{t('title')}</h2>
+                <h2 className="text-base font-semibold text-ink mb-1">{t('title')}</h2>
                 <p className="text-sm text-gray-500">{t('description')}</p>
             </div>
 
             <div className="p-6">
                 <div className="grid grid-cols-2 gap-8 mb-8">
                     <div className="flex flex-col gap-2">
-                        <label htmlFor="sla-max-deferral" className="text-sm font-medium text-gray-800">{t('maxDeferralLabel')}</label>
+                        <label htmlFor="sla-max-deferral" className="text-sm font-medium text-ink">{t('maxDeferralLabel')}</label>
                         <input
                             id="sla-max-deferral"
                             type="text"
@@ -165,7 +165,7 @@ export function GlobalSlaPolicyCard({
                 {message && (
                     <span
                         role={message.kind === 'error' ? 'alert' : 'status'}
-                        className={`mr-auto text-xs font-medium ${message.kind === 'error' ? 'text-red-600' : 'text-[#16A34A]'}`}
+                        className={`mr-auto text-xs font-medium ${message.kind === 'error' ? 'text-danger' : 'text-brand-green'}`}
                     >
                         {message.text}
                     </span>
@@ -175,7 +175,7 @@ export function GlobalSlaPolicyCard({
                         type="button"
                         disabled={!editable || isSaving}
                         onClick={() => void handleSave()}
-                        className="flex items-center gap-2 bg-[#16A34A] hover:bg-[#10883c] text-white px-5 py-3 rounded-lg font-bold transition-colors text-sm disabled:opacity-50 disabled:pointer-events-none"
+                        className="flex items-center gap-2 bg-brand-green hover:bg-brand-green-dark text-white px-5 py-3 rounded-lg font-bold transition-colors text-sm disabled:opacity-50 disabled:pointer-events-none"
                     >
                         <Save className="w-4 h-4" />
                         {t('saveButton')}

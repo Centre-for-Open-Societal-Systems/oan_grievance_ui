@@ -33,7 +33,7 @@ export function RenderErrorFallback({ error, reset }: RenderErrorFallbackProps) 
 
   return (
     <div role="alert" className="mx-auto mt-16 max-w-md rounded-lg bg-white p-6 text-center shadow">
-      <h1 className="text-lg font-semibold text-gray-900">{t('title')}</h1>
+      <h1 className="text-lg font-semibold text-ink">{t('title')}</h1>
       <p className="mt-2 text-sm text-gray-600">{t('body')}</p>
       <p className="mt-2 text-xs text-gray-500">{t('reference', { id: reference })}</p>
       <div className="mt-4 flex justify-center gap-3">

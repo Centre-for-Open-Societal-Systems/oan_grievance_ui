@@ -1237,6 +1237,18 @@
     "firstTimeSignIn": "Al-jalqabaatiif <b>{email}</b> seenaa jirtu."
   },
   "common": {
+    "accessToGrievance": "Dhaqqabummaa Komii",
+    "cancel": "Haqi",
+    "close": "Cufi",
+    "email": "Imeelii",
+    "channel": "Sarara",
+    "department": "Kutaa",
+    "roleLevel": "Role Level",
+    "retry": "Irra deebi'aa yaalaa",
+    "next": "Itti Aanu",
+    "serviceCategory": "Gosa tajaajilaa",
+    "previous": "Kan Duraa",
+    "to": "Gara",
     "profile": "Profaayilii",
     "language": "Afaan",
     "countryCode": "Koodii Biyyaa"

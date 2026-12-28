@@ -25,7 +25,7 @@ export function CharacterCounter({ id, count, max, className = '' }: CharacterCo
     <>
       <p
         id={id}
-        className={`text-[11px] font-medium tabular-nums ${nearLimit ? 'text-amber-600' : 'text-gray-400'} ${className}`}
+        className={`text-[11px] font-medium tabular-nums ${nearLimit ? 'text-ink' : 'text-subtle'} ${className}`}
       >
         {t('characterCount', { count, max })}
       </p>

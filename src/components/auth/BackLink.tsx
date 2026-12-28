@@ -22,7 +22,7 @@ export function BackLink({ href, label = 'Back' }: BackLinkProps) {
         event.preventDefault();
         router.back();
       }}
-      className="inline-flex items-center space-x-2 text-[#4B5563] hover:text-[#111827] font-medium text-sm transition-colors"
+      className="inline-flex items-center space-x-2 text-ink-soft hover:text-ink-strong font-medium text-sm transition-colors"
     >
       <ArrowLeft size={16} strokeWidth={2.5} />
       <span>{label}</span>

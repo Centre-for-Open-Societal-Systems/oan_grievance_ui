@@ -32,7 +32,7 @@ export function OfficerToolbar({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={tUi("userManagement.list.searchOfficers")}
           aria-label={tUi("userManagement.list.searchOfficers2")}
-          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#16A34A] focus:ring-1 focus:ring-[#16A34A] text-gray-700 placeholder:text-gray-400 transition-colors"
+          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green text-gray-700 placeholder:text-subtle transition-colors"
         />
       </div>
 
@@ -40,14 +40,14 @@ export function OfficerToolbar({
         type="button"
         onClick={onOpenFilters}
         className={`inline-flex items-center justify-center gap-2 px-4 py-2.5 border rounded-lg text-sm font-medium transition-colors ${activeFilterCount > 0
-          ? 'border-[#16A34A] text-[#16A34A] bg-[#16A34A]/5'
+          ? 'border-brand-green text-brand-green bg-brand-green/5'
           : 'border-gray-200 text-gray-600 hover:bg-gray-50'
           }`}
       >
         <SlidersHorizontal size={16} />
         {tUi("grievanceList.advancedFilters")}
         {activeFilterCount > 0 && (
-          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[#16A34A] text-white text-[10px] font-bold">
+          <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-brand-green text-white text-[10px] font-bold">
             {activeFilterCount}
           </span>
         )}
@@ -57,7 +57,7 @@ export function OfficerToolbar({
         <button
           type="button"
           onClick={onAddClick}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-[#16A34A] hover:bg-[#15803d] text-white rounded-lg text-sm font-bold transition-colors"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg text-sm font-bold transition-colors"
         >
           <Plus size={18} />
           {addButtonLabel}

@@ -52,13 +52,13 @@ export function SessionEndedNotice({ suppressed = false, className }: SessionEnd
       role="status"
       className={
         className ??
-        'w-full mb-6 p-4 bg-amber-50 border border-amber-200 rounded-xl flex items-start gap-3'
+        'w-full mb-6 p-4 bg-amber border border-amber rounded-xl flex items-start gap-3'
       }
     >
-      <Icon className="mt-0.5 shrink-0 text-amber-600" size={18} strokeWidth={2.5} aria-hidden="true" />
+      <Icon className="mt-0.5 shrink-0 text-ink" size={18} strokeWidth={2.5} aria-hidden="true" />
       <div>
-        <p className="text-sm font-bold text-amber-900">{notice.title}</p>
-        <p className="mt-0.5 text-sm font-medium text-amber-900/90">{notice.body}</p>
+        <p className="text-sm font-bold text-ink">{notice.title}</p>
+        <p className="mt-0.5 text-sm font-medium text-ink">{notice.body}</p>
       </div>
     </div>
   );

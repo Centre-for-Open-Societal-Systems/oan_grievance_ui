@@ -63,7 +63,7 @@ export function DuplicateReviewPanel({
         <button
           type="button"
           onClick={() => onOpenTicket(duplicateOf)}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-success"
         >
           <ExternalLink className="h-4 w-4" aria-hidden="true" />
           {t('openMain')}
@@ -91,18 +91,18 @@ export function DuplicateReviewPanel({
   return (
     <section
       aria-label={t('flaggedTitle')}
-      className="rounded-xl border border-amber-200 bg-amber-50 p-5 flex flex-col gap-4"
+      className="rounded-xl border border-amber bg-amber p-5 flex flex-col gap-4"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <ScanSearch className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
+          <ScanSearch className="mt-0.5 h-5 w-5 shrink-0 text-ink" aria-hidden="true" />
           <div>
-            <h3 className="text-sm font-bold text-amber-900">{t('flaggedTitle')}</h3>
-            <p className="text-sm text-amber-800">{t('flaggedIntro', { ticket: possibleDuplicate.ticket_number })}</p>
+            <h3 className="text-sm font-bold text-ink">{t('flaggedTitle')}</h3>
+            <p className="text-sm text-ink">{t('flaggedIntro', { ticket: possibleDuplicate.ticket_number })}</p>
           </div>
         </div>
         {matchLevel && (
-          <span className="rounded-full border border-amber-300 bg-white px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+          <span className="rounded-full border border-amber bg-white px-2.5 py-0.5 text-xs font-semibold text-ink">
             {t('matchLevel', { level: matchLevel === 'High' ? t('levelHigh') : matchLevel === 'Medium' ? t('levelMedium') : matchLevel })}
           </span>
         )}
@@ -110,19 +110,19 @@ export function DuplicateReviewPanel({
 
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
         <dt className="font-semibold text-gray-600">{t('mainTicket')}</dt>
-        <dd className="font-mono text-gray-900">{possibleDuplicate.ticket_number}</dd>
+        <dd className="font-mono text-ink">{possibleDuplicate.ticket_number}</dd>
         {hasDetails ? (
           <>
             {possibleDuplicate.status && (
               <>
                 <dt className="font-semibold text-gray-600">{t('status')}</dt>
-                <dd className="text-gray-900">{possibleDuplicate.status}</dd>
+                <dd className="text-ink">{possibleDuplicate.status}</dd>
               </>
             )}
             {(possibleDuplicate.service_category || possibleDuplicate.grievance_type) && (
               <>
                 <dt className="font-semibold text-gray-600">{t('categoryAndType')}</dt>
-                <dd className="text-gray-900">
+                <dd className="text-ink">
                   {[
                     possibleDuplicate.service_category,
                     possibleDuplicate.grievance_type && typeNameOf
@@ -137,7 +137,7 @@ export function DuplicateReviewPanel({
             {possibleDuplicate.description && (
               <>
                 <dt className="font-semibold text-gray-600">{t('description')}</dt>
-                <dd className="text-gray-900 whitespace-pre-line break-words line-clamp-4">
+                <dd className="text-ink whitespace-pre-line break-words line-clamp-4">
                   {possibleDuplicate.description}
                 </dd>
               </>
@@ -156,7 +156,7 @@ export function DuplicateReviewPanel({
           {sameFacts.map((fact) => (
             <li
               key={fact}
-              className="rounded-full border border-amber-300 bg-white px-2.5 py-0.5 text-[11px] font-medium text-amber-800"
+              className="rounded-full border border-amber bg-white px-2.5 py-0.5 text-[11px] font-medium text-ink"
             >
               {fact}
             </li>
@@ -174,7 +174,7 @@ export function DuplicateReviewPanel({
           </Button>
         </div>
       ) : (
-        <p className="text-sm text-amber-800">{t('cannotReview')}</p>
+        <p className="text-sm text-ink">{t('cannotReview')}</p>
       )}
 
       {ruling && (
@@ -258,7 +258,7 @@ function RulingDialog({ ruling, ticketNumber, defaultMainTicket, onConfirm, onDi
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-gray-200 px-6 py-4">
-          <h2 id={titleId} className="text-lg font-bold text-gray-900">
+          <h2 id={titleId} className="text-lg font-bold text-ink">
             {isConfirm ? t('confirmTitle') : t('dismissTitle')}
           </h2>
           <button
@@ -266,7 +266,7 @@ function RulingDialog({ ruling, ticketNumber, defaultMainTicket, onConfirm, onDi
             onClick={close}
             disabled={isSaving}
             aria-label={t('close')}
-            className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg p-1.5 text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-success disabled:cursor-not-allowed disabled:opacity-50"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -279,7 +279,7 @@ function RulingDialog({ ruling, ticketNumber, defaultMainTicket, onConfirm, onDi
             <>
               <div className="flex flex-col gap-1.5">
                 <label htmlFor={mainId} className="text-sm font-semibold text-gray-700">
-                  {t('mainTicket')} <span className="text-red-600">*</span>
+                  {t('mainTicket')} <span className="text-danger">*</span>
                 </label>
                 <input
                   id={mainId}
@@ -290,14 +290,14 @@ function RulingDialog({ ruling, ticketNumber, defaultMainTicket, onConfirm, onDi
                   }}
                   aria-invalid={!!mainError}
                   aria-describedby={mainError ? `${mainId}-error` : undefined}
-                  className={`w-full rounded-lg border px-3 py-2.5 font-mono text-sm text-gray-900 focus:outline-none focus:ring-1 ${
+                  className={`w-full rounded-lg border px-3 py-2.5 font-mono text-sm text-ink focus:outline-none focus:ring-1 ${
                     mainError
-                      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-                      : 'border-gray-300 focus:border-emerald-600 focus:ring-emerald-600'
+                      ? 'border-danger focus:border-danger focus:ring-danger'
+                      : 'border-gray-300 focus:border-success focus:ring-success'
                   }`}
                 />
                 {mainError && (
-                  <p id={`${mainId}-error`} className="text-xs text-red-600">
+                  <p id={`${mainId}-error`} className="text-xs text-danger">
                     {mainError}
                   </p>
                 )}
@@ -327,7 +327,7 @@ function RulingDialog({ ruling, ticketNumber, defaultMainTicket, onConfirm, onDi
               maxLength={REASON_MAX_LENGTH}
               aria-describedby={`${noteId}-count`}
               onChange={(e) => setNote(e.target.value)}
-              className="w-full resize-y rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-gray-900 focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600"
+              className="w-full resize-y rounded-lg border border-gray-300 px-3 py-2.5 text-sm text-ink focus:border-success focus:outline-none focus:ring-1 focus:ring-success"
             />
             <CharacterCounter id={`${noteId}-count`} count={note.length} max={REASON_MAX_LENGTH} className="text-right" />
           </div>

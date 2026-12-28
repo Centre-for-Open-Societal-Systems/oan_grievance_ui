@@ -168,10 +168,10 @@ export default function NotificationConfigPage() {
 
             {/* Top Bar: Info Banner & Metric Chips */}
             <div className="p-5 pb-4 shrink-0 border-b border-gray-200 bg-white z-10 flex flex-col gap-3">
-                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-[#F0F7FF] border border-[#D6E8FF] rounded-lg p-3">
+                <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-notice-wash border border-notice-line rounded-lg p-3">
                     <div className="flex items-center gap-2">
-                        <Info className="w-4 h-4 text-[#1447E6] shrink-0" />
-                        <span className="text-xs font-semibold text-[#1447E6]">
+                        <Info className="w-4 h-4 text-link shrink-0" />
+                        <span className="text-xs font-semibold text-link">
                             {t('banner')}
                         </span>
                     </div>
@@ -180,11 +180,11 @@ export default function NotificationConfigPage() {
                         <span className="px-2.5 py-0.5 rounded-full bg-white border border-blue-200 text-blue-800">
                             {t('total')}: <strong className="font-bold">{counts.total}</strong>
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800">
+                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-50 border border-brand-green-dark/25 text-brand-green-dark">
                             {t('active')}: <strong className="font-bold">{counts.active}</strong>
                         </span>
                         {channels.map((ch) => (
-                            <span key={ch} className="px-2.5 py-0.5 rounded-full bg-gray-50 border border-gray-200 text-gray-700">
+                            <span key={ch} className="px-2.5 py-0.5 rounded-full bg-gray-50 border border-icon-slate/25 text-icon-slate">
                                 {channelName(ch)}: <strong className="font-bold">{templates.filter((tpl) => tpl.channel === ch).length}</strong>
                             </span>
                         ))}
@@ -200,7 +200,7 @@ export default function NotificationConfigPage() {
                             placeholder={t('searchPlaceholder')}
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-3 py-2 text-sm text-gray-800 placeholder:text-gray-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all"
+                            className="w-full bg-gray-50 border border-gray-200 rounded-lg pl-10 pr-3 py-2 text-sm text-ink placeholder:text-subtle focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all"
                         />
                     </div>
 
@@ -213,8 +213,8 @@ export default function NotificationConfigPage() {
                                     type="button"
                                     onClick={() => setChannelFilter(ch)}
                                     className={`px-2.5 py-1 rounded-md font-medium transition-colors ${channelFilter === ch
-                                        ? 'bg-white text-gray-800 shadow-xs'
-                                        : 'text-gray-500 hover:text-gray-800'}`}
+                                        ? 'bg-white text-ink shadow-xs'
+                                        : 'text-gray-500 hover:text-ink'}`}
                                 >
                                     {ch === 'All' ? t('allChannels') : channelName(ch)}
                                 </button>
@@ -229,8 +229,8 @@ export default function NotificationConfigPage() {
                                     type="button"
                                     onClick={() => setStatusFilter(st)}
                                     className={`px-2.5 py-1 rounded-md font-medium transition-colors ${statusFilter === st
-                                        ? 'bg-white text-gray-800 shadow-xs'
-                                        : 'text-gray-500 hover:text-gray-800'}`}
+                                        ? 'bg-white text-ink shadow-xs'
+                                        : 'text-gray-500 hover:text-ink'}`}
                                 >
                                     {st === 'All' ? t('allStatus') : st === 'Active' ? t('active') : t('disabled')}
                                 </button>
@@ -241,7 +241,7 @@ export default function NotificationConfigPage() {
                         <select
                             value={recipientFilter}
                             onChange={(e) => setRecipientFilter(e.target.value)}
-                            className="bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1 text-xs text-gray-700 focus:outline-none focus:ring-1 focus:ring-[#16A34A]"
+                            className="bg-gray-50 border border-icon-slate/25 rounded-lg px-2.5 py-1 text-xs text-icon-slate focus:outline-none focus:ring-1 focus:ring-brand-green"
                         >
                             <option value="All">{t('allRecipients')}</option>
                             {recipientOptions.map((r) => (
@@ -255,7 +255,7 @@ export default function NotificationConfigPage() {
                             type="button"
                             onClick={reload}
                             disabled={isLoading}
-                            className="p-1.5 text-gray-500 hover:text-gray-800 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors"
+                            className="p-1.5 text-gray-500 hover:text-ink hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors"
                             title={t('refreshTooltip')}
                         >
                             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
@@ -265,10 +265,10 @@ export default function NotificationConfigPage() {
             </div>
 
             {/* Content Area */}
-            <div className="flex-1 overflow-y-auto [scrollbar-color:#16A34A_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#16A34A] [&::-webkit-scrollbar-thumb]:rounded-full">
+            <div className="flex-1 overflow-y-auto [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
                 <div className="p-5 flex flex-col">
                     {pagination && pagination.total_count > templates.length && (
-                        <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 text-xs font-medium">
+                        <div className="mb-4 p-3 bg-amber border border-amber rounded-lg text-ink text-xs font-medium">
                             {t('paginationWarning', { count: templates.length, total: pagination.total_count })}
                         </div>
                     )}
@@ -281,7 +281,7 @@ export default function NotificationConfigPage() {
                                     <button
                                         type="button"
                                         onClick={reload}
-                                        className="ml-4 underline font-semibold hover:text-red-900"
+                                        className="ml-4 underline font-semibold hover:text-danger"
                                     >
                                         {t('tryAgain')}
                                     </button>
@@ -292,7 +292,7 @@ export default function NotificationConfigPage() {
 
                     {isLoading ? (
                         <div className="py-16 flex flex-col items-center justify-center gap-3 text-gray-400">
-                            <Loader2 className="w-8 h-8 animate-spin text-[#16A34A]" />
+                            <Loader2 className="w-8 h-8 animate-spin text-brand-green" />
                             <span className="text-sm font-medium text-gray-500">
                                 {t('loading')}
                             </span>

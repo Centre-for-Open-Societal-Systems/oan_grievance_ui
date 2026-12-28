@@ -66,15 +66,15 @@ const AnimatedDropdown = ({
   return (
     <div className="relative flex flex-col flex-1" ref={dropdownRef}>
       <label className="block text-sm font-bold text-gray-700 mb-1.5">
-        {label} {required && <span className="text-red-500">*</span>}
+        {label} {required && <span className="text-danger">*</span>}
       </label>
       <button
         type="button"
         disabled={disabled}
         onClick={() => setIsOpen(!isOpen)}
-        className="w-full border rounded-lg px-3 py-2.5 text-sm flex justify-between items-center transition-colors focus:outline-none focus:ring-1 focus:ring-emerald-500 border-gray-300 bg-white disabled:bg-gray-50 disabled:cursor-not-allowed"
+        className="w-full border rounded-lg px-3 py-2.5 text-sm flex justify-between items-center transition-colors focus:outline-none focus:ring-1 focus:ring-success border-gray-300 bg-white disabled:bg-gray-50 disabled:cursor-not-allowed"
       >
-        <span className={`truncate ${selected ? 'text-gray-900' : 'text-gray-400'}`}>
+        <span className={`truncate ${selected ? 'text-ink' : 'text-subtle'}`}>
           {selected?.label || placeholder}
         </span>
         <ChevronDown
@@ -97,7 +97,7 @@ const AnimatedDropdown = ({
                 setIsOpen(false);
               }}
               className={`w-full text-left px-3 py-2 text-sm hover:bg-emerald-50 transition-colors border-b border-gray-50 last:border-0 ${
-                value === opt.value ? 'bg-emerald-50 text-emerald-700 font-medium' : 'text-gray-700'
+                value === opt.value ? 'bg-emerald-50 text-brand-green-dark font-medium' : 'text-gray-700'
               }`}
             >
               {opt.label}
@@ -266,8 +266,8 @@ export function ResponseForm({
   if (isTerminal) {
     return (
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-base font-bold text-gray-900">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" aria-hidden="true" />
+        <div className="flex items-center gap-2 text-base font-bold text-ink">
+          <CheckCircle2 className="h-5 w-5 text-success shrink-0" aria-hidden="true" />
           <span>{t('caseTerminalTitle', { status: caseStatus || 'Closed' })}</span>
         </div>
         <p className="text-sm text-gray-600">
@@ -328,7 +328,7 @@ export function ResponseForm({
           onClick={() => switchTab('response')}
           className={`flex-1 py-4 px-6 text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
             activeTab === 'response'
-              ? 'text-emerald-700 bg-emerald-50/50 border-b-2 border-emerald-500'
+              ? 'text-brand-green-dark bg-emerald-50/50 border-b-2 border-success'
               : 'text-gray-500 hover:bg-gray-50'
           }`}
         >
@@ -339,7 +339,7 @@ export function ResponseForm({
           onClick={() => switchTab('internal')}
           className={`flex-1 py-4 px-6 text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
             activeTab === 'internal'
-              ? 'text-emerald-700 bg-emerald-50/50 border-b-2 border-emerald-500'
+              ? 'text-brand-green-dark bg-emerald-50/50 border-b-2 border-success'
               : 'text-gray-500 hover:bg-gray-50'
           }`}
         >
@@ -349,15 +349,15 @@ export function ResponseForm({
 
       <div className="p-6 flex flex-col gap-5 flex-1">
         {submitSuccess && (
-          <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-lg font-medium">
-            <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+          <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-brand-green-dark text-sm rounded-lg font-medium">
+            <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
             <span>{submitSuccess}</span>
           </div>
         )}
 
         {submitError && (
-          <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-red-800 text-sm rounded-lg font-medium">
-            <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+          <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-danger-ink text-sm rounded-lg font-medium">
+            <AlertCircle className="h-4 w-4 text-danger shrink-0" />
             <span>{submitError}</span>
           </div>
         )}
@@ -385,7 +385,7 @@ export function ResponseForm({
             </div>
             <div className="z-10 relative">
               <label htmlFor="response-action-taken" className="block text-sm font-bold text-gray-700 mb-1.5">
-                Action Taken{requiresActionTaken && <span className="text-red-500"> *</span>}
+                Action Taken{requiresActionTaken && <span className="text-danger"> *</span>}
               </label>
               <textarea
                 id="response-action-taken"
@@ -395,13 +395,13 @@ export function ResponseForm({
                 value={actionTaken}
                 onChange={(e) => setActionTaken(e.target.value)}
                 placeholder={tUi("caseDetailPanel.describeTheSpecificActionTaken")}
-                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white resize-none"
+                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-white resize-none"
               ></textarea>
               <CharacterCounter id="response-action-taken-count" count={actionTaken.length} max={ACTION_TAKEN_MAX_LENGTH} className="mt-1 text-right" />
             </div>
             <div className="z-10 relative">
               <label htmlFor="response-summary" className="block text-sm font-bold text-gray-700 mb-1.5">
-                {tUi("caseDetailPanel.resolutionSummary")} <span className="text-red-500">*</span>
+                {tUi("caseDetailPanel.resolutionSummary")} <span className="text-danger">*</span>
               </label>
               <textarea
                 id="response-summary"
@@ -411,7 +411,7 @@ export function ResponseForm({
                 aria-describedby="response-summary-count"
                 onChange={(e) => setResolutionSummary(e.target.value)}
                 placeholder={tUi("caseDetailPanel.summarizeTheOutcomeForThe")}
-                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-white resize-none"
+                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-white resize-none"
               ></textarea>
               <CharacterCounter id="response-summary-count" count={resolutionSummary.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
             </div>
@@ -447,9 +447,9 @@ export function ResponseForm({
               />
             )}
             <div className="z-10 relative">
-              <label htmlFor="response-internal-notes" className="block text-sm font-bold text-[#203628] mb-1.5 flex items-center gap-1.5">
+              <label htmlFor="response-internal-notes" className="block text-sm font-bold text-ink-forest mb-1.5 flex items-center gap-1.5">
                 <EyeOff className="h-4 w-4 text-gray-500" /> Internal Notes{' '}
-                <span className="text-gray-400 font-normal">(not visible to submitter)</span>
+                <span className="text-subtle font-normal">(not visible to submitter)</span>
               </label>
               <textarea
                 id="response-internal-notes"
@@ -459,7 +459,7 @@ export function ResponseForm({
                 aria-describedby="response-internal-count"
                 onChange={(e) => setInternalNotesResponse(e.target.value)}
                 placeholder={tUi("caseDetailPanel.processGapsFollowUpActions")}
-                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-[#fff] resize-none"
+                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-[#fff] resize-none"
               ></textarea>
               <CharacterCounter id="response-internal-count" count={internalNotesResponse.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
             </div>
@@ -469,10 +469,10 @@ export function ResponseForm({
                 type="button"
                 disabled={!isResponseValid || isSubmitting}
                 onClick={handleSubmitResponse}
-                className={`flex items-center gap-2 px-5 py-2.5 text-white font-bold rounded-lg transition-all shadow-sm text-sm ${
+                className={`flex items-center gap-2 px-5 py-2.5 text-ink font-bold rounded-lg transition-all shadow-sm text-sm ${
                   isResponseValid && !isSubmitting
-                    ? 'bg-[#1ca848] hover:bg-[#1a9c42] cursor-pointer transform hover:scale-[1.02]'
-                    : 'bg-[#66C38A] opacity-60 cursor-not-allowed'
+                    ? 'bg-brand-green-vivid hover:bg-brand-green-fresh cursor-pointer transform hover:scale-[1.02]'
+                    : 'bg-brand-green-faded opacity-60 cursor-not-allowed'
                 }`}
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
@@ -482,10 +482,10 @@ export function ResponseForm({
           </>
         ) : (
           <div className="flex flex-col flex-1">
-            <label htmlFor="internal-note" className="block text-sm font-bold text-[#203628] mb-1.5 flex items-center gap-1.5">
+            <label htmlFor="internal-note" className="block text-sm font-bold text-ink-forest mb-1.5 flex items-center gap-1.5">
               <EyeOff className="h-4 w-4 text-gray-500" />
               <span>{tUi("caseDetailPanel.internalNotes")}</span>
-              <span className="text-gray-400 font-normal">(not visible to submitter)</span>
+              <span className="text-subtle font-normal">(not visible to submitter)</span>
             </label>
             <textarea
               id="internal-note"
@@ -495,7 +495,7 @@ export function ResponseForm({
               aria-describedby="internal-note-count"
               onChange={(e) => setInternalNoteTab(e.target.value)}
               placeholder={tUi("caseDetailPanel.addAnInternalCaseNote")}
-              className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-gray-900 focus:outline-none focus:border-[#EFA771] focus:ring-1 focus:ring-[#EFA771] bg-[#fff] resize-none"
+              className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber bg-[#fff] resize-none"
             ></textarea>
             <CharacterCounter id="internal-note-count" count={internalNoteTab.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
 
@@ -504,10 +504,10 @@ export function ResponseForm({
                 type="button"
                 disabled={!isInternalValid || isSubmitting}
                 onClick={handleSubmitInternalNote}
-                className={`flex items-center gap-2 px-5 py-2.5 text-white font-bold rounded-lg transition-all shadow-sm text-sm ${
+                className={`flex items-center gap-2 px-5 py-2.5 text-ink font-bold rounded-lg transition-all shadow-sm text-sm ${
                   isInternalValid && !isSubmitting
-                    ? 'bg-[#ECA974] hover:bg-[#DE9D68] cursor-pointer transform hover:scale-[1.02]'
-                    : 'bg-[#ECA974] opacity-60 cursor-not-allowed'
+                    ? 'bg-amber hover:brightness-95 cursor-pointer transform hover:scale-[1.02]'
+                    : 'bg-amber opacity-60 cursor-not-allowed'
                 }`}
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}

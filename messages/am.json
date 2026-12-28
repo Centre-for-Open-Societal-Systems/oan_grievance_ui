@@ -1237,6 +1237,18 @@
     "firstTimeSignIn": "ለመጀመሪያ ጊዜ ወደ <b>{email}</b> እየገቡ ነው።"
   },
   "common": {
+    "accessToGrievance": "የቅሬታ ተደራሽነት",
+    "cancel": "ይቅር",
+    "close": "ዝጋ",
+    "email": "ኢሜይል",
+    "channel": "ቻናል",
+    "department": "መምሪያ",
+    "roleLevel": "Role Level",
+    "retry": "እንደገና ይሞክሩ",
+    "next": "ቀጣይ",
+    "serviceCategory": "የአገልግሎት ምድብ",
+    "previous": "ቀዳሚ",
+    "to": "ለ",
     "profile": "መገለጫ",
     "language": "ቋንቋ",
     "countryCode": "የአገር ኮድ"

@@ -34,7 +34,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
   return (
     <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
       <span>
-        {tUi.rich("userManagement.list.showingOf", { pageCount, totalCount, listLabel, b: (c) => <span className="font-semibold text-gray-900">{c}</span> })}
+        {tUi.rich("userManagement.list.showingOf", { pageCount, totalCount, listLabel, b: (c) => <span className="font-semibold text-ink">{c}</span> })}
       </span>
 
       <div className="flex items-center gap-1">
@@ -45,12 +45,12 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         >
           <ChevronLeft size={16} />
-          {tUi("admin.notifications.previous")}
+          {tUi("common.previous")}
         </button>
 
         {pageItems.map((item, idx) =>
           item === 'ellipsis' ? (
-            <span key={`ellipsis-${idx}`} className="px-2 text-gray-400">
+            <span key={`ellipsis-${idx}`} className="px-2 text-subtle">
               …
             </span>
           ) : (
@@ -58,7 +58,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
               key={item}
               type="button"
               onClick={() => onPageChange(item)}
-              className={`w-8 h-8 flex items-center justify-center rounded-md font-medium transition-colors ${item === page ? 'bg-[#16A34A] text-white' : 'text-gray-600 hover:bg-gray-100'
+              className={`w-8 h-8 flex items-center justify-center rounded-md font-medium transition-colors ${item === page ? 'bg-brand-green text-white' : 'text-gray-600 hover:bg-gray-100'
                 }`}
             >
               {item}
@@ -72,7 +72,7 @@ export function OfficerPagination({ page, totalPages, pageCount, totalCount, lis
           disabled={page === totalPages}
           className="inline-flex items-center gap-1 px-3 py-1.5 rounded-md text-gray-500 hover:bg-gray-100 transition-colors disabled:opacity-40 disabled:hover:bg-transparent"
         >
-          {tUi("admin.notifications.next")}
+          {tUi("common.next")}
           <ChevronRight size={16} />
         </button>
       </div>

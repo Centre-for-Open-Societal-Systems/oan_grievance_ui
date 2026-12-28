@@ -81,7 +81,7 @@ export function VoiceNotePlayer({ attachment }: { attachment: GrievanceTimelineA
   return (
     <div ref={rowRef} tabIndex={-1} className="flex flex-wrap items-center gap-x-2.5 gap-y-1 outline-none">
       <span className="flex items-center gap-1 text-xs font-semibold text-gray-600">
-        <Mic className="h-3.5 w-3.5 text-[#0b8535]" aria-hidden="true" />
+        <Mic className="h-3.5 w-3.5 text-brand-green-bright" aria-hidden="true" />
         {label}
       </span>
       {current?.url ? (
@@ -99,7 +99,7 @@ export function VoiceNotePlayer({ attachment }: { attachment: GrievanceTimelineA
           }}
           className="inline-flex items-center gap-1 rounded-full border border-gray-200 bg-white px-2.5 py-0.5 text-xs font-semibold text-gray-700 transition-colors hover:bg-gray-50"
         >
-          <Play className="h-3 w-3 text-[#0b8535]" aria-hidden="true" />
+          <Play className="h-3 w-3 text-brand-green-bright" aria-hidden="true" />
           {t("playRecording")}
         </button>
       )}

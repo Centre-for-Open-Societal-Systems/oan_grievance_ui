@@ -81,12 +81,12 @@ function ModernCalendar({
     <div ref={calRef} className={`absolute bottom-[calc(100%+8px)] ${align === 'right' ? 'right-0 origin-bottom-right' : 'left-0 origin-bottom-left'} p-4 bg-white border border-gray-100 rounded-xl shadow-[0_8px_30px_rgb(0,0,0,0.12)] z-[60] w-[260px] transform transition-all duration-200 scale-100 opacity-100`}>
       <div className="flex items-center justify-between mb-4">
         <button onClick={() => shiftMonth(-1)} className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-700"><ChevronLeft className="h-4 w-4" /></button>
-        <span className="text-sm font-bold text-gray-800">{monthLabel} {year}</span>
+        <span className="text-sm font-bold text-ink">{monthLabel} {year}</span>
         <button onClick={() => shiftMonth(1)} className="p-1.5 hover:bg-gray-100 rounded-full transition-colors text-gray-500 hover:text-gray-700"><ChevronRight className="h-4 w-4" /></button>
       </div>
       <div className="grid grid-cols-7 gap-1 text-center mb-2">
         {Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(locale, { weekday: 'short' })).map(d => (
-          <div key={d} className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{d}</div>
+          <div key={d} className="text-[10px] font-semibold text-subtle uppercase tracking-wider">{d}</div>
         ))}
       </div>
       <div className="grid grid-cols-7 gap-1">
@@ -99,8 +99,8 @@ function ModernCalendar({
               key={iso}
               onClick={() => { onSelect(iso); onClose(); }}
               className={`w-7 h-7 mx-auto text-xs font-medium flex items-center justify-center rounded-full transition-all ${isSelected
-                ? 'bg-[#1E8E3E] text-white shadow-md transform scale-110'
-                : 'text-gray-700 hover:bg-emerald-50 hover:text-[#1E8E3E]'
+                ? 'bg-brand-green-medium text-white shadow-md transform scale-110'
+                : 'text-gray-700 hover:bg-emerald-50 hover:text-brand-green-medium'
                 }`}
             >
               {i + 1}
@@ -186,8 +186,8 @@ export function AdvancedFiltersSidebar({
       <div className={`fixed inset-y-0 right-0 w-[450px] bg-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
 
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-          <div className="flex items-center gap-2 text-gray-800">
-            <div className="p-1.5 bg-emerald-50 text-emerald-600 rounded-md">
+          <div className="flex items-center gap-2 text-ink">
+            <div className="p-1.5 bg-emerald-50 text-success rounded-md">
               <SlidersHorizontal className="h-4 w-4" />
             </div>
             <h3 className="font-bold text-base">{t('title')}</h3>
@@ -242,26 +242,26 @@ export function AdvancedFiltersSidebar({
             <label className="text-sm font-semibold text-gray-700 block mb-3">{t('dateRange')}</label>
             <div className="flex gap-3 mb-4">
               <div className="flex-1 relative">
-                <span className="text-sm text-gray-400 mb-1 block">{t('from')}</span>
+                <span className="text-sm text-subtle mb-1 block">{t('from')}</span>
                 <div
                   className="relative cursor-pointer"
                   onClick={(e) => { e.stopPropagation(); setIsFromCalendarOpen(!isFromCalendarOpen); setIsToCalendarOpen(false); }}
                 >
                   <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                  <input type="text" readOnly value={formatIsoForDisplay(filters.fromDate, locale)} placeholder={formatIsoForDisplay('2026-10-01', locale)} className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-emerald-500 transition-colors hover:border-emerald-300" />
+                  <input type="text" readOnly value={formatIsoForDisplay(filters.fromDate, locale)} placeholder={formatIsoForDisplay('2026-10-01', locale)} className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-success transition-colors hover:border-emerald-300" />
                 </div>
                 {isFromCalendarOpen && (
                   <ModernCalendar onSelect={(date) => setFilters((f) => ({ ...f, fromDate: date, dateRange: null }))} selectedDate={filters.fromDate} onClose={() => setIsFromCalendarOpen(false)} />
                 )}
               </div>
               <div className="flex-1 relative">
-                <span className="text-sm text-gray-400 mb-1 block">{tRoot("admin.notifications.to")}</span>
+                <span className="text-sm text-subtle mb-1 block">{tRoot("common.to")}</span>
                 <div
                   className="relative cursor-pointer"
                   onClick={(e) => { e.stopPropagation(); setIsToCalendarOpen(!isToCalendarOpen); setIsFromCalendarOpen(false); }}
                 >
                   <CalendarIcon className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-                  <input type="text" readOnly value={formatIsoForDisplay(filters.toDate, locale)} placeholder={formatIsoForDisplay('2026-10-31', locale)} className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-emerald-500 transition-colors hover:border-emerald-300" />
+                  <input type="text" readOnly value={formatIsoForDisplay(filters.toDate, locale)} placeholder={formatIsoForDisplay('2026-10-31', locale)} className="w-full pl-9 pr-3 py-2 border border-gray-200 rounded-lg text-sm text-gray-600 cursor-pointer focus:outline-none focus:border-success transition-colors hover:border-emerald-300" />
                 </div>
                 {isToCalendarOpen && (
                   <ModernCalendar align="right" onSelect={(date) => setFilters((f) => ({ ...f, toDate: date, dateRange: null }))} selectedDate={filters.toDate} onClose={() => setIsToCalendarOpen(false)} />
@@ -275,7 +275,7 @@ export function AdvancedFiltersSidebar({
                   key={range}
                   onClick={() => setDateRangePreset(range)}
                   className={`px-3 py-1.5 rounded-lg text-[14px] font-semibold border transition-all duration-200 ${filters.dateRange === range
-                    ? 'border-[#14B8A6] text-[#1E6865] bg-[#EDFAF2] shadow-sm transform scale-[1.02]'
+                    ? 'border-teal text-teal-ink bg-teal-wash shadow-sm transform scale-[1.02]'
                     : 'border-gray-200 text-gray-500 hover:bg-gray-50 hover:border-gray-300'
                     }`}
                 >
@@ -295,7 +295,7 @@ export function AdvancedFiltersSidebar({
           </button>
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-4 bg-[#1E8E3E] text-white rounded-lg text-md font-bold hover:bg-[#177233] transition-colors flex items-center justify-center gap-2 shadow-sm"
+            className="flex-1 px-4 py-4 bg-brand-green-medium text-white rounded-lg text-md font-bold hover:bg-brand-green-pressed transition-colors flex items-center justify-center gap-2 shadow-sm"
           >
             {t('apply')} {totalFilters > 0 && <span className="bg-white/20 text-white text-xs px-2 py-0.5 rounded-full">{totalFilters}</span>}
           </button>

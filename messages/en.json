@@ -1237,6 +1237,18 @@
     "firstTimeSignIn": "You're signing in to <b>{email}</b> for the first time."
   },
   "common": {
+    "accessToGrievance": "Access to Grievance",
+    "cancel": "Cancel",
+    "close": "Close",
+    "email": "Email",
+    "channel": "Channel",
+    "department": "Department",
+    "roleLevel": "Role Level",
+    "retry": "Retry",
+    "next": "Next",
+    "serviceCategory": "Service Category",
+    "previous": "Previous",
+    "to": "To",
     "profile": "Profile",
     "language": "Language",
     "countryCode": "Country code"

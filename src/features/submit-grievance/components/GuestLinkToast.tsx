@@ -18,9 +18,9 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       type="button"
       onClick={() => void copy(text)}
       aria-label={label}
-      className="shrink-0 rounded-md p-1.5 text-gray-500 hover:bg-gray-100 hover:text-gray-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+      className="shrink-0 rounded-md p-1.5 text-gray-500 hover:bg-gray-100 hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
     >
-      {isCopied ? <Check className="h-4 w-4 text-green-600" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
+      {isCopied ? <Check className="h-4 w-4 text-brand-green" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
     </button>
   );
 }
@@ -66,15 +66,15 @@ export function GuestLinkToast({ link, pin }: GuestLinkToastProps) {
       className="fixed bottom-6 right-6 z-[90] w-[min(28rem,calc(100vw-3rem))] rounded-xl border border-rose-200 bg-white p-5 shadow-2xl"
     >
       <div className="flex items-start justify-between gap-3">
-        <p className="flex items-center gap-2 text-sm font-bold text-gray-900">
-          <KeyRound className="h-4 w-4 text-rose-600" aria-hidden="true" />
+        <p className="flex items-center gap-2 text-sm font-bold text-ink">
+          <KeyRound className="h-4 w-4 text-danger" aria-hidden="true" />
           {t('title')}
         </p>
         <button
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t('close')}
-          className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-green-500"
+          className="rounded-md p-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -84,10 +84,10 @@ export function GuestLinkToast({ link, pin }: GuestLinkToastProps) {
         <div>
           <dt className="text-[11px] font-semibold uppercase tracking-widest text-gray-500">{t('linkLabel')}</dt>
           <dd className="mt-1 flex items-center gap-2">
-            <span className="min-w-0 flex-1 break-all rounded-md bg-gray-50 px-2 py-1.5 font-mono text-xs text-gray-800">
+            <span className="min-w-0 flex-1 break-all rounded-md bg-gray-50 px-2 py-1.5 font-mono text-xs text-icon-slate border border-icon-slate/25">
               {origin ? (
                 <>
-                  https://<strong className="font-bold text-gray-900">{BASE_URL_PLACEHOLDER}</strong>
+                  https://<strong className="font-bold text-ink">{BASE_URL_PLACEHOLDER}</strong>
                 </>
               ) : null}
               {rest}
@@ -103,7 +103,7 @@ export function GuestLinkToast({ link, pin }: GuestLinkToastProps) {
         <div>
           <dt className="text-[11px] font-semibold uppercase tracking-widest text-gray-500">{t('pinLabel')}</dt>
           <dd className="mt-1 flex items-center gap-2">
-            <span className="rounded-md bg-gray-50 px-2 py-1.5 font-mono text-lg font-bold tracking-[0.3em] text-gray-900">
+            <span className="rounded-md bg-gray-50 px-2 py-1.5 font-mono text-lg font-bold tracking-[0.3em] text-icon-slate border border-icon-slate/25">
               {pin}
             </span>
             <CopyButton text={pin} label={t('copyPin')} />
@@ -111,7 +111,7 @@ export function GuestLinkToast({ link, pin }: GuestLinkToastProps) {
         </div>
       </dl>
 
-      <p className="mt-3 text-xs text-rose-800">{t('warning')}</p>
+      <p className="mt-3 text-xs text-danger">{t('warning')}</p>
     </div>
   );
 }
