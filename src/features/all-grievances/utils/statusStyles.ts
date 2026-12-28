@@ -4,7 +4,8 @@
  * known aliases onto one colour; anything new falls back to neutral.
  */
 const STATUS_BADGE: Record<string, string> = {
-  submitted: 'bg-info text-ink border border-info',
+  submitted: 'bg-info-wash text-icon-cyan border border-icon-cyan/25',
+  escalated: 'bg-orange-50 text-icon-orange border border-icon-orange/25',
   assigned: 'bg-indigo-50 text-icon-violet border border-icon-violet/25',
   'in progress': 'bg-green-50 text-brand-green-dark border border-brand-green-dark/25',
   'under investigation': 'bg-green-50 text-brand-green-dark border border-brand-green-dark/25',
@@ -21,7 +22,7 @@ const STATUS_ALIASES: Record<string, string> = {
   duplicates: 'duplicate',
 };
 
-const NEUTRAL_BADGE = 'bg-gray-100 text-gray-700';
+const NEUTRAL_BADGE = 'bg-gray-100 text-icon-slate border border-icon-slate/25';
 
 /** Case, spacing and `_`/`-` forgiven, so a status is looked up the same way wherever it is classified. */
 export function normalizeStatus(status: string): string {

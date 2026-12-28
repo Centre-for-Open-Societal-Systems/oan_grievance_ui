@@ -49,15 +49,15 @@ export function getSlaReminder(
 }
 
 
-/** Whole-row highlight for a case about to breach: the ATI Gold accent with dark text on top. */
+/** Row highlight for a case about to breach: a washed-out Gold row with a solid ATI Gold stripe on its left edge. */
 export function slaRowClass(reminder: SlaReminder | null): string {
   // A breached case keeps the plain row; only its badge says so.
   if (!reminder || reminder.kind === 'overdue') return 'hover:bg-gray-50/80';
-  return 'bg-gold hover:brightness-95 [&_.text-gray-500]:text-ink';
+  return 'bg-gold/40 hover:brightness-95 [&>td:first-child]:shadow-[inset_4px_0_0_var(--color-gold)]';
 }
 
-/** Colours for the reminder badge, matching `slaRowClass`. */
+/** Colours for the reminder badge: dark text and a border in the badge's own hue. */
 export function slaBadgeClass(reminder: SlaReminder): string {
-  if (reminder.kind === 'overdue') return 'bg-white text-danger border-danger';
-  return 'bg-white text-ink border-ink';
+  if (reminder.kind === 'overdue') return 'bg-red-50 text-icon-red border-icon-red/25';
+  return 'bg-white text-icon-gold border-icon-gold/40';
 }

@@ -61,7 +61,7 @@ export function Sidebar() {
       {/* Logo Section — white like the header, holds the portal logo. Same height as the header (h-16) so the two line up. */}
       <div
         data-slot="sidebar-logo"
-        className={`h-16 shrink-0 bg-white border-b border-line flex items-center transition-all duration-300 ${isSidebarCollapsed ? 'px-4 justify-center' : 'px-6'}`}
+        className={`h-16 shrink-0 bg-white border-b border-line flex items-center justify-center transition-all duration-300 ${isSidebarCollapsed ? 'px-4' : 'px-6'}`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
