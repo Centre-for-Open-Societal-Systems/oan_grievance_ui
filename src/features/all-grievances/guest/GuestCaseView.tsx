@@ -1,7 +1,7 @@
 'use client';
 
 import { Button } from '@/components/ui/Button';
-import { FileText, LogOut, Paperclip, RefreshCw } from 'lucide-react';
+import { Copy, FileText, LogOut, Paperclip, RefreshCw } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
 import { formatAttachmentSize, SharedEarlierLabel } from '../detail-sidebar-panel/components/attachmentDisplay';
@@ -29,6 +29,7 @@ export interface GuestCaseViewProps {
 export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDone }: GuestCaseViewProps) {
   const tx = useText();
   const t = useTranslations('guestAccess.case');
+  const tDuplicates = useTranslations('duplicates');
   const format = useFormatter();
   const timelineData = useMemo(() => guestTimelineData(data), [data]);
   const dueDate = data.sla?.sla_due_date ? new Date(data.sla.sla_due_date) : null;
@@ -64,6 +65,21 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
       <p role="note" className="mx-6 mt-4 rounded-lg bg-blue-50 px-4 py-2 text-sm text-blue-800">
         {t('readOnlyNote')}
       </p>
+
+      {data.duplicate_of ? (
+        <div
+          role="status"
+          className="mx-6 mt-4 flex items-start gap-3 rounded-xl border border-slate-300 bg-slate-100 p-4"
+        >
+          <Copy className="mt-0.5 h-5 w-5 shrink-0 text-slate-600" aria-hidden="true" />
+          <div>
+            <p className="text-sm font-bold text-slate-800">{tDuplicates('bannerTitle')}</p>
+            <p className="text-sm text-slate-600">
+              {tDuplicates('bannerBody', { ticket: displayTicket(data.duplicate_of) })}
+            </p>
+          </div>
+        </div>
+      ) : null}
 
       {refreshError ? (
         <p role="alert" className="mx-6 mt-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">
