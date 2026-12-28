@@ -2,6 +2,7 @@ import { AUTH_MESSAGES } from '@/lib/authMessages';
 import { createAsyncThunk, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '@/store';
 import { getMe, loginUser } from '@/features/auth/api/authApi';
+import type { UserType } from '@/features/auth/permissions';
 import type { OrganisationStatus } from '@/lib/organisationStatus';
 
 /**
@@ -32,6 +33,8 @@ export interface User {
   email: string;
   roles: string[];
   permissions?: string[];
+  /** The view the login card picked (see `features/auth/permissions.ts`). */
+  userType?: UserType | undefined;
   full_name?: string;
   first_name?: string;
   last_name?: string;
@@ -71,11 +74,11 @@ export interface AuthState {
 
 export const loginThunk = createAsyncThunk<
   User,
-  { usr: string; pwd: string; rememberMe?: boolean },
+  { usr: string; pwd: string; rememberMe?: boolean; portal?: string },
   { rejectValue: string }
->('auth/login', async ({ usr, pwd, rememberMe = false }, { rejectWithValue }) => {
+>('auth/login', async ({ usr, pwd, rememberMe = false, portal }, { rejectWithValue }) => {
   try {
-    const basicUser = await loginUser({ usr, pwd, rememberMe });
+    const basicUser = await loginUser({ usr, pwd, rememberMe, ...(portal ? { portal } : {}) });
     try {
       return await getMe();
     } catch {

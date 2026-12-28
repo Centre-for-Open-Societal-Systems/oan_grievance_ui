@@ -30,9 +30,9 @@ interface SummaryResult {
  * How many grievances are waiting on More Info, or null when that cannot be read. Never throws: the count only
  * fills in one line of a card, so a failure here must not take the summary down with it.
  */
-async function readMoreInfoCount(signal: AbortSignal): Promise<number | null> {
+async function readMoreInfoCount(signal: AbortSignal, mine: boolean): Promise<number | null> {
   try {
-    const list = await fetchGrievances({ status: [MORE_INFO_STATUS], page_size: 1 }, { signal });
+    const list = await fetchGrievances({ status: [MORE_INFO_STATUS], page_size: 1, ...(mine ? { mine } : {}) }, { signal });
     const count = list?.pagination?.total_count;
     return typeof count === 'number' ? count : null;
   } catch {
@@ -47,7 +47,7 @@ async function readMoreInfoCount(signal: AbortSignal): Promise<number | null> {
  * Loading is derived by comparing the last settled request to the current reload token,
  * rather than being set synchronously inside the effect.
  */
-export function useGrievanceMetrics(): UseGrievanceMetricsResult {
+export function useGrievanceMetrics(mine = false): UseGrievanceMetricsResult {
   const [result, setResult] = useState<SummaryResult | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
 
@@ -58,7 +58,10 @@ export function useGrievanceMetrics(): UseGrievanceMetricsResult {
     // The More Info count is asked for alongside the summary, not after it, so the cards appear once with
     // their final numbers instead of the In Progress total changing a moment later. It never rejects, and it
     // is used only when the summary has no More Info card of its own.
-    Promise.all([fetchGrievanceSummary({ signal: controller.signal }), readMoreInfoCount(controller.signal)])
+    Promise.all([
+      fetchGrievanceSummary({ signal: controller.signal, ...(mine ? { mine } : {}) }),
+      readMoreInfoCount(controller.signal, mine),
+    ])
       .then(([data, moreInfoCount]) => {
         if (controller.signal.aborted) return;
         const sorted = sortSummaryCards(data?.cards ?? []);
@@ -78,7 +81,7 @@ export function useGrievanceMetrics(): UseGrievanceMetricsResult {
       });
 
     return () => controller.abort();
-  }, [reloadToken]);
+  }, [reloadToken, mine]);
 
   const refetch = useCallback(() => setReloadToken((token) => token + 1), []);
 

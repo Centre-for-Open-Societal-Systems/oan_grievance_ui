@@ -14,8 +14,8 @@ export interface UseOfficerListArgs {
   role: OfficerRole;
   /** Meaningful only when `role` is `'Officer'` — omitted (never sent) for a Reviewer. */
   level?: OfficerLevel;
-  /** The first two rungs only (L1, L2): what the statistics endpoint takes. Absent for any other tab. */
-  statsLevel?: 'L1' | 'L2';
+  /** Tier token (L1, L2, L3, L4, ...) sent to the statistics endpoint. Absent for the Reviewer tab. */
+  statsLevel?: string;
   /** What each card calls the officer's role: the tab's level name. */
   roleTitle?: string;
   search: string;
@@ -59,8 +59,7 @@ export function useOfficerList({ role, level, statsLevel, roleTitle, search, cat
   const [reloadToken, setReloadToken] = useState(0);
   const abortRef = useRef<AbortController | null>(null);
 
-  // The statistics endpoint only knows L1/L2 — a department head or a Reviewer is refused (400),
-  // since neither carries first-line caseload of their own.
+  // Reviewers carry no assigned caseload, so statistics are only fetched for Officer tabs.
   const statsEligibleLevel = role === 'Officer' && statsLevel ? statsLevel : null;
 
   const queryKey = useMemo(

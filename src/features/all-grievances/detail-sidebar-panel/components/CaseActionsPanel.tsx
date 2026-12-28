@@ -8,7 +8,9 @@ import { Button } from "@/components/ui/Button";
 import { ErrorAlert } from "@/components/ui/ErrorAlert";
 import { StarRating } from "@/components/ui/StarRating";
 import { SupportingDocumentsField } from "./SupportingDocumentsField";
+import { useUploadLimits } from "@/lib/useUploadLimits";
 import type { GrievanceActionPayload, GrievanceAvailableAction } from "../../types";
+import { useText } from '@/i18n/useText';
 
 /** The action that confirms a resolution; the only one that takes a rating (GrievanceActionRequest.rating). */
 export const CLOSE_CASE_ACTION = "Close Case";
@@ -90,8 +92,10 @@ export const createCaseActionSchema = ({
  * action's `requires_reason`.
  */
 export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute }: CaseActionsPanelProps) {
+  const tx = useText();
   const t = useTranslations("caseActions");
   const tDocs = useTranslations("supportingDocuments");
+  const limits = useUploadLimits();
   const reasonId = useId();
   const reasonHelpId = useId();
   const reasonErrorId = useId();
@@ -245,7 +249,7 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                     : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
                 }`}
               >
-                {a.label}
+                {tx(a.label)}
               </button>
             );
           })}
@@ -358,7 +362,7 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                 setFiles(next);
                 setError(null);
               }}
-              onRejected={() => setError(tDocs("rejected"))}
+              onRejected={() => setError(tDocs("rejected", { max: Math.floor(limits.maxFileBytes / (1024 * 1024)) }))}
               disabled={busy}
             />
           )}

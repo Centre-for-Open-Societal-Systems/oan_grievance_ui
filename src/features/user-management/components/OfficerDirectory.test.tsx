@@ -151,7 +151,7 @@ describe('OfficerDirectory', () => {
     ]);
   });
 
-  it('lists Zonal Heads by their level code, with no statistics (that endpoint only knows L1 and L2)', async () => {
+  it('lists Zonal Heads by their level code and fetches their L3 statistics', async () => {
     fetchOfficers.mockResolvedValue(listData([officerRecord({ full_name: 'Zone Lead', level: 'L3' })]));
     renderDirectory();
     fireEvent.click(screen.getByRole('tab', { name: /Zonal Head/ }));
@@ -159,7 +159,7 @@ describe('OfficerDirectory', () => {
     expect(screen.getByRole('heading', { name: 'Zonal Head' })).toBeTruthy();
     expect(await screen.findByText('Zone Lead')).toBeTruthy();
     expect(fetchOfficers).toHaveBeenCalledWith(expect.objectContaining({ role: 'Officer', level: 'zonal_head' }), expect.anything());
-    expect(fetchOfficerStatistics).not.toHaveBeenCalledWith(expect.objectContaining({ level: 'L3' }), expect.anything());
+    expect(fetchOfficerStatistics).toHaveBeenCalledWith(expect.objectContaining({ level: 'L3' }), expect.anything());
   });
 
   it('queries the Reviewer tab with no level at all', async () => {

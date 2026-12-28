@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactElement } from "react";
 import { Paperclip, Loader2, AlertTriangle, FileText } from "lucide-react";
 import { SCAN_STATUS, type AttachmentRow, type ScanStatus } from "@/lib/attachments";
 import type { GrievanceTimelineAttachment } from "../../types";
-import { formatAttachmentSize, scanStatusBadge } from "./attachmentDisplay";
+import { formatAttachmentSize, scanStatusBadge, SharedEarlierLabel } from "./attachmentDisplay";
 import { DocumentViewerPopup } from "./DocumentViewerPopup";
 import { useTranslations } from "next-intl";
 
@@ -47,6 +47,7 @@ export function AttachmentsList({
         uploaded_by_user: tAtt.uploaded_by_user ?? null,
         uploaded_by_submitter: tAtt.uploaded_by_submitter ?? null,
         creation: tAtt.creation || "",
+        duplicate_of: tAtt.duplicate_of,
       };
     });
   }, [attachments]);
@@ -96,6 +97,7 @@ export function AttachmentsList({
                 <div className="flex items-center gap-2 mt-0.5">
                   <span className="text-xs text-gray-500">{formatAttachmentSize(row.size_bytes)}</span>
                   {scanStatusBadge(row)}
+                  <SharedEarlierLabel duplicateOf={row.duplicate_of} />
                 </div>
               </div>
             </button>

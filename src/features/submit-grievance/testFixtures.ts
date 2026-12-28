@@ -41,7 +41,6 @@ export function makeStore(overrides: Partial<MetadataState> = {}) {
     grievanceOptions: null,
     grievanceOptionsStatus: 'idle',
     grievanceOptionsError: null,
-    selectedLanguage: 'en',
     ...overrides,
   };
   const store = configureStore({

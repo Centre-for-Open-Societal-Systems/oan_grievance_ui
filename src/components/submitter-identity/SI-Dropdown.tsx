@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect, useId } from "react";
 import { ChevronDown, X } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 export interface Option {
   value: string;
@@ -55,6 +56,7 @@ export function AnimatedSelect({
   onQueryChange,
   note,
 }: AnimatedSelectProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const generatedId = useId();
   const controlId = id ?? generatedId;
@@ -281,7 +283,7 @@ export function AnimatedSelect({
           disabled={disabled}
           readOnly={!searchable}
           value={displayValue}
-          placeholder={placeholder}
+          placeholder={tx(placeholder)}
           onFocus={handleFocus}
           onClick={handleClick}
           onChange={handleChange}
@@ -315,7 +317,7 @@ export function AnimatedSelect({
             tabIndex={-1}
             disabled={disabled}
             onClick={handleChevronClick}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? tx('Close menu') : tx('Open menu')}
             className="p-1 text-gray-500 hover:text-gray-700 rounded transition-colors disabled:cursor-not-allowed"
           >
             <ChevronDown
@@ -347,7 +349,7 @@ export function AnimatedSelect({
                 }`}
                 onClick={() => handleSelect("")}
               >
-                {placeholder}
+                {tx(placeholder)}
               </li>
             )}
 
@@ -375,7 +377,7 @@ export function AnimatedSelect({
                     }`}
                     onClick={() => handleSelect(option.value)}
                   >
-                    {option.label}
+                    {tx(option.label)}
                   </li>
                 );
               })

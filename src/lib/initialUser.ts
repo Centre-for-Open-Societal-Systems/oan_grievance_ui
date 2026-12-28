@@ -3,6 +3,7 @@ import { isSessionIdleExpired, readActiveSession } from '@/lib/activeSession';
 import { isValidMe, mapMeToUser, type BackendAuthMeData } from '@/features/auth/api/authApi';
 import type { User } from '@/features/auth/store/authSlice';
 import { backendUrl } from '@/lib/env';
+import { PORTAL_COOKIE } from '@/lib/session';
 import { isExpired } from '@/lib/jwt';
 import { logger } from '@/lib/logger';
 import { newRequestId, REQUEST_ID_HEADER } from '@/lib/requestId';
@@ -44,7 +45,7 @@ export async function loadInitialUser(): Promise<User | null> {
 
     const body = (await response.json()) as { data?: BackendAuthMeData } & BackendAuthMeData;
     const me = body?.data ?? body;
-    return isValidMe(me) ? mapMeToUser(me) : null;
+    return isValidMe(me) ? mapMeToUser({ ...me, login_key: cookieReader.cookies.get(PORTAL_COOKIE)?.value }) : null;
   } catch (error) {
     // Timeouts and an unreachable backend are expected here; the client retries.
     logger.warn('Initial user seed skipped:', error);

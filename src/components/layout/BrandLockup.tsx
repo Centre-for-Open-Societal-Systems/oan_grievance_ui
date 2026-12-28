@@ -1,3 +1,5 @@
+import { useText } from '@/i18n/useText';
+
 export const BRAND_NAME = 'Ethiopia OpenAgriNet';
 export const BRAND_PRODUCT = 'Grievance Management';
 
@@ -15,6 +17,7 @@ interface BrandLockupProps {
  * light; the sidebar is white, so it passes `tone="dark"`.
  */
 export function BrandLockup({ compact = false, size = 'md', tone = 'light' }: BrandLockupProps) {
+  const tx = useText();
   const logoHeight = size === 'lg' ? 'h-[28px] sm:h-[34px]' : 'h-[30px]';
   const dark = tone === 'dark';
 
@@ -34,7 +37,7 @@ export function BrandLockup({ compact = false, size = 'md', tone = 'light' }: Br
             {BRAND_NAME}
           </span>
           <span className={`text-[11px] font-medium leading-tight tracking-wide ${dark ? 'text-ink-mid' : 'text-white'}`}>
-            {BRAND_PRODUCT}
+            {tx(BRAND_PRODUCT)}
           </span>
         </div>
       )}

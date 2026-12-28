@@ -6,6 +6,7 @@ import { Mic, Play } from "lucide-react";
 import { fetchAttachmentBlobUrl, SCAN_STATUS } from "@/lib/attachments";
 import { logger } from "@/lib/logger";
 import type { GrievanceTimelineAttachment } from "../../types";
+import { SharedEarlierLabel } from "./attachmentDisplay";
 
 /** The case's voice recordings: audio attachments, which the submitter's recording is stored as. */
 export function audioAttachments(
@@ -84,6 +85,7 @@ export function VoiceNotePlayer({ attachment }: { attachment: GrievanceTimelineA
         <Mic className="h-3.5 w-3.5 text-brand-green-bright" aria-hidden="true" />
         {label}
       </span>
+      <SharedEarlierLabel duplicateOf={attachment.duplicate_of} />
       {current?.url ? (
         <audio ref={audioRef} tabIndex={-1} controls src={current.url} aria-label={label} className="h-8 w-56 max-w-full" />
       ) : message ? (

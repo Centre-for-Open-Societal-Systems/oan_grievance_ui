@@ -31,7 +31,7 @@ export function mapOfficerRecord(
     region: record.region_name || record.region || '-',
     regionId: record.region,
     tags: record.service_categories,
-    assigned: stats?.assigned ?? 0,
+    assigned: stats?.active_assigned ?? stats?.assigned ?? 0,
     resolved: stats?.resolved ?? 0,
     avgTimeDays,
     resolutionRate: stats?.resolution_rate != null ? Math.round(stats.resolution_rate) : 0,

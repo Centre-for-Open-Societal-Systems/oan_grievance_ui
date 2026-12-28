@@ -16,6 +16,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 const INPUT_CLASS =
   'w-full pl-10 pr-12 py-3 bg-white border border-line-strong rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm';
@@ -55,6 +56,7 @@ function validateResetField(field: ResetField, values: ResetValues): string | nu
  * link, and can be pasted in by hand when it isn't.
  */
 export function ResetPasswordForm() {
+  const tx = useText();
   const tUi = useTranslations();
   const router = useRouter();
 
@@ -195,7 +197,7 @@ export function ResetPasswordForm() {
             <button
               type="button"
               onClick={() => setShowPassword((shown) => !shown)}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={showPassword ? tx('Hide password') : tx('Show password')}
               className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-subtle hover:text-ink-soft transition-colors"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -228,12 +230,12 @@ export function ResetPasswordForm() {
         <PasswordRequirements password={newPassword} />
 
         <Button type="submit" size="none" isLoading={isLoading} className="w-full py-4 text-[14px] mt-4">
-          <span className="font-semibold">{isLoading ? 'Resetting…' : 'Reset Password'}</span>
+          <span className="font-semibold">{isLoading ? tx('Resetting…') : tx('Reset Password')}</span>
         </Button>
       </form>
 
       <p className="text-center text-gray-600 font-medium">
-        Remembered it?{' '}
+        {tx('Remembered it?')}{' '}
         <Link href="/login" className="text-brand-green hover:text-brand-green-hover font-bold">
           {tUi("auth.backToSignIn")}
         </Link>

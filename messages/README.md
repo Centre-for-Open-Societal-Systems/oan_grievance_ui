@@ -14,3 +14,7 @@ Before these ship to real users: have a native Amharic and a native Afaan
 Oromo speaker review `am.json` / `om.json` for accuracy, register (especially
 around consent/legal language), and terminology consistency with whatever the
 backend or other Ethiopian government services already use for this domain.
+
+## The `text` namespace
+
+Copy that reaches the screen as a value (option labels held in lists, validation and error messages held in state, statuses) is translated with `useText()` (`src/i18n/useText.ts`). Each entry is keyed by the English sentence itself, as `textKey()` writes it. Add new entries to all three catalogs; text without an entry is shown unchanged.

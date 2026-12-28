@@ -4,6 +4,7 @@ import type { DeferSLAPayload, GrievanceChangeResponseData } from '../../types';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 interface DeferSLAPopupProps {
   /** Bound to the active ticket by `useGrievanceTimeline().deferSLA`, same as CaseManagement's `onReassign`. */
@@ -13,6 +14,7 @@ interface DeferSLAPopupProps {
 }
 
 export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const [isOpen, setIsOpen] = useState(false);
   const [reason, setReason] = useState('');
@@ -110,15 +112,15 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
           )}
 
           {errorMsg && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-danger-ink text-sm rounded-lg font-medium">
+            <div className="flex items-center gap-2 p-3 bg-red-50 border border-icon-red/25 text-red-800 text-sm rounded-lg font-medium">
               <AlertCircle className="h-4 w-4 text-danger shrink-0" />
-              <span>{errorMsg}</span>
+              <span>{tx(errorMsg)}</span>
             </div>
           )}
 
           {/* Reason */}
           <div className="flex flex-col gap-2">
-            <label htmlFor="defer-reason" className="text-sm font-bold text-gray-700">{tUi("caseDetailPanel.reasonForDeferral")} <span className="text-subtle font-normal">(min. 20 characters)</span></label>
+            <label htmlFor="defer-reason" className="text-sm font-bold text-icon-slate">{tUi("caseDetailPanel.reasonForDeferral")} <span className="text-subtle font-normal">{tx('(min. 20 characters)')}</span></label>
             <textarea
               id="defer-reason"
               rows={3}
@@ -129,8 +131,8 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
               placeholder={tUi("caseDetailPanel.describeWhyTheSlaRequires")}
               className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-gray-50/50 resize-none"
             />
-            <div className={`text-[11px] font-bold ${reason.trim().length < 20 ? 'text-ink' : 'text-brand-green-dark'}`}>
-              {reason.trim().length} / 20 minimum characters
+            <div className={`text-[11px] font-bold ${reason.trim().length < 20 ? 'text-amber-500' : 'text-emerald-500'}`}>
+              {tx('{count} / 20 minimum characters', { count: reason.trim().length })}
             </div>
             <CharacterCounter id="defer-reason-count" count={reason.length} max={REASON_MAX_LENGTH} />
           </div>
@@ -181,7 +183,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
             }`}
           >
             {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-            {isSubmitting ? 'Submitting…' : 'Submit for Approval'}
+            {isSubmitting ? tx('Submitting…') : tx('Submit for Approval')}
           </button>
         </div>
       </div>

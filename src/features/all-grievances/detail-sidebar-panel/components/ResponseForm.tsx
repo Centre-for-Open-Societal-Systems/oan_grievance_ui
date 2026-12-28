@@ -21,8 +21,9 @@ import {
 } from 'lucide-react';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { VoiceRecorder } from '@/components/voice/VoiceRecorder';
-import { MAX_ATTACHMENTS_PER_CASE } from '@/lib/attachments';
+import { useUploadLimits } from '@/lib/useUploadLimits';
 import { ACTION_TAKEN_MAX_LENGTH, RESPONSE_TEXT_MAX_LENGTH } from '@/lib/validation/lengthLimits';
+import { useText } from '@/i18n/useText';
 
 interface DropdownOption {
   value: string;
@@ -48,6 +49,7 @@ const AnimatedDropdown = ({
   value: string;
   onChange: (val: string) => void;
 }) => {
+  const tx = useText();
   const selected = options.find((opt) => opt.value === value);
 
   const [isOpen, setIsOpen] = useState(false);
@@ -75,7 +77,7 @@ const AnimatedDropdown = ({
         className="w-full border rounded-lg px-3 py-2.5 text-sm flex justify-between items-center transition-colors focus:outline-none focus:ring-1 focus:ring-success border-gray-300 bg-white disabled:bg-gray-50 disabled:cursor-not-allowed"
       >
         <span className={`truncate ${selected ? 'text-ink' : 'text-subtle'}`}>
-          {selected?.label || placeholder}
+          {tx(selected?.label || placeholder)}
         </span>
         <ChevronDown
           className={`h-4 w-4 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}
@@ -100,7 +102,7 @@ const AnimatedDropdown = ({
                 value === opt.value ? 'bg-emerald-50 text-brand-green-dark font-medium' : 'text-gray-700'
               }`}
             >
-              {opt.label}
+              {tx(opt.label)}
             </button>
           ))}
         </div>
@@ -111,7 +113,10 @@ const AnimatedDropdown = ({
 
 interface ResponseFormProps {
   ticketNumber: string;
+  /** Whether the viewer may respond to this case; false renders nothing. */
   canManageCase: boolean;
+  /** Off in the submitter view, which does not show internal notes. */
+  showInternalNotes?: boolean;
   /**
    * The case's `available_actions`, each carrying the response types mapped
    * onto it. Comes with the timeline, so it follows the case's state.
@@ -123,8 +128,6 @@ interface ResponseFormProps {
   onAddNote?: (note: string, isInternal: boolean) => Promise<unknown>;
   /** Shows the supporting-documents picker and the voice recorder; the files travel with the action request. */
   acceptsFiles?: boolean;
-  /** Files already on the case: they count towards MAX_ATTACHMENTS_PER_CASE with the ones added here. */
-  existingAttachmentCount?: number;
   isSubmitting?: boolean;
   isTerminal?: boolean;
   caseStatus?: string;
@@ -133,19 +136,21 @@ interface ResponseFormProps {
 export function ResponseForm({
   ticketNumber,
   canManageCase,
+  showInternalNotes = true,
   actions,
   isLoadingActions,
   onExecuteAction,
   onAddNote,
   acceptsFiles,
-  existingAttachmentCount = 0,
   isSubmitting: isExecuting = false,
   isTerminal = false,
   caseStatus,
 }: ResponseFormProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('responseForm');
   const tDocs = useTranslations('supportingDocuments');
+  const limits = useUploadLimits();
   const [files, setFiles] = useState<File[]>([]);
   // One recording per response, sent as an MP3 next to the documents. It adds to the written response, never replaces it.
   const [voiceResponse, setVoiceResponse] = useState<File | null>(null);
@@ -251,11 +256,12 @@ export function ResponseForm({
     resolutionSummary.trim() !== '';
   const isInternalValid = internalNoteTab.trim() !== '';
 
-  // The case's files, the documents picked here and the recording share one per-case limit. A recording already
-  // staged can still be replaced (it swaps itself), so only a new one is blocked when the case is full.
-  const voiceBlockedByLimit =
-    voiceResponse === null && existingAttachmentCount + files.length >= MAX_ATTACHMENTS_PER_CASE;
-  const documentSlots = Math.max(0, MAX_ATTACHMENTS_PER_CASE - existingAttachmentCount - (voiceResponse ? 1 : 0));
+  // The documents picked here and the recording share the limit on one response. The files already on the case do
+  // not count: a status change has an allowance of its own. A recording already staged can still be replaced (it
+  // swaps itself), so only a new one is blocked when the response is full.
+  const voiceBlockedByLimit = voiceResponse === null && files.length >= limits.maxFiles;
+  const voiceLimitNote = t('voice.uploadLimit', { max: limits.maxFiles });
+  const documentSlots = Math.max(0, limits.maxFiles - (voiceResponse ? 1 : 0));
 
   if (!canManageCase) return null;
 
@@ -334,17 +340,19 @@ export function ResponseForm({
         >
           <FileText className="h-4 w-4" /> {tUi("caseDetailPanel.departmentResponse")}
         </button>
-        <button
-          type="button"
-          onClick={() => switchTab('internal')}
-          className={`flex-1 py-4 px-6 text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
-            activeTab === 'internal'
-              ? 'text-brand-green-dark bg-emerald-50/50 border-b-2 border-success'
-              : 'text-gray-500 hover:bg-gray-50'
-          }`}
-        >
-          <AlertCircle className="h-4 w-4" /> {tUi("caseDetailPanel.internalNote")}
-        </button>
+        {showInternalNotes ? (
+          <button
+            type="button"
+            onClick={() => switchTab('internal')}
+            className={`flex-1 py-4 px-6 text-sm font-bold flex items-center justify-center gap-2 transition-colors ${
+              activeTab === 'internal'
+                ? 'text-brand-green-dark bg-emerald-50/50 border-b-2 border-success'
+                : 'text-icon-slate hover:bg-gray-50'
+            }`}
+          >
+            <AlertCircle className="h-4 w-4" /> {tUi("caseDetailPanel.internalNote")}
+          </button>
+        ) : null}
       </div>
 
       <div className="p-6 flex flex-col gap-5 flex-1">
@@ -385,7 +393,7 @@ export function ResponseForm({
             </div>
             <div className="z-10 relative">
               <label htmlFor="response-action-taken" className="block text-sm font-bold text-gray-700 mb-1.5">
-                Action Taken{requiresActionTaken && <span className="text-danger"> *</span>}
+                {tx('Action Taken')}{requiresActionTaken && <span className="text-danger"> *</span>}
               </label>
               <textarea
                 id="response-action-taken"
@@ -428,11 +436,11 @@ export function ResponseForm({
                 }}
                 onRemove={() => setVoiceResponse(null)}
                 disabled={voiceBlockedByLimit || isSubmitting}
-                disabledReason={voiceBlockedByLimit ? t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE }) : undefined}
+                disabledReason={voiceBlockedByLimit ? voiceLimitNote : undefined}
               />
             )}
             {acceptsFiles && voiceBlockedByLimit && (
-              <p className="-mt-3 text-xs text-gray-500">{t('voice.attachmentLimit', { max: MAX_ATTACHMENTS_PER_CASE })}</p>
+              <p className="-mt-3 text-xs text-gray-500">{voiceLimitNote}</p>
             )}
             {acceptsFiles && (
               <SupportingDocumentsField
@@ -441,28 +449,30 @@ export function ResponseForm({
                   setFiles(next);
                   setSubmitError(null);
                 }}
-                onRejected={() => setSubmitError(tDocs('rejected'))}
+                onRejected={() => setSubmitError(tDocs('rejected', { max: Math.floor(limits.maxFileBytes / (1024 * 1024)) }))}
                 disabled={isSubmitting}
                 maxFiles={documentSlots}
               />
             )}
-            <div className="z-10 relative">
-              <label htmlFor="response-internal-notes" className="block text-sm font-bold text-ink-forest mb-1.5 flex items-center gap-1.5">
-                <EyeOff className="h-4 w-4 text-gray-500" /> Internal Notes{' '}
-                <span className="text-subtle font-normal">(not visible to submitter)</span>
-              </label>
-              <textarea
-                id="response-internal-notes"
-                rows={3}
-                value={internalNotesResponse}
-                maxLength={RESPONSE_TEXT_MAX_LENGTH}
-                aria-describedby="response-internal-count"
-                onChange={(e) => setInternalNotesResponse(e.target.value)}
-                placeholder={tUi("caseDetailPanel.processGapsFollowUpActions")}
-                className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-[#fff] resize-none"
-              ></textarea>
-              <CharacterCounter id="response-internal-count" count={internalNotesResponse.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
-            </div>
+            {showInternalNotes ? (
+              <div className="z-10 relative">
+                <label htmlFor="response-internal-notes" className="block text-sm font-bold text-ink-forest mb-1.5 flex items-center gap-1.5">
+                  <EyeOff className="h-4 w-4 text-icon-slate" /> {tx('Internal Notes')}{' '}
+                  <span className="text-subtle font-normal">{tx('(not visible to submitter)')}</span>
+                </label>
+                <textarea
+                  id="response-internal-notes"
+                  rows={3}
+                  value={internalNotesResponse}
+                  maxLength={RESPONSE_TEXT_MAX_LENGTH}
+                  aria-describedby="response-internal-count"
+                  onChange={(e) => setInternalNotesResponse(e.target.value)}
+                  placeholder={tUi("caseDetailPanel.processGapsFollowUpActions")}
+                  className="w-full border border-icon-slate/25 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-[#fff] resize-none"
+                ></textarea>
+                <CharacterCounter id="response-internal-count" count={internalNotesResponse.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
+              </div>
+            ) : null}
 
             <div className="flex justify-end pt-2">
               <button
@@ -476,7 +486,7 @@ export function ResponseForm({
                 }`}
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                {isSubmitting ? 'Submitting…' : 'Submit Response'}
+                {isSubmitting ? tx('Submitting…') : tx('Submit Response')}
               </button>
             </div>
           </>
@@ -485,7 +495,7 @@ export function ResponseForm({
             <label htmlFor="internal-note" className="block text-sm font-bold text-ink-forest mb-1.5 flex items-center gap-1.5">
               <EyeOff className="h-4 w-4 text-gray-500" />
               <span>{tUi("caseDetailPanel.internalNotes")}</span>
-              <span className="text-subtle font-normal">(not visible to submitter)</span>
+              <span className="text-subtle font-normal">{tx('(not visible to submitter)')}</span>
             </label>
             <textarea
               id="internal-note"
@@ -511,7 +521,7 @@ export function ResponseForm({
                 }`}
               >
                 {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
-                {isSubmitting ? 'Adding…' : 'Add Note'}
+                {isSubmitting ? tx('Adding…') : tx('Add Note')}
               </button>
             </div>
           </div>

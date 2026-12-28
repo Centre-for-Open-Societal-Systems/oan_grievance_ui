@@ -75,9 +75,10 @@ export interface OfficerRecord {
 export interface OfficerStatisticsRecord {
   user: string;
   full_name: string | null;
-  level: 'L1' | 'L2';
+  level: string;
   role_level: string;
   assigned: number;
+  active_assigned?: number;
   resolved: number;
   avg_resolution_hours: number | null;
   resolution_rate: number;
@@ -100,10 +101,30 @@ export interface OfficerCandidate {
   phone?: string | null;
   /** Signs in through an identity provider, which owns their roles. */
   delegated: boolean;
+  source?: 'keycloak' | 'grievance';
+  /** Set when Keycloak knows the person. */
+  keycloak_id?: string | null;
+  officer_role?: OfficerRole | null;
+  /** Only when one person is asked for by `keycloak_id`. */
+  registry_status?: 'found' | 'not_found' | 'unavailable';
+  prefill?: RegistryPrefill | null;
+}
+
+/** What the Staff registry holds about a person, as grievance values. */
+export interface RegistryPrefill {
+  phone: string;
+  designation: string | null;
+  department: string | null;
+  /** By area level (`Kebele`, `Woreda`, ...). */
+  areas: Record<string, { id: string; name: string; path_code: string }>;
+  reports_to: string | null;
+  /** Registry values the service could not match to anything here, by field. */
+  unmatched: Record<string, string>;
 }
 
 export interface OfficerCandidateData {
   candidates: OfficerCandidate[];
+  keycloak_error?: string | null;
 }
 
 export interface OfficerListData {
@@ -139,8 +160,8 @@ export interface ListOfficersParams {
 }
 
 export interface ListOfficerStatisticsParams {
-  /** Statistics only exist for L1/L2 — L3 (department heads) and Reviewers are refused (400). */
-  level?: 'L1' | 'L2';
+  /** Tier token (L1, L2, L3, L4, ...) or active role level code. */
+  level?: string;
   department?: string;
   page?: number;
   page_size?: number;
@@ -165,6 +186,8 @@ export interface OfficerStatusCounts {
 }
 
 export interface CreateOfficerPayload {
+  /** The Keycloak account picked, when it is where the person comes from. */
+  keycloak_id?: string;
   /** Defaults to `'Officer'` server-side. */
   role?: OfficerRole;
   full_name: string;

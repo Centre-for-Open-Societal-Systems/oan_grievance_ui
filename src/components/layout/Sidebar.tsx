@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useSidebar } from "@/contexts/SidebarContext";
-import { canAccessRoute, canViewAllGrievances } from "@/features/auth/rbac";
+import { canAccessRoute } from "@/features/auth/permissions";
 import { selectUser } from "@/features/auth/store/authSlice";
 import { useAppSelector } from "@/store/hooks";
 import { ORGANISATION_ROUTE, organisationKindOf } from "@/lib/organisationKind";
@@ -18,6 +18,7 @@ import {
   Users,
   ShieldCheck,
 } from "lucide-react";
+import { useText } from '@/i18n/useText';
 
 const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
@@ -29,24 +30,15 @@ const navItems = [
 ];
 
 export function Sidebar() {
+  const tx = useText();
   const pathname = usePathname();
   const { isSidebarCollapsed } = useSidebar();
   const user = useAppSelector(selectUser);
   // Only this item is translated so far; the rest of the labels still need their own pass.
   const tAnalytics = useTranslations("analytics");
-  // Reuses the same deny-by-default allow-list `proxy.ts` enforces
-  // server-side — links a role can't open are hidden rather than left to a
-  // 404/redirect. (`canAccessRoute` denies anything absent from both
-  // ROUTE_ROLES and UNRESTRICTED_ROUTES in rbac.ts — adding a nav item here
-  // for a route with no entry in either hides it for every role, including
-  // Admin, until that entry is added.)
-  // Memoized on the role set, not recomputed on every pathname change this
-  // component re-renders for (usePathname changes on every navigation, but
-  // the role set is stable for the whole session).
+  // The same deny-by-default map `proxy.ts` applies, so links the user can't open are hidden.
   const visibleNavItems = useMemo(() => {
-    const userRoles = user?.roles ?? [];
-    const userPermissions = user?.permissions;
-    const seesAll = canViewAllGrievances(userRoles, userPermissions);
+    const seesAll = user?.userType === "staff";
     // An NGO / FPO representative's way back to their organisation's status
     // (or to finishing its registration) from the rest of the portal.
     const organisationKind = organisationKindOf(user);
@@ -54,7 +46,7 @@ export function Sidebar() {
       ? [...navItems, { name: "My Organisation", href: ORGANISATION_ROUTE[organisationKind], icon: Building2 }]
       : navItems;
     return items
-      .filter((item) => canAccessRoute(item.href, userRoles, userPermissions))
+      .filter((item) => canAccessRoute(item.href, user))
       .map((item) => {
         if (item.href === "/all-grievances" && !seesAll) {
           return { ...item, name: "My Grievances" };
@@ -77,7 +69,7 @@ export function Sidebar() {
         <ul className="space-y-2 px-4">
           {visibleNavItems.map((item) => {
             const Icon = item.icon;
-            const label = item.href === "/analytics-reporting" ? tAnalytics("title") : item.name;
+            const label = item.href === "/analytics-reporting" ? tAnalytics("title") : tx(item.name);
             // Determine active state (matching dashboard route for visual demonstration)
             const isActive = pathname === item.href || (item.name === "Dashboard" && pathname?.includes("dashboard"));
 

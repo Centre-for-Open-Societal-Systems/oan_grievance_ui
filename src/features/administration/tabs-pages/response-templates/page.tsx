@@ -27,7 +27,7 @@ type FormState = null | 'new' | ResponseTemplate;
 
 export default function ResponseTemplatesPage() {
     const t = useTranslations('admin.responseTemplates');
-    // A Review Officer can view this tab (route access — see rbac.ts) but PR #47/STG-434
+    // A Review Officer can view this tab (route access — see permissions.ts) but PR #47/STG-434
     // refuses every create/edit/retire call for it server-side, so those controls are
     // hidden here rather than left to fail with a 403 on click — same pattern as the
     // officer-management screens' `canManage`/`canEdit`.

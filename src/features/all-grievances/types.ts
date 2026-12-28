@@ -91,6 +91,8 @@ export interface GrievanceSummaryData {
 }
 
 export interface GrievanceListQueryParams {
+  /** Only the caller's own cases: filed by them, for their profile, or assisted by them. */
+  mine?: boolean;
   page?: number;
   page_size?: number;
   /** Multi-select filters are sent comma-separated, as the backend expects. */
@@ -273,6 +275,8 @@ export interface GrievanceTimelineAssignment {
   assigned_to?: string | null;
   /** The assigned officer's full name; staff only. */
   assigned_to_name?: string | null;
+  /** The rung the assigned officer holds on the case; staff only. */
+  level_name?: string | null;
   routed_automatically?: boolean;
   active_reassignment_request?: ChangeRequestData | null;
 }
@@ -283,6 +287,8 @@ export interface GrievanceAvailableAction {
   requires_reason: boolean;
   action_code?: string;
   requires_rating?: boolean;
+  /** The view the action belongs to. */
+  user_type?: 'submitter' | 'staff';
 }
 
 export interface GrievanceTimelineAttachment {
@@ -300,6 +306,8 @@ export interface GrievanceTimelineAttachment {
   uploaded_by_user?: string | null;
   uploaded_by_submitter?: string | null;
   creation?: string | null;
+  /** Earlier attachment on the case with the same content. */
+  duplicate_of?: string | null;
   is_private?: number | boolean;
 }
 

@@ -1,4 +1,5 @@
 import { AlertCircle } from 'lucide-react';
+import { useText } from '@/i18n/useText';
 
 export interface ErrorAlertProps {
   children: React.ReactNode;
@@ -9,14 +10,15 @@ export interface ErrorAlertProps {
 }
 
 export function ErrorAlert({ children, icon = true, className = '', id }: ErrorAlertProps) {
+  const tx = useText();
   return (
     <div
       id={id}
       role="alert"
       className={`w-full flex items-start gap-2.5 p-4 bg-red-50 border border-red-200 rounded-xl text-danger-ink text-sm font-medium text-left ${className}`}
     >
-      {icon && <AlertCircle className="text-danger-ink shrink-0 mt-0.5" size={16} aria-hidden="true" />}
-      <span className="leading-5 min-w-0">{children}</span>
+      {icon && <AlertCircle className="text-danger shrink-0 mt-0.5" size={16} aria-hidden="true" />}
+      <span className="leading-5 min-w-0">{typeof children === 'string' ? tx(children) : children}</span>
     </div>
   );
 }

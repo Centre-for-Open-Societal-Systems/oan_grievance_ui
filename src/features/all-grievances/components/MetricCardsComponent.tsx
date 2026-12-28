@@ -21,6 +21,7 @@ import {
 import { useTranslations } from 'next-intl';
 import { useCarouselScroll } from '@/hooks/useCarouselScroll';
 import type { GrievanceSummaryCard } from '../types';
+import { useText } from '@/i18n/useText';
 
 /**
  * Icons are keyed by the summary card's status (then label), never by array index.
@@ -146,6 +147,7 @@ export function MetricCardsComponent({
   error?: string | null;
   onRetry?: () => void;
 }) {
+  const tx = useText();
   const t = useTranslations('grievanceList');
   const tRoot = useTranslations();
   const { scrollRef, scrollProgress, canScroll, scrollByPage, handleScroll } = useCarouselScroll({
@@ -229,7 +231,7 @@ export function MetricCardsComponent({
           return (
             <MetricCard
               key={`${card.status}-${card.order}`}
-              title={card.label}
+              title={tx(card.label)}
               count={card.count ?? 0}
               breakdown={card.breakdown}
               bgColor={visual.bgColor}
@@ -287,6 +289,7 @@ function MetricCard({
   bgColor: string;
   visualKey: string;
 }) {
+  const tx = useText();
   const titleId = React.useId();
   return (
     <div className="group w-[85vw] sm:w-[280px] shrink-0 snap-center bg-white border border-line-soft rounded-xl p-5 flex items-center justify-between shadow-sm shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-default">
@@ -296,7 +299,7 @@ function MetricCard({
         {breakdown && breakdown.length > 0 && (
           <ul aria-labelledby={titleId} className="mt-3 space-y-1 border-t border-line-soft pt-2.5">
             {breakdown.map((part) => (
-              <li key={part.label} className="flex items-center justify-between gap-6 text-[13px] text-muted">
+              <li key={tx(part.label)} className="flex items-center justify-between gap-6 text-[13px] text-muted">
                 <span>{part.label}</span>
                 <span className="font-bold text-ink-mid">{part.count ?? '—'}</span>
               </li>

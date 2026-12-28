@@ -7,6 +7,7 @@ import type { ChangeRequestData, GrievanceTimelineData } from '../../types';
 import { formatDate } from '../../utils/mapGrievance';
 import { CharacterCounter } from '@/components/ui/CharacterCounter';
 import { REASON_MAX_LENGTH } from '@/lib/validation/lengthLimits';
+import { useText } from '@/i18n/useText';
 
 interface ReviewDeferralPopupProps {
   request: ChangeRequestData;
@@ -23,6 +24,7 @@ export function ReviewDeferralPopup({
   onDecide,
   readOnly = false,
 }: ReviewDeferralPopupProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('reviewPopups');
   const [isOpen, setIsOpen] = useState(true);
@@ -88,10 +90,10 @@ export function ReviewDeferralPopup({
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <CalendarClock className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-md font-bold text-ink">{readOnly ? 'View Deferral Request' : 'Defer SLA'}</h2>
+              <h2 className="text-md font-bold text-ink">{readOnly ? tx('View Deferral Request') : tx('Defer SLA')}</h2>
             </div>
             <p className="text-sm text-gray-500">
-              {readOnly ? `Requested by ${request.requested_by}` : `Reviewing request from ${request.requested_by}`}
+              {readOnly ? tx('Requested by {name}', { name: request.requested_by }) : tx('Reviewing request from {name}', { name: request.requested_by })}
             </p>
           </div>
           <button
@@ -106,9 +108,9 @@ export function ReviewDeferralPopup({
         {/* Content */}
         <div className="p-6 flex flex-col gap-5 overflow-y-auto max-h-[70vh]">
           {errorMsg && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-danger-ink text-sm rounded-lg font-medium">
+            <div className="flex items-center gap-2 p-3 bg-red-50 border border-icon-red/25 text-red-800 text-sm rounded-lg font-medium">
               <AlertCircle className="h-4 w-4 text-danger shrink-0" />
-              <span>{errorMsg}</span>
+              <span>{tx(errorMsg)}</span>
             </div>
           )}
 
@@ -137,7 +139,7 @@ export function ReviewDeferralPopup({
             <label className="text-sm font-bold text-gray-700">{t('requestedBy')}</label>
             <div className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg border border-gray-100">
               <div className="w-8 h-8 rounded-full bg-brand-green-dark text-white flex items-center justify-center text-xs font-bold shrink-0">
-                GO
+                {tx('GO')}
               </div>
               <div className="flex flex-col">
                 <div className="text-sm text-gray-700">

@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import { canViewAllGrievances, hidesSubmittedQueue } from '@/features/auth/rbac';
 import {
   fetchGrievanceOptionsThunk,
   selectCategoryFilterOptions,
@@ -17,8 +16,10 @@ import { GrievanceDetailSidebar } from './detail-sidebar-panel/page';
 import { useGrievanceList } from './hooks/useGrievanceList';
 import { useGrievanceMetrics } from './hooks/useGrievanceMetrics';
 import { EMPTY_GRIEVANCE_FILTERS, type Grievance, type GrievanceFilters } from './types';
+import { useText } from '@/i18n/useText';
 
 export default function AllGrievancesPage() {
+  const tx = useText();
   const dispatch = useAppDispatch();
   const router = useRouter();
   const pathname = usePathname();
@@ -116,11 +117,16 @@ export default function AllGrievancesPage() {
     if (optionsStatus === 'idle') void dispatch(fetchGrievanceOptionsThunk());
   }, [dispatch, optionsStatus]);
 
+  const user = useAppSelector((state) => state.auth.user);
+  // The submitter view lists the person's own cases, whatever else their permissions let them read.
+  const isSubmitterView = user?.userType === 'submitter';
+
   const { grievances, totalItems, totalPages, isLoading, error, refetch } = useGrievanceList({
     filters,
     search: searchTerm,
     page: currentPage,
     pageSize: rowsPerPage,
+    mine: isSubmitterView,
   });
 
   const {
@@ -129,7 +135,7 @@ export default function AllGrievancesPage() {
     isLoading: metricsLoading,
     error: metricsError,
     refetch: refetchMetrics,
-  } = useGrievanceMetrics();
+  } = useGrievanceMetrics(isSubmitterView);
   const metricsPending = metricsLoading && cards.length === 0;
 
   // Reset to page 1 whenever the query changes (search term or filters),
@@ -161,14 +167,10 @@ export default function AllGrievancesPage() {
     }
   };
 
-  const user = useAppSelector((state) => state.auth.user);
-  const userRoles = user?.roles ?? [];
-  const userPermissions = user?.permissions;
-  const pageTitle = canViewAllGrievances(userRoles, userPermissions) ? 'All Grievances' : 'My Grievances';
+  const isStaffView = user?.userType === 'staff';
+  const pageTitle = isStaffView ? tx('All Grievances') : tx('My Grievances');
   // Submitted is the submitter's own view; staff work cases from Assigned onwards, so the card is left out for them.
-  const visibleCards = hidesSubmittedQueue(userRoles, userPermissions)
-    ? cards.filter((card) => card.status.trim().toLowerCase() !== 'submitted')
-    : cards;
+  const visibleCards = isStaffView ? cards.filter((card) => card.status.trim().toLowerCase() !== 'submitted') : cards;
 
   return (
     <div className="flex flex-col gap-6 h-full font-sans">

@@ -23,13 +23,13 @@ import {
 } from "@/features/metadata";
 import { AnimatedSelect } from "@/components/submitter-identity/SI-Dropdown";
 import {
-  MAX_ATTACHMENTS_PER_CASE,
-  MAX_ATTACHMENT_BYTES,
   screenAttachments,
+  splitIdenticalFiles,
   WIZARD_ATTACHMENT_EXTENSIONS,
   WIZARD_ATTACHMENT_MIME_TYPES,
   type WizardAttachment,
 } from "@/lib/attachments";
+import { useUploadLimits } from "@/lib/useUploadLimits";
 import { VoiceRecorder } from "@/components/voice/VoiceRecorder";
 import { ServiceProviderCombobox } from "./ServiceProviderCombobox";
 import type { ServiceProviderRef } from "../api/serviceProviderApi";
@@ -41,6 +41,7 @@ import {
   type DetailsField,
 } from "../wizardSteps";
 import { randomUuid } from "@/lib/randomUuid";
+import { useText } from '@/i18n/useText';
 
 function isPdf(item: WizardAttachment): boolean {
   return item.file?.type === "application/pdf" || /\.pdf$/i.test(item.fileName);
@@ -137,7 +138,9 @@ export function GrievanceDetailsCard({
   attachments,
   setAttachments,
 }: GrievanceDetailsCardProps) {
+  const tx = useText();
   const t = useTranslations("submitGrievance.detailsStep");
+  const tSubmit = useTranslations("submitGrievance");
   const tRoot = useTranslations();
   const tDocs = useTranslations("supportingDocuments");
   const tWizard = useTranslations("submitGrievance.wizard");
@@ -178,6 +181,8 @@ export function GrievanceDetailsCard({
   // The attachment-count note is kept apart from the rejected-file notes: freeing a slot makes it stale, but says
   // nothing about a file that was refused for its type or size.
   const [limitNote, setLimitNote] = useState<string | null>(null);
+  const limits = useUploadLimits();
+  const maxMb = Math.floor(limits.maxFileBytes / (1024 * 1024));
   const fieldErrors = useFieldErrors<DetailsField>();
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
@@ -257,34 +262,41 @@ export function GrievanceDetailsCard({
     };
   });
 
-  const handleFiles = (picked: File[]) => {
+  const handleFiles = async (picked: File[]) => {
     if (picked.length === 0) return;
 
     // The backend refuses a file by type or size only after the ticket exists, so refuse it here, by name.
-    const { accepted: files, wrongType, tooLarge } = screenAttachments(picked, WIZARD_ATTACHMENT_MIME_TYPES);
+    const { accepted, wrongType, tooLarge } = screenAttachments(picked, WIZARD_ATTACHMENT_MIME_TYPES, limits.maxFileBytes);
+    const { unique: files, repeats } = await splitIdenticalFiles(attachments.map((item) => item.file), accepted);
     const rejectedNotes = [
       wrongType.length > 0 ? t("fileWrongType", { names: wrongType.map((f) => f.name).join(", ") }) : null,
       tooLarge.length > 0
-        ? t("fileTooLarge", { names: tooLarge.map((f) => f.name).join(", "), max: MAX_ATTACHMENT_BYTES / (1024 * 1024) })
+        ? t("fileTooLarge", { names: tooLarge.map((f) => f.name).join(", "), max: maxMb })
         : null,
+      ...repeats.map((r) => tDocs("identical", r)),
     ].filter(Boolean);
     if (files.length === 0) {
       setError(rejectedNotes.join(" "));
       return;
     }
 
-    // The backend caps a case at MAX_ATTACHMENTS_PER_CASE total — trim a
+    // The backend takes at most limits.maxFiles files with a submission — trim a
     // bulk selection that would blow past it rather than sending it and
     // letting the whole batch 400 after submit.
-    const remainingSlots = MAX_ATTACHMENTS_PER_CASE - attachments.length;
+    const remainingSlots = limits.maxFiles - attachments.length;
     if (remainingSlots <= 0) {
-      setLimitNote(`You can attach up to ${MAX_ATTACHMENTS_PER_CASE} files per grievance. Remove one before adding another.`);
+      setLimitNote(tx('You can attach up to {max} files per grievance. Remove one before adding another.', { max: limits.maxFiles }));
       return;
     }
-    const filesToStage = files.slice(0, remainingSlots);
+    let total = attachments.reduce((sum, item) => sum + item.file.size, 0);
+    const filesToStage = files.slice(0, remainingSlots).filter((file) => {
+      if (total + file.size > limits.maxTotalBytes) return false;
+      total += file.size;
+      return true;
+    });
     const slotNote =
       files.length > filesToStage.length
-        ? `Only ${remainingSlots} more file(s) could be added (max ${MAX_ATTACHMENTS_PER_CASE} per grievance) — the rest were skipped.`
+        ? tSubmit('onlyMoreAdded', { count: filesToStage.length, max: limits.maxFiles })
         : null;
     setError(rejectedNotes.join(" ") || null);
     setLimitNote(slotNote);
@@ -298,7 +310,7 @@ export function GrievanceDetailsCard({
   // The case is at its attachment limit once the non-voice files fill it; a replacement recording swaps the old
   // one out, so only a first recording is blocked.
   const otherAttachmentCount = attachments.filter((item) => item.kind !== "voice").length;
-  const voiceBlockedByLimit = !hasVoiceNote && otherAttachmentCount >= MAX_ATTACHMENTS_PER_CASE;
+  const voiceBlockedByLimit = !hasVoiceNote && otherAttachmentCount >= limits.maxFiles;
 
   // Whether the category/type now showing are the "Other" a recording filled in (not picked by the submitter), so
   // deleting the recording can take them back out again. Cleared as soon as the submitter picks either field.
@@ -346,7 +358,7 @@ export function GrievanceDetailsCard({
 
   const handleVoiceRecorded = (file: File) => {
     if (voiceBlockedByLimit) {
-      setLimitNote(tVoice("attachmentLimit", { max: MAX_ATTACHMENTS_PER_CASE }));
+      setLimitNote(tVoice("attachmentLimit", { max: limits.maxFiles }));
       return;
     }
     setError(null);
@@ -618,7 +630,7 @@ export function GrievanceDetailsCard({
               onRecorded={handleVoiceRecorded}
               onRemove={handleRemoveVoice}
               disabled={voiceBlockedByLimit}
-              disabledReason={tVoice("attachmentLimit", { max: MAX_ATTACHMENTS_PER_CASE })}
+              disabledReason={tVoice("attachmentLimit", { max: limits.maxFiles })}
             >
               {voiceOnly ? null : (<>
                 <textarea
@@ -689,16 +701,16 @@ export function GrievanceDetailsCard({
               label={
                 <span className="text-sm font-semibold text-ink">
                   {t("evidenceLabel")}{" "}
-                  {attachments.length > 0 && `(${attachments.length}/${MAX_ATTACHMENTS_PER_CASE})`}
+                  {attachments.length > 0 && `(${attachments.length}/${limits.maxFiles})`}
                 </span>
               }
               prompt={tDocs.rich("prompt", {
                 strong: (chunks) => <span className="font-bold text-brand-green-dark">{chunks}</span>,
               })}
-              hint={t("documentsHint", { max: MAX_ATTACHMENTS_PER_CASE })}
+              hint={t("documentsHint", { max: limits.maxFiles, size: maxMb })}
               inputLabel={tDocs("label")}
               accept={WIZARD_ATTACHMENT_EXTENSIONS}
-              disabled={attachments.length >= MAX_ATTACHMENTS_PER_CASE}
+              disabled={attachments.length >= limits.maxFiles}
               onFiles={handleFiles}
             >
               {documentAttachments.length > 0 && (
@@ -716,14 +728,14 @@ export function GrievanceDetailsCard({
                               e.stopPropagation();
                               setPreviewItem(item);
                             }}
-                            aria-label={`Preview ${item.fileName}`}
+                            aria-label={tx('Preview {name}', { name: item.fileName })}
                             className="p-2.5 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <Eye className="w-5 h-5 text-blue-500" />
                           </button>
                           <button
                             onClick={handleRemoveAttachment(item.key)}
-                            aria-label={`Remove ${item.fileName}`}
+                            aria-label={tx('Remove {name}', { name: item.fileName })}
                             className="p-2.5 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <Trash2 className="w-5 h-5 text-danger" />

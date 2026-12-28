@@ -66,8 +66,7 @@ const ACTIONS = [
 
 function renderForm(
   onExecuteAction = vi.fn().mockResolvedValue({}),
-  acceptsFiles?: boolean,
-  existingAttachmentCount?: number
+  acceptsFiles?: boolean
 ) {
   render(
     <NextIntlClientProvider locale="en" messages={en}>
@@ -79,7 +78,6 @@ function renderForm(
         onExecuteAction={onExecuteAction}
         onAddNote={vi.fn().mockResolvedValue({})}
         acceptsFiles={acceptsFiles}
-        existingAttachmentCount={existingAttachmentCount}
       />
     </NextIntlClientProvider>
   );
@@ -139,6 +137,7 @@ describe('ResponseForm', () => {
     fireEvent.click(screen.getByRole('button', { name: /Select Action/i }));
     fireEvent.click(screen.getByRole('button', { name: 'Reject' }));
     fireEvent.change(screen.getByLabelText('Supporting Documents'), { target: { files: [file] } });
+    await screen.findByText('site_visit.jpg');
     fillAndSubmit();
 
     await waitFor(() => expect(onExecuteAction).toHaveBeenCalled());
@@ -305,25 +304,17 @@ describe('ResponseForm — voice response', () => {
     expect(onExecuteAction).not.toHaveBeenCalled();
   });
 
-  it('blocks recording, with the limit message, when the case is already full', () => {
-    renderForm(vi.fn().mockResolvedValue({}), true, 10);
-
-    const record = screen.getByRole('button', { name: 'Record voice response' });
-    expect(record).toBeDisabled();
-    const message = 'A case can hold up to 10 files, and this one has no room left for a voice response.';
-    expect(record).toHaveAttribute('title', message);
-    expect(screen.getByText(message)).toBeInTheDocument();
-  });
-
-  it('counts the documents picked here towards the limit', () => {
-    renderForm(vi.fn().mockResolvedValue({}), true, 9);
+  it('counts the documents picked here towards the limit on one response', async () => {
+    renderForm(vi.fn().mockResolvedValue({}), true);
     expect(screen.getByRole('button', { name: 'Record voice response' })).toBeEnabled();
 
     fireEvent.change(screen.getByLabelText('Supporting Documents'), {
-      target: { files: [new File(['x'], 'memo.pdf', { type: 'application/pdf' })] },
+      target: {
+        files: Array.from({ length: 5 }, (_, i) => new File([`memo${i}`], `memo${i}.pdf`, { type: 'application/pdf' })),
+      },
     });
 
-    expect(screen.getByRole('button', { name: 'Record voice response' })).toBeDisabled();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Record voice response' })).toBeDisabled());
   });
 
   it('explains, and still allows a written response, where the browser cannot record', async () => {

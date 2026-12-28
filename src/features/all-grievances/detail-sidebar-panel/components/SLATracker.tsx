@@ -9,6 +9,7 @@ import type { DeferSLAPayload, Grievance, GrievanceChangeResponseData, Grievance
 import { formatDate, isTerminalStatus } from '../../utils/mapGrievance';
 
 import { useAppSelector } from '@/store/hooks';
+import { useText } from '@/i18n/useText';
 
 interface SLATrackerProps {
   canManageCase: boolean;
@@ -27,6 +28,7 @@ export function SLATracker({
   onDecideDeferral,
   isTerminal: propIsTerminal,
 }: SLATrackerProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations('caseDetail');
   const [showPopup, setShowPopup] = useState(false);
@@ -191,7 +193,7 @@ export function SLATracker({
               }`}
             >
               <CalendarClock className="h-4 w-4" /> 
-              {activeDeferral ? (isApprover ? 'Review Deferral' : 'View Deferral') : 'Defer SLA'}
+              {activeDeferral ? (isApprover ? tx('Review Deferral') : tx('View Deferral')) : tx('Defer SLA')}
             </button>
           )}
         </div>

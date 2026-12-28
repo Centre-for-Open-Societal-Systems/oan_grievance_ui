@@ -77,6 +77,7 @@ function messageFromDetails(responseData: unknown): string | null {
  */
 function genericMessageForStatus(status: number): string {
   if (status === 429) return 'Too many requests. Please wait a moment and try again.';
+  if (status === 413) return 'The files are too large. Attach fewer or smaller files and try again.';
   if (status === 404) return 'We could not find what you were looking for.';
   if (status >= 500) return 'The server ran into a problem. Please try again shortly.';
   if (status >= 400) return 'We could not complete that request. Please check your input and try again.';

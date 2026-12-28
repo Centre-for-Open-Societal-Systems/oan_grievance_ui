@@ -6,7 +6,7 @@ import { errorIdFor, FieldError, INVALID_INPUT_STYLES } from '@/components/ui/Fi
 import { ForgotPasswordModal } from '@/features/auth/components/ForgotPasswordModal';
 import { SetInitialPasswordModal } from '@/features/auth/components/SetInitialPasswordModal';
 import { performLogout } from '@/features/auth/logout';
-import { homeRouteForUser } from '@/features/auth/rbac';
+import { homeRouteForUser } from '@/features/auth/permissions';
 import { loginThunk } from '@/features/auth/store/authSlice';
 import { AUTH_MESSAGES } from '@/lib/authMessages';
 import { organisationKindOf } from '@/lib/organisationKind';
@@ -21,6 +21,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useText } from '@/i18n/useText';
 
 type LoginField = 'email' | 'password';
 
@@ -51,6 +52,8 @@ export interface LoginFormProps {
   usernamePlaceholder?: string;
   showRegisterLink?: boolean;
   registerHref?: string;
+  /** The login card this form was opened from. */
+  portal?: string | undefined;
 }
 
 export function LoginForm({
@@ -61,7 +64,9 @@ export function LoginForm({
   usernamePlaceholder = 'you@example.com',
   showRegisterLink = true,
   registerHref = '/register',
+  portal,
 }: LoginFormProps) {
+  const tx = useText();
   const tUi = useTranslations();
   const router = useRouter();
   const dispatch = useAppDispatch();
@@ -148,7 +153,7 @@ export function LoginForm({
     setIsLoading(true);
     setErrorMessage(null);
 
-    const result = await dispatch(loginThunk({ usr: email.trim(), pwd: password, rememberMe }));
+    const result = await dispatch(loginThunk({ usr: email.trim(), pwd: password, rememberMe, ...(portal ? { portal } : {}) }));
 
     if (loginThunk.fulfilled.match(result)) {
       const returnUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('returnUrl') : null;
@@ -157,7 +162,7 @@ export function LoginForm({
       // decided by who signed in, not by which form they used.
       const user = result.payload;
       router.push(
-        safeReturnPath(returnUrl) || homeRouteForUser(user.roles ?? [], organisationKindOf(user), Boolean(user.organisation), user.permissions)
+        safeReturnPath(returnUrl) || homeRouteForUser(user, organisationKindOf(user), Boolean(user.organisation))
       );
       return;
     }
@@ -218,15 +223,15 @@ export function LoginForm({
         ) : (
           <ShieldCheck size={18} strokeWidth={2.25} aria-hidden="true" />
         ))}
-      <span className="font-semibold">{redirectingKey === option.key ? 'Redirecting…' : option.label}</span>
+      <span className="font-semibold">{redirectingKey === option.key ? tx('Redirecting…') : option.label}</span>
     </Button>
   ));
 
   return (
     <div className="flex-1 flex flex-col items-center justify-center h-full px-0 sm:px-0 max-w-lg mx-auto w-full">
       <div className="w-full flex flex-col items-center text-center mb-8">
-        <h2 className="text-[28px] sm:text-[32px] font-bold text-ink mb-2 tracking-tight">{heading}</h2>
-        <p className="text-muted text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">{subtitle}</p>
+        <h2 className="text-[28px] sm:text-[32px] font-bold text-ink mb-2 tracking-tight">{tx(heading)}</h2>
+        <p className="text-muted text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">{tx(subtitle)}</p>
       </div>
 
       {errorMessage && <ErrorAlert className="mb-6">{errorMessage}</ErrorAlert>}
@@ -262,7 +267,7 @@ export function LoginForm({
           <div className="flex flex-col gap-5">
             <div>
               <label className="flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-ink-mid">{usernameLabel}</span>
+                <span className="text-[14px] font-semibold text-ink-mid">{tx(usernameLabel)}</span>
                 <div className="relative">
                   <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-subtle">
                     <User size={18} strokeWidth={2} />
@@ -277,8 +282,8 @@ export function LoginForm({
                     onBlur={() => fieldErrors.setError('email', validateEmail(email))}
                     aria-invalid={fieldErrors.errors.email ? true : undefined}
                     aria-describedby={fieldErrors.errors.email ? errorIdFor('login-email') : undefined}
-                    placeholder={usernamePlaceholder}
-                    className={`w-full pl-10 pr-4 py-3 bg-white border border-control rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
+                    placeholder={tx(usernamePlaceholder)}
+                    className={`w-full pl-10 pr-4 py-3 bg-white border border-line-strong rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
                   />
                 </div>
               </label>
@@ -313,7 +318,7 @@ export function LoginForm({
                       e.preventDefault();
                       setShowPassword(!showPassword);
                     }}
-                    aria-label={showPassword ? 'Hide password' : 'Show password'}
+                    aria-label={showPassword ? tx('Hide password') : tx('Show password')}
                     className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-subtle hover:text-ink-soft transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
@@ -361,7 +366,7 @@ export function LoginForm({
             isLoading={isLoading}
             className="w-full py-4 text-[14px] space-x-2 active:scale-[0.98]"
           >
-            <span className="font-semibold">{isLoading ? 'Signing in…' : 'Sign In'}</span>
+            <span className="font-semibold">{isLoading ? tx('Signing in…') : tx('Sign In')}</span>
             {!isLoading && <ArrowRight size={18} strokeWidth={2.5} />}
           </Button>
 
@@ -369,7 +374,7 @@ export function LoginForm({
             <>
               <div className="flex items-center gap-3 text-[13px] font-medium text-subtle" aria-hidden="true">
                 <span className="h-px flex-1 bg-line" />
-                or
+                {tx('or')}
                 <span className="h-px flex-1 bg-line" />
               </div>
               {iamButtons}
@@ -378,7 +383,7 @@ export function LoginForm({
 
           {showRegisterLink && (
             <div className="text-center text-[14px] font-medium text-muted">
-              New to the portal?{' '}
+              {tx('New to the portal?')}{' '}
               <Link href={registerHref} className="text-brand-green font-bold hover:underline">
                 {tUi("auth.registerAccount")}
               </Link>

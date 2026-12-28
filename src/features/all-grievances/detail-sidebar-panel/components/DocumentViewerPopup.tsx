@@ -16,6 +16,7 @@ import {
   formatAttachmentSize,
   scanStatusBadge,
 } from "./attachmentDisplay";
+import { useText } from '@/i18n/useText';
 
 /** The types the viewer can show inline; anything else is not worth downloading just to say "unavailable". */
 function isPreviewableType(mimeType: string): boolean {
@@ -28,6 +29,7 @@ interface DocumentViewerPopupProps {
 }
 
 export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopupProps): ReactElement {
+  const tx = useText();
   const tUi = useTranslations();
   const t = useTranslations("attachmentViewer");
   const [isDownloading, setIsDownloading] = useState(false);
@@ -147,10 +149,10 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
               disabled={ATTACHMENT_DOWNLOAD_DISABLED || !isClean || isDownloading}
               title={
                 ATTACHMENT_DOWNLOAD_DISABLED
-                  ? ATTACHMENT_BYTES_UNAVAILABLE_REASON
+                  ? tx(ATTACHMENT_BYTES_UNAVAILABLE_REASON)
                   : isClean
-                    ? "Download"
-                    : "Not available until the scan completes"
+                    ? tx('Download')
+                    : tx('Not available until the scan completes')
               }
               className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors disabled:opacity-40 disabled:text-gray-300 disabled:cursor-not-allowed disabled:hover:bg-transparent"
             >

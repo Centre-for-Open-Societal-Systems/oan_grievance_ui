@@ -4,11 +4,12 @@ import { Button } from '@/components/ui/Button';
 import { FileText, LogOut, Paperclip, RefreshCw } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { useMemo } from 'react';
-import { formatAttachmentSize } from '../detail-sidebar-panel/components/attachmentDisplay';
+import { formatAttachmentSize, SharedEarlierLabel } from '../detail-sidebar-panel/components/attachmentDisplay';
 import { CommentsAndCommunication } from '../detail-sidebar-panel/components/CommentsAndCommunication';
 import type { GuestCase } from './guestApi';
 import { guestTimelineData } from './guestCaseData';
 import { displayTicket } from './PinScreen';
+import { useText } from '@/i18n/useText';
 
 export interface GuestCaseViewProps {
   data: GuestCase;
@@ -26,6 +27,7 @@ export interface GuestCaseViewProps {
  * No reply, actions, case management, submitter details or internal notes.
  */
 export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDone }: GuestCaseViewProps) {
+  const tx = useText();
   const t = useTranslations('guestAccess.case');
   const format = useFormatter();
   const timelineData = useMemo(() => guestTimelineData(data), [data]);
@@ -39,8 +41,8 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
             {t('title', { ticket: displayTicket(data.ticket_number) })}
           </h1>
           <p className="mt-0.5 flex flex-wrap items-center gap-2 text-sm text-gray-600">
-            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-icon-violet border border-icon-violet/25">
-              {data.status}
+            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-xs font-semibold text-icon-violet">
+              {tx(data.status)}
             </span>
             {dueDate && !Number.isNaN(dueDate.getTime()) ? (
               <span>{t('expectedBy', { date: format.dateTime(dueDate, { dateStyle: 'medium' }) })}</span>
@@ -92,7 +94,10 @@ export function GuestCaseView({ data, refreshing, refreshError, onRefresh, onDon
                       <span className="block truncate text-sm font-semibold text-ink">
                         {file.file_name || file.name}
                       </span>
-                      <span className="text-xs text-gray-500">{formatAttachmentSize(file.file_size ?? 0)}</span>
+                      <span className="flex items-center gap-2 text-xs text-gray-500">
+                        {formatAttachmentSize(file.file_size ?? 0)}
+                        <SharedEarlierLabel duplicateOf={file.duplicate_of} />
+                      </span>
                     </span>
                   </li>
                 ))}

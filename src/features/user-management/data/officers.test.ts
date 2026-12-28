@@ -49,8 +49,8 @@ describe('buildOfficerTabs', () => {
     expect(tabs.at(-1)?.id).toBe(REVIEWER_TAB_ID);
   });
 
-  it('gives statistics only to the first two rungs, which are all the statistics endpoint knows', () => {
-    expect(tabs.map((tab) => tab.statsLevel)).toEqual(['L1', 'L2', undefined, undefined, undefined]);
+  it('assigns dynamic statistics levels to every active rung, and none to Reviewer', () => {
+    expect(tabs.map((tab) => tab.statsLevel)).toEqual(['L1', 'L2', 'L3', 'L4', undefined]);
   });
 
   it('places each rung at an area level counted from the top: Region, Zone, Woreda, Kebele', () => {

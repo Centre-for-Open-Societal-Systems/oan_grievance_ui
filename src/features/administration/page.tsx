@@ -8,6 +8,7 @@ import CategorySlaConfigurationPage from './tabs-pages/category-sla-configuratio
 import NotificationConfigPage from './tabs-pages/notification-config/page';
 import ResponseTemplatesPage from './tabs-pages/response-templates/page';
 import SlaRulesPage from './tabs-pages/sla-rules/page';
+import { useText } from '@/i18n/useText';
 
 const TAB_SLUG_MAP: Record<string, string> = {
     'category-sla': 'Category Configuration',
@@ -24,6 +25,7 @@ const TAB_NAME_TO_SLUG: Record<string, string> = {
 };
 
 export default function AdministrationPage() {
+  const tx = useText();
     const router = useRouter();
     const pathname = usePathname();
     const searchParams = useSearchParams();
@@ -71,7 +73,7 @@ export default function AdministrationPage() {
                 <ResponseTemplatesPage />
             ) : (
                 <div className="bg-white rounded-xl shadow-sm border border-gray-100 p-12 text-center text-gray-500 font-medium">
-                    Content for {activeTab} is under construction.
+                    {tx('Content for {section} is under construction.', { section: tx(activeTab) })}
                 </div>
             )}
 

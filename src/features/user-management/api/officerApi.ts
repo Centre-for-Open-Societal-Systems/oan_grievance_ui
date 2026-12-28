@@ -64,10 +64,10 @@ export async function fetchOfficer(officerId: string, options: RequestOptions = 
  * Corresponding REST endpoint: GET /api/v1/officers/candidates
  */
 export async function fetchOfficerCandidates(
-  params: { role?: 'Officer' | 'Reviewer'; q?: string } = {},
+  params: { role?: 'Officer' | 'Reviewer'; level?: string; q?: string; keycloak_id?: string } = {},
   options: RequestOptions = {}
 ): Promise<OfficerCandidateData> {
-  return fetchApi<OfficerCandidateData>(`/api/v1/officers/candidates${buildQuery(params)}`, {
+  return fetchApi<OfficerCandidateData>(`/api/v1/officers/candidates${buildQuery({ include_keycloak: true, ...params })}`, {
     method: 'GET',
     signal: options.signal,
   });

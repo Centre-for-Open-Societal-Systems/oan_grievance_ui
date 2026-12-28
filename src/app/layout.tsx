@@ -7,6 +7,7 @@ import "./globals.css";
 import { Providers } from "./providers";
 import { isProtectedRoute } from "@/features/auth/rbac";
 import { loadInitialUser } from "@/lib/initialUser";
+import { DEFAULT_LOCALE } from "@/i18n/locales";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -41,7 +42,10 @@ export default async function RootLayout({
   // The administration copy is the largest namespace and only that one screen
   // reads it, so every other page leaves it out of the HTML it ships; the
   // administration page supplies it itself (see its page.tsx).
-  const { admin: _admin, ...messages } = await getMessages();
+  const { admin: _admin, text, ...rest } = await getMessages();
+  // Every `text` entry in English is the sentence it is filed under, so English
+  // pages need none of them: `useText` shows the sentence it was given.
+  const messages = { ...rest, text: locale === DEFAULT_LOCALE ? {} : text };
 
   return (
     <html

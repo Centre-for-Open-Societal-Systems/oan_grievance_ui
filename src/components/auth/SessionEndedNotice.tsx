@@ -2,6 +2,7 @@
 
 import { Clock, ShieldAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useText } from '@/i18n/useText';
 
 const NOTICES = {
   idle: {
@@ -27,6 +28,7 @@ interface SessionEndedNoticeProps {
 }
 
 export function SessionEndedNotice({ suppressed = false, className }: SessionEndedNoticeProps) {
+  const tx = useText();
   const [capturedReason, setCapturedReason] = useState<keyof typeof NOTICES | null>(null);
 
   useEffect(() => {
@@ -57,8 +59,8 @@ export function SessionEndedNotice({ suppressed = false, className }: SessionEnd
     >
       <Icon className="mt-0.5 shrink-0 text-ink" size={18} strokeWidth={2.5} aria-hidden="true" />
       <div>
-        <p className="text-sm font-bold text-ink">{notice.title}</p>
-        <p className="mt-0.5 text-sm font-medium text-ink">{notice.body}</p>
+        <p className="text-sm font-bold text-ink">{tx(notice.title)}</p>
+        <p className="mt-0.5 text-sm font-medium text-ink">{tx(notice.body)}</p>
       </div>
     </div>
   );

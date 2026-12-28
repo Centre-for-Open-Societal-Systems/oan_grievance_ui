@@ -1,4 +1,5 @@
-import { canAccessRoute, homeRouteForRoles, isProtectedRoute, isPublicRouteAllowedWhenAuthenticated } from '@/features/auth/rbac';
+import { canOpenRoute } from '@/features/auth/permissions';
+import { isProtectedRoute, isPublicRouteAllowedWhenAuthenticated } from '@/features/auth/rbac';
 import { env } from '@/lib/env';
 import {
   activeSessionFromAdoption,
@@ -9,7 +10,16 @@ import {
 import { getClientIp } from '@/lib/clientIp';
 import { adoptIamSession, applyIamCookies, needsIamAdoption, type AdoptedIamSession } from '@/lib/iamSession';
 import { isExpired } from '@/lib/jwt';
-import { clearAuthTokenCookie, clearIdleSessionCookies, setLoginOptionCookie } from '@/lib/session';
+import { decodeRouteAccess, encodeRouteAccess, fetchRouteAccess } from '@/lib/routeAccess';
+import {
+  clearAuthTokenCookie,
+  clearIdleSessionCookies,
+  clearPortalCookie,
+  PORTAL_COOKIE,
+  ROUTE_ACCESS_COOKIE,
+  setLoginOptionCookie,
+  setRouteAccessCookie,
+} from '@/lib/session';
 import type { NextRequest } from 'next/server';
 import { NextResponse } from 'next/server';
 
@@ -106,6 +116,8 @@ export async function proxy(request: NextRequest) {
     if (adopted) {
       applyIamCookies(response, adopted.setCookies);
       setLoginOptionCookie(response, adopted.option);
+      // Signed in elsewhere: no card of this app was pressed for this session.
+      clearPortalCookie(response);
     }
     return response;
   }
@@ -164,20 +176,29 @@ export async function proxy(request: NextRequest) {
   // `isAuthenticated` implies `claims` is set (it requires `hasValidSession`,
   // which requires `!!claims`) — reconfirmed here so the checks below don't
   // need a non-null assertion on `claims`.
-  if (isAuthenticated && claims && !isPublicRouteAllowedWhenAuthenticated(pathname)) {
-    if (!protectedRoute || pathname === '/') {
-      // `/` itself has no content of its own (`app/page.tsx` just redirects
-      // to /login) — without this, an authenticated visit to `/` would fall
-      // through to that redirect and only get bounced to /dashboard on the
-      // *next* pass through here, a visible extra hop through /login.
-      return withCsp(NextResponse.redirect(new URL(homeRouteForRoles(claims.roles), request.url)));
-    }
+  // Set when the routes had to be read now, to go out on whatever response this request gets.
+  let routeAccessCookie: string | null = null;
 
-    // Role check, same unverified-claim caveat as the rest of this function —
-    // a route outside the caller's role bounces to their own home route
-    // rather than /login (they *are* authenticated, just not for this screen).
-    if (!canAccessRoute(pathname, claims.roles)) {
-      return withCsp(NextResponse.redirect(new URL(homeRouteForRoles(claims.roles), request.url)));
+  if (isAuthenticated && claims && !isPublicRouteAllowedWhenAuthenticated(pathname)) {
+    const portal = adopted ? '' : (request.cookies.get(PORTAL_COOKIE)?.value ?? '');
+    let access = decodeRouteAccess(request.cookies.get(ROUTE_ACCESS_COOKIE)?.value, claims.sub, portal);
+    if (!access && token && !isExpired(claims)) {
+      access = await fetchRouteAccess(token, claims.sub, portal, getClientIp(request));
+      if (access) routeAccessCookie = encodeRouteAccess(access);
+    }
+    // Unknown (backend unreachable, or the token is due a refresh): the page loads and the API
+    // decides. `/all-grievances` is the home to send a visitor to until it is known.
+    const home = access?.home ?? '/all-grievances';
+
+    // `/` itself has no content of its own (`app/page.tsx` just redirects to /login), and a
+    // signed-in visitor has nothing to do on a public screen. A route outside the user's own
+    // bounces to their home rather than /login (they *are* authenticated).
+    if (!protectedRoute || pathname === '/' || (access && !canOpenRoute(pathname, access.routes))) {
+      const response = NextResponse.redirect(new URL(home, request.url));
+      // After `withCsp`: recording an adopted option there clears the route cookie.
+      const redirect = withCsp(response);
+      if (routeAccessCookie) setRouteAccessCookie(redirect, routeAccessCookie);
+      return redirect;
     }
   }
 
@@ -191,7 +212,9 @@ export async function proxy(request: NextRequest) {
   requestHeaders.set('x-pathname', pathname);
   requestHeaders.set('Content-Security-Policy', csp);
 
-  return withCsp(NextResponse.next({ request: { headers: requestHeaders } }));
+  const response = withCsp(NextResponse.next({ request: { headers: requestHeaders } }));
+  if (routeAccessCookie) setRouteAccessCookie(response, routeAccessCookie);
+  return response;
 }
 
 export const config = {

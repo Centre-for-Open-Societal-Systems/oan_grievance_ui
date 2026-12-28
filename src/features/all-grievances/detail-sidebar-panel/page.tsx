@@ -15,7 +15,7 @@ import { useGrievanceTimeline } from '../hooks/useGrievanceTimeline';
 import type { ConfirmDuplicatePayload, DismissDuplicatePayload, Grievance } from '../types';
 import { grievanceFromTimeline, isTerminalStatus } from '../utils/mapGrievance';
 import { useAppSelector } from '@/store/hooks';
-import { canExportCase, isOfficerOrAdmin, isSubmitterOnly } from '@/features/auth/rbac';
+import { ACCESS, allows } from '@/features/auth/permissions';
 
 export function GrievanceDetailSidebar({
   ticketNumber,
@@ -31,7 +31,6 @@ export function GrievanceDetailSidebar({
 }) {
   const activeTicket = ticketNumber || selectedGrievance?.ticketNumber || selectedGrievance?.ticketId || null;
   const user = useAppSelector((state) => state.auth.user);
-  const userRoles = user?.roles ?? [];
   const [isFullscreen, setIsFullscreen] = useState(false);
 
   // Load live timeline, conversation, and case state from Redux
@@ -84,8 +83,9 @@ export function GrievanceDetailSidebar({
   // the submitter's. Which actions a staff member may take on this case —
   // escalated or not, assigned to them or not — is the backend's call, made
   // through `available_actions`; none offered means none shown.
-  const canManageCase = isOfficerOrAdmin(userRoles, user?.permissions);
-  const showCaseManagement = !isSubmitterOnly(userRoles, user?.permissions);
+  const canManageCase = allows(user, ACCESS.manageCase);
+  const canRespond = allows(user, ACCESS.respondToCase);
+  const isStaffView = user?.userType === 'staff';
 
   const statusOptions = useAppSelector((state) => state.metadata?.grievanceOptions?.statuses);
   // The duplicate flag carries the main ticket's type as an id ("GTYPE-00003"); the officer should read its name.
@@ -101,10 +101,16 @@ export function GrievanceDetailSidebar({
 
   if (!activeTicket) return null;
 
-  // An officer takes every action through the department response form
-  // (action, then the response type mapped onto it). A submitter has no
-  // response form, so their actions get the panel in its place.
-  const availableActions = timelineData?.available_actions ?? [];
+  // An officer move goes through the department response form (action, then the response type mapped
+  // onto it), a submitter move through the panel. The staff view offers officer moves only. The
+  // submitter view offers both: the backend sends officer moves to whoever may take them, such as a
+  // Development Agent who filed the case.
+  const actions = timelineData?.available_actions ?? [];
+  const officerActions = actions.filter(
+    (action) => action.user_type === 'staff' || (isStaffView && !action.user_type)
+  );
+  const submitterActions = isStaffView ? [] : actions.filter((action) => action.user_type !== 'staff');
+  const showResponseForm = isStaffView ? canManageCase : canRespond && officerActions.length > 0;
 
   return (
     <>
@@ -126,7 +132,7 @@ export function GrievanceDetailSidebar({
           timelineData={timelineData}
           grievance={grievance}
           onClose={onClose}
-          canExport={canExportCase(userRoles, user?.permissions)}
+          canExport={allows(user, ACCESS.exportCase)}
           isFullscreen={isFullscreen}
           onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
         />
@@ -157,21 +163,21 @@ export function GrievanceDetailSidebar({
               />
               <ResponseForm
                 ticketNumber={activeTicket}
-                canManageCase={canManageCase}
-                actions={availableActions}
+                canManageCase={showResponseForm}
+                showInternalNotes={isStaffView}
+                actions={officerActions}
                 isLoadingActions={!timelineData}
                 onExecuteAction={executeAction}
                 onAddNote={addNote}
                 acceptsFiles
-                existingAttachmentCount={timelineData?.attachments?.length ?? 0}
                 isSubmitting={isSubmitting}
                 isTerminal={isTerminal}
                 caseStatus={currentStatus}
               />
-              {timelineData && !canManageCase ? (
+              {timelineData && !isStaffView ? (
                 <CaseActionsPanel
                   key={activeTicket}
-                  actions={availableActions}
+                  actions={submitterActions}
                   caseStatus={timelineData.status ?? timelineData.current_status}
                   isSubmitting={isSubmitting}
                   onExecute={executeAction}
@@ -191,7 +197,7 @@ export function GrievanceDetailSidebar({
                   isTerminal={isTerminal}
                 />
               ) : null}
-              {showCaseManagement ? (
+              {isStaffView ? (
                 <CaseManagement
                   canManageCase={canManageCase}
                   ticketNumber={activeTicket}

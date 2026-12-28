@@ -1,9 +1,7 @@
 import { getTranslations } from "next-intl/server";
 
-// Deliberately absent from `ROUTE_ROLES` in rbac.ts — this is the one route
-// every authenticated session can always reach, which is what makes it safe
-// as `DEFAULT_HOME_ROUTE`. It's where a user with no recognized role (none of
-// Submitter/Officer/Admin) lands instead of bouncing between restricted pages.
+// Every signed-in user can reach this route (`UNRESTRICTED_ROUTES` in permissions.ts). It is where
+// someone whose permissions give the chosen view no home lands.
 export default async function NoAccessPage() {
   const t = await getTranslations("noAccess");
 

@@ -46,6 +46,12 @@ export interface SubmitterOptionsData {
   service_categories: ServiceCategoryOption[];
   grievance_types: GrievanceTypeOption[];
   phone_extensions?: PhoneExtensionOption[];
+  upload_limits?: {
+    max_files: number;
+    max_file_bytes: number;
+    max_total_bytes: number;
+    extensions: string[];
+  };
 }
 
 export interface SubmitterOptionsQueryParams {
@@ -117,6 +123,12 @@ export interface GrievanceOfficerOption {
   is_primary: boolean;
 }
 
+/** A rung of the escalation chain, from GET /api/v1/role-levels (staff). */
+export interface RoleLevelOption {
+  level_code: string;
+  level_name: string;
+}
+
 export interface GrievanceStatusOption {
   status: string;
   label: string;
@@ -137,6 +149,9 @@ export interface GrievanceOptionsData {
 export interface GrievanceOptionsQueryParams {
   service_category?: string;
   department?: string;
+  ticket_number?: string;
+  /** With `ticket_number`, the type the case is moving to; drops officers who cannot take it. */
+  grievance_type?: string;
 }
 
 /** Standard envelope returned by Frappe / OAN REST endpoints */

@@ -19,13 +19,15 @@ import { OfficerStatsBar } from './OfficerStatsBar';
 import { OfficerTabs } from './OfficerTabs';
 import { OfficerToolbar } from './OfficerToolbar';
 import { useTranslations } from "next-intl";
+import { useText } from '@/i18n/useText';
 
 const PAGE_SIZE = 9;
 
 export function OfficerDirectory() {
+  const tx = useText();
   const tUi = useTranslations();
   const dispatch = useAppDispatch();
-  // A Review Officer can read the Admin/Nodal tabs here (route access — see rbac.ts), but
+  // A Review Officer can read the Admin/Nodal tabs here (route access — see permissions.ts), but
   // the backend refuses to even list Reviewer accounts for that role (STG-443's
   // `REVIEWER_READ_ROLES` is an admin-only set) — see this file's `visibleTabs` below — and
   // refuses every create/edit/password-reset call regardless of tab, so those controls are
@@ -147,8 +149,12 @@ export function OfficerDirectory() {
     <div className="flex flex-col gap-6 h-full font-sans">
       <div className="bg-white rounded-xl p-6 border border-line-soft shadow-card flex flex-col gap-5">
         <div>
-          <h1 className="text-2xl font-bold text-ink leading-tight">{activeTabConfig.label}</h1>
-          <p className="text-gray-500 text-sm mt-1">{activeTabConfig.description}</p>
+          <h1 className="text-2xl font-bold text-ink leading-tight">{tx(activeTabConfig.label)}</h1>
+          <p className="text-icon-slate text-sm mt-1">
+            {activeTabConfig.role === 'Reviewer'
+              ? tx(activeTabConfig.description)
+              : tx('Manage {role} accounts, the categories and area they cover, and their access.', { role: tx(activeTabConfig.label) })}
+          </p>
         </div>
 
         <OfficerTabs
@@ -164,7 +170,11 @@ export function OfficerDirectory() {
             setSearchQuery(value);
             setPage(1);
           }}
-          addButtonLabel={activeTabConfig.addButtonLabel}
+          addButtonLabel={
+            activeTabConfig.role === 'Reviewer'
+              ? tx(activeTabConfig.addButtonLabel)
+              : tx('Add {role}', { role: tx(activeTabConfig.label) })
+          }
           onAddClick={() => setIsAddOpen(true)}
           onOpenFilters={() => setIsFiltersOpen(true)}
           activeFilterCount={activeFilterCount}
@@ -193,8 +203,8 @@ export function OfficerDirectory() {
           ))}
         </div>
       ) : displayedOfficers.length === 0 ? (
-        <div className="bg-white rounded-xl border border-line-soft p-12 flex items-center justify-center text-sm text-gray-500">
-          No {activeTabConfig.listLabel.toLowerCase()} match your search.
+        <div className="bg-white rounded-xl border border-line-soft p-12 flex items-center justify-center text-sm text-icon-slate">
+          {tx('No {role} accounts match your search.', { role: tx(activeTabConfig.label) })}
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
@@ -210,7 +220,7 @@ export function OfficerDirectory() {
           totalPages={totalPages}
           pageCount={displayedOfficers.length}
           totalCount={totalCount}
-          listLabel={activeTabConfig.listLabel}
+          listLabel={tx(activeTabConfig.listLabel)}
           onPageChange={(next) => setPage(Math.min(Math.max(1, next), totalPages))}
         />
       </div>
