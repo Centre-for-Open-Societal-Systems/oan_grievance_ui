@@ -83,7 +83,7 @@ export function SIMaskedIdField({ value, onChange, placeholder, id, invalid, des
         }}
         onChange={(e) => onChange(e.target.value)}
         placeholder={tx(placeholder || 'Enter ID number')}
-        className={`w-full ${readOnly ? "bg-gray-50 cursor-not-allowed" : "bg-white"} border border-icon-slate/25 py-2.5 pl-4 pr-11 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#0b8535]/20 focus:border-brand-green-bright text-sm transition-colors shadow-sm ${INVALID_INPUT_STYLES} ${showMasked ? "text-transparent select-none" : readOnly ? "text-icon-slate" : "text-icon-slate"}`}
+        className={`w-full ${readOnly ? "bg-gray-50 cursor-not-allowed" : "bg-white"} border border-icon-slate/25 py-2.5 pl-4 pr-11 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-green-bright/20 focus:border-brand-green-bright text-sm transition-colors shadow-sm ${INVALID_INPUT_STYLES} ${showMasked ? "text-transparent select-none" : readOnly ? "text-icon-slate" : "text-icon-slate"}`}
       />
       {showMasked && (
         <span

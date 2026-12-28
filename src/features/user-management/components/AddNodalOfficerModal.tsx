@@ -200,7 +200,7 @@ export function AddNodalOfficerModal({
   // Positions are per rung: a registry designation the rung does not have is not sent.
   const chosenDesignation = designations.includes(designation) ? designation : '';
   const fromRegistry = (matches: boolean) =>
-    matches ? <span className="ml-2 text-[11px] font-medium text-[#15803d] bg-[#16A34A]/10 rounded px-1.5 py-0.5">{t('fromRegistry')}</span> : null;
+    matches ? <span className="ml-2 text-[11px] font-medium text-brand-green-dark bg-brand-wash border border-brand-green-dark/25 rounded px-1.5 py-0.5">{t('fromRegistry')}</span> : null;
   const prefillArea = areaLevel ? prefill?.areas[areaLevel] : undefined;
   const unmatched = [
     ...Object.values(prefill?.unmatched ?? {}),

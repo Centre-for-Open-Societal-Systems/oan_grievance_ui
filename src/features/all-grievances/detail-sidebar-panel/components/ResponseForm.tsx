@@ -468,7 +468,7 @@ export function ResponseForm({
                   aria-describedby="response-internal-count"
                   onChange={(e) => setInternalNotesResponse(e.target.value)}
                   placeholder={tUi("caseDetailPanel.processGapsFollowUpActions")}
-                  className="w-full border border-icon-slate/25 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-[#fff] resize-none"
+                  className="w-full border border-icon-slate/25 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-white resize-none"
                 ></textarea>
                 <CharacterCounter id="response-internal-count" count={internalNotesResponse.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
               </div>
@@ -505,7 +505,7 @@ export function ResponseForm({
               aria-describedby="internal-note-count"
               onChange={(e) => setInternalNoteTab(e.target.value)}
               placeholder={tUi("caseDetailPanel.addAnInternalCaseNote")}
-              className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber bg-[#fff] resize-none"
+              className="w-full border border-gray-300 rounded-lg px-3 py-3 text-sm text-ink focus:outline-none focus:border-amber focus:ring-1 focus:ring-amber bg-white resize-none"
             ></textarea>
             <CharacterCounter id="internal-note-count" count={internalNoteTab.length} max={RESPONSE_TEXT_MAX_LENGTH} className="mt-1 text-right" />
 
