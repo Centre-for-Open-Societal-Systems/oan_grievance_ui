@@ -89,7 +89,7 @@ export function AttachmentsList({
               onClick={() => setSelectedAttachment(row)}
               className="w-full flex items-center gap-3 py-3 border-b border-gray-100 last:border-b-0 text-left hover:bg-gray-50 rounded-lg transition-colors -mx-2 px-2"
             >
-              <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0">
+              <div className="p-2 bg-indigo-50 text-icon-violet rounded-lg shrink-0">
                 <FileText className="h-4 w-4" />
               </div>
               <div className="min-w-0">

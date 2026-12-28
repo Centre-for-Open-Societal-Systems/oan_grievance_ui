@@ -58,11 +58,18 @@ export function Sidebar() {
   return (
     <div className={`h-screen bg-sidebar flex flex-col flex-shrink-0 font-sans shadow-xl z-40 relative transition-all duration-300 ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
 
-      {/* Logo Section — white like the header, left empty for the portal logo. Same height as the header (h-16) so the two line up. */}
+      {/* Logo Section — white like the header, holds the portal logo. Same height as the header (h-16) so the two line up. */}
       <div
         data-slot="sidebar-logo"
         className={`h-16 shrink-0 bg-white border-b border-line flex items-center transition-all duration-300 ${isSidebarCollapsed ? 'px-4 justify-center' : 'px-6'}`}
-      />
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={isSidebarCollapsed ? "/brand/logo-mark.png" : "/brand/logo-full.png"}
+          alt="Ethiopian ARTI"
+          className="h-9 w-auto max-w-full object-contain"
+        />
+      </div>
 
       {/* Navigation Section */}
       <nav className="flex-1 py-3">

@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 export default function RegisterPage() {
   const tUi = useTranslations();
   return (
-    <PortalShell badge="Grievance Portal" backHref="/login">
+    <PortalShell badge="Access to Grievance" backHref="/login">
       <div className="max-w-[460px] mx-auto w-full flex-grow flex flex-col justify-center">
         <div className="text-center mb-8">
           <h2 className="text-4xl font-extrabold text-ink mb-4 tracking-tight">{tUi("auth.createAccount")}</h2>

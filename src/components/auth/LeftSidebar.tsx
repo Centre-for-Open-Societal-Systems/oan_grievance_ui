@@ -1,4 +1,3 @@
-import { BrandLockup } from '@/components/layout/BrandLockup';
 import { useTranslations } from "next-intl";
 import { useText } from '@/i18n/useText';
 
@@ -19,7 +18,10 @@ export function LeftSidebar({ badge = 'Grievance Management Portal' }: LeftSideb
   return (
     <div className="w-full md:w-[45%] bg-brand-green md:border-r border-b md:border-b-0 border-brand-green-dark p-6 sm:p-10 md:p-14 flex flex-col relative overflow-hidden">
       <div className="mb-16 relative z-10">
-        <BrandLockup size="lg" tone="light" />
+        <div className="inline-flex rounded-xl bg-white px-4 py-2.5 shadow-sm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-full.png" alt="Ethiopian ARTI" className="h-9 sm:h-10 w-auto" />
+        </div>
       </div>
 
       <div className="relative z-10 mb-8 md:mb-0">

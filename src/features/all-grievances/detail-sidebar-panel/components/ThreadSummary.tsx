@@ -63,7 +63,7 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
       {/* Header spanning full width */}
       <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white">
         <div className="w-6 flex justify-center">
-          <Link className="h-6 w-6 text-indigo-700" strokeWidth={2.5} />
+          <Link className="h-6 w-6 text-icon-violet" strokeWidth={2.5} />
         </div>
         <h3 className="text-xl font-bold text-ink-night">{tUi("caseDetailPanel.threadSummary")}</h3>
       </div>
@@ -73,24 +73,24 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
         <div className="flex flex-col">
           <div className="flex items-center justify-between py-3 border-b border-gray-200">
             <div className="flex items-center gap-4 text-[16px] text-ink-cool">
-              <div className="p-2.5 bg-amber text-ink rounded-xl">
+              <div className="p-2.5 bg-gold-wash text-icon-gold rounded-xl">
                 <FileText className="h-4 w-4" />
               </div>
               {tUi("caseDetailPanel.departmentResponses")}
             </div>
-            <span className="px-3 py-1 bg-line-soft text-ink-cool text-[15px] font-bold rounded-full">
+            <span className="px-3 py-1 bg-line-soft text-icon-slate border border-icon-slate/25 text-[15px] font-bold rounded-full">
               {counts.deptResponses}
             </span>
           </div>
 
           <div className="flex items-center justify-between py-3 border-b border-gray-200">
             <div className="flex items-center gap-4 text-[16px] text-ink-cool">
-              <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
+              <div className="p-2.5 bg-blue-50 text-icon-blue rounded-xl">
                 <MessageSquare className="h-4 w-4" />
               </div>
               {tUi("caseDetailPanel.publicMessages")}
             </div>
-            <span className="px-3 py-1 bg-line-soft text-ink-cool text-[15px] font-bold rounded-full">
+            <span className="px-3 py-1 bg-line-soft text-icon-slate border border-icon-slate/25 text-[15px] font-bold rounded-full">
               {counts.publicMessages}
             </span>
           </div>
@@ -98,12 +98,12 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
           {canSeeInternal && (
             <div className="flex items-center justify-between py-3 border-b border-gray-200">
               <div className="flex items-center gap-4 text-[16px] text-ink-cool">
-                <div className="p-2.5 bg-amber text-ink rounded-xl">
+                <div className="p-2.5 bg-gold-wash text-icon-gold rounded-xl">
                   <EyeOff className="h-4 w-4" />
                 </div>
                 {tUi("caseDetailPanel.internalNotes2")}
               </div>
-              <span className="px-3 py-1 bg-line-soft text-ink-cool text-[15px] font-bold rounded-full">
+              <span className="px-3 py-1 bg-line-soft text-icon-slate border border-icon-slate/25 text-[15px] font-bold rounded-full">
                 {counts.internalNotes}
               </span>
             </div>
@@ -111,12 +111,12 @@ export function ThreadSummary({ canManageCase, timelineData }: ThreadSummaryProp
 
           <div className="flex items-center justify-between py-3">
             <div className="flex items-center gap-4 text-[16px] text-ink-cool">
-              <div className="p-2.5 bg-indigo-50 text-indigo-600 rounded-xl">
+              <div className="p-2.5 bg-indigo-50 text-icon-violet rounded-xl">
                 <Paperclip className="h-4 w-4" />
               </div>
               {tUi("caseDetailPanel.attachments")}
             </div>
-            <span className="px-3 py-1 bg-line-soft text-ink-cool text-[14px] font-bold rounded-full">
+            <span className="px-3 py-1 bg-line-soft text-icon-slate border border-icon-slate/25 text-[14px] font-bold rounded-full">
               {counts.attachmentsCount}
             </span>
           </div>
