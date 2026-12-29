@@ -1,12 +1,12 @@
 const AVATAR_PALETTE = [
-  { bg: 'bg-[#d1fae5]', color: 'text-[#065f46]' },
+  { bg: 'bg-emerald-wash', color: 'text-emerald-deep' },
   { bg: 'bg-blue-100', color: 'text-blue-700' },
-  { bg: 'bg-orange-100', color: 'text-orange-700' },
+  { bg: 'bg-amber', color: 'text-ink' },
   { bg: 'bg-purple-100', color: 'text-purple-700' },
   { bg: 'bg-pink-100', color: 'text-pink-700' },
-  { bg: 'bg-yellow-100', color: 'text-yellow-700' },
+  { bg: 'bg-amber', color: 'text-ink' },
   { bg: 'bg-teal-100', color: 'text-teal-700' },
-  { bg: 'bg-red-100', color: 'text-red-700' },
+  { bg: 'bg-red-100', color: 'text-danger-ink' },
   { bg: 'bg-gray-100', color: 'text-gray-700' },
 ];
 

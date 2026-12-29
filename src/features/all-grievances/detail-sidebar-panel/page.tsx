@@ -122,7 +122,7 @@ export function GrievanceDetailSidebar({
       />
 
       <div
-        className={`fixed inset-y-0 right-0 max-w-[100vw] bg-[#F8F9FA] shadow-2xl z-50 transform transition-all duration-300 ease-in-out flex flex-col ${
+        className={`fixed inset-y-0 right-0 max-w-[100vw] bg-surface-alt shadow-2xl z-50 transform transition-all duration-300 ease-in-out flex flex-col ${
           isFullscreen ? 'w-full' : 'w-[1100px]'
         } ${activeTicket ? 'translate-x-0' : 'translate-x-full'}`}
       >

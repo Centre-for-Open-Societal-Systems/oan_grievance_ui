@@ -36,7 +36,7 @@ describe('MonthlyTrendChart', () => {
 
 describe('ServiceCategoryChart', () => {
   const CATEGORIES = [
-    { key: 'category:Inputs', kind: 'category' as const, name: 'Inputs', value: 34, max: 34, color: 'bg-[#2563eb]' },
+    { key: 'category:Inputs', kind: 'category' as const, name: 'Inputs', value: 34, max: 34, color: 'bg-info' },
     { key: 'uncategorised', kind: 'uncategorised' as const, name: '', value: 2, max: 34, color: 'bg-[#6366f1]' },
     { key: 'remainder', kind: 'remainder' as const, name: '', value: 5, max: 34, color: 'bg-gray-400', categories: 2 },
   ];

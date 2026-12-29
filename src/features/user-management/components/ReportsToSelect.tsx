@@ -62,7 +62,7 @@ export function ReportsToSelect({
         placeholder={placeholder}
       />
       {showError && (
-        <button type="button" onClick={onRetry} className="self-start text-xs font-semibold text-red-600 underline hover:text-red-700">
+        <button type="button" onClick={onRetry} className="self-start text-xs font-semibold text-danger underline hover:text-danger">
           {t('reportsToRetry')}
         </button>
       )}

@@ -115,13 +115,13 @@ export function FilterDropdown({
                 placeholder={t('searchPlaceholder', { label: label.toLowerCase() })}
                 value={search.value}
                 onChange={(e) => search.onChange(e.target.value)}
-                className="w-full px-2.5 py-1.5 text-sm border border-gray-200 rounded-md focus:outline-none focus:border-[#1E8E3E] focus:ring-2 focus:ring-[#1E8E3E]/20"
+                className="w-full px-2.5 py-1.5 text-sm border border-gray-200 rounded-md focus:outline-none focus:border-brand-green-medium focus:ring-2 focus:ring-brand-green-medium/20"
               />
             </div>
           )}
           <div className="overflow-y-auto max-h-48">
             {uniqueOptions.length === 0 ? (
-              <div className="px-3 py-3 text-sm text-gray-400 text-center">
+              <div className="px-3 py-3 text-sm text-subtle text-center">
                 {isLoading ? t('loadingOptions') : t('noOptions')}
               </div>
             ) : (
@@ -139,7 +139,7 @@ export function FilterDropdown({
                     <div className="relative flex items-center justify-center">
                       <input
                         type="checkbox"
-                        className="peer appearance-none w-[18px] h-[18px] border border-gray-300 rounded-[3px] bg-white checked:bg-[#1E8E3E] checked:border-[#1E8E3E] transition-all duration-200 cursor-pointer"
+                        className="peer appearance-none w-[18px] h-[18px] border border-gray-300 rounded-[3px] bg-white checked:bg-brand-green-medium checked:border-brand-green-medium transition-all duration-200 cursor-pointer"
                         checked={isChecked}
                         onChange={(e) =>
                           isAllRow ? handleToggleAll() : handleToggle(option.value, e.target.checked)
@@ -157,7 +157,7 @@ export function FilterDropdown({
               })
             )}
           </div>
-          {note && <div className="px-3 py-2 text-xs text-gray-400 border-t border-gray-100">{note}</div>}
+          {note && <div className="px-3 py-2 text-xs text-subtle border-t border-gray-100">{note}</div>}
         </div>
       )}
     </div>

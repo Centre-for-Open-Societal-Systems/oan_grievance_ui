@@ -26,7 +26,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
           <button
             type="button"
             onClick={reset}
-            className="mt-4 inline-flex h-11 items-center justify-center rounded-[12px] bg-green-600 px-4 text-sm font-bold text-white hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+            className="mt-4 inline-flex h-11 items-center justify-center rounded-[12px] bg-brand-green px-4 text-sm font-bold text-white hover:bg-brand-green-dark focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2"
           >
             Try again
           </button>

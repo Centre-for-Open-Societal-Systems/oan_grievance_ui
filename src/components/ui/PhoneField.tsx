@@ -99,7 +99,7 @@ export function PhoneField({
   return (
     <div
       data-invalid={invalid ? 'true' : undefined}
-      className={`flex shadow-xs rounded-lg border border-gray-300 focus-within:ring-2 focus-within:ring-[#16A34A]/20 focus-within:border-[#16A34A] data-[invalid=true]:border-red-500 data-[invalid=true]:focus-within:border-red-500 data-[invalid=true]:focus-within:ring-red-500/20 transition-colors relative ${
+      className={`flex shadow-xs rounded-lg border border-gray-300 focus-within:ring-2 focus-within:ring-brand-green/20 focus-within:border-brand-green data-[invalid=true]:border-danger data-[invalid=true]:focus-within:border-danger data-[invalid=true]:focus-within:ring-danger/20 transition-colors relative ${
         disabled ? 'bg-gray-50 cursor-not-allowed' : 'bg-white'
       } ${className}`}
     >
@@ -111,7 +111,7 @@ export function PhoneField({
           aria-expanded={isOpen}
           aria-label={tx('Country code, {country} {code}', { country: tx(active.country), code: active.code })}
           onClick={() => setIsOpen(!isOpen)}
-          className="bg-gray-50 rounded-l-lg px-3 py-2.5 border-r border-gray-300 flex items-center gap-1.5 cursor-pointer h-full hover:bg-gray-100 transition-colors focus:outline-none"
+          className="bg-gray-50 rounded-l-lg px-3 py-2.5 border-r border-gray-300 flex items-center gap-1.5 cursor-pointer h-full hover:bg-gray-100 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
         >
           <span className="flex items-center justify-center w-4 h-3 shrink-0 overflow-hidden rounded-xs">
             {active.flagUrl ? (
@@ -147,7 +147,7 @@ export function PhoneField({
                       setIsOpen(false);
                     }}
                     className={`w-full flex items-center gap-2 px-3 py-2 text-sm text-left hover:bg-gray-50 transition-colors cursor-pointer ${
-                      countryCode === c.code ? 'bg-gray-50 text-[#16A34A] font-bold' : 'text-gray-700 font-medium'
+                      countryCode === c.code ? 'bg-gray-50 text-brand-green font-bold' : 'text-gray-700 font-medium'
                     }`}
                   >
                     <span className="flex items-center justify-center w-4 h-3 shrink-0 overflow-hidden rounded-xs">
@@ -189,8 +189,8 @@ export function PhoneField({
           setPhoneNumber(digits.slice(0, effectiveMaxLength));
         }}
         placeholder={tx(placeholder)}
-        className={`min-w-0 flex-1 py-2.5 px-3.5 rounded-r-lg focus:outline-none text-sm placeholder:text-gray-400 font-medium ${
-          disabled ? 'bg-gray-50 text-gray-500 cursor-not-allowed' : 'bg-white text-gray-800'
+        className={`min-w-0 flex-1 py-2.5 px-3.5 rounded-r-lg focus:outline-none text-sm placeholder:text-subtle font-medium ${
+          disabled ? 'bg-gray-50 text-icon-slate cursor-not-allowed' : 'bg-white text-ink'
         }`}
       />
     </div>

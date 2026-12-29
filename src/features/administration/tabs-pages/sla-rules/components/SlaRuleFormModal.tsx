@@ -155,7 +155,7 @@ export function SlaRuleFormModal({
       <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-6" noValidate>
         {error && <ErrorAlert>{error}</ErrorAlert>}
         {lockScope && (
-          <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('baseRuleNote')}</p>
+          <p className="rounded-lg border border-amber bg-amber px-3 py-2 text-xs text-ink">{t('baseRuleNote')}</p>
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
@@ -205,14 +205,14 @@ export function SlaRuleFormModal({
                 <span className="text-sm text-gray-500 px-1">{t('noTypes')}</span>
               ) : (
                 typeOptions.map((option) => (
-                  <label key={option.value} className="flex items-center gap-2 text-sm text-gray-800 px-1">
+                  <label key={option.value} className="flex items-center gap-2 text-sm text-ink px-1">
                     <input
                       type="checkbox"
                       checked={selectedTypes.includes(option.value)}
                       onChange={(e) =>
                         setSelectedTypes((prev) => (e.target.checked ? [...prev, option.value] : prev.filter((v) => v !== option.value)))
                       }
-                      className="h-4 w-4 accent-[#16A34A]"
+                      className="h-4 w-4 accent-brand-green"
                     />
                     {tx(option.label)}
                   </label>
@@ -246,7 +246,7 @@ export function SlaRuleFormModal({
             )}
           </Field>
           <label className="flex items-center gap-2 h-[42px] text-sm font-semibold text-gray-700 cursor-pointer w-max">
-            <input type="checkbox" checked={isUrgent} onChange={(e) => setIsUrgent(e.target.checked)} className="h-4 w-4 accent-[#16A34A]" />
+            <input type="checkbox" checked={isUrgent} onChange={(e) => setIsUrgent(e.target.checked)} className="h-4 w-4 accent-brand-green" />
             {t('urgent')}
           </label>
         </div>

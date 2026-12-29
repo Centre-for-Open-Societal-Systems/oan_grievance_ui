@@ -72,7 +72,7 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
         <div className="w-6 flex justify-center">
           <User className="h-6 w-6 text-indigo-700 fill-indigo-700" />
         </div>
-        <h3 className="text-md font-bold text-gray-900">{tUi("caseDetailPanel.submitterDetails")}</h3>
+        <h3 className="text-md font-bold text-ink">{tUi("caseDetailPanel.submitterDetails")}</h3>
       </div>
 
       {/* Content Area */}
@@ -82,9 +82,9 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
             {initials}
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="font-bold text-gray-900 text-lg tracking-tight truncate">{submitterName === 'Anonymous Submitter' ? tx(submitterName) : submitterName}</span>
-            <span className="text-xs text-gray-500 mb-1 truncate">{tx(submitterType)}</span>
-            <span className="text-[11px] font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full uppercase tracking-wider w-max truncate">
+            <span className="font-bold text-ink text-lg tracking-tight truncate">{submitterName === 'Anonymous Submitter' ? tx(submitterName) : submitterName}</span>
+            <span className="text-xs text-icon-slate mb-1 truncate">{tx(submitterType)}</span>
+            <span className="text-[11px] font-bold text-icon-violet bg-indigo-50 px-2.5 py-0.5 rounded-full uppercase tracking-wider w-max truncate">
               {timelineData?.ticket_number_display || timelineData?.ticket_number || grievance.ticketId}
             </span>
           </div>
@@ -93,72 +93,72 @@ export function SubmitterDetails({ grievance, timelineData }: SubmitterDetailsPr
         <div className="flex flex-col gap-4">
           {!isAnonymous && contactMobile && (
             <div>
-              <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
                 <Phone className="h-3.5 w-3.5 shrink-0" />
                 <span>{tUi("organisation.fields.phone.label")}</span>
               </div>
-              <div className="text-[14px] font-semibold text-gray-900 ms-5">{contactMobile}</div>
+              <div className="text-[14px] font-semibold text-ink ms-5">{contactMobile}</div>
             </div>
           )}
 
           {!isAnonymous && contactEmail && (
             <div>
-              <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
                 <Mail className="h-3.5 w-3.5 shrink-0" />
                 <span>{tUi("common.email")}</span>
               </div>
-              <div className="text-[14px] font-semibold text-gray-900 ms-5">{contactEmail}</div>
+              <div className="text-[14px] font-semibold text-ink ms-5">{contactEmail}</div>
             </div>
           )}
 
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
               <Tag className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("reviewPopups.category")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ms-5">{tx(category)}</div>
+            <div className="text-[14px] font-semibold text-ink ms-5">{tx(category)}</div>
           </div>
 
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
               <Info className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("caseDetailPanel.type")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ms-5">{tx(grievanceType)}</div>
+            <div className="text-[14px] font-semibold text-ink ms-5">{tx(grievanceType)}</div>
           </div>
 
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
               <MapPin className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("grievanceList.colLocation")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ms-5">{location}</div>
+            <div className="text-[14px] font-semibold text-ink ms-5">{location}</div>
           </div>
 
           {unit !== 'N/A' && (
             <div>
-              <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+              <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
                 <Building className="h-3.5 w-3.5 shrink-0" />
                 <span>{tUi("caseDetailPanel.unitKebele")}</span>
               </div>
-              <div className="text-[14px] font-semibold text-gray-900 ms-5">{unit}</div>
+              <div className="text-[14px] font-semibold text-ink ms-5">{unit}</div>
             </div>
           )}
 
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
               <Radio className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("common.channel")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ms-5">{tx(channel)}</div>
+            <div className="text-[14px] font-semibold text-ink ms-5">{tx(channel)}</div>
           </div>
 
           <div>
-            <div className="text-[11px] font-bold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
+            <div className="text-[11px] font-bold text-subtle uppercase tracking-wider flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 shrink-0" />
               <span>{tUi("dashboard.overview.submitted")}</span>
             </div>
-            <div className="text-[14px] font-semibold text-gray-900 ms-5">{submittedAt}</div>
+            <div className="text-[14px] font-semibold text-ink ms-5">{submittedAt}</div>
           </div>
         </div>
       </div>

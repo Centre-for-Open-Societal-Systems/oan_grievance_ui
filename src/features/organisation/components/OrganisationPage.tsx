@@ -132,7 +132,7 @@ export function OrganisationPage({ kind }: { kind: OrganisationKind }) {
           <button
             type="button"
             onClick={handleBackToSignIn}
-            className="inline-flex items-center gap-2 text-[14px] font-medium text-gray-600 hover:text-gray-900 transition-colors"
+            className="inline-flex items-center gap-2 text-[14px] font-medium text-gray-600 hover:text-ink transition-colors"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             {t('actions.backToSignIn')}
@@ -140,7 +140,7 @@ export function OrganisationPage({ kind }: { kind: OrganisationKind }) {
 
           <section className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
             <p className="text-[12px] font-bold text-gray-600">{t('intro.eyebrow')}</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-[#1e293b] tracking-tight">{t(`intro.heading.${kind}`)}</h2>
+            <h2 className="mt-2 text-2xl font-extrabold text-ink-slate tracking-tight">{t(`intro.heading.${kind}`)}</h2>
             <p className="mt-2 text-[14px] text-gray-600 font-medium">{t('intro.body')}</p>
           </section>
 

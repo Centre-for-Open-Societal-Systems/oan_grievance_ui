@@ -17,9 +17,9 @@ export function MonthlyTrendChart({ data }: { data: MonthlyTrendPoint[] }) {
   const t = useTranslations("dashboard.overview");
 
   return (
-    <div className="bg-white rounded-2xl flex flex-col h-[400px] border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+    <div className="bg-white rounded-2xl flex flex-col h-[400px] border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
       <div className="px-6 py-5 border-b border-gray-200">
-        <h3 className="text-[16px] font-semibold text-[#111827] tracking-tight">{t("monthlyTrend")}</h3>
+        <h3 className="text-[16px] font-semibold text-ink-strong tracking-tight">{t("monthlyTrend")}</h3>
       </div>
 
       <div className="flex-1 w-full -ml-4 p-6 pt-4 pb-2 focus:outline-none">
@@ -30,26 +30,26 @@ export function MonthlyTrendChart({ data }: { data: MonthlyTrendPoint[] }) {
             barGap={4}
             style={{ outline: 'none' }}
           >
-            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f3f4f6" />
+            <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--color-page)" />
             <XAxis
               dataKey="month"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#9ca3af', fontSize: 12, fontWeight: 500 }}
+              tick={{ fill: 'var(--color-subtle)', fontSize: 12, fontWeight: 500 }}
               dy={10}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#9ca3af', fontSize: 11, fontWeight: 500 }}
+              tick={{ fill: 'var(--color-subtle)', fontSize: 11, fontWeight: 500 }}
               allowDecimals={false}
               domain={[0, 'auto']}
             />
             <Tooltip
-              cursor={{ fill: '#f3f4f6', opacity: 0.4 }}
-              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', padding: '8px 12px' }}
+              cursor={{ fill: 'var(--color-page)', opacity: 0.4 }}
+              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: 'var(--shadow-card)', padding: '8px 12px' }}
               itemStyle={{ fontSize: '12px', padding: '2px 0' }}
-              labelStyle={{ fontSize: '13px', fontWeight: 500, color: '#6b7280', marginBottom: '2px' }}
+              labelStyle={{ fontSize: '13px', fontWeight: 500, color: 'var(--color-muted)', marginBottom: '2px' }}
             />
             <Bar
               dataKey="submitted"
@@ -82,7 +82,7 @@ export function MonthlyTrendChart({ data }: { data: MonthlyTrendPoint[] }) {
           {t("submitted")}
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span className="w-2.5 h-2.5 rounded-full bg-success"></span>
           {t("resolved")}
         </div>
       </div>

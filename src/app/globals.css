@@ -5,10 +5,181 @@
   --foreground: #171717;
 }
 
-@theme inline {
+@theme inline static {
+  /* Text and control boundaries on light surfaces. */
+  --color-control: #737d87;
+  --color-gold: #ffdb00;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-inter);
+
+  /* ATI base colours and accessible variants for text and graphics. */
+
+  /* Brand greens */
+  --color-brand-green: #008240; /* primary buttons, links, focus rings — ATI Primary */
+  --color-brand-green-hover: #00632f;
+  --color-brand-green-dark: #00632f;
+  --color-brand-green-bright: #00632f; /* ATI Primary dark: hover, text */
+  --color-brand-green-medium: #008240;
+  --color-brand-green-flag: #008240;
+  --color-brand-green-lively: #008240;
+  --color-brand-green-vivid: #008240;
+  --color-brand-green-fresh: #00632f;
+  --color-brand-green-forest: #00632f;
+  --color-brand-green-teal: #008240;
+  --color-brand-green-teal-deep: #00632f;
+  --color-brand-green-ink: #008240;
+  --color-brand-green-deep: #00632f; /* dark green surfaces */
+  --color-brand-wash: #f0fdf4; /* selected rows, soft green panels */
+  --color-brand-tint: #e3f4ea;
+  --color-brand-border-soft: #dcfce7;
+  --color-brand-border: #99e8b5;
+
+  /* Text */
+  --color-ink-strong: #1a1d1a;
+  --color-ink: #1a1d1a; /* headings and primary text */
+  --color-ink-slate: #1e293b;
+  --color-ink-night: #141f2b;
+  --color-ink-mid: #374151;
+  --color-ink-soft: #4b5563; /* body copy */
+  --color-ink-cool: #475467;
+  --color-muted: #505b6b; /* secondary text, labels */
+  --color-muted-cool: #515e70;
+  --color-subtle: #525e70; /* hints, timestamps, placeholders */
+
+  /* Surfaces and lines */
+  --color-page: #f6f7f8; /* app background behind the cards */
+  --color-page-cool: #f6f7f8;
+  --color-surface: #f8fafc; /* table headers, input fills */
+  --color-surface-alt: #f8f9fa;
+  --color-surface-muted: #ececf0;
+  --color-line: #e5e7eb; /* input borders */
+  --color-line-strong: #d1d5db;
+  --color-line-soft: #f1f3f4; /* row dividers, card borders */
+
+  /* Informational blues and accents */
+  --color-info: #6fccdd;
+  --color-info-wash: #e1f5f9;
+  --color-icon-blue: #1e3a8a;
+  --color-icon-violet: #4c1d95;
+  --color-icon-cyan: #0b5f70;
+  --color-icon-gold: #6b5600;
+  --color-icon-red: #8f1d1d;
+  --color-icon-orange: #8a3b00;
+  --color-icon-slate: #334155;
+  --color-gold-wash: #fff8c2;
+  --color-link: #1447e6;
+  --color-sky: #087486;
+  --color-emerald: #009147;
+
+  /* Sidebar */
+  --color-sidebar: #008240;
+  --color-sidebar-line: #00632f;
+  --color-sidebar-hover: #e3f4ea;
+  --color-sidebar-text: #ffffff;
+
+  /* Greens, states and washes */
+  --color-success: #009147; /* ATI Success: icons, borders, rings, dots (3:1 graphics only; text uses brand-green-dark) */
+  --color-success-deep: #00632f;
+  --color-brand-green-pressed: #00632f;
+  --color-ink-forest: #203628;
+  --color-brand-green-disabled: #008240;
+  --color-brand-green-faded: #008240;
+  --color-brand-mint: #e3f4ea;
+  --color-mint-wash: #e3f4ea;
+  --color-mint-line: #c9e5d2;
+  --color-mint-hover: #c8e6c9;
+  --color-green-hint: #f4f8f5;
+  --color-role-green-wash: #e3f4ea;
+  --color-teal-wash: #edfaf2;
+  --color-teal: #14b8a6;
+  --color-teal-ink: #1e6865;
+  --color-ink-forest-deep: #1a2e21;
+  --color-teal-dark: #0f766e;
+  --color-success-line: #b7ecc9;
+  --color-success-ink: #00632f;
+  --color-success-wash: #f4fdf7;
+  --color-emerald-ink: #00632f;
+  --color-emerald-line: #a7f3d0;
+  --color-emerald-wash: #d1fae5;
+  --color-emerald-deep: #00632f;
+
+  /* Neutral text, surfaces and lines */
+  --color-ink-slate-mid: #334155;
+  --color-ink-slate-soft: #475569;
+  --color-muted-violet: #717182;
+  --color-ink-black: #0d1117;
+  --color-black-soft: #0a0a0a;
+  --color-surface-slate: #f1f5f9;
+  --color-line-slate: #e2e8f0;
+  --color-surface-cool: #f1f1f4;
+  --color-surface-pale: #f7f8fa;
+  --color-line-cool: #d4dbe9;
+
+  /* Notices, tags and status pills */
+  --color-notice-wash: #f0f7ff;
+  --color-notice-line: #d6e8ff;
+  --color-tag-sky-wash: #eff6ff;
+  --color-tag-sky-line: #c9e0ff;
+  --color-tag-blue-wash: #dbeafe;
+  --color-tag-blue-line: #bedbff;
+  --color-tag-blue-soft-wash: #e1edff;
+  --color-tag-blue-soft-ink: #2f65cb;
+  --color-tag-blue-soft-line: #c3ddfd;
+  --color-tag-orange-wash: #ffedd4;
+  --color-tag-orange-ink: #ca3500;
+  --color-tag-orange-line: #f9ca96;
+  --color-tag-purple-wash: #f3e8ff;
+  --color-tag-purple-ink: #8200db;
+  --color-tag-purple-line: #e2c7ff;
+  --color-tag-yellow-wash: #ffdb00;
+  --color-tag-amber-ink: #bb4d00;
+  --color-tag-yellow-line: #ffdb00;
+  --color-tag-cream-wash: #fff7d8;
+  --color-tag-cream-line: #fee685;
+  --color-tag-peach-wash: #fff3e5;
+  --color-tag-peach-ink: #d0621d;
+  --color-tag-peach-line: #fbd6b7;
+  --color-tag-violet-line: #e9d5ff;
+  --color-tag-violet-ink: #7e22ce;
+  --color-danger-wash: #ffe5e5;
+  --color-danger-ink: #aa1919;
+  --color-danger-line: #fbb7b7;
+  --color-note-wash: #fff9e5;
+  --color-role-orange-wash: #fff4e5;
+  --color-violet-wash: #f5f3ff;
+  --color-success-border-soft: #92f2b3;
+  --color-indigo-wash: #eef2ff;
+
+  /* Warnings and accents */
+  --color-warning-cream: #fffcf0;
+  --color-warning-tint: #fef3c7;
+  --color-warning: #faa819;
+  --color-warning-ink: #92400e;
+  --color-warning-deep: #b45309;
+  --color-urgent: #994000;
+  --color-amber: #ffdb00;
+  --color-orange-wash: #fff7ed;
+  --color-orange: #f97316;
+  --color-yellow: #facc14;
+  --color-yellow-wash: #fefce8;
+  --color-accent-orange: #eca974;
+  --color-accent-orange-light: #efa771;
+  --color-accent-orange-hover: #de9d68;
+  --color-accent-orange-ink: #e85d04;
+
+  /* Charts and data colours */
+  --color-chart-blue: #3b82f6;
+  --color-chart-blue-wash: #eef6fd;
+  --color-indigo: #4f46e5;
+  --color-indigo-bright: #6366f1;
+  --color-violet: #7c3aed;
+  --color-pink: #db2777;
+  --color-danger: #db2727;
+  --color-danger-bright: #db2727;
+
+  /* Card elevation */
+  --shadow-card: 0px 4px 6px -1px rgba(0, 0, 0, 0.05), 0px 2px 4px -1px rgba(0, 0, 0, 0.03);
 }
 
 @media (prefers-color-scheme: dark) {

@@ -47,11 +47,11 @@ function renderTooltip({ active, payload, label }: TooltipContentProps, t: Trans
               <span className="w-2 h-2 rounded-full shadow-sm" style={{ backgroundColor: entry.color }} />
               <span className="text-gray-600 text-[13px] font-medium">{entry.name}</span>
             </div>
-            <span className="text-gray-900 font-bold text-[13px]">{entry.value}</span>
+            <span className="text-ink font-bold text-[13px]">{entry.value}</span>
           </div>
         ))}
         {row && row.resolved > 0 && (
-          <div className="mt-1 pt-2 border-t border-[#F1F3F4] flex flex-col gap-1 text-[12px] text-gray-500">
+          <div className="mt-1 pt-2 border-t border-line-soft flex flex-col gap-1 text-[12px] text-gray-500">
             <span>{t("resolvedOnTime", { count: row.resolvedOnTime })}</span>
             <span>{t("resolvedBreached", { count: row.resolvedBreached })}</span>
           </div>

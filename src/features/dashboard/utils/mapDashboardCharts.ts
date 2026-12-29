@@ -24,24 +24,24 @@ const KPI_ORDER: KpiMetric[] = ['total', 'awaiting_action', 'resolved', 'escalat
  * has not met gets the grey fallback rather than breaking the donut.
  */
 export const STATUS_COLORS: Record<string, string> = {
-  submitted: '#0ea5e9',
-  assigned: '#4f46e5',
-  'in progress': '#16a34a',
-  'under review': '#7c3aed',
-  'more info needed': '#db2777',
-  resolved: '#0f766e',
-  closed: '#374151',
-  rejected: '#dc2626',
-  duplicate: '#64748b',
+  submitted: 'var(--color-sky)',
+  assigned: 'var(--color-indigo)',
+  'in progress': 'var(--color-brand-green)',
+  'under review': 'var(--color-violet)',
+  'more info needed': 'var(--color-pink)',
+  resolved: 'var(--color-teal-dark)',
+  closed: 'var(--color-ink-mid)',
+  rejected: 'var(--color-danger)',
+  duplicate: 'var(--color-muted-cool)',
 };
-const FALLBACK_STATUS_COLOR = '#9ca3af';
+const FALLBACK_STATUS_COLOR = 'var(--color-subtle)';
 
 /** Bar colours, cycled by rank. Full class names so Tailwind sees them. */
-const CATEGORY_COLORS = ['bg-[#0ea5e9]', 'bg-[#16a34a]', 'bg-[#f59e0b]', 'bg-[#7c3aed]', 'bg-[#db2777]'];
-const REMAINDER_COLOR = 'bg-gray-400';
+const CATEGORY_COLORS = ['bg-sky', 'bg-brand-green', 'bg-warning-deep', 'bg-violet', 'bg-pink'];
+const REMAINDER_COLOR = 'bg-muted';
 
 function categoryColor(rank: number): string {
-  return CATEGORY_COLORS[rank % CATEGORY_COLORS.length] ?? 'bg-[#0ea5e9]';
+  return CATEGORY_COLORS[rank % CATEGORY_COLORS.length] ?? 'bg-sky';
 }
 
 /** How many categories the card lists by name; any further ones are added up in one row. */

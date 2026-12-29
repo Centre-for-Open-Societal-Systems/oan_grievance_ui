@@ -71,24 +71,24 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
             {tx(status)}
           </span>
           {isEscalated && status.trim().toLowerCase() !== 'escalated' && (
-            <span className="px-2.5 py-1 bg-orange-50 text-orange-700 border border-orange-200/60 text-xs font-bold rounded-full">
+            <span className="px-2.5 py-1 bg-amber text-ink border border-amber text-xs font-bold rounded-full">
               {tUi("dashboard.overview.kpi.escalated")}
             </span>
           )}
           {isSensitive && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-icon-red/25 bg-rose-50 px-2.5 py-1 text-xs font-bold text-icon-red">
               <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {t('sensitiveChip')}
             </span>
           )}
           {isUrgent && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber bg-amber px-2.5 py-1 text-xs font-bold text-ink">
               <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {t('urgentChip')}
             </span>
           )}
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 leading-tight line-clamp-2">{title}</h2>
+        <h2 className="text-2xl font-bold text-ink leading-tight line-clamp-2">{title}</h2>
       </div>
       <div className="flex items-center gap-2">
         {canExport && <ExportMenu ticketNumber={ticketNumber || displayTicket} />}
@@ -105,7 +105,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
         <button
           type="button"
           onClick={onClose}
-          className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all duration-300 hover:rotate-90 hover:scale-110 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-red-500/30"
+          className="p-2 text-subtle hover:text-danger-ink hover:bg-red-50 rounded-full transition-all duration-300 hover:rotate-90 hover:scale-110 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-danger/30"
           title={tUi("common.close")}
         >
           <X className="h-6 w-6" />

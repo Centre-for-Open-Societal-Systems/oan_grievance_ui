@@ -1213,8 +1213,7 @@
       "resolving": "Furuu",
       "grievances": "Komiiwwan,",
       "buildingTrust": "Amantaa Ijaaruu",
-      "aTransparentGrievanceRedressalSystem": "Sirni komii furu iftoomina qabu, qonnaan bultoota, bakka bu'oota dirreetii fi bulchitoota giddugala qonnaa Itoophiyaa keessatti walitti hidhu.",
-      "activeOfficersHandlingCasesToday": "Ogeessota hojjetan har'a dhimmoota qabatan"
+      "aTransparentGrievanceRedressalSystem": "Sirni komii furu iftoomina qabu, qonnaan bultoota, bakka bu'oota dirreetii fi bulchitoota giddugala qonnaa Itoophiyaa keessatti walitti hidhu."
     },
     "restoringYourSession": "Yeroo hojii keessan deebisaa jira…",
     "forgotPassword": "Jecha Darbii Irraanfadhe",
@@ -1252,6 +1251,18 @@
     "idleWarning": "Yeroo muraasaaf hin sochoone. Seentee turuu yoo hin filanne, nageenya keetiif <time>{time}</time> booda ni baata."
   },
   "common": {
+    "toggleMenu": "Baafata sirna ol/gadi qabi",
+    "logoAlt": "Ethiopian ARTI",
+    "cancel": "Haqi",
+    "close": "Cufi",
+    "email": "Imeelii",
+    "channel": "Sarara",
+    "department": "Kutaa",
+    "retry": "Irra deebi'aa yaalaa",
+    "next": "Itti Aanu",
+    "serviceCategory": "Gosa tajaajilaa",
+    "previous": "Kan Duraa",
+    "to": "Gara",
     "profile": "Profaayilii",
     "language": "Afaan",
     "countryCode": "Koodii Biyyaa",
@@ -1377,6 +1388,7 @@
     "Administration": "Bulchiinsa",
     "My_Organisation": "Dhaabbata Koo",
     "Grievance_Portal": "Poortaalii Komii",
+    "Access_to_Grievance": "Dhaqqabummaa Komii",
     "Grievance_Management": "Bulchiinsa Komii",
     "Not_signed_in": "Hin seenne",
     "Logging_out_more": "Ba'aa jira…",

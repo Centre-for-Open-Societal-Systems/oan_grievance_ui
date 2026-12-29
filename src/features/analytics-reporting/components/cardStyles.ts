@@ -1,6 +1,6 @@
 /** Border, radius and shadow of every analytics card. */
 export const CARD_WHITE =
-  "bg-white rounded-xl border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)]";
+  "bg-white rounded-xl border border-line-soft shadow-card";
 
 /**
  * The lift cards share on hover. Only `transform` is animated (the shadow change is

@@ -17,7 +17,7 @@ export default function DashboardLayout({
           <Header />
           {/* `relative` keeps absolutely positioned descendants (sr-only text) inside this scroller; without it they sit
               below the content and stretch the whole page, giving a second scrollbar. */}
-          <main className="relative flex-1 overflow-y-scroll p-6 bg-[#f3f4f6]">
+          <main className="relative flex-1 overflow-y-scroll p-6 bg-page">
             {children}
           </main>
         </div>

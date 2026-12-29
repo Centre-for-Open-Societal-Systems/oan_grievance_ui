@@ -1213,8 +1213,7 @@
       "resolving": "Resolving",
       "grievances": "Grievances,",
       "buildingTrust": "Building Trust",
-      "aTransparentGrievanceRedressalSystem": "A transparent grievance redressal system connecting farmers, field agents, and administrators across Ethiopia's agricultural network.",
-      "activeOfficersHandlingCasesToday": "Active officers handling cases today"
+      "aTransparentGrievanceRedressalSystem": "A transparent grievance redressal system connecting farmers, field agents, and administrators across Ethiopia's agricultural network."
     },
     "restoringYourSession": "Restoring your session…",
     "forgotPassword": "Forgot Password",
@@ -1252,6 +1251,18 @@
     "idleWarning": "You've been inactive for a while. For your security, you'll be signed out in <time>{time}</time> unless you stay signed in."
   },
   "common": {
+    "toggleMenu": "Toggle navigation menu",
+    "logoAlt": "Ethiopian ARTI",
+    "cancel": "Cancel",
+    "close": "Close",
+    "email": "Email",
+    "channel": "Channel",
+    "department": "Department",
+    "retry": "Retry",
+    "next": "Next",
+    "serviceCategory": "Service Category",
+    "previous": "Previous",
+    "to": "To",
     "profile": "Profile",
     "language": "Language",
     "countryCode": "Country code",
@@ -1377,6 +1388,7 @@
     "Administration": "Administration",
     "My_Organisation": "My Organisation",
     "Grievance_Portal": "Grievance Portal",
+    "Access_to_Grievance": "Access to Grievance",
     "Grievance_Management": "Grievance Management",
     "Not_signed_in": "Not signed in",
     "Logging_out_more": "Logging out…",

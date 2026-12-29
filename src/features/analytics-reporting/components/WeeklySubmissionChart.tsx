@@ -39,7 +39,7 @@ function renderTooltip({ active, payload, label }: TooltipContentProps): ReactEl
               <span className="w-2 h-2 rounded-full shadow-sm" style={{ backgroundColor: entry.color }} />
               <span className="text-gray-600 text-[13px] font-medium">{entry.name}</span>
             </div>
-            <span className="text-gray-900 font-bold text-[13px]">{entry.value}</span>
+            <span className="text-ink font-bold text-[13px]">{entry.value}</span>
           </div>
         ))}
       </div>

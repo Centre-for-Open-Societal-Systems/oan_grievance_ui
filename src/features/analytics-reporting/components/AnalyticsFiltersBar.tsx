@@ -27,7 +27,7 @@ function FilterSelect({ label, allLabel, options, value, onChange }: FilterSelec
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+        className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
       >
         <option value="">{allLabel}</option>
         {offered.map((option) => (
@@ -61,7 +61,7 @@ export function AnalyticsFiltersBar({ options, filters, onChange }: AnalyticsFil
   return (
     <div role="group" aria-label={t("title")} className={`${CARD_WHITE} p-4 flex flex-wrap items-end gap-4`}>
       {failed && (
-        <p role="status" className="basis-full text-xs text-amber-700">
+        <p role="status" className="basis-full text-xs text-ink">
           {t("unavailable")}
         </p>
       )}

@@ -209,13 +209,13 @@ export function VoiceRecorder({
           describe the grievance (or hear its outcome), and for many farmers the easier one, so it has to be seen. */}
       <div
         className={`mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3 ${
-          recordingNow ? "border-red-300 bg-red-50" : "border-dashed border-[#0b8535]/40 bg-green-50/60"
+          recordingNow ? "border-red-300 bg-red-50" : "border-dashed border-brand-green-bright/40 bg-green-50/60"
         }`}
       >
         <div className="flex min-w-0 flex-1 items-start gap-2.5">
-          <Mic className="mt-0.5 h-5 w-5 shrink-0 text-[#0b8535]" aria-hidden="true" />
+          <Mic className="mt-0.5 h-5 w-5 shrink-0 text-brand-green-bright" aria-hidden="true" />
           <p className="text-sm text-gray-700">
-            <span className="font-bold text-gray-900">{callout}</span> {hint}
+            <span className="font-bold text-ink">{callout}</span> {hint}
           </p>
         </div>
         <button
@@ -225,8 +225,8 @@ export function VoiceRecorder({
           title={blocked && disabledReason ? disabledReason : undefined}
           className={`inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-colors focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-50 ${
             recordingNow
-              ? "bg-red-600 hover:bg-red-700 focus:ring-red-300"
-              : "bg-[#16A34A] hover:bg-[#10883c] focus:ring-[#0b8535]/40"
+              ? "bg-danger hover:brightness-90 focus:ring-red-300"
+              : "bg-brand-green hover:bg-brand-green-dark focus:ring-brand-green-bright/40"
           }`}
         >
           {recordingNow ? <Square className="h-4 w-4" aria-hidden="true" /> : <Mic className="h-4 w-4" aria-hidden="true" />}
@@ -235,8 +235,8 @@ export function VoiceRecorder({
       </div>
 
       {recordingNow && (
-        <p role="timer" aria-live="off" className="mt-2 flex items-center gap-2 text-sm font-semibold text-red-600">
-          <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" aria-hidden="true" />
+        <p role="timer" aria-live="off" className="mt-2 flex items-center gap-2 text-sm font-semibold text-danger">
+          <span className="w-2 h-2 rounded-full bg-danger animate-pulse" aria-hidden="true" />
           {t("recording", { time: formatClock(elapsed), max: formatClock(MAX_VOICE_SECONDS) })}
         </p>
       )}
@@ -255,7 +255,7 @@ export function VoiceRecorder({
             aria-label={t("remove")}
             className="p-2.5 bg-red-50 border border-red-200 rounded-lg hover:bg-red-100 transition-colors"
           >
-            <Trash2 className="w-5 h-5 text-red-500" aria-hidden="true" />
+            <Trash2 className="w-5 h-5 text-danger" aria-hidden="true" />
           </button>
         </div>
       )}

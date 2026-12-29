@@ -45,7 +45,7 @@ function Toggle({ label, stateLabel, checked, onChange }: ToggleProps) {
             checked={checked}
             onChange={(e) => onChange(e.target.checked)}
           />
-          <span className="block w-9 h-5 rounded-full bg-gray-300 transition-colors peer-checked:bg-[#16A34A] peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-600 peer-focus-visible:ring-offset-2" />
+          <span className="block w-9 h-5 rounded-full bg-gray-300 transition-colors peer-checked:bg-brand-green peer-focus-visible:ring-2 peer-focus-visible:ring-success peer-focus-visible:ring-offset-2" />
           <span className="absolute left-0.5 top-0.5 w-4 h-4 rounded-full bg-white shadow-sm transition-transform peer-checked:translate-x-4" />
         </span>
         <span className="text-xs text-gray-500">{stateLabel}</span>

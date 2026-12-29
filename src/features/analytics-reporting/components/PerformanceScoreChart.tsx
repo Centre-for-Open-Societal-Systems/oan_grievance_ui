@@ -45,8 +45,8 @@ function renderTooltip(
   if (!row) return null;
   return (
     <div className={TOOLTIP_BOX}>
-      <p className="text-gray-900 font-semibold text-[13px] mb-1.5">{row.label}</p>
-      <p className="text-[13px] text-gray-900 font-bold">
+      <p className="text-ink font-semibold text-[13px] mb-1.5">{row.label}</p>
+      <p className="text-[13px] text-ink font-bold">
         {row.score === null ? t("noScore") : formatScore(row.score)}
       </p>
       <p className="text-[12px] text-gray-500">{t("scoreBasis", { count: row.basis })}</p>
@@ -108,7 +108,7 @@ export function PerformanceScoreChart({ data }: PerformanceScoreChartProps): Rea
           {rows.map((row) => (
             <li key={row.axis} className="flex items-baseline justify-between gap-6 text-[13px]">
               <span className="font-medium text-gray-600">{row.label}</span>
-              <span className="font-bold text-gray-900">
+              <span className="font-bold text-ink">
                 {row.score === null ? t("noScore") : formatScore(row.score)}
               </span>
             </li>

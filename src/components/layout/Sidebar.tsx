@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { BrandLockup } from "@/components/layout/BrandLockup";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { canAccessRoute } from "@/features/auth/permissions";
 import { selectUser } from "@/features/auth/store/authSlice";
@@ -37,6 +36,7 @@ export function Sidebar() {
   const user = useAppSelector(selectUser);
   // Only this item is translated so far; the rest of the labels still need their own pass.
   const tAnalytics = useTranslations("analytics");
+  const tCommon = useTranslations("common");
   // The same deny-by-default map `proxy.ts` applies, so links the user can't open are hidden.
   const visibleNavItems = useMemo(() => {
     const seesAll = user?.userType === "staff";
@@ -57,11 +57,19 @@ export function Sidebar() {
   }, [user]);
 
   return (
-    <div className={`h-screen bg-[#0e3b25] flex flex-col flex-shrink-0 font-sans shadow-xl z-40 relative transition-all duration-300 ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
+    <div className={`h-screen bg-sidebar flex flex-col flex-shrink-0 font-sans shadow-xl z-40 relative transition-all duration-300 ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
 
-      {/* Logo Section */}
-      <div className={`pt-6 pb-6 flex items-center border-b border-[#184d31] transition-all duration-300 ${isSidebarCollapsed ? 'px-4 justify-center' : 'px-6 gap-3.5'}`}>
-        <BrandLockup compact={isSidebarCollapsed} />
+      {/* Logo Section — white like the header, holds the portal logo. Same height as the header (h-16) so the two line up. */}
+      <div
+        data-slot="sidebar-logo"
+        className={`h-16 shrink-0 bg-white border-b border-line flex items-center justify-center transition-all duration-300 ${isSidebarCollapsed ? 'px-4' : 'px-6'}`}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small same-origin logo; next/image adds nothing here */}
+        <img
+          src={isSidebarCollapsed ? "/brand/logo-mark.png" : "/brand/logo-full.png"}
+          alt={tCommon("logoAlt")}
+          className="h-9 w-auto max-w-full object-contain"
+        />
       </div>
 
       {/* Navigation Section */}
@@ -77,14 +85,15 @@ export function Sidebar() {
               <li key={item.name}>
                 <Link
                   href={item.href}
-                  className={`flex items-center py-3 rounded-lg text-[15px] font-medium transition-all duration-200 ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-4 px-4'
+                  className={`group flex items-center py-3 rounded-lg text-[15px] font-medium transition-all duration-200 ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-4 px-4'
                     } ${isActive
-                      ? "bg-[#0b8535] text-white shadow-sm font-semibold"
-                      : "text-[#a3cca8] hover:bg-[#144f33] hover:text-white"
+                      ? "bg-brand-green-dark text-white shadow-sm font-semibold"
+                      : "text-sidebar-text hover:bg-sidebar-hover hover:text-ink"
                     }`}
                   title={isSidebarCollapsed ? label : undefined}
+                  aria-current={isActive ? "page" : undefined}
                 >
-                  <Icon className={`w-[22px] h-[22px] shrink-0 stroke-[1.5] ${isActive ? "text-white" : "text-[#a3cca8]"}`} />
+                  <Icon className={`w-[22px] h-[22px] shrink-0 stroke-[1.5] ${isActive ? "text-white" : "text-sidebar-text group-hover:text-ink"}`} />
                   {!isSidebarCollapsed && (
                     <span className="whitespace-nowrap overflow-hidden transition-all duration-300">
                       {label}

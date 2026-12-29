@@ -113,7 +113,7 @@ export function SuggestionInput({
         <ul
           id={listId}
           role="listbox"
-          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[220px] overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg [scrollbar-color:#16A34A_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#16A34A] [&::-webkit-scrollbar-thumb]:rounded-full"
+          className="absolute left-0 right-0 top-full z-50 mt-2 max-h-[220px] overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full"
         >
           {matches.map((option, index) => (
             <li
@@ -129,10 +129,10 @@ export function SuggestionInput({
               onMouseEnter={() => setActive(index)}
               className={`cursor-pointer px-4 py-2.5 text-[15px] transition-colors ${
                 option === value
-                  ? 'bg-[#F0FDF4] font-medium text-[#16A34A]'
+                  ? 'bg-brand-wash font-medium text-brand-green'
                   : index === active
-                    ? 'bg-gray-50 text-[#4B5563]'
-                    : 'text-[#4B5563] hover:bg-gray-50'
+                    ? 'bg-gray-50 text-ink-soft'
+                    : 'text-ink-soft hover:bg-gray-50'
               }`}
             >
               {option}

@@ -86,7 +86,7 @@ function AnalyticsFailed({ isForbidden, onRetry }: AnalyticsFailedProps): ReactE
 
   return (
     <div className={`${CARD_WHITE} p-6`}>
-      <p role="alert" className="text-sm text-red-600">
+      <p role="alert" className="text-sm text-danger">
         {isForbidden ? t("forbidden") : t("loadFailed")}
         {!isForbidden && (
           <>

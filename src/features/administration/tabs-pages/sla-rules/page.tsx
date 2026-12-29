@@ -140,7 +140,7 @@ export default function SlaRulesPage() {
       <div className="p-6 flex flex-col gap-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-gray-200">
           <div>
-            <h2 className="text-xl font-bold text-gray-900 mb-1">{t('heading')}</h2>
+            <h2 className="text-xl font-bold text-ink mb-1">{t('heading')}</h2>
             <p className="text-sm text-gray-500">{t('description')}</p>
           </div>
           <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ export default function SlaRulesPage() {
                 setPage(1);
                 setSelectedCategory(e.target.value);
               }}
-              className="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white text-gray-900"
+              className="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white text-ink"
             >
               <option value="">{t('allCategories')}</option>
               {categoryOptions.map((option) => (
@@ -163,7 +163,7 @@ export default function SlaRulesPage() {
               <button
                 type="button"
                 onClick={() => setForm('new')}
-                className="shrink-0 px-4 py-2.5 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors"
+                className="shrink-0 px-4 py-2.5 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-hover transition-colors"
               >
                 {t('addRule')}
               </button>
@@ -204,7 +204,7 @@ export default function SlaRulesPage() {
                   const id = cluster.cluster_id;
                   return (
                   <tr key={id} className="border-b border-gray-100 align-top">
-                    <td className="py-3 pr-4 font-medium text-gray-900">{rule.service_category}</td>
+                    <td className="py-3 pr-4 font-medium text-ink">{rule.service_category}</td>
                     <td className="py-3 pr-4 text-gray-700">
                       {rule.rule_label ?? '—'}
                       {rule.is_base && (
@@ -223,7 +223,7 @@ export default function SlaRulesPage() {
                     ) : t('everyType')}</td>
                     <td className="py-3 pr-4 text-gray-700">{rule.administrative_area ? (rule.administrative_area_name ?? rule.administrative_area) : t('everywhere')}</td>
                     <td className="py-3 pr-4 text-gray-700 whitespace-nowrap">{windowText(rule, t('allYear'))}</td>
-                    <td className="py-3 pr-4 font-semibold text-gray-900">{rule.sla_days}</td>
+                    <td className="py-3 pr-4 font-semibold text-ink">{rule.sla_days}</td>
                     <td className="py-3 pr-4 text-gray-700">{rule.is_urgent ? t('yes') : t('no')}</td>
                     {canManage && (
                       <td className="py-3 whitespace-nowrap text-right">
@@ -233,7 +233,7 @@ export default function SlaRulesPage() {
                         {!rule.is_base &&
                           (confirmDelete === id ? (
                             <span className="inline-flex items-center gap-2 ml-2">
-                              <button type="button" onClick={() => void handleDelete(cluster)} className="px-3 py-1.5 text-xs font-bold text-white bg-red-600 rounded-lg hover:bg-red-700">
+                              <button type="button" onClick={() => void handleDelete(cluster)} className="px-3 py-1.5 text-xs font-bold text-white bg-danger rounded-lg hover:brightness-90">
                                 {t('delete')}
                               </button>
                               <button type="button" onClick={() => setConfirmDelete(null)} className="px-3 py-1.5 text-xs font-semibold text-gray-700 border border-gray-200 rounded-lg hover:bg-gray-50">
@@ -241,7 +241,7 @@ export default function SlaRulesPage() {
                               </button>
                             </span>
                           ) : (
-                            <button type="button" aria-label={t('delete')} onClick={() => setConfirmDelete(id)} className="p-2 rounded-full text-red-500 hover:bg-red-50">
+                            <button type="button" aria-label={t('delete')} onClick={() => setConfirmDelete(id)} className="p-2 rounded-full text-danger-ink hover:bg-red-50">
                               <Trash2 className="w-4 h-4" />
                             </button>
                           ))}

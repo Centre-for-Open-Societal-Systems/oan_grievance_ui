@@ -65,9 +65,9 @@ export function UserSearchField({ id, role, level, selected, onSelect, invalid, 
 
   if (selected) {
     return (
-      <div className="flex items-center justify-between gap-3 border border-[#16A34A]/40 bg-[#16A34A]/5 rounded-lg px-4 py-2.5">
+      <div className="flex items-center justify-between gap-3 border border-brand-green/40 bg-brand-green/5 rounded-lg px-4 py-2.5">
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-gray-900 truncate">{selected.full_name}</p>
+          <p className="text-sm font-semibold text-ink truncate">{selected.full_name}</p>
           <p className="text-xs text-gray-500 truncate">
             {selected.email}
             {selected.phone ? ` · ${selected.phone}` : ''}
@@ -80,7 +80,7 @@ export function UserSearchField({ id, role, level, selected, onSelect, invalid, 
             setQuery('');
           }}
           aria-label={t('changeUser')}
-          className="text-gray-400 hover:text-red-500 p-1 rounded-full shrink-0"
+          className="text-gray-400 hover:text-danger p-1 rounded-full shrink-0"
         >
           <X size={16} />
         </button>
@@ -112,7 +112,7 @@ export function UserSearchField({ id, role, level, selected, onSelect, invalid, 
             if (e.key === 'Escape') setIsOpen(false);
           }}
           placeholder={t('searchPlaceholder')}
-          className="w-full border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-[#16A34A] focus:ring-1 focus:ring-[#16A34A] text-gray-700 placeholder:text-gray-400 transition-colors aria-invalid:border-red-400"
+          className="w-full border border-gray-200 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green text-gray-700 placeholder:text-subtle transition-colors aria-invalid:border-red-400"
         />
       </div>
       {/* In the flow, not floating: inside a dialog's scrolling body a floating list is clipped to whatever room is left below the box. */}
@@ -123,17 +123,17 @@ export function UserSearchField({ id, role, level, selected, onSelect, invalid, 
           className="mt-1 w-full max-h-60 overflow-y-auto bg-white border border-gray-200 rounded-lg shadow-lg"
         >
           {isLoading || searched !== query.trim() ? (
-            <li className="px-4 py-3 text-sm text-gray-400">{t('searching')}</li>
+            <li className="px-4 py-3 text-sm text-subtle">{t('searching')}</li>
           ) : failed ? (
-            <li className="px-4 py-3 text-sm text-red-600">{t('searchFailed')}</li>
+            <li className="px-4 py-3 text-sm text-danger">{t('searchFailed')}</li>
           ) : (
             <>
               {keycloakError && (
-                <li role="alert" className="px-4 py-2.5 text-xs text-amber-700 bg-amber-50">
+                <li role="alert" className="px-4 py-2.5 text-xs text-ink bg-amber">
                   {keycloakError} {t('localOnly')}
                 </li>
               )}
-              {results.length === 0 && <li className="px-4 py-3 text-sm text-gray-400">{t('noUsers')}</li>}
+              {results.length === 0 && <li className="px-4 py-3 text-sm text-subtle">{t('noUsers')}</li>}
               {results.map((candidate) => {
                 // Someone already on a desk, or with no email to sign the record with, cannot be added.
                 const blocked = candidate.officer_role ? t('alreadyOfficer') : !candidate.email ? t('noEmail') : null;
@@ -148,12 +148,12 @@ export function UserSearchField({ id, role, level, selected, onSelect, invalid, 
                       }}
                       className="w-full text-left px-4 py-2.5 hover:bg-gray-50 focus:bg-gray-50 focus:outline-none disabled:opacity-60 disabled:cursor-not-allowed"
                     >
-                      <span className="block text-sm font-medium text-gray-900">{candidate.full_name}</span>
-                      <span className="block text-xs text-gray-500">
+                      <span className="block text-sm font-medium text-ink">{candidate.full_name}</span>
+                      <span className="block text-xs text-icon-slate">
                         {candidate.email}
                         {candidate.source ? ` · ${t(candidate.source === 'keycloak' ? 'sourceKeycloak' : 'sourceGrievance')}` : ''}
                       </span>
-                      {blocked && <span className="block text-xs text-amber-700">{blocked}</span>}
+                      {blocked && <span className="block text-xs text-ink">{blocked}</span>}
                     </button>
                   </li>
                 );

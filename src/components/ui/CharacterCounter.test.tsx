@@ -35,7 +35,7 @@ describe('CharacterCounter', () => {
 
   it('says how many characters remain once within 10% of the limit', () => {
     const counter = renderCounter(90);
-    expect(counter).toHaveClass('text-amber-600');
+    expect(counter).toHaveClass('text-ink');
     expect(screen.getByRole('status')).toHaveTextContent('10 characters remaining');
   });
 
@@ -46,7 +46,7 @@ describe('CharacterCounter', () => {
 
   it('is at the limit, with nothing remaining, when count equals max', () => {
     const counter = renderCounter(100);
-    expect(counter).toHaveClass('text-amber-600');
+    expect(counter).toHaveClass('text-ink');
     expect(screen.getByRole('status')).toHaveTextContent('0 characters remaining');
   });
 

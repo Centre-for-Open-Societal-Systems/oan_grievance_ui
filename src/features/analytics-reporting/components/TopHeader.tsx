@@ -32,10 +32,10 @@ export function TopHeader({ month, maxMonth, onMonthChange, asOf = null }: TopHe
   return (
     <div className={`${CARD_WHITE} ${CARD_HOVER} p-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between`}>
       <div>
-        <h1 className="text-2xl font-bold text-gray-900">{t("title")}</h1>
+        <h1 className="text-2xl font-bold text-ink">{t("title")}</h1>
         {month && <p className="text-gray-500 text-sm mt-2">{t("subtitle", { month: monthName })}</p>}
         {refreshed && (
-          <p className="text-gray-400 text-xs mt-1">
+          <p className="text-subtle text-xs mt-1">
             {/* The viewer's own time zone, named, so "12:46 PM" is not mistaken for the server's. */}
             {t("dataAsOf", {
               time: format.dateTime(refreshed, {
@@ -66,7 +66,7 @@ export function TopHeader({ month, maxMonth, onMonthChange, asOf = null }: TopHe
             // service for one it refuses, which would fail the whole page on a keystroke.
             if (isSelectableMonth(event.target.value, maxMonth)) onMonthChange(event.target.value);
           }}
-          className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          className="rounded-lg border border-gray-300 px-3 py-2 text-sm text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         />
       </div>
     </div>

@@ -20,13 +20,13 @@ function AreaBar({ area, max }: { area: AdminAreaStat; max: number }) {
   const format = useFormatter();
   return (
     <>
-      <span className="flex justify-between text-[14px] font-semibold text-[#0D1117]">
+      <span className="flex justify-between text-[14px] font-semibold text-ink-black">
         <span>{area.name}</span>
         <span>{format.number(area.value)}</span>
       </span>
-      <span className="block w-full bg-[#f3f4f6] rounded-full h-[6px] overflow-hidden mt-2">
+      <span className="block w-full bg-page rounded-full h-[6px] overflow-hidden mt-2">
         <span
-          className="block h-full rounded-full bg-[#2563eb]"
+          className="block h-full rounded-full bg-sky"
           style={{ width: `${(area.value / max) * 100}%` }}
         />
       </span>
@@ -52,7 +52,7 @@ export function AdminLevelCard({ levels, selectedRegion, onSelectRegion }: Admin
   }
   if (levels.status === "error") {
     return levels.forbidden ? (
-      <div role="alert" className={`${CARD_WHITE} p-6 text-sm text-red-600`}>
+      <div role="alert" className={`${CARD_WHITE} p-6 text-sm text-danger`}>
         {t("forbidden")}
       </div>
     ) : (
@@ -80,7 +80,7 @@ export function AdminLevelCard({ levels, selectedRegion, onSelectRegion }: Admin
   return (
     <section aria-labelledby="admin-level-title" className={CARD_WHITE}>
       <div className="px-6 py-5 border-b border-gray-200 flex flex-wrap items-center justify-between gap-2">
-        <h3 id="admin-level-title" className="text-[16px] font-semibold text-[#111827] tracking-tight">
+        <h3 id="admin-level-title" className="text-[16px] font-semibold text-ink-strong tracking-tight">
           {t("title")}
         </h3>
         {federal && (
@@ -106,8 +106,8 @@ export function AdminLevelCard({ levels, selectedRegion, onSelectRegion }: Admin
                       type="button"
                       aria-pressed={selected}
                       onClick={() => onSelectRegion(selected ? null : area.code)}
-                      className={`w-full text-left rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-[#2563eb] ${
-                        selected ? "bg-blue-50 ring-1 ring-[#2563eb]" : "hover:bg-gray-50"
+                      className={`w-full text-left rounded-lg px-3 py-2 focus-visible:outline-2 focus-visible:outline-info ${
+                        selected ? "bg-blue-50 ring-1 ring-info" : "hover:bg-gray-50"
                       }`}
                     >
                       <AreaBar area={area} max={regionMax} />
@@ -144,7 +144,7 @@ export function AdminLevelCard({ levels, selectedRegion, onSelectRegion }: Admin
       {selectedRegion && (
         <div className="px-6 py-3 border-t border-gray-200 flex flex-wrap items-center gap-3 text-sm">
           <span role="status">{t("filteredBy", { region: regionName ?? selectedRegion })}</span>
-          <button type="button" onClick={() => onSelectRegion(null)} className="font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+          <button type="button" onClick={() => onSelectRegion(null)} className="font-semibold underline rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
             {t("clear")}
           </button>
         </div>

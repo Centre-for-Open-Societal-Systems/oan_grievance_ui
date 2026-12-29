@@ -33,7 +33,7 @@ export function ResolutionRegionChart({ data }: ResolutionRegionChartProps): Rea
       <div className={`${CHART_CARD_HEADER} flex items-center justify-between gap-3`}>
         <h3 className={CHART_CARD_TITLE}>{t("regionResolution")}</h3>
         {/* The service gives every case to date, whatever month is picked. */}
-        <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-semibold text-gray-600">
+        <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-semibold text-icon-slate border border-icon-slate/25">
           {t("allTime")}
         </span>
       </div>
@@ -45,17 +45,17 @@ export function ResolutionRegionChart({ data }: ResolutionRegionChartProps): Rea
           <div aria-hidden="true" className="absolute left-6 right-6 top-5 bottom-10 pointer-events-none">
             <div className="w-full h-full relative">
               {SCALE_STOPS.map((stop) => (
-                <div key={stop} className="absolute top-0 bottom-0 border-l border-[#F1F3F4]" style={{ left: `${stop}%` }} />
+                <div key={stop} className="absolute top-0 bottom-0 border-l border-line-soft" style={{ left: `${stop}%` }} />
               ))}
             </div>
           </div>
 
           <ul className="relative z-10 flex-1 flex flex-col gap-3">
             {data.map((item) => (
-              <li key={item.code} className="flex-1 flex flex-col justify-center border-b border-[#F1F3F4] group relative">
+              <li key={item.code} className="flex-1 flex flex-col justify-center border-b border-line-soft group relative">
                 <div className="flex justify-between items-center mb-0.5 px-0.5">
-                  <span className="text-[12.5px] font-bold text-[#334155]">{item.name}</span>
-                  <span className="text-[12.5px] font-bold text-gray-900">{percent(item.rate)}</span>
+                  <span className="text-[12.5px] font-bold text-ink-slate-mid">{item.name}</span>
+                  <span className="text-[12.5px] font-bold text-ink">{percent(item.rate)}</span>
                 </div>
                 <div
                   role="progressbar"
@@ -64,7 +64,7 @@ export function ResolutionRegionChart({ data }: ResolutionRegionChartProps): Rea
                   aria-valuemax={100}
                   aria-valuenow={item.rate}
                   aria-valuetext={t("regionTooltip", { resolved: item.resolved, total: item.total })}
-                  className="w-full h-2 bg-[#f8fafc] rounded-full overflow-hidden relative z-10"
+                  className="w-full h-2 bg-surface rounded-full overflow-hidden relative z-10"
                 >
                   <div
                     className="h-full rounded-full transition-[width] duration-1000 ease-out motion-reduce:transition-none group-hover:brightness-110"
@@ -74,12 +74,12 @@ export function ResolutionRegionChart({ data }: ResolutionRegionChartProps): Rea
 
                 {/* Tooltip */}
                 <div aria-hidden="true" className="absolute left-1/2 -translate-x-1/2 -top-1 opacity-0 group-hover:opacity-100 transition-opacity duration-200 motion-reduce:transition-none pointer-events-none z-50">
-                  <div className="bg-white p-2.5 border border-[#F1F3F4] rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-3 whitespace-nowrap">
+                  <div className="bg-white p-2.5 border border-line-soft rounded-lg shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-3 whitespace-nowrap">
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full shadow-sm" style={{ backgroundColor: CHART_COLORS.resolved }} />
                       <span className="text-gray-600 text-[13px] font-medium">{item.name}</span>
                     </div>
-                    <span className="text-gray-900 font-bold text-[13px]">
+                    <span className="text-ink font-bold text-[13px]">
                       {t("regionTooltip", { resolved: item.resolved, total: item.total })}
                     </span>
                   </div>
@@ -93,7 +93,7 @@ export function ResolutionRegionChart({ data }: ResolutionRegionChartProps): Rea
             {SCALE_STOPS.map((stop) => (
               <span
                 key={stop}
-                className={`absolute text-[11px] font-semibold text-[#6B7280] ${
+                className={`absolute text-[11px] font-semibold text-muted ${
                   stop === 0 ? "" : stop === 100 ? "-translate-x-full" : "-translate-x-1/2"
                 }`}
                 style={{ left: `${stop}%` }}

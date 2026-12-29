@@ -138,28 +138,28 @@ export function buildOfficerTabs(levels: RoleLevel[]): OfficerTabConfig[] {
 }
 
 export const STATUS_STYLES: Record<OfficerStatus, { dot: string; text: string; bg: string; border: string }> = {
-  Active: { dot: 'bg-[#16A34A]', text: 'text-[#16A34A]', bg: 'bg-[#16A34A]/5', border: 'border-[#16A34A]/30' },
-  'On Leave': { dot: 'bg-amber-500', text: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-200' },
-  Inactive: { dot: 'bg-red-500', text: 'text-red-600', bg: 'bg-red-50', border: 'border-red-200' },
+  Active: { dot: 'bg-brand-green', text: 'text-brand-green', bg: 'bg-brand-green/5', border: 'border-brand-green/30' },
+  'On Leave': { dot: 'bg-icon-gold', text: 'text-ink', bg: 'bg-gold-wash', border: 'border-icon-gold/40' },
+  Inactive: { dot: 'bg-danger', text: 'text-icon-red', bg: 'bg-red-50', border: 'border-icon-red/25' },
 };
 
 type TagStyle = { bg: string; text: string; border: string };
 
-const DEFAULT_TAG_STYLE: TagStyle = { bg: "bg-gray-50", text: "text-gray-600", border: "border-gray-200" };
+const DEFAULT_TAG_STYLE: TagStyle = { bg: "bg-gray-50", text: "text-icon-slate", border: "border-icon-slate/25" };
 
 /**
  * Colours for a category tag. Categories come from the backend and admins can add more, so the style
  * is picked from the name (the same name always gets the same colour) rather than from a fixed list.
  */
 const TAG_PALETTE: TagStyle[] = [
-  { bg: "bg-blue-50", text: "text-blue-600", border: "border-blue-200" },
-  { bg: "bg-purple-50", text: "text-purple-600", border: "border-purple-200" },
-  { bg: "bg-amber-50", text: "text-amber-600", border: "border-amber-200" },
-  { bg: "bg-teal-50", text: "text-teal-600", border: "border-teal-200" },
-  { bg: "bg-rose-50", text: "text-rose-600", border: "border-rose-200" },
-  { bg: "bg-indigo-50", text: "text-indigo-600", border: "border-indigo-200" },
-  { bg: "bg-emerald-50", text: "text-emerald-600", border: "border-emerald-200" },
-  { bg: "bg-orange-50", text: "text-orange-600", border: "border-orange-200" },
+  { bg: "bg-blue-50", text: "text-icon-blue", border: "border-icon-blue/25" },
+  { bg: "bg-purple-50", text: "text-icon-violet", border: "border-icon-violet/25" },
+  { bg: "bg-gold-wash", text: "text-ink", border: "border-icon-gold/40" },
+  { bg: "bg-teal-50", text: "text-icon-cyan", border: "border-icon-cyan/25" },
+  { bg: "bg-rose-50", text: "text-icon-red", border: "border-icon-red/25" },
+  { bg: "bg-indigo-50", text: "text-icon-violet", border: "border-icon-violet/25" },
+  { bg: "bg-emerald-50", text: "text-brand-green-dark", border: "border-brand-green-dark/25" },
+  { bg: "bg-info-wash", text: "text-icon-cyan", border: "border-icon-cyan/25" },
 ];
 
 export function tagStyleFor(tag: string): TagStyle {

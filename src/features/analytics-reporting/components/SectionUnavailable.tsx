@@ -15,7 +15,7 @@ export function SectionUnavailable({ onRetry, className = "" }: SectionUnavailab
 
   return (
     <div role="alert" className={`${CARD_WHITE} flex flex-col items-center justify-center gap-2 p-6 text-center ${className}`}>
-      <p className="text-sm text-red-600">{t("sectionUnavailable")}</p>
+      <p className="text-sm text-danger">{t("sectionUnavailable")}</p>
       <button type="button" onClick={onRetry} className="text-sm font-semibold underline">
         {t("retry")}
       </button>

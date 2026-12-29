@@ -14,11 +14,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseStyles = 'inline-flex items-center justify-center font-bold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none rounded-[12px]';
 
     const variants: Record<NonNullable<ButtonProps['variant']>, string> = {
-      primary: 'bg-[#16A34A] text-white hover:bg-green-700 focus:ring-green-500 shadow-sm',
-      secondary: 'bg-green-50 text-green-700 hover:bg-green-100 focus:ring-green-500',
-      outline: 'border border-gray-200 bg-white text-[#16A34A] hover:bg-green-50 focus:ring-green-500',
+      primary: 'bg-brand-green text-white hover:bg-brand-green-dark focus:ring-brand-green shadow-sm',
+      secondary: 'bg-green-50 text-brand-green-dark hover:bg-brand-tint focus:ring-brand-green',
+      outline: 'border border-gray-200 bg-white text-brand-green hover:bg-green-50 focus:ring-brand-green',
       ghost: 'bg-transparent text-gray-700 hover:bg-gray-100 focus:ring-gray-500',
-      danger: 'bg-red-500 text-white hover:bg-red-600 focus:ring-red-500',
+      danger: 'bg-danger text-white hover:brightness-90 focus:ring-danger',
     };
 
     const sizes: Record<NonNullable<ButtonProps['size']>, string> = {

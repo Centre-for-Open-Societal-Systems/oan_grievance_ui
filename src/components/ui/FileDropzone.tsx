@@ -41,7 +41,7 @@ export function FileDropzone({
 
   return (
     <div>
-      <div id={labelId} className="text-base font-bold text-gray-800 mb-2">
+      <div id={labelId} className="text-base font-bold text-ink mb-2">
         {label}
       </div>
       <button
@@ -59,13 +59,13 @@ export function FileDropzone({
           setIsDragging(false);
           if (!disabled) onFiles(Array.from(e.dataTransfer.files));
         }}
-        className={`w-full flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:opacity-60 disabled:cursor-not-allowed ${
+        className={`w-full flex flex-col items-center gap-2 rounded-xl border-2 border-dashed px-6 py-8 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-success disabled:opacity-60 disabled:cursor-not-allowed ${
           isDragging ? "border-emerald-400 bg-emerald-50" : "border-gray-200 hover:bg-gray-50"
         }`}
       >
         <Upload className="h-6 w-6 text-gray-500" aria-hidden="true" />
         <span className="text-sm text-gray-600">{prompt}</span>
-        <span className="text-xs text-gray-400">{hint}</span>
+        <span className="text-xs text-subtle">{hint}</span>
       </button>
       <input
         ref={inputRef}
@@ -100,7 +100,7 @@ export function FileRow({ name, detail, icon, actions }: FileRowProps) {
   return (
     <li className="flex items-center gap-3 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3 text-sm">
       {icon ?? <FileIcon className="h-4 w-4 shrink-0 text-gray-500" aria-hidden="true" />}
-      <span className="flex-1 truncate text-gray-800">{name}</span>
+      <span className="flex-1 truncate text-ink">{name}</span>
       {detail != null && <span className="flex items-center gap-1.5 text-gray-500">{detail}</span>}
       {actions}
     </li>

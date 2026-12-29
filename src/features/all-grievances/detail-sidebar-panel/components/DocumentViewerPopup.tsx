@@ -130,11 +130,11 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-gray-50/50">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg shrink-0">
+            <div className="p-2 bg-indigo-50 text-icon-violet rounded-lg shrink-0">
               <FileText className="h-5 w-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="font-bold text-gray-900 text-lg leading-tight truncate">{attachment.file_name}</h3>
+              <h3 className="font-bold text-ink text-lg leading-tight truncate">{attachment.file_name}</h3>
               <div className="flex items-center gap-2 mt-0.5">
                 <p className="text-xs text-gray-500 font-medium uppercase tracking-wider">
                   {formatAttachmentSize(attachment.size_bytes)}
@@ -159,14 +159,14 @@ export function DocumentViewerPopup({ attachment, onClose }: DocumentViewerPopup
               {isDownloading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Download className="h-5 w-5" />}
             </button>
             <div className="w-px h-6 bg-gray-300 mx-1"></div>
-            <button onClick={onClose} aria-label={tUi("caseDetailPanel.closeDialog")} className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors">
+            <button onClick={onClose} aria-label={tUi("caseDetailPanel.closeDialog")} className="p-2 text-gray-400 hover:text-danger-ink hover:bg-red-50 rounded-lg transition-colors">
               <X className="h-6 w-6" />
             </button>
           </div>
         </div>
 
         {downloadError && (
-          <div role="alert" className="px-6 py-2 bg-red-50 text-red-600 text-sm border-b border-red-100">
+          <div role="alert" className="px-6 py-2 bg-red-50 text-danger-ink text-sm border-b border-red-100">
             {downloadError}
           </div>
         )}
