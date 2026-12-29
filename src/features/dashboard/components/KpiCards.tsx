@@ -77,7 +77,7 @@ export function KpiCards({ data: kpis }: { data: KpiCard[] }) {
       {kpis.map((card) => (
         <div
           key={card.metric}
-          className={`group ${CARD_WHITE} ${CARD_HOVER} p-6 flex flex-col justify-between h-[140px]`}
+          className={`group ${CARD_WHITE} ${CARD_HOVER} p-6 flex flex-col justify-between gap-3 min-h-[140px]`}
         >
           <div className="flex justify-between items-start">
             <div>
@@ -97,7 +97,7 @@ export function KpiCards({ data: kpis }: { data: KpiCard[] }) {
               {ICONS[card.metric]}
             </div>
           </div>
-          <div className="flex items-center gap-1.5">{card.value === null ? null : <Delta card={card} />}</div>
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5">{card.value === null ? null : <Delta card={card} />}</div>
         </div>
       ))}
     </div>
