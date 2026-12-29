@@ -70,6 +70,7 @@ export type GuestTimelineEntry = z.infer<typeof entrySchema>;
 export const guestCaseSchema = z.object({
   ticket_number: z.string(),
   status: z.string(),
+  duplicate_of: z.string().nullish(),
   description: z.string().nullish(),
   desired_outcome: z.string().nullish(),
   service_category: z.string().nullish(),

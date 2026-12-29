@@ -320,7 +320,7 @@ export type DuplicateMatchLevel = 'High' | 'Medium';
  */
 export interface PossibleDuplicate {
   ticket_number: string;
-  match_level: DuplicateMatchLevel | string | null;
+  match_level?: DuplicateMatchLevel | string | null;
   /** Whether this officer may confirm or dismiss the flag. */
   can_review: boolean;
   status?: string | null;
