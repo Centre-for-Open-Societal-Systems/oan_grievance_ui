@@ -1251,13 +1251,13 @@
     "idleWarning": "You've been inactive for a while. For your security, you'll be signed out in <time>{time}</time> unless you stay signed in."
   },
   "common": {
-    "accessToGrievance": "Access to Grievance",
+    "toggleMenu": "Toggle navigation menu",
+    "logoAlt": "Ethiopian ARTI",
     "cancel": "Cancel",
     "close": "Close",
     "email": "Email",
     "channel": "Channel",
     "department": "Department",
-    "roleLevel": "Role Level",
     "retry": "Retry",
     "next": "Next",
     "serviceCategory": "Service Category",

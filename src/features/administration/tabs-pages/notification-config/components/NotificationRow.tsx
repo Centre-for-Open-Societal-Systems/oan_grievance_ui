@@ -113,7 +113,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
 
                         {/* Badges */}
                         <div className="flex items-center gap-1.5 ml-2">
-                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isActive ? 'bg-brand-border-soft text-brand-green-dark border border-brand-green-dark/25' : 'bg-surface-cool text-muted-violet border border-line-cool'}`}>
+                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isActive ? 'bg-brand-border-soft text-brand-green-dark border border-brand-green-dark/25' : 'bg-surface-cool text-muted border border-line-cool'}`}>
                                 {isActive ? t('active') : t('disabled')}
                             </span>
                             <span

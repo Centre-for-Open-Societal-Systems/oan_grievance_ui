@@ -1251,13 +1251,13 @@
     "idleWarning": "ለተወሰነ ጊዜ እንቅስቃሴ አላደረጉም። ገብተው ለመቆየት ካልመረጡ ለደህንነትዎ በ<time>{time}</time> ውስጥ ይወጣሉ።"
   },
   "common": {
-    "accessToGrievance": "የቅሬታ ተደራሽነት",
+    "toggleMenu": "የአሰሳ ምናሌን ክፈት/ዝጋ",
+    "logoAlt": "የኢትዮጵያ ግብርናና ገጠር ትራንስፎርሜሽን ኢንስቲትዩት",
     "cancel": "ይቅር",
     "close": "ዝጋ",
     "email": "ኢሜይል",
     "channel": "ቻናል",
     "department": "መምሪያ",
-    "roleLevel": "Role Level",
     "retry": "እንደገና ይሞክሩ",
     "next": "ቀጣይ",
     "serviceCategory": "የአገልግሎት ምድብ",

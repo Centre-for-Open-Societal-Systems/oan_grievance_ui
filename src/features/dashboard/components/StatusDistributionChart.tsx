@@ -68,7 +68,7 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', padding: '8px 12px' }}
+                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: 'var(--shadow-card)', padding: '8px 12px' }}
                 itemStyle={{ fontSize: '12px', padding: '2px 0' }}
               />
             </PieChart>

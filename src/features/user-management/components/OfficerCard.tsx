@@ -45,7 +45,7 @@ export function OfficerCard({ officer, onEdit, canEdit = true, areaLevel = 'Regi
               {tx(officer.status)}
             </span>
             {officer.mustChangePassword && (
-              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border bg-amber text-ink border-amber">
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border bg-gold-wash text-ink border-icon-gold/40">
                 <KeyRound size={11} />
                 {tUi("userManagement.list.awaitingFirstSignIn")}
               </span>

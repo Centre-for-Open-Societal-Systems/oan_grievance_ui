@@ -139,7 +139,7 @@ export function buildOfficerTabs(levels: RoleLevel[]): OfficerTabConfig[] {
 
 export const STATUS_STYLES: Record<OfficerStatus, { dot: string; text: string; bg: string; border: string }> = {
   Active: { dot: 'bg-brand-green', text: 'text-brand-green', bg: 'bg-brand-green/5', border: 'border-brand-green/30' },
-  'On Leave': { dot: 'bg-amber', text: 'text-ink', bg: 'bg-amber', border: 'border-amber' },
+  'On Leave': { dot: 'bg-icon-gold', text: 'text-ink', bg: 'bg-gold-wash', border: 'border-icon-gold/40' },
   Inactive: { dot: 'bg-danger', text: 'text-icon-red', bg: 'bg-red-50', border: 'border-icon-red/25' },
 };
 
@@ -154,12 +154,12 @@ const DEFAULT_TAG_STYLE: TagStyle = { bg: "bg-gray-50", text: "text-icon-slate",
 const TAG_PALETTE: TagStyle[] = [
   { bg: "bg-blue-50", text: "text-icon-blue", border: "border-icon-blue/25" },
   { bg: "bg-purple-50", text: "text-icon-violet", border: "border-icon-violet/25" },
-  { bg: "bg-amber", text: "text-ink", border: "border-amber" },
+  { bg: "bg-gold-wash", text: "text-ink", border: "border-icon-gold/40" },
   { bg: "bg-teal-50", text: "text-icon-cyan", border: "border-icon-cyan/25" },
   { bg: "bg-rose-50", text: "text-icon-red", border: "border-icon-red/25" },
   { bg: "bg-indigo-50", text: "text-icon-violet", border: "border-icon-violet/25" },
   { bg: "bg-emerald-50", text: "text-brand-green-dark", border: "border-brand-green-dark/25" },
-  { bg: "bg-amber", text: "text-ink", border: "border-amber" },
+  { bg: "bg-info-wash", text: "text-icon-cyan", border: "border-icon-cyan/25" },
 ];
 
 export function tagStyleFor(tag: string): TagStyle {

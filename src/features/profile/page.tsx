@@ -151,7 +151,7 @@ export default function ProfilePage() {
 
             <div className="flex flex-col md:flex-row gap-8 p-6">
               <div className="flex flex-col items-center justify-center min-w-[200px]">
-                <div className="w-24 h-24 rounded-full bg-emerald flex items-center justify-center text-white text-3xl font-bold shadow-sm">
+                <div className="w-24 h-24 rounded-full bg-brand-green flex items-center justify-center text-white text-3xl font-bold shadow-sm">
                   {initials}
                 </div>
                 <h4 className="mt-4 font-bold text-ink text-center">{displayName}</h4>

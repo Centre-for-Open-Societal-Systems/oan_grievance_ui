@@ -36,6 +36,7 @@ export function Sidebar() {
   const user = useAppSelector(selectUser);
   // Only this item is translated so far; the rest of the labels still need their own pass.
   const tAnalytics = useTranslations("analytics");
+  const tCommon = useTranslations("common");
   // The same deny-by-default map `proxy.ts` applies, so links the user can't open are hidden.
   const visibleNavItems = useMemo(() => {
     const seesAll = user?.userType === "staff";
@@ -63,10 +64,10 @@ export function Sidebar() {
         data-slot="sidebar-logo"
         className={`h-16 shrink-0 bg-white border-b border-line flex items-center justify-center transition-all duration-300 ${isSidebarCollapsed ? 'px-4' : 'px-6'}`}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small same-origin logo; next/image adds nothing here */}
         <img
           src={isSidebarCollapsed ? "/brand/logo-mark.png" : "/brand/logo-full.png"}
-          alt="Ethiopian ARTI"
+          alt={tCommon("logoAlt")}
           className="h-9 w-auto max-w-full object-contain"
         />
       </div>

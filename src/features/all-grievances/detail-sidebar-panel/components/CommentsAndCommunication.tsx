@@ -180,7 +180,7 @@ export function CommentsAndCommunication({
       return {
         badgeClass: 'bg-amber text-ink border border-amber',
         icon: <AlertCircle className="h-3 w-3 shrink-0" />,
-        avatarBg: 'bg-orange-600 text-white',
+        avatarBg: 'bg-icon-orange text-white',
         cardBg: 'bg-amber/40 border border-amber text-ink',
       };
     }

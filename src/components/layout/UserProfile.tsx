@@ -57,9 +57,9 @@ export function UserProfile() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-3 focus:outline-none hover:bg-gray-50 hover:shadow-md hover:-translate-y-0.5 hover:border-gray-300 active:scale-95 transition-all duration-300 ml-2 border border-gray-200 rounded-full pl-1.5 pr-4 py-1.5 bg-white"
+        className="group flex items-center gap-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green hover:bg-gray-50 hover:shadow-md hover:-translate-y-0.5 hover:border-gray-300 active:scale-95 transition-all duration-300 ml-2 border border-gray-200 rounded-full pl-1.5 pr-4 py-1.5 bg-white"
       >
-        <div className="flex items-center justify-center h-9 w-9 rounded-full bg-emerald overflow-hidden shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm text-white text-[13px] font-bold">
+        <div className="flex items-center justify-center h-9 w-9 rounded-full bg-brand-green overflow-hidden shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm text-white text-[13px] font-bold">
           {user ? initialsFor(user.full_name, user.email) : '?'}
         </div>
         <div className="flex flex-col items-start text-left -mt-0.5">

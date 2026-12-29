@@ -111,7 +111,7 @@ export function PhoneField({
           aria-expanded={isOpen}
           aria-label={tx('Country code, {country} {code}', { country: tx(active.country), code: active.code })}
           onClick={() => setIsOpen(!isOpen)}
-          className="bg-gray-50 rounded-l-lg px-3 py-2.5 border-r border-gray-300 flex items-center gap-1.5 cursor-pointer h-full hover:bg-gray-100 transition-colors focus:outline-none"
+          className="bg-gray-50 rounded-l-lg px-3 py-2.5 border-r border-gray-300 flex items-center gap-1.5 cursor-pointer h-full hover:bg-gray-100 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green"
         >
           <span className="flex items-center justify-center w-4 h-3 shrink-0 overflow-hidden rounded-xs">
             {active.flagUrl ? (

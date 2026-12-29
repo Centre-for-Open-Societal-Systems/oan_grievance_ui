@@ -1251,13 +1251,13 @@
     "idleWarning": "Yeroo muraasaaf hin sochoone. Seentee turuu yoo hin filanne, nageenya keetiif <time>{time}</time> booda ni baata."
   },
   "common": {
-    "accessToGrievance": "Dhaqqabummaa Komii",
+    "toggleMenu": "Baafata sirna ol/gadi qabi",
+    "logoAlt": "Ethiopian ARTI",
     "cancel": "Haqi",
     "close": "Cufi",
     "email": "Imeelii",
     "channel": "Sarara",
     "department": "Kutaa",
-    "roleLevel": "Role Level",
     "retry": "Irra deebi'aa yaalaa",
     "next": "Itti Aanu",
     "serviceCategory": "Gosa tajaajilaa",

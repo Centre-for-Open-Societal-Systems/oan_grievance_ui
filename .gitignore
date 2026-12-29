@@ -161,8 +161,3 @@ cookies.txt
 /playwright-report/
 /e2e-qa/results.json
 built-chart/
-
-/e2e-staging/.auth/
-/e2e-staging/.env.*
-
-certificates

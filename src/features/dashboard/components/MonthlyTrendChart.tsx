@@ -47,7 +47,7 @@ export function MonthlyTrendChart({ data }: { data: MonthlyTrendPoint[] }) {
             />
             <Tooltip
               cursor={{ fill: 'var(--color-page)', opacity: 0.4 }}
-              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', padding: '8px 12px' }}
+              contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: 'var(--shadow-card)', padding: '8px 12px' }}
               itemStyle={{ fontSize: '12px', padding: '2px 0' }}
               labelStyle={{ fontSize: '13px', fontWeight: 500, color: 'var(--color-muted)', marginBottom: '2px' }}
             />

@@ -9,8 +9,8 @@ export interface SlaCategory {
 /** Chip colours, handed out to categories in list order. */
 export const CATEGORY_COLORS = [
     'bg-brand-border-soft text-brand-green-dark border border-brand-green-dark/25',
-    'bg-amber text-ink border border-amber',
+    'bg-gold-wash text-ink border border-icon-gold/40',
     'bg-tag-purple-wash text-icon-violet border border-icon-violet/25',
-    'bg-tag-yellow-wash text-tag-purple-ink border border-amber',
+    'bg-info-wash text-icon-cyan border border-icon-cyan/25',
     'bg-tag-blue-wash text-link border border-tag-blue-line',
 ];

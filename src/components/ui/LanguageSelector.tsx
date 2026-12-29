@@ -80,7 +80,7 @@ export function LanguageSelector() {
         aria-expanded={isOpen}
         aria-label={`${t('language')}, ${activeLanguage.label}`}
         onClick={() => setIsOpen(!isOpen)}
-        className={`flex items-center gap-2 border rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 cursor-pointer shadow-xs focus:outline-none ${
+        className={`flex items-center gap-2 border rounded-lg px-3.5 py-2 text-sm font-medium transition-all duration-200 cursor-pointer shadow-xs focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green ${
           isOpen
             ? 'border-brand-green bg-brand-green/5 text-brand-green'
             : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50 hover:border-gray-300'
