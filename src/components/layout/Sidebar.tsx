@@ -90,6 +90,7 @@ export function Sidebar() {
                       : "text-sidebar-text hover:bg-sidebar-hover hover:text-ink"
                     }`}
                   title={isSidebarCollapsed ? label : undefined}
+                  aria-current={isActive ? "page" : undefined}
                 >
                   <Icon className={`w-[22px] h-[22px] shrink-0 stroke-[1.5] ${isActive ? "text-white" : "text-sidebar-text group-hover:text-ink"}`} />
                   {!isSidebarCollapsed && (

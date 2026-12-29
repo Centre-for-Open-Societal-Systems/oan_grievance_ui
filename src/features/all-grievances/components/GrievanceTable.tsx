@@ -240,7 +240,7 @@ export function GrievanceTable({
                         {grievance.title}
                       </span>
                       {grievance.type && (
-                        <span className="text-gray-500 text-xs line-clamp-1 break-words" title={grievance.type}>
+                        <span className="text-muted text-xs line-clamp-1 break-words" title={grievance.type}>
                           {grievance.type}
                         </span>
                       )}
@@ -484,7 +484,7 @@ function AnimatedCheckbox({ checked, onChange, label }: { checked: boolean, onCh
       <div className="relative flex items-center justify-center">
         <input
           type="checkbox"
-          className="peer appearance-none w-[18px] h-[18px] border border-gray-300 rounded-[3px] bg-white checked:bg-brand-green-medium checked:border-brand-green-medium transition-all duration-200 cursor-pointer"
+          className="peer appearance-none w-[18px] h-[18px] border border-control rounded-[3px] bg-white checked:bg-brand-green-medium checked:border-brand-green-medium transition-all duration-200 cursor-pointer"
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
         />
