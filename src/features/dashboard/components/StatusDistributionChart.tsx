@@ -37,7 +37,7 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
   const totalStatus = data.reduce((acc, curr) => acc + curr.value, 0);
 
   return (
-    <div className="bg-white rounded-2xl flex flex-col h-[400px] border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl">
+    <div className="bg-white rounded-2xl flex flex-col min-h-[400px] border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl">
       <div className="px-6 py-5 border-b border-gray-200">
         <h3 className="text-[16px] font-semibold text-ink-strong tracking-tight">{t("statusDistribution")}</h3>
       </div>
@@ -48,7 +48,7 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
       <div className="flex-1 flex flex-col items-center p-6 pt-4 pb-6 focus:outline-none">
 
         {/* Chart Area */}
-        <div className="relative w-full flex-1 min-h-0 focus:outline-none">
+        <div className="relative h-[230px] w-full shrink-0 grow focus:outline-none">
           <ResponsiveContainer width="100%" height="100%" className="focus:outline-none" style={{ outline: 'none' }}>
             <PieChart style={{ outline: 'none' }}>
               <Pie

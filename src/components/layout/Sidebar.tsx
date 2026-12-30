@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { canAccessRoute } from "@/features/auth/permissions";
@@ -32,11 +32,13 @@ const navItems = [
 export function Sidebar() {
   const tx = useText();
   const pathname = usePathname();
-  const { isSidebarCollapsed } = useSidebar();
+  const { isSidebarCollapsed: isCollapsedPreference, isMobileSidebarOpen, closeMobileSidebar } = useSidebar();
+  // The drawer always shows labels, whatever was chosen on a wider screen.
+  const isSidebarCollapsed = isCollapsedPreference && !isMobileSidebarOpen;
+  const tCommon = useTranslations("common");
   const user = useAppSelector(selectUser);
   // Only this item is translated so far; the rest of the labels still need their own pass.
   const tAnalytics = useTranslations("analytics");
-  const tCommon = useTranslations("common");
   // The same deny-by-default map `proxy.ts` applies, so links the user can't open are hidden.
   const visibleNavItems = useMemo(() => {
     const seesAll = user?.userType === "staff";
@@ -56,8 +58,26 @@ export function Sidebar() {
       });
   }, [user]);
 
+  useEffect(() => {
+    if (!isMobileSidebarOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMobileSidebar();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isMobileSidebarOpen, closeMobileSidebar]);
+
   return (
-    <div className={`h-screen bg-sidebar flex flex-col flex-shrink-0 font-sans shadow-xl z-40 relative transition-all duration-300 ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
+    <>
+    {isMobileSidebarOpen && (
+      <button
+        type="button"
+        aria-label={tCommon("closeMenu")}
+        onClick={closeMobileSidebar}
+        className="fixed inset-0 z-30 bg-black/50 lg:hidden"
+      />
+    )}
+    <div className={`h-dvh bg-sidebar flex flex-col flex-shrink-0 font-sans shadow-xl z-40 transition-all duration-300 max-lg:fixed max-lg:inset-y-0 max-lg:left-0 max-lg:max-w-[85vw] lg:relative ${isMobileSidebarOpen ? '' : 'max-lg:invisible max-lg:-translate-x-full'} ${isSidebarCollapsed ? 'w-[88px]' : 'w-[280px]'}`}>
 
       {/* Logo Section — white like the header, holds the portal logo. Same height as the header (h-16) so the two line up. */}
       <div
@@ -73,7 +93,7 @@ export function Sidebar() {
       </div>
 
       {/* Navigation Section */}
-      <nav className="flex-1 py-3">
+      <nav className="flex-1 overflow-y-auto py-3">
         <ul className="space-y-2 px-4">
           {visibleNavItems.map((item) => {
             const Icon = item.icon;
@@ -85,6 +105,7 @@ export function Sidebar() {
               <li key={item.name}>
                 <Link
                   href={item.href}
+                  onClick={closeMobileSidebar}
                   className={`group flex items-center py-3 rounded-lg text-[15px] font-medium transition-all duration-200 ${isSidebarCollapsed ? 'justify-center px-0' : 'gap-4 px-4'
                     } ${isActive
                       ? "bg-brand-green-dark text-white shadow-sm font-semibold"
@@ -106,5 +127,6 @@ export function Sidebar() {
         </ul>
       </nav>
     </div>
+    </>
   );
 }

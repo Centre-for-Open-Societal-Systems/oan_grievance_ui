@@ -122,9 +122,9 @@ export default function CategorySlaConfigurationPage() {
     };
 
     return (
-        <div className="w-full bg-white border border-gray-200 rounded-xl shadow-sm h-[calc(100vh-230px)] flex flex-col overflow-hidden">
+        <div className="w-full bg-white border border-gray-200 rounded-xl shadow-sm lg:h-[calc(100vh-230px)] flex flex-col overflow-hidden">
             {/* Scrollable Content (Global Policy + Per-Category) */}
-            <div className="flex-1 overflow-y-auto p-6 flex flex-col [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
+            <div className="flex-1 overflow-y-auto p-3 sm:p-6 flex flex-col [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
 
                 {/* Section 1: Global SLA Policy — GlobalSlaPolicyCard carries its own heading. */}
                 <GlobalSlaPolicyCard canManage={canManage} />

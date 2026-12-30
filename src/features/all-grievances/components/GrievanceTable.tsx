@@ -114,9 +114,9 @@ export function GrievanceTable({
   const rangeEnd = Math.min(currentPage * rowsPerPage, totalItems);
 
   return (
-    <div className="bg-white flex flex-col flex-1 overflow-hidden border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl">
+    <div className="bg-white flex flex-col flex-1 shrink-0 lg:shrink lg:min-h-[32rem] overflow-hidden border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl">
       {/* Toolbar */}
-      <div className="flex flex-col md:flex-row justify-between items-center p-4 border-b border-gray-200 gap-4">
+      <div className="flex flex-col lg:flex-row lg:flex-wrap justify-between items-center p-4 border-b border-gray-200 gap-4">
         <div className="flex items-center gap-3">
           <h2 className="font-semibold text-ink text-base">{t('recordsTitle')}</h2>
           <span className="text-xs text-icon-slate bg-gray-100 border border-icon-slate/25 px-2.5 py-1 rounded-full">
@@ -124,8 +124,8 @@ export function GrievanceTable({
           </span>
           {isLoading && <Loader2 className="h-4 w-4 text-success animate-spin" />}
         </div>
-        <div className="flex items-center gap-3 w-full md:w-auto">
-          <div className="relative w-full md:w-96">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto">
+          <div className="relative w-full min-w-0 lg:w-96">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
             <input
               type="text"
@@ -140,7 +140,7 @@ export function GrievanceTable({
           </div>
           <button
             onClick={onOpenAdvancedFilters}
-            className="flex items-center gap-2 px-4 py-3 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap transition-colors"
+            className="flex items-center justify-center gap-2 px-4 py-3 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 whitespace-nowrap transition-colors"
           >
             <SlidersHorizontal className="h-4 w-4 text-gray-500" />
             {t('advancedFilters')}
@@ -149,16 +149,16 @@ export function GrievanceTable({
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto flex-1 [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
-        <table className="w-full text-sm text-left table-fixed min-w-[700px]">
+      <div className="@container overflow-x-auto flex-1 [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:h-2 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
+        <table className="w-full text-sm text-left table-fixed min-w-[1200px] xl:min-w-[900px]">
           <colgroup>
             <col className="w-[12%]" />
-            <col className="w-[28%]" />
+            <col className="w-[24%]" />
             <col className="w-[14%]" />
             <col className="w-[14%]" />
-            <col className="w-[12%]" />
+            <col className="w-[14%]" />
             <col className="w-[11%]" />
-            <col className="w-[9%]" />
+            <col className="w-[11%]" />
           </colgroup>
           <thead className="text-xs sm:text-sm text-slate-500 bg-surface-alt border-b border-gray-200 font-semibold">
             <tr>
@@ -199,7 +199,7 @@ export function GrievanceTable({
             {error ? (
               <tr>
                 <td colSpan={7} className="px-6 py-24 text-center text-gray-500">
-                  <div className="flex flex-col items-center justify-center">
+                  <div className="sticky left-6 flex w-[calc(100cqw-3rem)] flex-col items-center justify-center">
                     <div className="bg-red-50 p-5 rounded-full flex items-center justify-center text-danger-ink mb-6">
                       <AlertCircle className="h-10 w-10" />
                     </div>
@@ -267,37 +267,37 @@ export function GrievanceTable({
                       {tx(grievance.status)}
                     </span>
                     {grievance.duplicateOf ? (
-                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-icon-slate/25 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-tight text-icon-slate">
+                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-xl border border-icon-slate/25 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-tight text-icon-slate">
                         <Copy className="h-3 w-3 shrink-0" aria-hidden="true" />
                         {tDuplicates('chipConfirmed', { ticket: grievance.duplicateOf })}
                       </span>
                     ) : grievance.possibleDuplicateOf ? (
-                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-amber bg-amber px-2 py-0.5 text-[11px] font-semibold leading-tight text-ink">
+                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-xl border border-amber bg-amber px-2 py-0.5 text-[11px] font-semibold leading-tight text-ink">
                         <ScanSearch className="h-3 w-3 shrink-0" aria-hidden="true" />
                         {tDuplicates('chipPossible', { ticket: grievance.possibleDuplicateOf })}
                       </span>
                     ) : null}
                     {grievance.isSensitive && (
-                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-icon-red/25 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold leading-tight text-icon-red">
+                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-xl border border-icon-red/25 bg-rose-50 px-2 py-0.5 text-[11px] font-semibold leading-tight text-icon-red">
                         <ShieldAlert className="h-3 w-3 shrink-0" aria-hidden="true" />
                         {t('sensitiveChip')}
                       </span>
                     )}
                     {grievance.isUrgent && (
-                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-amber bg-amber px-2 py-0.5 text-[11px] font-semibold leading-tight text-ink">
+                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-xl border border-amber bg-amber px-2 py-0.5 text-[11px] font-semibold leading-tight text-ink">
                         <Flame className="h-3 w-3 shrink-0" aria-hidden="true" />
                         {t('urgentChip')}
                       </span>
                     )}
                     {grievance.autoCloseAt && (
-                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-full border border-icon-slate/25 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-tight text-icon-slate">
+                      <span className="mt-1.5 flex w-fit items-center gap-1 rounded-xl border border-icon-slate/25 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold leading-tight text-icon-slate">
                         <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
                         {t('closesOn', { date: formatDate(grievance.autoCloseAt) })}
                       </span>
                     )}
                     {reminder && (
                       <span
-                        className={`mt-1.5 flex w-fit items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-tight ${slaBadgeClass(reminder)}`}
+                        className={`mt-1.5 flex w-fit items-center gap-1 rounded-xl border px-2 py-0.5 text-[11px] font-semibold leading-tight ${slaBadgeClass(reminder)}`}
                       >
                         <Clock className="h-3 w-3 shrink-0" aria-hidden="true" />
                         {reminderText(reminder)}
@@ -336,7 +336,7 @@ export function GrievanceTable({
             ) : (
               <tr>
                 <td colSpan={7} className="px-6 py-24 text-center text-gray-500">
-                  <div className="flex flex-col items-center justify-center">
+                  <div className="sticky left-6 flex w-[calc(100cqw-3rem)] flex-col items-center justify-center">
                     <div className="relative mb-6 mt-4">
                       <div className="absolute inset-0 bg-emerald-100 rounded-full animate-ping opacity-75"></div>
                       <div className="relative bg-emerald-50 p-5 rounded-full flex items-center justify-center text-success">
@@ -367,10 +367,10 @@ export function GrievanceTable({
 
       {/* Pagination Footer */}
       {totalItems > 0 && (
-        <div className="flex flex-col md:flex-row justify-between items-center p-4 border-t border-gray-200 gap-4 bg-gray-50/30">
+        <div className="flex flex-col md:flex-row md:flex-wrap justify-between items-center p-4 border-t border-gray-200 gap-4 bg-gray-50/30">
           <div className="flex items-center gap-4 text-sm text-gray-600">
             <div className="flex items-center gap-2">
-              <span className="text-gray-500 font-medium">{t('rowsPerPage')}</span>
+              <span className="text-gray-500 font-medium whitespace-nowrap">{t('rowsPerPage')}</span>
               <div className="relative group">
                 <select
                   className="appearance-none bg-white border border-gray-300 rounded-lg pl-3 pr-8 py-1.5 focus:outline-none focus:ring-2 focus:ring-brand-green-medium/20 focus:border-brand-green-medium hover:border-brand-green-medium transition-all duration-300 cursor-pointer shadow-sm group-hover:shadow text-gray-700 font-medium"

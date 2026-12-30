@@ -204,7 +204,7 @@ export function CommentsAndCommunication({
   return (
     <>
       <div className="bg-white rounded-xl border border-line-soft shadow-sm flex flex-col min-h-[500px]">
-        <div className="flex items-center justify-between px-6 py-3 border-b border-gray-200 shrink-0">
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-6 py-3 border-b border-gray-200 shrink-0">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-indigo-50 text-icon-violet rounded-lg">
               <MessageCircle className="h-5 w-5" />
@@ -222,7 +222,7 @@ export function CommentsAndCommunication({
           )}
         </div>
 
-        <div className="p-6 overflow-y-auto flex-1 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
+        <div className="p-3 sm:p-6 overflow-y-auto flex-1 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
           {error ? (
             <div className="p-6 text-center flex flex-col items-center justify-center gap-3 bg-red-50/50 rounded-xl border border-red-100">
               <AlertCircle className="h-8 w-8 text-danger" />
@@ -249,7 +249,7 @@ export function CommentsAndCommunication({
             </div>
           ) : (
             <div className="flex flex-col gap-6 relative">
-              <div className="absolute left-6 top-8 bottom-8 w-px bg-gray-200 z-0"></div>
+              <div className="hidden sm:block absolute left-6 top-8 bottom-8 w-px bg-gray-200 z-0"></div>
 
               {normalizedEvents.map((event) => {
                 const expanded = isMsgExpanded(event.id);
@@ -271,8 +271,8 @@ export function CommentsAndCommunication({
                         >
                           {event.initials}
                         </div>
-                        <div className="flex items-center gap-2 flex-nowrap min-w-0 overflow-hidden">
-                          <span className="font-bold text-ink whitespace-nowrap truncate">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                          <span className="font-bold text-ink break-words min-w-0 sm:whitespace-nowrap sm:truncate">
                             {event.authorName}
                           </span>
                           {event.authorRole && event.authorRole !== event.authorName && (
@@ -281,15 +281,15 @@ export function CommentsAndCommunication({
                             </span>
                           )}
                           <span
-                            className={`px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider flex items-center gap-1 whitespace-nowrap shrink-0 ${styling.badgeClass}`}
+                            className={`px-2 py-0.5 text-[10px] font-bold rounded-full uppercase tracking-wider flex items-center gap-1 max-w-full sm:whitespace-nowrap sm:shrink-0 ${styling.badgeClass}`}
                           >
                             {styling.icon}
                             <span>{tx(event.typeLabel)}</span>
                           </span>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2 text-[11px] text-gray-500 font-medium shrink-0 ml-4">
-                        <span className="whitespace-nowrap">{event.formattedDate}</span>
+                      <div className="flex items-center gap-1 sm:gap-2 text-[11px] text-gray-500 font-medium shrink-0 ml-2 sm:ml-4">
+                        <span className="max-w-[5.5rem] text-right sm:max-w-none sm:whitespace-nowrap">{event.formattedDate}</span>
                         <button
                           type="button"
                           className="p-1 hover:bg-gray-100 rounded-full transition-colors"
@@ -310,7 +310,7 @@ export function CommentsAndCommunication({
                         chipAttachments.length > 0 ||
                         voiceNotes.length > 0 ||
                         !(event.fromStatus || event.toStatus || event.action)) && (
-                        <div className={`ml-[60px] p-4 rounded-xl rounded-tl-none ${styling.cardBg}`}>
+                        <div className={`sm:ml-[60px] p-3 sm:p-4 [overflow-wrap:anywhere] rounded-xl rounded-tl-none ${styling.cardBg}`}>
                           {event.actionTaken ? (
                             <div className="space-y-3">
                               <div>
@@ -378,7 +378,7 @@ export function CommentsAndCommunication({
 
                       {/* Status transition pill outside the card container */}
                       {(event.fromStatus || event.toStatus || event.action) && (
-                        <div className="ml-[60px] mt-2.5 flex items-center gap-2 text-xs font-medium text-gray-500 flex-wrap">
+                        <div className="sm:ml-[60px] mt-2.5 flex items-center gap-2 text-xs font-medium text-gray-500 flex-wrap">
                           <div className="w-5 h-5 rounded-full bg-gray-100 flex items-center justify-center shrink-0">
                             <ChevronRight className="h-3 w-3 text-icon-slate" />
                           </div>

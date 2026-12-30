@@ -133,7 +133,7 @@ export function NotificationBell() {
   };
 
   return (
-    <div ref={containerRef} className="relative ml-2">
+    <div ref={containerRef} className="relative sm:ml-2">
       <button
         ref={buttonRef}
         type="button"
@@ -154,7 +154,7 @@ export function NotificationBell() {
         <div
           role="region"
           aria-label={t("label")}
-          className="absolute right-0 mt-3 w-80 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden"
+          className="max-sm:fixed max-sm:inset-x-4 max-sm:top-[68px] sm:absolute sm:right-0 sm:mt-3 sm:w-80 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
             <h2 className="text-sm font-bold text-ink">{t("title")}</h2>

@@ -71,7 +71,7 @@ export function KpiCards({ data: kpis }: { data: KpiCard[] }) {
     // columns follow the count so neither leaves an orphan card or an empty slot.
     <div
       className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${
-        kpis.length >= 5 ? "lg:grid-cols-3 xl:grid-cols-5" : "lg:grid-cols-4"
+        kpis.length >= 5 ? "lg:grid-cols-3 2xl:grid-cols-5" : "lg:grid-cols-2 xl:grid-cols-4"
       }`}
     >
       {kpis.map((card) => (

@@ -173,7 +173,7 @@ export default function AllGrievancesPage() {
   const visibleCards = isStaffView ? cards.filter((card) => card.status.trim().toLowerCase() !== 'submitted') : cards;
 
   return (
-    <div className="flex flex-col gap-6 h-full font-sans">
+    <div className="flex flex-col gap-6 min-h-full lg:h-full font-sans">
       <TopHeader
         title={pageTitle}
         totalCount={totalCount}

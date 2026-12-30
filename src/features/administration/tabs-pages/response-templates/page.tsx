@@ -124,10 +124,10 @@ export default function ResponseTemplatesPage() {
         void runRowAction(template, () => updateResponseTemplate(template.template, { is_active: true }));
 
     return (
-        <div className="w-full flex flex-col h-[calc(100vh-230px)] bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <div className="w-full flex flex-col lg:h-[calc(100vh-230px)] bg-white border border-gray-200 rounded-xl overflow-hidden">
 
             {/* Header - Fixed at top */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200 shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-gray-200 shrink-0">
                 <div className="relative w-full max-w-md">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
                     <input
@@ -140,7 +140,7 @@ export default function ResponseTemplatesPage() {
                     />
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                     <CategoryDropdown
                         categories={serviceCategories.map((c) => c.value)}
                         value={selectedCategory}
@@ -161,7 +161,7 @@ export default function ResponseTemplatesPage() {
 
             {/* Scrollable Area - Flush with edges */}
             <div className="flex-1 overflow-y-auto [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
-                <div className="p-6">
+                <div className="p-3 sm:p-6">
                     {/* Info Banner */}
                     <div className="flex items-center gap-2 bg-notice-wash border border-notice-line rounded-lg p-3 mb-6 shrink-0">
                         <Info className="w-4 h-4 text-link shrink-0" aria-hidden="true" />

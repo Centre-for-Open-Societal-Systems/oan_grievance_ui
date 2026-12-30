@@ -28,7 +28,7 @@ function TabCount({ tab, isActive, activeTotal }: { tab: OfficerTabConfig; isAct
 export function OfficerTabs({ tabs, activeTab, onChange, activeTotal }: OfficerTabsProps) {
   const tx = useText();
   return (
-    <div role="tablist" className="flex items-center gap-2 overflow-x-auto bg-gray-50 border border-gray-100 rounded-xl p-1.5">
+    <div role="tablist" className="flex flex-wrap items-center gap-2 bg-gray-50 border border-gray-100 rounded-xl p-1.5">
       {tabs.map((tab) => {
         const Icon = TAB_ICONS[tab.icon];
         const isActive = tab.id === activeTab;
@@ -39,7 +39,7 @@ export function OfficerTabs({ tabs, activeTab, onChange, activeTotal }: OfficerT
             type="button"
             aria-selected={isActive}
             onClick={() => onChange(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-2 whitespace-nowrap px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${isActive ? 'bg-white text-brand-green shadow-sm' : 'text-gray-500 hover:text-gray-700'
+            className={`flex-auto flex items-center justify-center gap-2 px-3 sm:px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 ${isActive ? 'bg-white text-brand-green shadow-sm' : 'text-gray-500 hover:text-gray-700'
               }`}
           >
             <Icon size={16} />

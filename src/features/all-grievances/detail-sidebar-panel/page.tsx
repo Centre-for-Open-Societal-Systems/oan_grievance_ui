@@ -137,10 +137,10 @@ export function GrievanceDetailSidebar({
           onToggleFullscreen={() => setIsFullscreen(!isFullscreen)}
         />
 
-        <div className="flex-1 overflow-y-auto p-6 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
-          <div className="grid grid-cols-3 gap-6">
+        <div className="flex-1 overflow-y-auto p-3 sm:p-6 [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-thumb]:bg-gray-300 [&::-webkit-scrollbar-thumb]:rounded-full">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
             {/* Left Column: Comments, Activity Timeline & Response Form */}
-            <div className="col-span-2 flex flex-col gap-6">
+            <div className="min-w-0 lg:col-span-2 flex flex-col gap-4 sm:gap-6">
               {timelineData ? (
                 <DuplicateReviewPanel
                   key={activeTicket}
@@ -186,7 +186,7 @@ export function GrievanceDetailSidebar({
             </div>
 
             {/* Right Column: SLA, Case Management, Submitter, Summary & Attachments */}
-            <div className="col-span-1 flex flex-col gap-6">
+            <div className="min-w-0 flex flex-col gap-4 sm:gap-6">
               {grievance ? (
                 <SLATracker
                   canManageCase={canManageCase}

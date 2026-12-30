@@ -57,18 +57,18 @@ export function UserProfile() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="group flex items-center gap-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green hover:bg-gray-50 hover:shadow-md hover:-translate-y-0.5 hover:border-gray-300 active:scale-95 transition-all duration-300 ml-2 border border-gray-200 rounded-full pl-1.5 pr-4 py-1.5 bg-white"
+        className="group flex items-center gap-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-green hover:bg-gray-50 hover:shadow-md hover:-translate-y-0.5 hover:border-gray-300 active:scale-95 transition-all duration-300 sm:ml-2 border border-gray-200 rounded-full p-1 lg:pl-1.5 lg:pr-4 lg:py-1.5 bg-white"
       >
         <div className="flex items-center justify-center h-9 w-9 rounded-full bg-brand-green overflow-hidden shrink-0 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300 shadow-sm text-white text-[13px] font-bold">
           {user ? initialsFor(user.full_name, user.email) : '?'}
         </div>
-        <div className="flex flex-col items-start text-left -mt-0.5">
+        <div className="sr-only lg:not-sr-only lg:-mt-0.5 lg:flex lg:flex-col lg:items-start lg:text-left">
           <span className="text-[14px] font-bold text-ink leading-tight">{displayName}</span>
           {user && userType && (
             <span className="text-[13px] font-medium text-ink-soft leading-tight mt-0.5">{userType}</span>
           )}
         </div>
-        <ChevronDown className={`w-4 h-4 text-slate-700 stroke-[2.5] ml-1 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`hidden lg:block w-4 h-4 text-slate-700 stroke-[2.5] ml-1 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {/* Dropdown Menu */}

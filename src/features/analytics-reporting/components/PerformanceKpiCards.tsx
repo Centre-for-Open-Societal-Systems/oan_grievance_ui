@@ -32,7 +32,7 @@ export function PerformanceKpiCards({ data }: PerformanceKpiCardsProps): ReactEl
     format.number(value, { maximumFractionDigits: 1, signDisplay: "exceptZero" });
 
   return (
-    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
       {data.map((kpi) => {
         const look = CARD_LOOK[kpi.metric];
 

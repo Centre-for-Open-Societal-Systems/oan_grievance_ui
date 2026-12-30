@@ -14,10 +14,10 @@ export function Header() {
   const tx = useText();
 
   return (
-    <header className="h-16 bg-white shadow-md flex items-center justify-between px-6 sticky top-0 z-30 w-full">
+    <header className="h-16 bg-white shadow-md flex items-center justify-between gap-2 px-3 sm:px-6 shrink-0 sticky top-0 z-30 w-full">
 
       {/* Left Section: Menu + Title */}
-      <div className="flex items-center gap-4">
+      <div className="flex min-w-0 items-center gap-2 sm:gap-4">
         <button
           type="button"
           aria-label={tCommon("toggleMenu")}
@@ -27,17 +27,17 @@ export function Header() {
           <Menu className="w-6 h-6 stroke-[2.5]" />
         </button>
         {/* The product name, fixed — each page shows its own title in its card below. */}
-        <span className="text-[22px] font-bold text-ink-slate tracking-tight">{tx("Access to Grievance")}</span>
+        <span className="min-w-0 line-clamp-2 leading-tight text-base sm:text-lg xl:text-[22px] font-bold text-ink-slate tracking-tight">{tx("Access to Grievance")}</span>
       </div>
 
       {/* Right Section */}
-      <div className="flex items-center gap-5">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-5">
 
         {/* Notifications */}
         <NotificationBell />
 
         {/* Vertical Divider */}
-        <div className="h-7 w-[1px] bg-gray-200 mx-1"></div>
+        <div className="hidden sm:block h-7 w-[1px] bg-gray-200 mx-1"></div>
 
         {/* Language Selector */}
         <LanguageSelector />

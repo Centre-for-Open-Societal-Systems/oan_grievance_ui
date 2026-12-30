@@ -269,8 +269,8 @@ export function SubmitterIdentityCard({
 
       {/* Card Footer */}
       <div className="bg-page-cool/50 p-4 border-t border-line rounded-b-xl">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center text-sm text-gray-600">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap gap-y-2 items-center text-sm text-gray-600">
             <Info className="w-4 h-4 text-blue-600 mr-1.5" />
             {nothingToFill ? (
               <span>{t("readOnlyNote")}</span>
@@ -278,7 +278,7 @@ export function SubmitterIdentityCard({
               <span>{tWizard.rich("requiredNote", { star: () => <span className="text-danger">*</span> })}</span>
             )}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="ml-auto flex items-center gap-3">
             <button
               onClick={handleNext}
               className="flex items-center gap-2 px-5 py-3 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-dark transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green-bright/50"
