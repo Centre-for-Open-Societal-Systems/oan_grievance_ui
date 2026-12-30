@@ -76,7 +76,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
     };
 
     return (
-        <section aria-labelledby={`${inputId}-heading`} className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
+        <section aria-labelledby={`${inputId}-heading`} className="bg-white border border-gray-200 rounded-xl p-4 sm:p-6 mb-6">
             <h4 id={`${inputId}-heading`} className="text-[11px] font-bold text-subtle tracking-widest uppercase mb-4">
                 {t('grievanceTypesHeading')}
             </h4>
@@ -128,7 +128,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
                     <label htmlFor={inputId} className="text-sm font-medium text-ink">
                         {t('addGrievanceTypeLabel')}
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <input
                             id={inputId}
                             type="text"
@@ -142,7 +142,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
                                 }
                             }}
                             placeholder={t('grievanceTypePlaceholder')}
-                            className="flex-1 bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent"
+                            className="min-w-0 flex-1 basis-40 bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent"
                         />
                         <button
                             type="button"

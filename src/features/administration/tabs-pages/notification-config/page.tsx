@@ -167,10 +167,10 @@ export default function NotificationConfigPage() {
     }, [templates, pagination]);
 
     return (
-        <div className="w-full flex flex-col h-[calc(100vh-230px)] bg-white border border-gray-200 rounded-xl overflow-hidden font-sans shadow-sm">
+        <div className="w-full flex flex-col lg:h-[calc(100vh-230px)] bg-white border border-gray-200 rounded-xl overflow-hidden font-sans shadow-sm">
 
             {/* Top Bar: Info Banner & Metric Chips */}
-            <div className="p-5 pb-4 shrink-0 border-b border-gray-200 bg-white z-10 flex flex-col gap-3">
+            <div className="p-3 sm:p-5 pb-4 shrink-0 border-b border-gray-200 bg-white z-10 flex flex-col gap-3">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-notice-wash border border-notice-line rounded-lg p-3">
                     <div className="flex items-center gap-2">
                         <Info className="w-4 h-4 text-link shrink-0" />
@@ -179,7 +179,7 @@ export default function NotificationConfigPage() {
                         </span>
                     </div>
 
-                    <div className="flex items-center gap-2 text-xs font-medium self-end sm:self-auto shrink-0">
+                    <div className="flex flex-wrap items-center gap-2 text-xs font-medium sm:shrink-0 sm:justify-end">
                         <span className="px-2.5 py-0.5 rounded-full bg-white border border-blue-200 text-blue-800">
                             {t('total')}: <strong className="font-bold">{counts.total}</strong>
                         </span>
@@ -269,7 +269,7 @@ export default function NotificationConfigPage() {
 
             {/* Content Area */}
             <div className="flex-1 overflow-y-auto [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
-                <div className="p-5 flex flex-col">
+                <div className="p-3 sm:p-5 flex flex-col">
                     {pagination && pagination.total_count > templates.length && (
                         <div className="mb-4 p-3 bg-amber border border-amber rounded-lg text-ink text-xs font-medium">
                             {t('paginationWarning', { count: templates.length, total: pagination.total_count })}
@@ -310,7 +310,7 @@ export default function NotificationConfigPage() {
                                 recipientOptions={recipientOptions}
                             />
                             {pagination && pagination.total_pages > 1 && (
-                                <div className="flex items-center justify-between pt-4 mt-2 border-t border-gray-200 text-xs text-gray-500">
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-4 mt-2 border-t border-gray-200 text-xs text-gray-500">
                                     <span>{t('pageOf', { page: pagination.page, total: pagination.total_pages })}</span>
                                     <div className="flex items-center gap-2">
                                         <button

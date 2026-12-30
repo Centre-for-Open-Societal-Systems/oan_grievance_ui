@@ -325,7 +325,7 @@ export function ResponseTemplateFormModal({
             )}
           </Field>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="sticky bottom-0 -mx-6 -mb-6 flex justify-end gap-3 border-t border-gray-100 bg-white px-6 py-4">
             <Button type="button" variant="ghost" onClick={onClose}>
               {t('cancel')}
             </Button>

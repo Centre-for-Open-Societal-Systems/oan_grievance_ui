@@ -168,7 +168,7 @@ export function MetricCardsComponent({
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="w-[85vw] sm:w-[280px] shrink-0 bg-white p-5 border border-line-soft rounded-xl animate-pulse flex items-center justify-between min-h-[108px]"
+            className="w-full sm:w-[280px] shrink-0 bg-white p-5 border border-line-soft rounded-xl animate-pulse flex items-center justify-between min-h-[108px]"
           >
             <div>
               <div className="h-4 w-24 bg-gray-100 rounded mb-3" />
@@ -222,7 +222,7 @@ export function MetricCardsComponent({
         onScroll={handleScroll}
         className={`flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar pb-2 ${
           // Room for the arrows, so they never sit on top of a card.
-          showArrows ? 'px-12' : 'px-1'
+          showArrows ? 'px-12 scroll-px-12' : 'px-1'
         }`}
       >
         {cards.map((card) => {
@@ -292,7 +292,7 @@ function MetricCard({
   const tx = useText();
   const titleId = React.useId();
   return (
-    <div className="group w-[85vw] sm:w-[280px] shrink-0 snap-center bg-white border border-line-soft rounded-xl p-5 flex items-center justify-between shadow-sm shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-default">
+    <div className="group w-full sm:w-[280px] shrink-0 snap-center bg-white border border-line-soft rounded-xl p-5 flex items-center justify-between shadow-sm shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-default">
       <div>
         <p id={titleId} className="text-[14px] font-semibold text-muted mb-1">{title}</p>
         <h4 className="text-[32px] font-bold text-ink leading-none">{count}</h4>

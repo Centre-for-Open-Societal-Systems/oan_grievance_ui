@@ -61,10 +61,10 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
     'Grievance Case';
 
   return (
-    <div className="flex items-start justify-between pl-8 pr-6 py-5 bg-white border-b border-gray-200">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+    <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between pl-4 sm:pl-8 pr-3 sm:pr-6 py-3 sm:py-5 bg-white border-b border-gray-200">
+      <div className="flex min-w-0 flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="whitespace-nowrap text-sm font-semibold text-gray-500 uppercase tracking-wider">
             {displayTicket}
           </span>
           <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold leading-tight ${statusBadgeClass(status)}`}>
@@ -88,9 +88,9 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
             </span>
           )}
         </div>
-        <h2 className="text-2xl font-bold text-ink leading-tight line-clamp-2">{title}</h2>
+        <h2 className="text-lg sm:text-2xl break-words font-bold text-ink leading-tight line-clamp-2">{title}</h2>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
         {canExport && <ExportMenu ticketNumber={ticketNumber || displayTicket} />}
         {onToggleFullscreen && (
           <button

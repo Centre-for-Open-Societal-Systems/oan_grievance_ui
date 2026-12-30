@@ -212,7 +212,7 @@ export function VoiceRecorder({
           recordingNow ? "border-red-300 bg-red-50" : "border-dashed border-brand-green-bright/40 bg-green-50/60"
         }`}
       >
-        <div className="flex min-w-0 flex-1 items-start gap-2.5">
+        <div className="flex min-w-0 flex-1 basis-52 items-start gap-2.5">
           <Mic className="mt-0.5 h-5 w-5 shrink-0 text-brand-green-bright" aria-hidden="true" />
           <p className="text-sm text-gray-700">
             <span className="font-bold text-ink">{callout}</span> {hint}
@@ -248,7 +248,7 @@ export function VoiceRecorder({
       )}
       {phase === "idle" && recording && playbackUrl && (
         <div className="mt-2 flex items-center gap-3">
-          <audio controls src={playbackUrl} aria-label={t("playbackLabel")} className="w-full max-w-md" />
+          <audio controls src={playbackUrl} aria-label={t("playbackLabel")} className="min-w-0 w-full max-w-md" />
           <button
             type="button"
             onClick={onRemove}

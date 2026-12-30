@@ -757,8 +757,8 @@ export function GrievanceDetailsCard({
               {[error, limitNote].filter(Boolean).join(" ")}
             </ErrorAlert>
           )}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center text-sm text-gray-600">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-y-2 items-center text-sm text-gray-600">
               {!singlePage && (<button
                 onClick={onBack}
                 className="flex items-center gap-2 px-5 py-3 mr-4 bg-white border border-gray-300 text-gray-700 rounded-lg text-sm font-semibold hover:bg-gray-50 transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-200"
@@ -769,7 +769,7 @@ export function GrievanceDetailsCard({
               <Info className="w-4 h-4 text-blue-600 mr-1.5" />
               <span>{tWizard.rich("requiredNote", { star: () => <span className="text-danger">*</span> })}</span>
             </div>
-            {!singlePage && (<div className="flex items-center gap-3">
+            {!singlePage && (<div className="ml-auto flex items-center gap-3">
               <button
                 onClick={handleNext}
                 className="flex items-center gap-2 px-5 py-3 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-dark transition-colors shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-green-bright/50 disabled:opacity-50 disabled:cursor-not-allowed"

@@ -60,7 +60,7 @@ function AnalyticsSections({ report, onRetry }: SectionsProps): ReactElement {
     <>
       {kpis ? guarded(<PerformanceKpiCards data={kpis} />, SKELETON_KPI_HEIGHT) : unavailable(SKELETON_KPI_HEIGHT)}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-1">
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 mt-1">
         {weeklyTrend ? guarded(<WeeklySubmissionChart data={weeklyTrend} />, CHART_MIN_HEIGHT) : unavailable(CHART_MIN_HEIGHT)}
         {regions ? guarded(<ResolutionRegionChart data={regions} />, CHART_MIN_HEIGHT) : unavailable(CHART_MIN_HEIGHT)}
         {categories ? guarded(<VolumeServiceChart data={categories} />, CHART_MIN_HEIGHT) : unavailable(CHART_MIN_HEIGHT)}

@@ -39,7 +39,7 @@ export function Stepper({ currentStep, onStepClick }: StepperProps) {
                     onStepClick(step.id);
                   }
                 }}
-                className={`relative flex flex-col items-center group w-[140px] z-10 ${
+                className={`relative flex flex-col items-center text-center group w-[140px] z-10 ${
                   isClickable ? "cursor-pointer" : ""
                 }`}
               >

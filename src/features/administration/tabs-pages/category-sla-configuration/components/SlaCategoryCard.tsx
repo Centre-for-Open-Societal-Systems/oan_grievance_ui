@@ -153,8 +153,8 @@ export function SlaCategoryCard({
             {isExpanded && (
                 <div className="border-t border-gray-100 bg-white">
                     <div className="p-0">
-                        <div className=' bg-surface-muted/30 p-6'>
-                            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                        <div className=' bg-surface-muted/30 p-3 sm:p-6'>
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-5 md:gap-8 mb-6 md:mb-8">
                                 {/* Category name */}
                                 <div className="col-span-1 md:col-span-2 flex flex-col gap-2">
                                     <label htmlFor={categoryLabelId} className="text-sm font-medium text-ink">
@@ -187,7 +187,7 @@ export function SlaCategoryCard({
 
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-end gap-3 py-6 px-6 border-t border-surface-muted">
+                        <div className="flex flex-wrap items-center justify-end gap-3 py-4 sm:py-6 px-3 sm:px-6 border-t border-surface-muted">
                             {onDeactivateCategory && !isDefaultCategory && (
                                 isConfirmingDeactivate ? (
                                     <span className="flex items-center gap-2">

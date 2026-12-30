@@ -23,25 +23,25 @@ export function KPICard({
   iconColor,
 }: KPICardProps): ReactElement {
   return (
-    <div className="bg-white rounded-[20px] px-6 py-5 border border-line-soft flex justify-between items-center transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0px_12px_28px_-6px_rgba(0,0,0,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-card group">
-      <div className="flex flex-col gap-0.5">
+    <div className="h-full bg-white rounded-[20px] px-4 2xl:px-6 py-5 gap-2 border border-line-soft flex justify-between items-center transition-transform duration-300 hover:-translate-y-2 hover:shadow-[0px_12px_28px_-6px_rgba(0,0,0,0.12)] motion-reduce:transition-none motion-reduce:hover:translate-y-0 shadow-card group">
+      <div className="flex min-w-0 flex-col gap-0.5">
         {subtitle && (
           <span className="text-[13px] font-semibold tracking-wide" style={{ color: subtitleColor }}>
             {subtitle}
           </span>
         )}
         <div className="flex items-baseline mt-1.5">
-          <span className="text-[38px] font-extrabold text-ink-forest-deep tracking-tight leading-none">{value}</span>
+          <span className="text-[30px] 2xl:text-[38px] font-extrabold text-ink-forest-deep tracking-tight leading-none">{value}</span>
           {unit && <span className="text-[15px] font-semibold text-muted ml-1.5">{unit}</span>}
         </div>
         <p className="text-[15px] font-medium text-muted mt-1.5">{title}</p>
       </div>
       <div
-        className="w-20 h-20 rounded-[18px] flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        className="w-14 h-14 2xl:w-20 2xl:h-20 rounded-[18px] flex items-center justify-center shrink-0 transition-transform duration-300 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
         style={{ backgroundColor: iconBgColor }}
       >
         <Icon
-          className="w-12 h-12 transition-transform duration-500 ease-out group-hover:scale-125 group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
+          className="w-8 h-8 2xl:w-12 2xl:h-12 transition-transform duration-500 ease-out group-hover:scale-125 group-hover:rotate-12 motion-reduce:transition-none motion-reduce:group-hover:scale-100 motion-reduce:group-hover:rotate-0"
           color={iconColor}
           aria-hidden="true"
         />

@@ -129,13 +129,13 @@ export function GlobalSlaPolicyCard({
 
     return (
         <div className="bg-white border border-gray-200 rounded-xl shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 mb-6">
-            <div className="p-6 pb-4 border-b border-gray-200">
+            <div className="p-4 sm:p-6 pb-4 border-b border-gray-200">
                 <h2 className="text-base font-semibold text-ink mb-1">{t('title')}</h2>
                 <p className="text-sm text-gray-500">{t('description')}</p>
             </div>
 
-            <div className="p-6">
-                <div className="grid grid-cols-2 gap-8 mb-8">
+            <div className="p-4 sm:p-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8 mb-6 sm:mb-8">
                     <div className="flex flex-col gap-2">
                         <label htmlFor="sla-max-deferral" className="text-sm font-medium text-ink">{t('maxDeferralLabel')}</label>
                         <input
@@ -153,14 +153,14 @@ export function GlobalSlaPolicyCard({
 
                 <div className="flex flex-col gap-3">
                     <span className="text-sm font-medium text-gray-500">{t('deferralPolicyLabel')}</span>
-                    <div className="flex items-center gap-6">
+                    <div className="flex flex-wrap items-center gap-4 sm:gap-6">
                         {radio('l2_approval', t('l2ApprovalLabel'))}
                         {radio('l1_self_approve', t('l1SelfApproveLabel'))}
                     </div>
                 </div>
             </div>
 
-            <div className="px-6 pt-4 pb-4 border-t border-gray-200 flex items-center justify-end gap-4 bg-white rounded-b-xl">
+            <div className="px-4 sm:px-6 pt-4 pb-4 border-t border-gray-200 flex items-center justify-end gap-4 bg-white rounded-b-xl">
                 {isLoading && <span className="mr-auto text-xs text-gray-500" role="status">{t('loading')}</span>}
                 {message && (
                     <span

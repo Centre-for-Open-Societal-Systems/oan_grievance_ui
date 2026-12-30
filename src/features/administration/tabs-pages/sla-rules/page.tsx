@@ -137,13 +137,13 @@ export default function SlaRulesPage() {
 
   return (
     <div className="w-full bg-white border border-gray-200 rounded-xl shadow-sm flex flex-col overflow-hidden">
-      <div className="p-6 flex flex-col gap-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-gray-200">
+      <div className="p-3 sm:p-6 flex flex-col gap-4">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-4 pb-4 border-b border-gray-200">
           <div>
             <h2 className="text-xl font-bold text-ink mb-1">{t('heading')}</h2>
             <p className="text-sm text-gray-500">{t('description')}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <select
               aria-label={t('filterByCategory')}
               value={selectedCategory}
@@ -152,7 +152,7 @@ export default function SlaRulesPage() {
                 setPage(1);
                 setSelectedCategory(e.target.value);
               }}
-              className="border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white text-ink"
+              className="min-w-0 flex-1 basis-40 border border-gray-300 rounded-lg px-3 py-2.5 text-sm bg-white text-ink"
             >
               <option value="">{t('allCategories')}</option>
               {categoryOptions.map((option) => (
@@ -184,7 +184,7 @@ export default function SlaRulesPage() {
           <p className="text-sm text-gray-500">{t('empty')}</p>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm text-left">
+            <table className="w-full min-w-[960px] text-sm text-left">
               <thead className="text-xs uppercase text-gray-500 border-b border-gray-200">
                 <tr>
                   <th className="py-2 pr-4">{t('serviceCategory')}</th>
@@ -256,7 +256,7 @@ export default function SlaRulesPage() {
         )}
 
         {pagination && pagination.total_pages > 1 && (
-          <div className="flex items-center justify-between pt-2 text-sm text-gray-600">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-sm text-gray-600">
             <span>{t('pageOf', { page: pagination.page, pages: pagination.total_pages, total: pagination.total_count })}</span>
             <div className="flex gap-2">
               <button

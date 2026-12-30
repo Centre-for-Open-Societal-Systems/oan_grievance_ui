@@ -100,7 +100,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
 
     return (
         <div className={`bg-white border border-gray-200 rounded-xl shadow-card hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 overflow-hidden ${isLast ? 'mb-0' : 'mb-3'} last:mb-0`}>
-            <div className="bg-white p-5 flex items-center justify-between">
+            <div className="bg-white p-3 sm:p-5 flex items-center justify-between">
                 <div className="flex-1 min-w-0 pr-4">
                     {/* Header Row */}
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -192,7 +192,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
             {/* Expanded panel: editor, or a read-only view of the same template */}
             {isExpanded && (
                 <div className="border-t border-gray-200">
-                    <div className="p-6 bg-gray-50/50">
+                    <div className="p-3 sm:p-6 bg-gray-50/50">
                         {!canEdit && (
                             <div className="flex flex-col gap-5">
                                 <div>
@@ -288,7 +288,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                         )}
                     </div>
                     {canEdit && (
-                        <div className="bg-white p-4 px-6 border-t border-gray-200 flex justify-end items-center gap-3">
+                        <div className="bg-white p-4 sm:px-6 border-t border-gray-200 flex flex-wrap justify-end items-center gap-3">
                             <button
                                 type="button"
                                 onClick={handleCancel}
