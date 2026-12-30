@@ -39,70 +39,70 @@ const METRIC_CARD_VISUALS: Record<string, MetricVisual> = {
     key: 'all',
     Icon: Layers,
     iconClassName:
-      'text-blue-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
+      'text-icon-blue w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
     bgColor: 'bg-blue-50',
   },
   submitted: {
     key: 'submitted',
     Icon: Inbox,
     iconClassName:
-      'text-cyan-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
-    bgColor: 'bg-cyan-50',
+      'text-icon-cyan w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
+    bgColor: 'bg-info-wash',
   },
   assigned: {
     key: 'assigned',
     Icon: UserCheck,
     iconClassName:
-      'text-sky-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
-    bgColor: 'bg-sky-50',
+      'text-icon-cyan w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
+    bgColor: 'bg-info-wash',
   },
   'in progress': {
     key: 'in-progress',
     Icon: Loader2,
     iconClassName:
-      'text-indigo-600 w-8 h-8 transition-transform duration-500 ease-in-out group-hover:rotate-[180deg]',
+      'text-icon-violet w-8 h-8 transition-transform duration-500 ease-in-out group-hover:rotate-[180deg]',
     bgColor: 'bg-indigo-50',
   },
   reopened: {
     key: 'reopened',
     Icon: RotateCcw,
     iconClassName:
-      'text-amber-600 w-8 h-8 transition-transform duration-500 ease-in-out group-hover:-rotate-[180deg]',
-    bgColor: 'bg-amber-50',
+      'text-icon-gold w-8 h-8 transition-transform duration-500 ease-in-out group-hover:-rotate-[180deg]',
+    bgColor: 'bg-gold-wash',
   },
   'require more info': {
     key: 'require-more-info',
     Icon: HelpCircle,
     iconClassName:
-      'text-orange-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
-    bgColor: 'bg-orange-50',
+      'text-icon-gold w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
+    bgColor: 'bg-gold-wash',
   },
   rejected: {
     key: 'rejected',
     Icon: XCircle,
     iconClassName:
-      'text-red-600 w-8 h-8 transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1',
+      'text-icon-red w-8 h-8 transition-all duration-300 group-hover:scale-110 group-hover:-translate-y-1',
     bgColor: 'bg-red-50',
   },
   resolved: {
     key: 'resolved',
     Icon: CheckCircle,
     iconClassName:
-      'text-green-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12',
+      'text-brand-green-dark w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12',
     bgColor: 'bg-green-50',
   },
   duplicate: {
     key: 'duplicate',
     Icon: Copy,
     iconClassName:
-      'text-slate-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
+      'text-icon-slate w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
     bgColor: 'bg-slate-50',
   },
   closed: {
     key: 'closed',
     Icon: Archive,
     iconClassName:
-      'text-slate-600 w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
+      'text-icon-slate w-8 h-8 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6',
     bgColor: 'bg-slate-50',
   },
 };
@@ -116,7 +116,7 @@ const STATUS_ALIASES: Record<string, string> = {
 const FALLBACK_VISUAL: MetricVisual = {
   key: 'fallback',
   Icon: CircleDashed,
-  iconClassName: 'text-gray-400 w-8 h-8',
+  iconClassName: 'text-icon-slate w-8 h-8',
   bgColor: 'bg-gray-50',
 };
 
@@ -134,7 +134,7 @@ function visualForCard(card: GrievanceSummaryCard): MetricVisual {
 }
 
 const ARROW_BUTTON_CLASS =
-  'absolute top-[calc(50%-0.5rem)] z-10 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-md transition-colors hover:bg-gray-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2';
+  'absolute top-[calc(50%-0.5rem)] z-10 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-700 shadow-md transition-colors hover:bg-gray-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2';
 
 export function MetricCardsComponent({
   cards,
@@ -168,7 +168,7 @@ export function MetricCardsComponent({
         {Array.from({ length: 6 }).map((_, index) => (
           <div
             key={index}
-            className="w-[85vw] sm:w-[280px] shrink-0 bg-white p-5 border border-[#F1F3F4] rounded-xl animate-pulse flex items-center justify-between min-h-[108px]"
+            className="w-full sm:w-[280px] shrink-0 bg-white p-5 border border-line-soft rounded-xl animate-pulse flex items-center justify-between min-h-[108px]"
           >
             <div>
               <div className="h-4 w-24 bg-gray-100 rounded mb-3" />
@@ -187,16 +187,16 @@ export function MetricCardsComponent({
         role="alert"
         className="bg-white border border-red-100 shadow-sm rounded-xl p-6 flex flex-col items-center text-center"
       >
-        <div className="bg-red-50 p-4 rounded-full flex items-center justify-center text-red-500 mb-4">
+        <div className="bg-red-50 p-4 rounded-full flex items-center justify-center text-danger-ink mb-4">
           <AlertCircle className="h-8 w-8" />
         </div>
-        <p className="text-lg font-semibold text-gray-900">{t('summaryLoadFailed')}</p>
+        <p className="text-lg font-semibold text-ink">{t('summaryLoadFailed')}</p>
         <p className="text-sm text-gray-500 mt-2 max-w-md leading-relaxed">{error}</p>
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-gray-900 transition-all hover:shadow-sm"
+            className="mt-5 inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-ink transition-all hover:shadow-sm"
           >
             {tRoot("organisation.areas.retry")}
           </button>
@@ -222,7 +222,7 @@ export function MetricCardsComponent({
         onScroll={handleScroll}
         className={`flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar pb-2 ${
           // Room for the arrows, so they never sit on top of a card.
-          showArrows ? 'px-12' : 'px-1'
+          showArrows ? 'px-12 scroll-px-12' : 'px-1'
         }`}
       >
         {cards.map((card) => {
@@ -292,16 +292,16 @@ function MetricCard({
   const tx = useText();
   const titleId = React.useId();
   return (
-    <div className="group w-[85vw] sm:w-[280px] shrink-0 snap-center bg-white border border-[#F1F3F4] rounded-xl p-5 flex items-center justify-between shadow-sm shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-default">
+    <div className="group w-full sm:w-[280px] shrink-0 snap-center bg-white border border-line-soft rounded-xl p-5 flex items-center justify-between shadow-sm shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 cursor-default">
       <div>
-        <p id={titleId} className="text-[14px] font-semibold text-[#6B7280] mb-1">{title}</p>
-        <h4 className="text-[32px] font-bold text-[#1F2937] leading-none">{count}</h4>
+        <p id={titleId} className="text-[14px] font-semibold text-muted mb-1">{title}</p>
+        <h4 className="text-[32px] font-bold text-ink leading-none">{count}</h4>
         {breakdown && breakdown.length > 0 && (
-          <ul aria-labelledby={titleId} className="mt-3 space-y-1 border-t border-[#F1F3F4] pt-2.5">
+          <ul aria-labelledby={titleId} className="mt-3 space-y-1 border-t border-line-soft pt-2.5">
             {breakdown.map((part) => (
-              <li key={part.label} className="flex items-center justify-between gap-6 text-[13px] text-[#6B7280]">
-                <span>{tx(part.label)}</span>
-                <span className="font-bold text-[#374151]">{part.count ?? '—'}</span>
+              <li key={tx(part.label)} className="flex items-center justify-between gap-6 text-[13px] text-muted">
+                <span>{part.label}</span>
+                <span className="font-bold text-ink-mid">{part.count ?? '—'}</span>
               </li>
             ))}
           </ul>

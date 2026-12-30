@@ -109,8 +109,8 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
         aria-labelledby="forgot-password-title"
         className="bg-white rounded-2xl shadow-2xl w-full max-w-[420px] flex flex-col overflow-hidden"
       >
-        <div className="flex items-center justify-between p-5 border-b border-[#E5E7EB]">
-          <h2 id="forgot-password-title" className="text-[18px] font-bold text-[#1F2937]">
+        <div className="flex items-center justify-between p-5 border-b border-line">
+          <h2 id="forgot-password-title" className="text-[18px] font-bold text-ink">
             {tUi("auth.forgotPassword")}
           </h2>
           <button
@@ -126,10 +126,10 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
         <div className="p-6">
           {isSent ? (
             <div className="text-center py-2">
-              <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                <CheckCircle2 className="w-8 h-8 text-green-600" />
+              <div className="w-16 h-16 bg-brand-tint rounded-full flex items-center justify-center mx-auto mb-4">
+                <CheckCircle2 className="w-8 h-8 text-brand-green-dark" />
               </div>
-              <h3 className="text-[18px] font-bold text-gray-900 mb-2">{tUi("auth.checkYourEmail")}</h3>
+              <h3 className="text-[18px] font-bold text-ink mb-2">{tUi("auth.checkYourEmail")}</h3>
               <p className="text-[14px] text-gray-500 mb-6">
                 {tUi.rich("auth.accountExistsSent", { email: email.trim(), b: (c) => <span className="font-semibold text-gray-700">{c}</span> })}
               </p>
@@ -155,7 +155,7 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
 
               <div>
                 <label className="flex flex-col gap-1.5">
-                  <span className="text-[14px] font-bold text-[#1F2937]">{tUi("auth.emailAddress")}</span>
+                  <span className="text-[14px] font-bold text-ink">{tUi("auth.emailAddress")}</span>
                   <div className="relative">
                     <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 w-5 h-5" />
                     <input
@@ -173,7 +173,7 @@ export function ForgotPasswordModal({ onClose }: ForgotPasswordModalProps) {
                       aria-invalid={emailError ? true : undefined}
                       aria-describedby={emailError ? errorIdFor('forgot-email') : undefined}
                       placeholder={tUi("auth.youExampleCom")}
-                      className={`w-full pl-11 pr-4 py-3 border border-[#D1D5DB] rounded-xl focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] text-[14px] transition-all ${INVALID_INPUT_STYLES}`}
+                      className={`w-full pl-11 pr-4 py-3 border border-line-strong rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green text-[14px] transition-all ${INVALID_INPUT_STYLES}`}
                     />
                   </div>
                 </label>

@@ -76,8 +76,8 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
     };
 
     return (
-        <section aria-labelledby={`${inputId}-heading`} className="bg-white border border-gray-200 rounded-xl p-6 mb-6">
-            <h4 id={`${inputId}-heading`} className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-4">
+        <section aria-labelledby={`${inputId}-heading`} className="bg-white border border-gray-200 rounded-xl p-4 sm:p-6 mb-6">
+            <h4 id={`${inputId}-heading`} className="text-[11px] font-bold text-subtle tracking-widest uppercase mb-4">
                 {t('grievanceTypesHeading')}
             </h4>
 
@@ -87,7 +87,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
                 <ul className="flex flex-col divide-y divide-gray-100 mb-4">
                     {types.map((type) => (
                         <li key={type.grievance_type_id} className="flex items-center justify-between gap-3 py-2">
-                            <span className="text-sm text-gray-800">{type.type_name}</span>
+                            <span className="text-sm text-ink">{type.type_name}</span>
                             {canManage &&
                                 (confirmingId === type.grievance_type_id ? (
                                     <span className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
                                             type="button"
                                             disabled={busyId === type.grievance_type_id}
                                             onClick={() => void handleDeactivate(type.grievance_type_id)}
-                                            className="px-3 py-1 text-xs font-bold text-white bg-red-600 rounded-md hover:bg-red-700 disabled:opacity-50"
+                                            className="px-3 py-1 text-xs font-bold text-white bg-danger rounded-md hover:brightness-90 disabled:opacity-50"
                                         >
                                             {t('deactivate')}
                                         </button>
@@ -113,7 +113,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
                                         type="button"
                                         aria-label={t('deactivateTypeLabel', { name: type.type_name })}
                                         onClick={() => setConfirmingId(type.grievance_type_id)}
-                                        className="p-1.5 rounded-md text-gray-400 hover:text-red-600 hover:bg-red-50"
+                                        className="p-1.5 rounded-md text-gray-400 hover:text-danger-ink hover:bg-red-50"
                                     >
                                         <X className="w-4 h-4" aria-hidden="true" />
                                     </button>
@@ -125,10 +125,10 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
 
             {canManage && (
                 <div className="flex flex-col gap-2">
-                    <label htmlFor={inputId} className="text-sm font-medium text-gray-800">
+                    <label htmlFor={inputId} className="text-sm font-medium text-ink">
                         {t('addGrievanceTypeLabel')}
                     </label>
-                    <div className="flex gap-2">
+                    <div className="flex flex-wrap gap-2">
                         <input
                             id={inputId}
                             type="text"
@@ -142,13 +142,13 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
                                 }
                             }}
                             placeholder={t('grievanceTypePlaceholder')}
-                            className="flex-1 bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#16A34A] focus:border-transparent"
+                            className="min-w-0 flex-1 basis-40 bg-white border border-gray-200 rounded-lg py-2 px-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent"
                         />
                         <button
                             type="button"
                             disabled={isAdding}
                             onClick={() => void handleAdd()}
-                            className="px-4 py-2 text-sm font-bold text-white bg-[#16A34A] rounded-lg hover:bg-[#10883c] flex items-center gap-1.5 disabled:opacity-50"
+                            className="px-4 py-2 text-sm font-bold text-white bg-brand-green rounded-lg hover:bg-brand-green-dark flex items-center gap-1.5 disabled:opacity-50"
                         >
                             <Plus className="w-4 h-4" aria-hidden="true" />
                             {t('addType')}
@@ -158,7 +158,7 @@ export function GrievanceTypesSection({ types, onAddType, onDeactivateType }: Gr
             )}
 
             {error && (
-                <p role="alert" className="mt-3 text-xs font-medium text-red-600">
+                <p role="alert" className="mt-3 text-xs font-medium text-danger">
                     {error}
                 </p>
             )}

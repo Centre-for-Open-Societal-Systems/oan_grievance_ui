@@ -79,7 +79,7 @@ export function ProfileStep({
   return (
     <div className="space-y-6">
       <div className="text-center space-y-2">
-        <h3 className="text-2xl font-bold text-gray-900">{t('title')}</h3>
+        <h3 className="text-2xl font-bold text-ink">{t('title')}</h3>
         <p className="text-gray-500 font-medium">{t('subtitle')}</p>
       </div>
 
@@ -108,8 +108,8 @@ export function ProfileStep({
               <div className="relative mt-0.5 flex-shrink-0">
                 <div
                   className={`w-5 h-5 rounded flex items-center justify-center transition-all duration-300 ${consentChecked
-                    ? 'bg-[#16A34A] border-2 border-[#16A34A]'
-                    : 'border-2 border-gray-300 bg-white group-hover:border-[#16A34A]'
+                    ? 'bg-brand-green border-2 border-brand-green'
+                    : 'border-2 border-gray-300 bg-white group-hover:border-brand-green'
                     }`}
                 >
                   <Check
@@ -134,7 +134,7 @@ export function ProfileStep({
       )}
 
       {submitError && (
-        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <p role="alert" className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-danger-ink">
           {submitError}
         </p>
       )}
@@ -144,7 +144,7 @@ export function ProfileStep({
           type="button"
           onClick={onBack}
           disabled={isSubmitting}
-          className="text-gray-600 hover:text-gray-900 disabled:opacity-50 py-3 px-2 font-semibold text-[15px] transition-colors"
+          className="text-gray-600 hover:text-ink disabled:opacity-50 py-3 px-2 font-semibold text-[15px] transition-colors"
         >
           {tUi("organisation.actions.back")}
         </button>
@@ -152,7 +152,7 @@ export function ProfileStep({
           type="button"
           onClick={onSubmit}
           disabled={(collectsNationalId && !consentChecked) || isSubmitting}
-          className="bg-[#16A34A] hover:bg-[#15803d] disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-3 px-6 rounded-2xl font-extrabold text-[15px] transition-all transform active:scale-[0.98] shadow-sm flex items-center justify-center min-w-[120px]"
+          className="bg-brand-green hover:bg-brand-green-hover disabled:bg-gray-300 disabled:cursor-not-allowed text-white py-3 px-6 rounded-2xl font-extrabold text-[15px] transition-all transform active:scale-[0.98] shadow-sm flex items-center justify-center min-w-[120px]"
         >
           {isSubmitting ? <Spinner size="sm" /> : t('continue')}
         </button>

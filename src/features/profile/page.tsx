@@ -32,7 +32,7 @@ function Field({ label, value }: { label: string; value: string | null | undefin
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-900 mb-1.5">{label}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-ink mb-1.5">{label}</label>
       <input id={id} type="text" value={tx(displayValue(value))} readOnly className={lockedFieldClass} />
     </div>
   );
@@ -55,7 +55,7 @@ function MaskedField({ label, value }: { label: string; value: string | null | u
   const hasValue = Boolean(value && value.trim());
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-gray-900 mb-1.5">{label}</label>
+      <label htmlFor={id} className="block text-sm font-medium text-ink mb-1.5">{label}</label>
       <div className="relative">
         <input
           id={id}
@@ -115,23 +115,23 @@ export default function ProfilePage() {
 
   return (
     <div className="flex flex-col gap-6 font-sans pb-2">
-      <div className="bg-white rounded-xl p-6 border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)]">
+      <div className="bg-white rounded-xl p-6 border border-line-soft shadow-card">
         <div className="flex items-center gap-3 mb-1">
-          <UserCircle className="w-6 h-6 text-[#0b8535]" />
-          <h1 className="text-2xl font-bold text-gray-900">{tUi("common.profile")}</h1>
+          <UserCircle className="w-6 h-6 text-brand-green-bright" />
+          <h1 className="text-2xl font-bold text-ink">{tUi("common.profile")}</h1>
         </div>
         <p className="text-[15px] text-gray-500 font-medium">{tUi("profile.yourAccountDetails")}</p>
       </div>
 
       {status === "loading" && (
-        <div role="status" className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-8 flex flex-col items-center justify-center">
-          <Loader2 className="w-8 h-8 text-[#0b8535] animate-spin mb-4" />
+        <div role="status" className="bg-white rounded-xl border border-line-soft shadow-sm p-8 flex flex-col items-center justify-center">
+          <Loader2 className="w-8 h-8 text-brand-green-bright animate-spin mb-4" />
           <p className="text-gray-500 text-sm">{tUi("profile.loadingProfile")}</p>
         </div>
       )}
 
       {status === "error" && (
-        <div role="alert" className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-6 flex items-center gap-3 text-red-600 text-sm">
+        <div role="alert" className="bg-white rounded-xl border border-line-soft shadow-sm p-6 flex items-center gap-3 text-danger text-sm">
           <AlertTriangle className="w-5 h-5 shrink-0" />
           {tUi("profile.couldNotLoadYourProfile")}
         </div>
@@ -140,9 +140,9 @@ export default function ProfilePage() {
       {status === "ready" && (
         <>
           {/* Personal Information */}
-          <section className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm">
+          <section className="bg-white rounded-xl border border-line-soft shadow-sm">
             <div className="p-6 pb-5 border-b border-gray-200">
-              <h3 className="text-lg font-bold text-gray-800">{tUi("profile.personalInformation")}</h3>
+              <h3 className="text-lg font-bold text-ink">{tUi("profile.personalInformation")}</h3>
               <p className="text-sm text-gray-500 mt-1 flex items-center gap-1.5">
                 <Info className="w-3.5 h-3.5 shrink-0" />
                 {tUi("profile.editingIsnTAvailableYet")}
@@ -151,10 +151,10 @@ export default function ProfilePage() {
 
             <div className="flex flex-col md:flex-row gap-8 p-6">
               <div className="flex flex-col items-center justify-center min-w-[200px]">
-                <div className="w-24 h-24 rounded-full bg-[#10b981] flex items-center justify-center text-white text-3xl font-bold shadow-sm">
+                <div className="w-24 h-24 rounded-full bg-brand-green flex items-center justify-center text-white text-3xl font-bold shadow-sm">
                   {initials}
                 </div>
-                <h4 className="mt-4 font-bold text-gray-900 text-center">{displayName}</h4>
+                <h4 className="mt-4 font-bold text-ink text-center">{displayName}</h4>
                 <p className="text-xs text-gray-500 mt-1 text-center">
                   {user && user.roles.length > 0 ? user.roles.map((role) => tx(role)).join(", ") : tx('No role assigned')}
                 </p>
@@ -172,8 +172,8 @@ export default function ProfilePage() {
           {/* Account Information — namespaced under profiles.grievance:
               submitter identity for a submitter, role/scope for staff. */}
           {grievanceProfile && (
-            <section className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm p-6">
-              <h3 className="text-lg font-bold text-gray-800 mb-6">{tUi("profile.accountInformation")}</h3>
+            <section className="bg-white rounded-xl border border-line-soft shadow-sm p-6">
+              <h3 className="text-lg font-bold text-ink mb-6">{tUi("profile.accountInformation")}</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
                 <Field label={tUi("profile.accountType")} value={grievanceProfile.type} />
                 <Field label={tUi("profile.role")} value={grievanceProfile.role} />

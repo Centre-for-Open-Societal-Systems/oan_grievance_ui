@@ -33,9 +33,9 @@ describe('KpiCards', () => {
 
     expect(screen.getByText('+12.5%').className).toContain('text-slate-600');
     expect(screen.getByText('from last month')).toBeTruthy();
-    expect(screen.getByText('+18').className).toContain('text-amber-600');
+    expect(screen.getByText('+18').className).toContain('text-ink');
     expect(screen.getByText('new this week')).toBeTruthy();
-    expect(screen.getByText('+8').className).toContain('text-emerald-600');
+    expect(screen.getByText('+8').className).toContain('text-brand-green-dark');
     expect(screen.getByText('resolved this week')).toBeTruthy();
   });
 

@@ -117,7 +117,7 @@ export function SlaCategoryCard({
     };
 
     return (
-        <div className={`bg-white border border-gray-200 ${isLast ? 'mb-0' : 'mb-4'} last:mb-0 shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl`}>
+        <div className={`bg-white border border-gray-200 ${isLast ? 'mb-0' : 'mb-4'} last:mb-0 shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl`}>
             {/* Header (always visible) */}
             <div
                 className="flex flex-col sm:flex-row items-start sm:items-center justify-between p-4 cursor-pointer transition-colors gap-4 sm:gap-0"
@@ -153,11 +153,11 @@ export function SlaCategoryCard({
             {isExpanded && (
                 <div className="border-t border-gray-100 bg-white">
                     <div className="p-0">
-                        <div className=' bg-[#ECECF0]/30 p-6'>
-                            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                        <div className=' bg-surface-muted/30 p-3 sm:p-6'>
+                            <div className="grid grid-cols-1 md:grid-cols-4 gap-5 md:gap-8 mb-6 md:mb-8">
                                 {/* Category name */}
                                 <div className="col-span-1 md:col-span-2 flex flex-col gap-2">
-                                    <label htmlFor={categoryLabelId} className="text-sm font-medium text-gray-800">
+                                    <label htmlFor={categoryLabelId} className="text-sm font-medium text-ink">
                                         {t('serviceCategory')}
                                     </label>
                                     <input
@@ -169,7 +169,7 @@ export function SlaCategoryCard({
                                         onChange={(e) => setCategoryNameText(e.target.value)}
                                         className={
                                             canRename
-                                                ? 'w-full bg-white border border-gray-200 rounded-lg py-2.5 px-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#16A34A] focus:border-transparent'
+                                                ? 'w-full bg-white border border-gray-200 rounded-lg py-2.5 px-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:border-transparent'
                                                 : 'w-full bg-gray-50 border border-gray-200 rounded-lg py-2.5 px-3 text-sm text-gray-500 cursor-not-allowed focus:outline-none'
                                         }
                                     />
@@ -187,7 +187,7 @@ export function SlaCategoryCard({
 
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-end gap-3 py-6 px-6 border-t border-[#ECECF0]">
+                        <div className="flex flex-wrap items-center justify-end gap-3 py-4 sm:py-6 px-3 sm:px-6 border-t border-surface-muted">
                             {onDeactivateCategory && !isDefaultCategory && (
                                 isConfirmingDeactivate ? (
                                     <span className="flex items-center gap-2">
@@ -196,7 +196,7 @@ export function SlaCategoryCard({
                                             type="button"
                                             disabled={isDeactivating}
                                             onClick={() => void handleDeactivateCategory()}
-                                            className="px-4 py-2 text-sm font-bold text-white bg-red-600 rounded-lg hover:bg-red-700 disabled:opacity-50"
+                                            className="px-4 py-2 text-sm font-bold text-white bg-danger rounded-lg hover:brightness-90 disabled:opacity-50"
                                         >
                                             {t('deactivate')}
                                         </button>
@@ -212,7 +212,7 @@ export function SlaCategoryCard({
                                     <button
                                         type="button"
                                         onClick={() => setIsConfirmingDeactivate(true)}
-                                        className="px-4 py-2.5 text-sm font-semibold text-red-600 border border-red-200 rounded-lg hover:bg-red-50"
+                                        className="px-4 py-2.5 text-sm font-semibold text-danger-ink border border-red-200 rounded-lg hover:bg-red-50"
                                     >
                                         {t('deactivateCategory')}
                                     </button>
@@ -221,7 +221,7 @@ export function SlaCategoryCard({
                             {slaMessage && (
                                 <span
                                     role={slaMessage.kind === 'error' ? 'alert' : 'status'}
-                                    className={`mr-auto text-xs font-medium ${slaMessage.kind === 'error' ? 'text-red-600' : 'text-[#16A34A]'}`}
+                                    className={`mr-auto text-xs font-medium ${slaMessage.kind === 'error' ? 'text-danger' : 'text-brand-green'}`}
                                 >
                                     {slaMessage.text}
                                 </span>
@@ -245,7 +245,7 @@ export function SlaCategoryCard({
                                     type="button"
                                     disabled={isSavingSla}
                                     onClick={() => void handleSaveName()}
-                                    className="px-6 py-2.5 text-sm font-bold text-white bg-[#16A34A] rounded-lg hover:bg-[#10883c] transition-colors flex items-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
+                                    className="px-6 py-2.5 text-sm font-bold text-white bg-brand-green rounded-lg hover:bg-brand-green-dark transition-colors flex items-center gap-2 disabled:opacity-50 disabled:pointer-events-none"
                                 >
                                     <Save className="w-4 h-4" />
                                     {t('saveCategory')}

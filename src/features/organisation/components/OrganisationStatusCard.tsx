@@ -9,9 +9,9 @@ const STATUS_PRESENTATION: Record<
   OrganisationStatus,
   { key: 'inReview' | 'active' | 'suspended'; icon: typeof Clock; tone: string }
 > = {
-  'In Review': { key: 'inReview', icon: Clock, tone: 'bg-amber-50 text-amber-600 border-amber-200' },
-  Active: { key: 'active', icon: CheckCircle2, tone: 'bg-green-50 text-green-600 border-green-200' },
-  Suspended: { key: 'suspended', icon: PauseCircle, tone: 'bg-red-50 text-red-600 border-red-200' },
+  'In Review': { key: 'inReview', icon: Clock, tone: 'bg-amber text-ink border-amber' },
+  Active: { key: 'active', icon: CheckCircle2, tone: 'bg-green-50 text-brand-green-dark border-brand-green-dark/25' },
+  Suspended: { key: 'suspended', icon: PauseCircle, tone: 'bg-red-50 text-icon-red border-icon-red/25' },
 };
 
 /**
@@ -38,7 +38,7 @@ export function OrganisationStatusCard({ organisation }: { organisation: Organis
           <Icon className="w-6 h-6" aria-hidden="true" />
         </span>
         <div>
-          <h2 id="organisation-status-title" className="text-xl font-bold text-gray-900">
+          <h2 id="organisation-status-title" className="text-xl font-bold text-ink">
             {t(`status.${key}.title`)}
           </h2>
           <p className="mt-1 text-[14px] text-gray-600 font-medium leading-relaxed">{t(`status.${key}.body`)}</p>
@@ -51,7 +51,7 @@ export function OrganisationStatusCard({ organisation }: { organisation: Organis
           .map(([label, value]) => (
             <div key={label}>
               <dt className="text-[12px] font-semibold uppercase tracking-wide text-gray-500">{label}</dt>
-              <dd className="mt-1 text-[15px] font-medium text-gray-900 break-words">{value}</dd>
+              <dd className="mt-1 text-[15px] font-medium text-ink break-words">{value}</dd>
             </div>
           ))}
       </dl>
@@ -59,7 +59,7 @@ export function OrganisationStatusCard({ organisation }: { organisation: Organis
       {organisation.statusReason && organisation.status !== 'Active' && (
         <div className="mt-6 rounded-xl border border-gray-200 bg-gray-50 p-4">
           <p className="text-[12px] font-semibold uppercase tracking-wide text-gray-500">{t('status.details.reason')}</p>
-          <p className="mt-1 text-[14px] font-medium text-gray-800 break-words">{organisation.statusReason}</p>
+          <p className="mt-1 text-[14px] font-medium text-ink break-words">{organisation.statusReason}</p>
         </div>
       )}
 
@@ -67,7 +67,7 @@ export function OrganisationStatusCard({ organisation }: { organisation: Organis
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             href="/submit-grievance"
-            className="inline-flex items-center h-11 px-5 rounded-[12px] bg-[#16A34A] text-white text-sm font-bold hover:bg-green-700 transition-colors"
+            className="inline-flex items-center h-11 px-5 rounded-[12px] bg-brand-green text-white text-sm font-bold hover:bg-brand-green-dark transition-colors"
           >
             {t('status.active.submit')}
           </Link>

@@ -45,7 +45,7 @@ export interface AccountStepProps {
 }
 
 const INPUT_CLASS =
-  'w-full pl-10 pr-4 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm';
+  'w-full pl-10 pr-4 py-3 bg-white border border-line-strong rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm';
 
 /** The submitter-type dropdown's id — focused when it is left empty. */
 export const SUBMITTER_TYPE_FIELD_ID = 'register-submitter-type';
@@ -139,7 +139,7 @@ export function AccountStep({
             </span>
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><User className="w-5 h-5" /></span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle"><User className="w-5 h-5" /></span>
             <input
               {...a11y('fullName')}
               type="text"
@@ -159,7 +159,7 @@ export function AccountStep({
             {tUi("common.email")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Mail className="w-5 h-5" /></span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle"><Mail className="w-5 h-5" /></span>
             <input
               {...a11y('email')}
               type="email"
@@ -201,7 +201,7 @@ export function AccountStep({
             {tUi("auth.password")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Lock className="w-5 h-5" /></span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle"><Lock className="w-5 h-5" /></span>
             <input
               {...a11y('password')}
               type="password"
@@ -221,7 +221,7 @@ export function AccountStep({
             {tUi("auth.confirmPassword")} <span className="ml-1"><RequiredMark /></span>
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"><Lock className="w-5 h-5" /></span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle"><Lock className="w-5 h-5" /></span>
             <input
               {...a11y('confirmPassword')}
               type="password"
@@ -241,7 +241,7 @@ export function AccountStep({
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full bg-[#16A34A] hover:bg-[#15803d] text-white py-4 rounded-2xl font-extrabold text-[15px] transition-all transform active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 flex justify-center items-center mt-4 shadow-sm"
+          className="w-full bg-brand-green hover:bg-brand-green-hover text-white py-4 rounded-2xl font-extrabold text-[15px] transition-all transform active:scale-[0.98] disabled:opacity-70 disabled:active:scale-100 flex justify-center items-center mt-4 shadow-sm"
         >
           {isLoading ? <Spinner size="sm" /> : tx('Continue')}
         </button>
@@ -249,7 +249,7 @@ export function AccountStep({
 
       <p className="text-center text-gray-600 font-medium">
         {tx('Already have an account?')}{' '}
-        <Link href="/login" className="text-[#16A34A] hover:text-[#15803d] font-bold">
+        <Link href="/login" className="text-brand-green hover:text-brand-green-hover font-bold">
           {tUi("auth.logIn")}
         </Link>
       </p>

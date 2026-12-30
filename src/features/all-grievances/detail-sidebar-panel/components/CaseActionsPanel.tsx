@@ -152,8 +152,8 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
   if (actions.length === 0) {
     return (
       <section className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col gap-3">
-        <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
-          <Workflow className="h-4 w-4 text-emerald-600" aria-hidden="true" /> {t("submitterTitle")}
+        <h3 className="text-base font-bold text-ink flex items-center gap-2">
+          <Workflow className="h-4 w-4 text-success" aria-hidden="true" /> {t("submitterTitle")}
         </h3>
         {success && <SuccessNote>{success}</SuccessNote>}
         <p className="flex items-start gap-2 text-sm text-gray-600">
@@ -225,8 +225,8 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
 
   return (
     <section className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 flex flex-col gap-5">
-      <h3 className="text-base font-bold text-gray-900 flex items-center gap-2">
-        <Workflow className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+      <h3 className="text-base font-bold text-ink flex items-center gap-2">
+        <Workflow className="h-4 w-4 text-success" aria-hidden="true" />
         {t("submitterTitle")}
       </h3>
 
@@ -243,9 +243,9 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                 type="button"
                 aria-pressed={isSelected}
                 onClick={() => choose(a.action)}
-                className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
+                className={`px-4 py-2 rounded-lg text-sm font-semibold border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-success ${
                   isSelected
-                    ? "bg-emerald-50 border-emerald-500 text-emerald-700"
+                    ? "bg-emerald-50 border-success text-brand-green-dark"
                     : "bg-white border-gray-300 text-gray-700 hover:bg-gray-50"
                 }`}
               >
@@ -277,7 +277,7 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                 describedBy={fieldErrors.rating ? ratingHelpId : undefined}
               />
               {fieldErrors.rating && (
-                <p id={ratingHelpId} className="text-xs text-red-600 font-medium" role="alert">
+                <p id={ratingHelpId} className="text-xs text-danger font-medium" role="alert">
                   {fieldErrors.rating}
                 </p>
               )}
@@ -286,10 +286,10 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
 
           <div>
             <div className="flex items-center justify-between mb-1.5">
-              <label htmlFor={reasonId} className="block text-base font-bold text-gray-800">
+              <label htmlFor={reasonId} className="block text-base font-bold text-ink">
                 {isReply ? t("detailsLabel") : needsRating ? t("commentsLabel") : t("reasonLabel")}{" "}
                 {reasonRequired ? (
-                  <span className="text-red-500" aria-hidden="true">*</span>
+                  <span className="text-danger" aria-hidden="true">*</span>
                 ) : (
                   <span className="font-normal text-xs text-gray-500 ml-1">{t("optional")}</span>
                 )}
@@ -299,9 +299,9 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                   aria-live="polite"
                   className={`text-xs font-semibold tabular-nums ${
                     trimmedLength >= MIN_REASON_LENGTH
-                      ? "text-emerald-600"
+                      ? "text-brand-green-dark"
                       : trimmedLength > 0
-                        ? "text-amber-600"
+                        ? "text-ink"
                         : "text-gray-400"
                   }`}
                 >
@@ -341,15 +341,15 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
               placeholder={
                 isReply ? t("detailsPlaceholder") : needsRating ? t("commentsPlaceholder") : t("reasonPlaceholder")
               }
-              className={`w-full border rounded-xl px-4 py-3 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none bg-gray-50 resize-none transition-colors ${
+              className={`w-full border rounded-xl px-4 py-3 text-sm text-ink placeholder:text-subtle focus:outline-none bg-gray-50 resize-none transition-colors ${
                 reasonError
-                  ? "border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500 bg-red-50/20"
-                  : "border-gray-200 focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500"
+                  ? "border-danger focus:border-danger focus:ring-1 focus:ring-danger bg-red-50/20"
+                  : "border-gray-200 focus:border-success focus:ring-1 focus:ring-success"
               }`}
             />
 
             {reasonError && (
-              <p id={reasonErrorId} className="mt-1.5 text-xs text-red-600 font-medium" role="alert">
+              <p id={reasonErrorId} className="mt-1.5 text-xs text-danger font-medium" role="alert">
                 {reasonError}
               </p>
             )}
@@ -395,7 +395,7 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                 type="button"
                 onClick={() => choose(REOPEN_ACTION)}
                 disabled={busy}
-                className="text-sm font-bold text-red-600 hover:text-red-700 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                className="text-sm font-bold text-danger hover:text-danger hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-danger"
               >
                 {t("reopenLink")}
               </button>
@@ -404,7 +404,7 @@ export function CaseActionsPanel({ actions, caseStatus, isSubmitting, onExecute 
                 type="button"
                 onClick={() => choose(CLOSE_CASE_ACTION)}
                 disabled={busy}
-                className="text-sm font-semibold text-gray-600 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="text-sm font-semibold text-gray-600 hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-success"
               >
                 {t("backToClose")}
               </button>
@@ -422,9 +422,9 @@ function SuccessNote({ children }: { children: React.ReactNode }) {
   return (
     <div
       role="status"
-      className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-lg font-medium"
+      className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-brand-green-dark text-sm rounded-lg font-medium"
     >
-      <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
+      <CheckCircle2 className="h-4 w-4 text-success shrink-0" aria-hidden="true" />
       <span>{children}</span>
     </div>
   );

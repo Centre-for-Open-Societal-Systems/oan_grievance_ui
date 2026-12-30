@@ -99,21 +99,21 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
     };
 
     return (
-        <div className={`bg-white border border-gray-200 rounded-xl shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 overflow-hidden ${isLast ? 'mb-0' : 'mb-3'} last:mb-0`}>
-            <div className="bg-white p-5 flex items-center justify-between">
+        <div className={`bg-white border border-gray-200 rounded-xl shadow-card hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 overflow-hidden ${isLast ? 'mb-0' : 'mb-3'} last:mb-0`}>
+            <div className="bg-white p-3 sm:p-5 flex items-center justify-between">
                 <div className="flex-1 min-w-0 pr-4">
                     {/* Header Row */}
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
-                        <span className="text-[11px] font-mono font-medium text-gray-400 shrink-0">
+                        <span className="text-[11px] font-mono font-medium text-subtle shrink-0">
                             {notification.event}
                         </span>
-                        <span className="text-sm font-semibold text-gray-900 truncate">
+                        <span className="text-sm font-semibold text-ink truncate">
                             {title}
                         </span>
 
                         {/* Badges */}
                         <div className="flex items-center gap-1.5 ml-2">
-                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isActive ? 'bg-[#DCFCE7] text-[#008236] border border-[#92F2B3]' : 'bg-[#F1F1F4] text-[#717182] border border-[#D4DBE9]'}`}>
+                            <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${isActive ? 'bg-brand-border-soft text-brand-green-dark border border-brand-green-dark/25' : 'bg-surface-cool text-muted border border-line-cool'}`}>
                                 {isActive ? t('active') : t('disabled')}
                             </span>
                             <span
@@ -121,7 +121,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                             >
                                 {channelLabel}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-100 text-gray-600 border border-gray-200">
+                            <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-100 text-icon-slate border border-icon-slate/25">
                                 {displayRecipientLabel}
                             </span>
                         </div>
@@ -138,7 +138,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                 {notification.body}
                             </p>
                         )}
-                        <div className="flex flex-wrap items-center gap-2 text-[12px] text-gray-400">
+                        <div className="flex flex-wrap items-center gap-2 text-[12px] text-subtle">
                             <span>{t('trigger')}: <span className="font-semibold text-gray-600">{notification.event}</span></span>
                             <span>•</span>
                             <span>{t('to')}: <span className="font-semibold text-gray-600">{displayRecipientLabel}</span></span>
@@ -173,14 +173,14 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                 disabled={isToggling}
                                 onChange={(e) => handleToggleActive(e.target.checked)}
                             />
-                            <div className={`w-10 h-5 rounded-full transition-colors duration-200 ease-in-out ${isActive ? 'bg-[#16A34A]' : 'bg-gray-300'} ${isToggling ? 'opacity-50' : ''}`}></div>
+                            <div className={`w-10 h-5 rounded-full transition-colors duration-200 ease-in-out ${isActive ? 'bg-brand-green' : 'bg-gray-300'} ${isToggling ? 'opacity-50' : ''}`}></div>
                             <div className={`absolute left-0.5 top-0.5 bg-white w-4 h-4 rounded-full transition-all duration-200 ease-in-out transform shadow-sm ${isActive ? 'translate-x-5' : ''}`}></div>
                         </label>
                     )}
                     <button
                         type="button"
                         onClick={() => setIsExpanded(!isExpanded)}
-                        className={`relative w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-200 active:scale-95 ${isExpanded ? 'bg-[#F7F8FA] border-gray-300' : 'bg-white hover:bg-gray-50 border-gray-200'}`}
+                        className={`relative w-8 h-8 rounded-lg border flex items-center justify-center transition-all duration-200 active:scale-95 ${isExpanded ? 'bg-surface-pale border-gray-300' : 'bg-white hover:bg-gray-50 border-gray-200'}`}
                         title={canEdit ? (isExpanded ? t('closeEditor') : t('editTemplate')) : (isExpanded ? t('closeTemplate') : t('viewTemplate'))}
                     >
                         <X className={`absolute w-4 h-4 text-gray-500 transition-all duration-200 ${isExpanded ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-50'}`} />
@@ -192,12 +192,12 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
             {/* Expanded panel: editor, or a read-only view of the same template */}
             {isExpanded && (
                 <div className="border-t border-gray-200">
-                    <div className="p-6 bg-gray-50/50">
+                    <div className="p-3 sm:p-6 bg-gray-50/50">
                         {!canEdit && (
                             <div className="flex flex-col gap-5">
                                 <div>
                                     <h4 className="text-[13px] font-medium text-gray-500 mb-1">{t('recipient')}</h4>
-                                    <p className="text-[14px] text-gray-800">{displayRecipientLabel}</p>
+                                    <p className="text-[14px] text-ink">{displayRecipientLabel}</p>
                                 </div>
                                 {hasSubject && (
                                     <div>
@@ -214,7 +214,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                         {canEdit && (
                             <>
                                 {error && (
-                                    <div className="mb-5 flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-700 text-xs font-medium">
+                                    <div className="mb-5 flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-danger-ink text-xs font-medium">
                                         <AlertCircle className="w-4 h-4 shrink-0" />
                                         <span>{error}</span>
                                     </div>
@@ -225,17 +225,17 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                         <div className="md:col-span-2">
                                             <div className="flex items-center justify-between mb-2">
                                                 <label className="block text-[13px] font-medium text-gray-500">
-                                                    {t('emailSubject')} <span className="text-red-500">*</span>
+                                                    {t('emailSubject')} <span className="text-danger">*</span>
                                                 </label>
                                                 <div className="flex items-center gap-1">
-                                                    <span className="text-[11px] text-gray-400">{t('insert')}</span>
+                                                    <span className="text-[11px] text-subtle">{t('insert')}</span>
                                                     {(placeholders ?? []).map(placeholderToken).map((token) => (
                                                         <button
                                                             key={token}
                                                             type="button"
                                                             disabled={isSaving}
                                                             onClick={() => setSubject((prev) => (prev ? `${prev} ${token}` : token))}
-                                                            className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition-colors disabled:opacity-50"
+                                                            className="px-1.5 py-0.5 rounded text-[10px] font-mono font-medium bg-blue-50 text-icon-blue hover:bg-blue-100 border border-icon-blue/25 transition-colors disabled:opacity-50"
                                                             title={t('insertSubject', { token })}
                                                         >
                                                             {token}
@@ -247,7 +247,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                                 type="text"
                                                 value={subject}
                                                 onChange={(e) => setSubject(e.target.value)}
-                                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-[14px] text-gray-700 focus:outline-none focus:ring-1 focus:ring-[#16A34A] focus:border-[#16A34A]"
+                                                className="w-full bg-white border border-gray-200 rounded-lg px-4 py-2 text-[14px] text-gray-700 focus:outline-none focus:ring-1 focus:ring-brand-green focus:border-brand-green"
                                             />
                                         </div>
                                     )}
@@ -273,7 +273,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                                     type="button"
                                                     onClick={() => setSelectedRecipientId(opt.id)}
                                                     className={`px-4 py-1.5 rounded-full text-[13px] font-medium border transition-colors ${isSelected
-                                                        ? 'bg-[#DCFCE7] text-[#008236] border-[#99E8B5]'
+                                                        ? 'bg-brand-border-soft text-brand-green-dark border-brand-green-dark/25'
                                                         : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50'}`}
                                                 >
                                                     {tx(opt.label)}
@@ -288,7 +288,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                         )}
                     </div>
                     {canEdit && (
-                        <div className="bg-white p-4 px-6 border-t border-gray-200 flex justify-end items-center gap-3">
+                        <div className="bg-white p-4 sm:px-6 border-t border-gray-200 flex flex-wrap justify-end items-center gap-3">
                             <button
                                 type="button"
                                 onClick={handleCancel}
@@ -301,7 +301,7 @@ export function NotificationRow({ notification, isLast, canEdit, onUpdate, place
                                 type="button"
                                 onClick={handleSave}
                                 disabled={isSaving}
-                                className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-[#16A34A] rounded-lg hover:bg-[#10883c] transition-colors disabled:opacity-50"
+                                className="inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white bg-brand-green rounded-lg hover:bg-brand-green-dark transition-colors disabled:opacity-50"
                             >
                                 {isSaving ? (
                                     <>

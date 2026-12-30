@@ -124,10 +124,10 @@ export default function ResponseTemplatesPage() {
         void runRowAction(template, () => updateResponseTemplate(template.template, { is_active: true }));
 
     return (
-        <div className="w-full flex flex-col h-[calc(100vh-230px)] bg-white border border-gray-200 rounded-xl overflow-hidden">
+        <div className="w-full flex flex-col lg:h-[calc(100vh-230px)] bg-white border border-gray-200 rounded-xl overflow-hidden">
 
             {/* Header - Fixed at top */}
-            <div className="flex items-center justify-between p-6 border-b border-gray-200 shrink-0">
+            <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-6 border-b border-gray-200 shrink-0">
                 <div className="relative w-full max-w-md">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden="true" />
                     <input
@@ -136,11 +136,11 @@ export default function ResponseTemplatesPage() {
                         onChange={(e) => setSearchTerm(e.target.value)}
                         placeholder={t('searchPlaceholder')}
                         aria-label={t('searchPlaceholder')}
-                        className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm text-gray-900 focus:outline-none focus:ring-1 focus:ring-[#16A34A] focus:border-[#16A34A] transition-colors placeholder:text-gray-400"
+                        className="w-full pl-10 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-lg text-sm text-ink focus:outline-none focus:ring-1 focus:ring-brand-green focus:border-brand-green transition-colors placeholder:text-subtle"
                     />
                 </div>
 
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                     <CategoryDropdown
                         categories={serviceCategories.map((c) => c.value)}
                         value={selectedCategory}
@@ -151,7 +151,7 @@ export default function ResponseTemplatesPage() {
                         <button
                             type="button"
                             onClick={() => setForm('new')}
-                            className="mt-5 px-4 py-2.5 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors"
+                            className="mt-5 px-4 py-2.5 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-hover transition-colors"
                         >
                             {t('addButton')}
                         </button>
@@ -160,12 +160,12 @@ export default function ResponseTemplatesPage() {
             </div>
 
             {/* Scrollable Area - Flush with edges */}
-            <div className="flex-1 overflow-y-auto [scrollbar-color:#16A34A_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#16A34A] [&::-webkit-scrollbar-thumb]:rounded-full">
-                <div className="p-6">
+            <div className="flex-1 overflow-y-auto [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
+                <div className="p-3 sm:p-6">
                     {/* Info Banner */}
-                    <div className="flex items-center gap-2 bg-[#F0F7FF] border border-[#D6E8FF] rounded-lg p-3 mb-6 shrink-0">
-                        <Info className="w-4 h-4 text-[#1447E6] shrink-0" aria-hidden="true" />
-                        <span className="text-xs font-semibold text-[#1447E6]">{t('banner', { exampleA: '{{ ticket_number }}', exampleB: '{{ officer_name }}' })}</span>
+                    <div className="flex items-center gap-2 bg-notice-wash border border-notice-line rounded-lg p-3 mb-6 shrink-0">
+                        <Info className="w-4 h-4 text-link shrink-0" aria-hidden="true" />
+                        <span className="text-xs font-semibold text-link">{t('banner', { exampleA: '{{ ticket_number }}', exampleB: '{{ officer_name }}' })}</span>
                     </div>
 
                     {actionError && <ErrorAlert className="mb-4">{actionError}</ErrorAlert>}

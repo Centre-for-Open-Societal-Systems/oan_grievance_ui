@@ -68,40 +68,40 @@ export function SLATracker({
     if (isResolved) {
       if (currentStatus.trim().toLowerCase() === 'rejected') {
         return (
-          <span className="px-3 py-1 bg-gray-100 text-gray-700 border border-gray-200 text-xs font-bold rounded-full flex items-center gap-1.5">
+          <span className="px-3 py-1 bg-gray-100 text-icon-slate border border-icon-slate/25 text-xs font-bold rounded-full flex items-center gap-1.5">
             <CheckCircle2 className="h-3.5 w-3.5" /> {tUi("dashboard.overview.statuses.rejected")}
           </span>
         );
       }
       return (
-        <span className="px-3 py-1 bg-green-50 text-green-700 border border-green-200 text-xs font-bold rounded-full flex items-center gap-1.5">
+        <span className="px-3 py-1 bg-green-50 text-brand-green-dark border border-brand-green-dark/25 text-xs font-bold rounded-full flex items-center gap-1.5">
           <CheckCircle2 className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.metSla")}
         </span>
       );
     }
     if (isPaused) {
       return (
-        <span className="px-3 py-1 bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold rounded-full flex items-center gap-1.5">
+        <span className="px-3 py-1 bg-slate-100 text-icon-slate border border-icon-slate/25 text-xs font-bold rounded-full flex items-center gap-1.5">
           <Clock className="h-3.5 w-3.5" /> {t('slaPaused')}
         </span>
       );
     }
     if (isOverdue) {
       return (
-        <span className="px-3 py-1 bg-red-50 text-red-600 border border-red-200 text-xs font-bold rounded-full flex items-center gap-1.5">
+        <span className="px-3 py-1 bg-red-50 text-icon-red border border-icon-red/25 text-xs font-bold rounded-full flex items-center gap-1.5">
           <AlertCircle className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.overdue")}
         </span>
       );
     }
     if (isAtRisk) {
       return (
-        <span className="px-3 py-1 bg-amber-50 text-amber-700 border border-amber-200 text-xs font-bold rounded-full flex items-center gap-1.5">
+        <span className="px-3 py-1 bg-amber text-ink border border-amber text-xs font-bold rounded-full flex items-center gap-1.5">
           <Clock className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.atRisk")}
         </span>
       );
     }
     return (
-      <span className="px-3 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold rounded-full flex items-center gap-1.5">
+      <span className="px-3 py-1 bg-emerald-50 text-brand-green-dark border border-brand-green-dark/25 text-xs font-bold rounded-full flex items-center gap-1.5">
         <CheckCircle2 className="h-3.5 w-3.5" /> {tUi("caseDetailPanel.onTrack")}
       </span>
     );
@@ -109,24 +109,24 @@ export function SLATracker({
 
   const getProgressBarColor = () => {
     if (isResolved) {
-      return currentStatus.trim().toLowerCase() === 'rejected' ? 'bg-gray-400' : 'bg-emerald-600';
+      return currentStatus.trim().toLowerCase() === 'rejected' ? 'bg-gray-400' : 'bg-success';
     }
-    if (isOverdue) return 'bg-red-500';
-    if (isAtRisk) return 'bg-amber-500';
-    return 'bg-[#1E9E49]';
+    if (isOverdue) return 'bg-danger';
+    if (isAtRisk) return 'bg-amber';
+    return 'bg-brand-green-lively';
   };
 
   return (
     <>
-      <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm overflow-hidden">
+      <div className="bg-white rounded-xl border border-line-soft shadow-sm overflow-hidden">
         <div
           className={`flex items-center justify-between p-5 pb-4 border-b ${
             isOverdue ? 'border-red-100' : 'border-gray-100'
           }`}
         >
           <div className="flex items-center gap-2.5">
-            <Timer className={`h-5 w-5 ${isOverdue ? 'text-red-500' : 'text-indigo-600'}`} />
-            <h3 className="text-md font-bold text-gray-900">{tUi("caseDetailPanel.slaTracker")}</h3>
+            <Timer className={`h-5 w-5 ${isOverdue ? 'text-danger' : 'text-indigo-600'}`} />
+            <h3 className="text-md font-bold text-ink">{tUi("caseDetailPanel.slaTracker")}</h3>
           </div>
           {getStatusBadge()}
         </div>
@@ -136,7 +136,7 @@ export function SLATracker({
             <span>{tUi("caseDetailPanel.slaConsumed")}</span>
             <span
               className={`font-bold ${
-                isOverdue ? 'text-red-600' : isAtRisk ? 'text-amber-600' : 'text-gray-900'
+                isOverdue ? 'text-danger' : isAtRisk ? 'text-ink' : 'text-ink'
               }`}
             >
               {consumedPercent}%
@@ -153,16 +153,16 @@ export function SLATracker({
           <div className="flex gap-3 mb-5">
             <div className="flex-1 bg-gray-50 rounded-lg px-3 py-2 text-center border border-gray-200/80">
               <div className="text-xs font-medium text-gray-500">{tUi("dashboard.overview.submitted")}</div>
-              <div className="text-sm font-bold text-gray-900 truncate">{submittedDate}</div>
+              <div className="text-sm font-bold text-ink truncate">{submittedDate}</div>
             </div>
             <div
               className={`flex-1 rounded-lg px-3 py-2 text-center border ${
                 isOverdue
-                  ? 'bg-red-50/60 border-red-100 text-red-600'
-                  : 'bg-gray-50 border-gray-200/80 text-gray-900'
+                  ? 'bg-red-50/60 border-red-100 text-danger-ink'
+                  : 'bg-gray-50 border-gray-200/80 text-ink'
               }`}
             >
-              <div className={`text-xs font-medium ${isOverdue ? 'text-red-500' : 'text-gray-500'}`}>
+              <div className={`text-xs font-medium ${isOverdue ? 'text-danger' : 'text-gray-500'}`}>
                 {tUi("caseDetailPanel.dueDate")}
               </div>
               <div className="text-sm font-bold truncate">{isPaused ? t('slaOnHold') : dueDate}</div>
@@ -172,7 +172,7 @@ export function SLATracker({
           {autoCloseDate && (
             <div className="-mt-2 mb-5 rounded-lg border border-slate-200/80 bg-slate-50 px-3 py-2 text-center">
               <div className="text-xs font-medium text-gray-500">{t('slaClosesOn')}</div>
-              <div className="text-sm font-bold text-gray-900">{autoCloseDate}</div>
+              <div className="text-sm font-bold text-ink">{autoCloseDate}</div>
             </div>
           )}
 
@@ -189,7 +189,7 @@ export function SLATracker({
               className={`w-full py-2.5 font-bold rounded-lg transition-colors flex items-center justify-center gap-2 shadow-xs text-sm ${
                 activeDeferral
                   ? 'bg-blue-600 hover:bg-blue-700 text-white'
-                  : 'bg-[#1ca848] hover:bg-[#1a9c42] text-white'
+                  : 'bg-brand-green-vivid hover:bg-brand-green-fresh text-white'
               }`}
             >
               <CalendarClock className="h-4 w-4" /> 

@@ -88,10 +88,10 @@ describe('mapDashboardCharts', () => {
     });
 
     expect(statusDistribution).toEqual([
-      { name: 'Submitted', value: 64, color: '#0ea5e9' },
-      { name: 'Rejected', value: 2, color: '#dc2626' },
-      { name: 'Something New', value: 1, color: '#9ca3af' },
-      { name: 'in_progress', value: 5, color: '#16a34a' },
+      { name: 'Submitted', value: 64, color: 'var(--color-sky)' },
+      { name: 'Rejected', value: 2, color: 'var(--color-danger)' },
+      { name: 'Something New', value: 1, color: 'var(--color-subtle)' },
+      { name: 'in_progress', value: 5, color: 'var(--color-brand-green)' },
     ]);
   });
 
@@ -238,6 +238,6 @@ describe('the Duplicates card', () => {
   it('gives the Duplicate status its own colour', () => {
     const stats = mapDashboardCharts({ ...NO_CHARTS, grvStatusDistribution: [{ status: 'Duplicate', count: 3 }] });
 
-    expect(stats.statusDistribution?.[0]?.color).toBe('#64748b');
+    expect(stats.statusDistribution?.[0]?.color).toBe('var(--color-muted-cool)');
   });
 });

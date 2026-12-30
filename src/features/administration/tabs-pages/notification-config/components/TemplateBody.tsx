@@ -16,20 +16,20 @@ const PLACEHOLDER_TOKEN = /((?<!\{)\{\w+\}(?!\}))/;
 /** Read-only template text, with each placeholder marked up instead of printed raw. */
 export function TemplateText({ value, placeholders = [] }: { value: string; placeholders?: PlaceholderItem[] }) {
     const t = useTranslations('admin.notifications');
-    if (!value) return <p className="text-[14px] text-gray-800">—</p>;
+    if (!value) return <p className="text-[14px] text-ink">—</p>;
 
     const allPlaceholders = placeholders;
     const exampleLabel = (example: string) => t('placeholderExample', { example });
 
     return (
-        <p className="text-[14px] text-gray-800 leading-relaxed whitespace-pre-wrap">
+        <p className="text-[14px] text-ink leading-relaxed whitespace-pre-wrap">
             {value.split(PLACEHOLDER_TOKEN).map((part, index) => {
                 if (index % 2 === 0) return part;
                 const placeholder = allPlaceholders.find((v) => placeholderToken(v) === part);
                 return (
                     <span
                         key={index}
-                        className="inline-flex px-1.5 rounded-md text-[12px] font-mono font-medium bg-blue-50 text-blue-700 border border-blue-200"
+                        className="inline-flex px-1.5 rounded-md text-[12px] font-mono font-medium bg-blue-50 text-icon-blue border border-icon-blue/25"
                         title={placeholder ? placeholderTitle(placeholder, exampleLabel) : undefined}
                     >
                         {part}
@@ -87,7 +87,7 @@ export function TemplateBody({ value, onChange, disabled = false, placeholders =
                 <label className="block text-[13px] font-medium text-gray-500">
                     {t('templateBody')}
                 </label>
-                <div className="flex items-center gap-1.5 text-xs text-gray-400">
+                <div className="flex items-center gap-1.5 text-xs text-subtle">
                     <Tag className="w-3 h-3" />
                     <span>{t('clickToInsert')}</span>
                 </div>
@@ -95,7 +95,7 @@ export function TemplateBody({ value, onChange, disabled = false, placeholders =
 
             <div className="flex flex-wrap items-center gap-1.5 mb-3">
                 {allPlaceholders.length === 0 && (
-                    <span className="text-xs text-gray-400">{t('noVariables')}</span>
+                    <span className="text-xs text-subtle">{t('noVariables')}</span>
                 )}
                 {allPlaceholders.map((v) => {
                     const token = placeholderToken(v);
@@ -105,7 +105,7 @@ export function TemplateBody({ value, onChange, disabled = false, placeholders =
                             type="button"
                             onClick={() => handleInsert(token)}
                             disabled={disabled}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-blue-50 text-blue-700 hover:bg-blue-100 hover:text-blue-900 border border-blue-200 transition-colors disabled:opacity-50"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-mono font-medium bg-blue-50 text-icon-blue hover:bg-blue-100 hover:text-blue-900 border border-icon-blue/25 transition-colors disabled:opacity-50"
                             title={placeholderTitle(v, exampleLabel)}
                         >
                             <span>{token}</span>
@@ -119,7 +119,7 @@ export function TemplateBody({ value, onChange, disabled = false, placeholders =
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 disabled={disabled}
-                className="w-full bg-white border border-gray-200 rounded-lg p-4 text-[14px] text-gray-700 min-h-48 focus:outline-none focus:ring-1 focus:ring-[#16A34A] focus:border-[#16A34A] resize-y leading-relaxed disabled:bg-gray-50 disabled:text-gray-400"
+                className="w-full bg-white border border-gray-200 rounded-lg p-4 text-[14px] text-gray-700 min-h-48 focus:outline-none focus:ring-1 focus:ring-brand-green focus:border-brand-green resize-y leading-relaxed disabled:bg-gray-50 disabled:text-gray-400"
                 placeholder={t('bodyPlaceholder')}
             />
         </div>

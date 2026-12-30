@@ -224,11 +224,11 @@ export function CaseManagement({
   };
 
   return (
-    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-sm flex flex-col">
+    <div className="bg-white rounded-xl border border-line-soft shadow-sm flex flex-col">
       {/* Header spanning full width */}
       <div className="flex items-center gap-3 p-5 border-b border-gray-200 bg-white rounded-t-xl">
         <User className="h-6 w-6 text-blue-700 fill-blue-700" />
-        <h3 className="text-md font-bold text-[#141F2B]">{tUi("caseDetailPanel.caseManagement")}</h3>
+        <h3 className="text-md font-bold text-ink-night">{tUi("caseDetailPanel.caseManagement")}</h3>
       </div>
 
       {/* Content Area */}
@@ -237,14 +237,14 @@ export function CaseManagement({
           <div
             className={`flex items-start gap-2 p-2.5 rounded-lg text-xs font-medium ${
               feedback.type === 'success'
-                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                : 'bg-red-50 text-red-800 border border-red-200'
+                ? 'bg-emerald-50 text-brand-green-dark border border-brand-green-dark/25'
+                : 'bg-red-50 text-icon-red border border-icon-red/25'
             }`}
           >
             {feedback.type === 'success' ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
             ) : (
-              <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+              <AlertCircle className="h-4 w-4 text-danger shrink-0" />
             )}
             <span className="min-w-0 break-words [overflow-wrap:anywhere]">{tx(feedback.message)}</span>
           </div>
@@ -271,15 +271,15 @@ export function CaseManagement({
         {resolvedIsTerminal ? (
           <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.category")}</span>
-              <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
+              <span className="text-[13px] font-semibold text-brand-green-deep">{tUi("reviewPopups.category")}</span>
+              <div className="w-full border border-icon-slate/25 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-ink font-medium">
                 {initialCategory || tx('None')}
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
-              <span className="text-[13px] font-semibold text-[#1B362D]">{tUi("reviewPopups.officer")}</span>
-              <div className="w-full border border-gray-200 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-gray-900 font-medium">
+              <span className="text-[13px] font-semibold text-brand-green-deep">{tUi("reviewPopups.officer")}</span>
+              <div className="w-full border border-icon-slate/25 bg-gray-50/80 rounded-lg px-3 py-2.5 text-sm text-ink font-medium">
                 {officerOptions.find((o) => o.value === initialOfficer)?.label || (initialOfficer ? assignedOfficerLabel : tx('Unassigned'))}
               </div>
             </div>
@@ -291,7 +291,7 @@ export function CaseManagement({
         ) : canManageCase ? (
           <>
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={categorySelectId} className="text-[13px] font-semibold text-[#1B362D]">
+              <label htmlFor={categorySelectId} className="text-[13px] font-semibold text-brand-green-deep">
                 {tUi("reviewPopups.category")}
               </label>
               <AnimatedSelect
@@ -305,7 +305,7 @@ export function CaseManagement({
 
             {isCategoryChange && (
               <div className="flex flex-col gap-1.5">
-                <label htmlFor={grievanceTypeSelectId} className="text-[13px] font-semibold text-[#1B362D]">
+                <label htmlFor={grievanceTypeSelectId} className="text-[13px] font-semibold text-brand-green-deep">
                   {t('grievanceType')}
                 </label>
                 <AnimatedSelect
@@ -320,7 +320,7 @@ export function CaseManagement({
             )}
 
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={officerSelectId} className="text-[13px] font-semibold text-[#1B362D]">
+              <label htmlFor={officerSelectId} className="text-[13px] font-semibold text-brand-green-deep">
                 {tUi("caseDetailPanel.officerOptional")}
               </label>
               <AnimatedSelect
@@ -335,12 +335,12 @@ export function CaseManagement({
 
             {/* Reason for Reassignment (visible when category is modified) */}
             {isReassignment && (
-              <div className="flex flex-col gap-1.5 p-3 bg-amber-50/70 border border-amber-200 rounded-lg">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-amber-900">
-                  <RefreshCw className="h-3.5 w-3.5 text-amber-700" />
+              <div className="flex flex-col gap-1.5 p-3 bg-amber border border-amber rounded-lg">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-ink">
+                  <RefreshCw className="h-3.5 w-3.5 text-ink" />
                   <span id="reassign-justification-label">{tUi("caseDetailPanel.reassignmentJustification")}</span>
                 </div>
-                <p className="text-[11px] text-amber-700 leading-tight">
+                <p className="text-[11px] text-ink leading-tight">
                   {tUi("caseDetailPanel.juniorOfficerReassignmentRequestsWill")}
                 </p>
                 <textarea
@@ -351,7 +351,7 @@ export function CaseManagement({
                   aria-describedby="reassign-reason-count"
                   onChange={(e) => setReassignReason(e.target.value)}
                   placeholder={tUi("caseDetailPanel.provideJustificationForRoutingTo")}
-                  className="w-full mt-1 border border-amber-200 rounded-md p-2 text-xs text-gray-800 bg-white focus:outline-none focus:ring-1 focus:ring-amber-500 resize-none"
+                  className="w-full mt-1 border border-amber rounded-md p-2 text-xs text-ink bg-white focus:outline-none focus:ring-1 focus:ring-amber resize-none"
                 />
                 <CharacterCounter id="reassign-reason-count" count={reassignReason.length} max={REASON_MAX_LENGTH} className="text-right" />
               </div>
@@ -361,7 +361,7 @@ export function CaseManagement({
               type="button"
               disabled={isSaving || (isCategoryChange && isLoadingOfficers)}
               onClick={handleSave}
-              className="w-full py-2.5 bg-[#1E9E49] hover:bg-[#18803B] text-white font-bold text-sm rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-xs mt-1 cursor-pointer disabled:opacity-60"
+              className="w-full py-2.5 bg-brand-green-lively hover:bg-brand-green-forest text-white font-bold text-sm rounded-lg transition-all duration-200 flex items-center justify-center gap-2 shadow-xs mt-1 cursor-pointer disabled:opacity-60"
             >
               {isSaving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
               {isSaving ? tx('Saving…') : isReassignment ? tx('Submit Reassignment Request') : tx('Save Changes')}

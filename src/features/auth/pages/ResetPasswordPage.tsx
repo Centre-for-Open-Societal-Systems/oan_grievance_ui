@@ -5,7 +5,7 @@ import { ResetPasswordForm } from '@/features/auth/components/ResetPasswordForm'
 
 export default function ResetPasswordPage() {
   return (
-    <PortalShell badge="Grievance Portal" backHref="/login">
+    <PortalShell badge="Access to Grievance" backHref="/login">
       <ResetPasswordForm />
     </PortalShell>
   );

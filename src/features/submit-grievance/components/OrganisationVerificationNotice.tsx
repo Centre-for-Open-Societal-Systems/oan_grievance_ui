@@ -28,7 +28,7 @@ export function OrganisationVerificationNotice({ organisation, unregisteredKind 
   if (!organisation) {
     if (!unregisteredKind) return null;
     return (
-      <div role="status" className="flex items-start gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
+      <div role="status" className="flex items-start gap-3 rounded-xl border border-amber bg-amber px-4 py-3 text-sm text-ink">
         <Clock className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
         <div>
           <p className="font-semibold">{t("unregisteredTitle")}</p>
@@ -44,7 +44,7 @@ export function OrganisationVerificationNotice({ organisation, unregisteredKind 
 
   const suspended = organisation.status === "Suspended";
   const Icon = suspended ? PauseCircle : Clock;
-  const tone = suspended ? "border-red-200 bg-red-50 text-red-800" : "border-amber-200 bg-amber-50 text-amber-900";
+  const tone = suspended ? "border-icon-red/25 bg-red-50 text-icon-red" : "border-amber bg-amber text-ink";
 
   return (
     <div role="status" className={`flex items-start gap-3 rounded-xl border px-4 py-3 text-sm ${tone}`}>

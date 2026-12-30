@@ -19,7 +19,7 @@ import { useTranslations } from "next-intl";
 import { useText } from '@/i18n/useText';
 
 const INPUT_CLASS =
-  'w-full pl-10 pr-12 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm';
+  'w-full pl-10 pr-12 py-3 bg-white border border-line-strong rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm';
 
 type ResetField = 'resetKey' | 'newPassword' | 'confirmPassword';
 
@@ -145,7 +145,7 @@ export function ResetPasswordForm() {
   return (
     <div className="max-w-[460px] mx-auto w-full flex-grow flex flex-col justify-center">
       <div className="text-center mb-8">
-        <h2 className="text-4xl font-extrabold text-gray-900 mb-4 tracking-tight">{tUi("auth.resetPassword")}</h2>
+        <h2 className="text-4xl font-extrabold text-ink mb-4 tracking-tight">{tUi("auth.resetPassword")}</h2>
         <p className="text-gray-500 text-lg font-medium leading-relaxed px-4">
           {tUi("auth.enterTheKeyFromYour")}
         </p>
@@ -160,7 +160,7 @@ export function ResetPasswordForm() {
             {tUi("auth.resetKey")}
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle">
               <KeyRound className="w-5 h-5" />
             </span>
             <input
@@ -182,7 +182,7 @@ export function ResetPasswordForm() {
             {tUi("auth.newPassword")}
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle">
               <Lock className="w-5 h-5" />
             </span>
             <input
@@ -198,7 +198,7 @@ export function ResetPasswordForm() {
               type="button"
               onClick={() => setShowPassword((shown) => !shown)}
               aria-label={showPassword ? tx('Hide password') : tx('Show password')}
-              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9CA3AF] hover:text-[#4B5563] transition-colors"
+              className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-subtle hover:text-ink-soft transition-colors"
             >
               {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
             </button>
@@ -211,7 +211,7 @@ export function ResetPasswordForm() {
             {tUi("auth.confirmNewPassword")}
           </label>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-subtle">
               <Lock className="w-5 h-5" />
             </span>
             <input
@@ -236,7 +236,7 @@ export function ResetPasswordForm() {
 
       <p className="text-center text-gray-600 font-medium">
         {tx('Remembered it?')}{' '}
-        <Link href="/login" className="text-[#16A34A] hover:text-[#15803d] font-bold">
+        <Link href="/login" className="text-brand-green hover:text-brand-green-hover font-bold">
           {tUi("auth.backToSignIn")}
         </Link>
       </p>

@@ -175,8 +175,8 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
         className="bg-white rounded-xl shadow-xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
       >
         <div className="px-6 py-5 border-b border-gray-200 flex justify-between items-center">
-          <h2 id="edit-nodal-officer-title" className="text-xl font-bold text-gray-900">{t('editTitle', { tab: tabLabel ?? t('officerFallback') })}</h2>
-          <button type="button" onClick={onClose} disabled={isSubmitting} className="text-gray-400 hover:text-red-500 transition-all duration-300 p-1.5 rounded-full hover:bg-red-50 hover:rotate-90 hover:scale-110 disabled:opacity-50">
+          <h2 id="edit-nodal-officer-title" className="text-xl font-bold text-ink">{t('editTitle', { tab: tabLabel ?? t('officerFallback') })}</h2>
+          <button type="button" onClick={onClose} disabled={isSubmitting} className="text-gray-400 hover:text-danger-ink transition-all duration-300 p-1.5 rounded-full hover:bg-red-50 hover:rotate-90 hover:scale-110 disabled:opacity-50">
             <X size={20} />
           </button>
         </div>
@@ -185,12 +185,12 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
         <form className="contents" onSubmit={(e) => { e.preventDefault(); void handleSave(); }} noValidate>
           <div className="p-8 overflow-y-auto min-h-0 flex-1 flex flex-col gap-6">
             {formError && (
-              <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{formError}</div>
+              <div className="px-4 py-3 rounded-lg bg-red-50 border border-red-200 text-sm text-danger-ink">{formError}</div>
             )}
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
               <div className="flex flex-col gap-1 md:col-span-2 border border-gray-200 bg-gray-50 rounded-lg px-4 py-2.5">
-                <p className="text-sm font-semibold text-gray-900">{officer.name}</p>
+                <p className="text-sm font-semibold text-ink">{officer.name}</p>
                 <p className="text-xs text-gray-500">
                   {officer.email}
                   {officer.phone && officer.phone !== '-' ? ` · ${officer.phone}` : ''}
@@ -199,7 +199,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
 
               {!isReviewer && (
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="edit-officer-designation" className="text-sm font-bold text-gray-900">
+                  <label htmlFor="edit-officer-designation" className="text-sm font-bold text-ink">
                     {t('designation')}
                   </label>
                   <AnimatedSelect
@@ -214,7 +214,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
 
               {!isReviewer && areaLevel && (
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="edit-officer-location" className="text-sm font-bold text-gray-900">
+                  <label htmlFor="edit-officer-location" className="text-sm font-bold text-ink">
                     {t(`area${areaLevel}`)}
                   </label>
                   <AreaSelect
@@ -227,7 +227,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
               )}
 
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-bold text-gray-900">
+                <label className="text-sm font-bold text-ink">
                   {t('statusLabel')} <RequiredMark />
                 </label>
                 <AnimatedSelect
@@ -240,7 +240,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
 
               {supervisorLevel && (
                 <div className="flex flex-col gap-2">
-                  <label htmlFor="edit-officer-reports-to" className="text-sm font-bold text-gray-900">{t('reportsTo', { supervisor: supervisorLabel ?? '' })}</label>
+                  <label htmlFor="edit-officer-reports-to" className="text-sm font-bold text-ink">{t('reportsTo', { supervisor: supervisorLabel ?? '' })}</label>
                   <ReportsToSelect
                     id="edit-officer-reports-to"
                     options={supervisorOptions}
@@ -260,7 +260,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
             </div>
 
             <div className="flex flex-col gap-2">
-              <span id={`${CATEGORIES_ID}-label`} className="text-sm font-bold text-gray-900">
+              <span id={`${CATEGORIES_ID}-label`} className="text-sm font-bold text-ink">
                 {t('serviceCategories')} <RequiredMark />
               </span>
               <div
@@ -282,7 +282,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
               </div>
               {categoriesError && <FieldError id={errorIdFor(CATEGORIES_ID)}>{categoriesError}</FieldError>}
               {formError?.toLowerCase().includes('category assignment') && (
-                <p className="text-xs text-red-600">{formError}</p>
+                <p className="text-xs text-danger">{formError}</p>
               )}
             </div>
 
@@ -290,7 +290,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
               {!isIssuingPassword ? (
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex flex-col">
-                    <span className="text-sm font-bold text-gray-900">{t('signIn')}</span>
+                    <span className="text-sm font-bold text-ink">{t('signIn')}</span>
                     <span className="text-xs text-gray-500">
                       {officer.mustChangePassword
                         ? t('awaitingFirstSignInNote')
@@ -308,7 +308,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
                 </div>
               ) : (
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-bold text-gray-900">{t('newTempPasswordLabel')}</label>
+                  <label className="text-sm font-bold text-ink">{t('newTempPasswordLabel')}</label>
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
@@ -319,7 +319,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
                       }}
                       aria-invalid={tempPasswordError ? true : undefined}
                       placeholder={t('tempPasswordPlaceholder')}
-                      className={`flex-1 border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-700 placeholder:text-gray-400 transition-colors bg-white ${INVALID_INPUT_STYLES}`}
+                      className={`flex-1 border border-gray-200 rounded-lg px-4 py-2.5 text-sm font-mono text-gray-700 placeholder:text-subtle transition-colors bg-white ${INVALID_INPUT_STYLES}`}
                     />
                     <button
                       type="button"
@@ -338,12 +338,12 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
                       aria-label={t('copyPassword')}
                       className="p-2.5 border border-gray-200 rounded-lg text-gray-500 hover:bg-white hover:text-gray-700 transition-colors"
                     >
-                      {isPasswordCopied ? <Check size={16} className="text-[#16A34A]" /> : <Copy size={16} />}
+                      {isPasswordCopied ? <Check size={16} className="text-brand-green" /> : <Copy size={16} />}
                     </button>
                   </div>
-                  {tempPasswordError && <p className="text-xs text-red-600">{tempPasswordError}</p>}
-                  {passwordIssuedMessage && <p className="text-xs text-[#16A34A] font-medium">{passwordIssuedMessage}</p>}
-                  <p className="text-xs text-gray-400">
+                  {tempPasswordError && <p className="text-xs text-danger">{tempPasswordError}</p>}
+                  {passwordIssuedMessage && <p className="text-xs text-brand-green font-medium">{passwordIssuedMessage}</p>}
+                  <p className="text-xs text-subtle">
                     {t('passwordNote')}
                   </p>
                   <div className="flex justify-end gap-2 mt-1">
@@ -359,7 +359,7 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
                         type="button"
                         onClick={() => void handleIssuePassword()}
                         disabled={isSubmittingPassword}
-                        className="px-4 py-2 text-xs font-bold text-white bg-[#16A34A] hover:bg-[#15803d] rounded-lg transition-colors disabled:opacity-60"
+                        className="px-4 py-2 text-xs font-bold text-white bg-brand-green hover:bg-brand-green-hover rounded-lg transition-colors disabled:opacity-60"
                       >
                         {isSubmittingPassword ? t('issuing') : t('issuePassword')}
                       </button>
@@ -371,13 +371,13 @@ export function EditNodalOfficerModal({ isOpen, onClose, officer, role, level, s
           </div>
 
           <div className="px-8 py-5 flex justify-end gap-4 mt-4 border-t border-gray-100">
-            <button type="button" onClick={onClose} disabled={isSubmitting} className="px-8 py-2.5 border border-[#1e293b] text-[#1e293b] rounded-lg text-sm font-bold hover:bg-gray-50 transition-colors disabled:opacity-50">
+            <button type="button" onClick={onClose} disabled={isSubmitting} className="px-8 py-2.5 border border-ink-slate text-ink-slate rounded-lg text-sm font-bold hover:bg-gray-50 transition-colors disabled:opacity-50">
               {t('cancel')}
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2.5 bg-[#16A34A] hover:bg-[#15803d] text-white rounded-lg text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-60"
+              className="px-6 py-2.5 bg-brand-green hover:bg-brand-green-hover text-white rounded-lg text-sm font-bold flex items-center gap-2 transition-colors disabled:opacity-60"
             >
               <Save size={18} />
               {isSubmitting ? t('saving') : t('saveChanges')}

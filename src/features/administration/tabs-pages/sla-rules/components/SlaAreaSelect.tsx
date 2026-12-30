@@ -55,7 +55,7 @@ function AreaLevelSelect({
         </select>
       </label>
       {isError ? (
-        <span role="alert" className="text-red-600">
+        <span role="alert" className="text-danger">
           {t('areaLoadFailed')}{' '}
           <button type="button" onClick={refetch} className="underline font-semibold">{t('retry')}</button>
         </span>
@@ -116,7 +116,7 @@ export function SlaAreaSelect({ value, onChange, disabled, className }: SlaAreaS
   return (
     <div className="flex flex-col gap-2">
       {lookup === 'failed' && (
-        <p role="alert" className="text-xs text-red-600">
+        <p role="alert" className="text-xs text-danger">
           {t('areaLookupFailed', { area: initial })}{' '}
           <button
             type="button"

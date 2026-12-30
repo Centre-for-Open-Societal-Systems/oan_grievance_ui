@@ -88,7 +88,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-2">
               <CalendarClock className="h-5 w-5 text-indigo-600" />
-              <h2 className="text-md font-bold text-gray-900">{tUi("caseDetailPanel.deferSla")}</h2>
+              <h2 className="text-md font-bold text-ink">{tUi("caseDetailPanel.deferSla")}</h2>
             </div>
             <p className="text-sm text-gray-500">{tUi("caseDetailPanel.requiresSupervisorApproval")}</p>
           </div>
@@ -105,22 +105,22 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
         <div className="p-6 flex flex-col gap-5 overflow-y-auto max-h-[70vh]">
           {/* Feedback Messages */}
           {successMsg && (
-            <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm rounded-lg font-medium">
-              <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
+            <div className="flex items-center gap-2 p-3 bg-emerald-50 border border-emerald-200 text-brand-green-dark text-sm rounded-lg font-medium">
+              <CheckCircle2 className="h-4 w-4 text-success shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}
 
           {errorMsg && (
-            <div className="flex items-center gap-2 p-3 bg-red-50 border border-red-200 text-red-800 text-sm rounded-lg font-medium">
-              <AlertCircle className="h-4 w-4 text-red-600 shrink-0" />
+            <div className="flex items-center gap-2 p-3 bg-red-50 border border-icon-red/25 text-red-800 text-sm rounded-lg font-medium">
+              <AlertCircle className="h-4 w-4 text-danger shrink-0" />
               <span>{tx(errorMsg)}</span>
             </div>
           )}
 
           {/* Reason */}
           <div className="flex flex-col gap-2">
-            <label htmlFor="defer-reason" className="text-sm font-bold text-gray-700">{tUi("caseDetailPanel.reasonForDeferral")} <span className="text-gray-400 font-normal">{tx('(min. 20 characters)')}</span></label>
+            <label htmlFor="defer-reason" className="text-sm font-bold text-icon-slate">{tUi("caseDetailPanel.reasonForDeferral")} <span className="text-subtle font-normal">{tx('(min. 20 characters)')}</span></label>
             <textarea
               id="defer-reason"
               rows={3}
@@ -129,7 +129,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
               aria-describedby="defer-reason-count"
               onChange={(e) => setReason(e.target.value)}
               placeholder={tUi("caseDetailPanel.describeWhyTheSlaRequires")}
-              className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-gray-50/50 resize-none"
+              className="w-full border border-gray-200 rounded-lg p-3 text-sm text-gray-700 focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-gray-50/50 resize-none"
             />
             <div className={`text-[11px] font-bold ${reason.trim().length < 20 ? 'text-amber-500' : 'text-emerald-500'}`}>
               {tx('{count} / 20 minimum characters', { count: reason.trim().length })}
@@ -146,7 +146,7 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
               max={30}
               value={days}
               onChange={(e) => setDays(e.target.value)}
-              className="w-full border border-gray-200 rounded-lg p-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 bg-gray-50/50"
+              className="w-full border border-gray-200 rounded-lg p-3 py-2.5 text-sm text-gray-700 focus:outline-none focus:border-success focus:ring-1 focus:ring-success bg-gray-50/50"
             />
             <div className="text-[11px] text-gray-500">
               {tUi("caseDetailPanel.maximum30AdditionalDaysSubject")}
@@ -154,8 +154,8 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
           </div>
 
           {/* Warning */}
-          <div className="mt-2 flex items-start gap-3 p-4 bg-amber-50 rounded-lg border border-amber-200/60 text-sm text-amber-800">
-            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-600 mt-0.5" />
+          <div className="mt-2 flex items-start gap-3 p-4 bg-amber rounded-lg border border-amber text-sm text-ink">
+            <AlertTriangle className="h-5 w-5 shrink-0 text-ink mt-0.5" />
             <p className="leading-relaxed">
               {tUi("caseDetailPanel.deferralRequestsAreLoggedIn")}
             </p>
@@ -178,8 +178,8 @@ export function DeferSLAPopup({ onDefer, onClose, onSuccess }: DeferSLAPopupProp
             disabled={!isFormValid || isSubmitting}
             className={`px-6 py-2.5 text-white font-bold rounded-lg flex items-center gap-2 transition-all shadow-sm ${
               isFormValid && !isSubmitting
-                ? 'bg-[#1ca848] hover:bg-[#1a9c42] cursor-pointer'
-                : 'bg-[#8ED1A1] cursor-not-allowed opacity-75'
+                ? 'bg-brand-green-vivid hover:bg-brand-green-fresh cursor-pointer'
+                : 'bg-brand-green-disabled cursor-not-allowed opacity-75'
             }`}
           >
             {isSubmitting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}

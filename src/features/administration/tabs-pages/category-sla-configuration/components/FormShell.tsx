@@ -5,10 +5,10 @@ import { X } from 'lucide-react';
 import { useText } from '@/i18n/useText';
 
 export const inputClass = (hasError?: boolean) =>
-  `w-full border rounded-lg px-3 py-2.5 text-sm text-gray-900 bg-white focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-500 ${
+  `w-full border rounded-lg px-3 py-2.5 text-sm text-ink bg-white focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-500 ${
     hasError
-      ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-      : 'border-gray-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
+      ? 'border-danger focus:border-danger focus:ring-1 focus:ring-danger'
+      : 'border-gray-300 focus:border-success focus:ring-1 focus:ring-success'
   }`;
 
 interface FieldProps {
@@ -29,11 +29,11 @@ export function Field({ label, required, error, hint, children }: FieldProps) {
     <div className="flex flex-col gap-1.5">
       <label htmlFor={id} className="text-sm font-semibold text-gray-700">
         {tx(label)}
-        {required && <span className="text-red-600"> *</span>}
+        {required && <span className="text-danger"> *</span>}
       </label>
       {children(id, note ? noteId : undefined)}
       {note && (
-        <p id={noteId} className={`text-xs ${error ? 'text-red-600' : 'text-gray-500'}`}>
+        <p id={noteId} className={`text-xs ${error ? 'text-danger' : 'text-gray-500'}`}>
           {note}
         </p>
       )}
@@ -76,12 +76,12 @@ export function FormShell({ title, closeLabel, onClose, wide = false, children }
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 id={titleId} className="text-lg font-bold text-gray-900">{title}</h2>
+          <h2 id={titleId} className="text-lg font-bold text-ink">{title}</h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={closeLabel}
-            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-success"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>

@@ -133,18 +133,18 @@ export function NotificationBell() {
   };
 
   return (
-    <div ref={containerRef} className="relative ml-2">
+    <div ref={containerRef} className="relative sm:ml-2">
       <button
         ref={buttonRef}
         type="button"
         onClick={() => setIsOpen((open) => !open)}
         aria-label={unread > 0 ? t("unreadLabel", { count: unread }) : t("label")}
         aria-expanded={isOpen}
-        className="relative text-slate-500 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800/40 rounded transition-colors"
+        className="relative text-slate-500 hover:text-slate-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-dark/40 rounded transition-colors"
       >
         <Bell className="w-[22px] h-[22px] fill-slate-500" />
         {unread > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 border-2 border-white text-[10px] font-bold leading-[14px] text-white text-center">
+          <span className="absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-danger border-2 border-white text-[10px] font-bold leading-[14px] text-white text-center">
             {unread > 9 ? "9+" : unread}
           </span>
         )}
@@ -154,16 +154,16 @@ export function NotificationBell() {
         <div
           role="region"
           aria-label={t("label")}
-          className="absolute right-0 mt-3 w-80 max-w-[calc(100vw-2rem)] bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden"
+          className="max-sm:fixed max-sm:inset-x-4 max-sm:top-[68px] sm:absolute sm:right-0 sm:mt-3 sm:w-80 bg-white border border-gray-200 rounded-xl shadow-lg z-50 overflow-hidden"
         >
           <div className="flex items-center justify-between px-4 py-3 border-b border-gray-100">
-            <h2 className="text-sm font-bold text-gray-900">{t("title")}</h2>
+            <h2 className="text-sm font-bold text-ink">{t("title")}</h2>
             <div className="flex items-center gap-3">
               {unread > 0 && (
                 <button
                   type="button"
                   onClick={handleMarkAll}
-                  className="text-xs font-semibold text-[#16A34A] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800/40 rounded"
+                  className="text-xs font-semibold text-brand-green hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-dark/40 rounded"
                 >
                   {t("markAllRead")}
                 </button>
@@ -172,7 +172,7 @@ export function NotificationBell() {
                 <button
                   type="button"
                   onClick={handleClearAll}
-                  className="text-xs font-semibold text-gray-500 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800/40 rounded"
+                  className="text-xs font-semibold text-gray-500 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-dark/40 rounded"
                 >
                   {t("clearAll")}
                 </button>
@@ -193,13 +193,13 @@ export function NotificationBell() {
                     className="w-full text-left pl-4 pr-10 py-3 hover:bg-gray-50 focus:outline-none focus-visible:bg-gray-50"
                   >
                     <span className="flex items-start gap-2">
-                      {!item.read && <span aria-hidden="true" className="mt-1.5 w-2 h-2 rounded-full bg-[#16A34A] shrink-0" />}
+                      {!item.read && <span aria-hidden="true" className="mt-1.5 w-2 h-2 rounded-full bg-brand-green shrink-0" />}
                       <span className="min-w-0">
-                        <span className={`block text-sm text-gray-900 ${item.read ? "font-medium" : "font-bold"}`}>{item.subject}</span>
+                        <span className={`block text-sm text-ink ${item.read ? "font-medium" : "font-bold"}`}>{item.subject}</span>
                         {plainText(item.message) && (
                           <span className="block text-xs text-gray-600 mt-0.5 line-clamp-3">{plainText(item.message)}</span>
                         )}
-                        <span className="block text-xs text-gray-400 mt-0.5">
+                        <span className="block text-xs text-subtle mt-0.5">
                           {format.relativeTime(new Date(item.created_at))}
                         </span>
                       </span>
@@ -209,7 +209,7 @@ export function NotificationBell() {
                     type="button"
                     onClick={() => void handleDelete(item)}
                     aria-label={t("delete", { subject: item.subject })}
-                    className="absolute top-2 right-2 p-1 rounded text-gray-400 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800/40"
+                    className="absolute top-2 right-2 p-1 rounded text-gray-400 hover:text-gray-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-dark/40"
                   >
                     <X className="w-4 h-4" aria-hidden="true" />
                   </button>
@@ -220,7 +220,7 @@ export function NotificationBell() {
                         void handleItemClick(item);
                         setIsOpen(false);
                       }}
-                      className="block px-4 pb-3 pl-8 text-xs font-semibold text-[#16A34A] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-800/40 rounded"
+                      className="block px-4 pb-3 pl-8 text-xs font-semibold text-brand-green hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-green-dark/40 rounded"
                     >
                       {t("viewGrievance")}
                     </Link>

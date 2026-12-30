@@ -98,12 +98,12 @@ function DashboardFailed({ forbidden, onRetry }: { forbidden: boolean; onRetry: 
 
   return (
     <div className={`${CARD_WHITE} p-6`}>
-      <p role="alert" className="text-sm text-red-600">
+      <p role="alert" className="text-sm text-danger">
         {forbidden ? t("forbidden") : t("loadFailed")}
         {!forbidden && (
           <>
             {" "}
-            <button type="button" onClick={onRetry} className="underline font-semibold rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563eb]">
+            <button type="button" onClick={onRetry} className="underline font-semibold rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-info">
               {t("retry")}
             </button>
           </>

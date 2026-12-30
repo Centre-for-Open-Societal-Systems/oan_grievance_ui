@@ -8,7 +8,7 @@ export function TopHeader() {
 
   return (
     <div className={`${CARD_WHITE} ${CARD_HOVER} p-6`}>
-      <h1 className="text-[22px] font-bold text-[#111827]">{t("title")}</h1>
+      <h1 className="text-[22px] font-bold text-ink-strong">{t("title")}</h1>
       <p className="text-sm text-gray-500 mt-1.5">{t("subtitle")}</p>
     </div>
   );

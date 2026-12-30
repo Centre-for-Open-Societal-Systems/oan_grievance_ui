@@ -32,10 +32,10 @@ export interface ResponseTemplateFormModalProps {
 }
 
 const getInputClass = (hasError?: boolean) =>
-  `w-full border rounded-lg px-3 py-2.5 text-sm text-gray-900 bg-white focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-500 ${
+  `w-full border rounded-lg px-3 py-2.5 text-sm text-ink bg-white focus:outline-none transition-colors disabled:bg-gray-50 disabled:text-gray-500 ${
     hasError
-      ? 'border-red-500 focus:border-red-500 focus:ring-1 focus:ring-red-500'
-      : 'border-gray-300 focus:border-emerald-600 focus:ring-1 focus:ring-emerald-600'
+      ? 'border-danger focus:border-danger focus:ring-1 focus:ring-danger'
+      : 'border-gray-300 focus:border-success focus:ring-1 focus:ring-success'
   }`;
 
 /**
@@ -186,14 +186,14 @@ export function ResponseTemplateFormModal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200">
-          <h2 id={titleId} className="text-lg font-bold text-gray-900">
+          <h2 id={titleId} className="text-lg font-bold text-ink">
             {isEdit ? t('editTitle') : t('addTitle')}
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label={t('close')}
-            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+            className="p-1.5 rounded-lg text-gray-500 hover:bg-gray-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-success"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -269,7 +269,7 @@ export function ResponseTemplateFormModal({
                 type="checkbox"
                 checked={isActive}
                 onChange={(e) => setIsActive(e.target.checked)}
-                className="h-4 w-4 accent-emerald-600"
+                className="h-4 w-4 accent-success"
               />
               {t('active')}
             </label>
@@ -325,7 +325,7 @@ export function ResponseTemplateFormModal({
             )}
           </Field>
 
-          <div className="flex justify-end gap-3 pt-2">
+          <div className="sticky bottom-0 -mx-6 -mb-6 flex justify-end gap-3 border-t border-gray-100 bg-white px-6 py-4">
             <Button type="button" variant="ghost" onClick={onClose}>
               {t('cancel')}
             </Button>
@@ -359,11 +359,11 @@ function Field({
   return (
     <div>
       <label htmlFor={id} className="block text-sm font-bold text-gray-700 mb-1.5">
-        {label} {required && <span className="text-red-500" aria-hidden="true">*</span>}
+        {label} {required && <span className="text-danger" aria-hidden="true">*</span>}
       </label>
       {children(id, describedBy)}
       {error && (
-        <p id={errorId} className="mt-1 text-xs text-red-600 font-medium" role="alert">
+        <p id={errorId} className="mt-1 text-xs text-danger font-medium" role="alert">
           {error}
         </p>
       )}

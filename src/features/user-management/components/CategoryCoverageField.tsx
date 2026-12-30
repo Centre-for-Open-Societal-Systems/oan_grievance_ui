@@ -75,9 +75,9 @@ export function CategoryCoverageField({
   return (
     <>
       {isCategoriesLoading ? (
-        <span className="text-sm text-gray-400">{t('categoriesLoading')}</span>
+        <span className="text-sm text-subtle">{t('categoriesLoading')}</span>
       ) : categories.length === 0 ? (
-        <span className="text-sm text-gray-400">{t('categoriesNone')}</span>
+        <span className="text-sm text-subtle">{t('categoriesNone')}</span>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-[1fr_1fr_auto] gap-3 items-end">
           <div className="flex flex-col gap-1.5">
@@ -109,7 +109,7 @@ export function CategoryCoverageField({
             disabled={!pendingCategory}
             aria-label={t('addCoverage')}
             title={t('addCoverage')}
-            className="h-[42px] w-[42px] flex items-center justify-center rounded-lg bg-[#16A34A] text-white hover:bg-[#15803d] transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+            className="h-[42px] w-[42px] flex items-center justify-center rounded-lg bg-brand-green text-white hover:bg-brand-green-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
           >
             <Plus size={18} aria-hidden="true" />
           </button>
@@ -117,7 +117,7 @@ export function CategoryCoverageField({
       )}
 
       {coverage.some((entry) => entry.types.length > 0) && (
-        <p className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">{t('typesNotSaved')}</p>
+        <p className="rounded-lg border border-amber bg-amber px-3 py-2 text-xs text-ink">{t('typesNotSaved')}</p>
       )}
 
       {coverage.length > 0 && (
@@ -125,10 +125,10 @@ export function CategoryCoverageField({
           {coverage.map((entry) => (
             <li
               key={entry.category}
-              className="flex items-start justify-between gap-3 rounded-lg border border-[#16A34A]/40 bg-[#16A34A]/5 px-3 py-2"
+              className="flex items-start justify-between gap-3 rounded-lg border border-brand-green/40 bg-brand-green/5 px-3 py-2"
             >
               <div className="flex min-w-0 flex-col gap-1.5">
-                <span className="text-sm font-semibold text-gray-900">{entry.category}</span>
+                <span className="text-sm font-semibold text-ink">{entry.category}</span>
                 <div className="flex flex-wrap gap-1.5">
                   {entry.types.length > 0 ? (
                     entry.types.map((type) => (
@@ -137,7 +137,7 @@ export function CategoryCoverageField({
                       </span>
                     ))
                   ) : (
-                    <span className="rounded-full bg-[#16A34A]/10 px-2 py-0.5 text-xs font-medium text-[#15803d]">{t('allTypes')}</span>
+                    <span className="rounded-full bg-brand-green/10 px-2 py-0.5 text-xs font-medium text-brand-green-dark border border-brand-green-dark/25">{t('allTypes')}</span>
                   )}
                 </div>
               </div>
@@ -145,7 +145,7 @@ export function CategoryCoverageField({
                 type="button"
                 onClick={() => remove(entry.category)}
                 aria-label={t('removeCoverage', { category: entry.category })}
-                className="shrink-0 rounded-full p-1 text-gray-500 hover:bg-red-50 hover:text-red-500"
+                className="shrink-0 rounded-full p-1 text-gray-500 hover:bg-red-50 hover:text-danger-ink"
               >
                 <X size={14} aria-hidden="true" />
               </button>

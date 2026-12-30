@@ -95,10 +95,10 @@ export function PinScreen({ ticket, token, notice = null, closed = false, onVeri
         noValidate
       >
         <div className="mb-6 flex flex-col items-center text-center">
-          <div className="mb-3 rounded-full bg-green-50 p-3 text-green-700">
+          <div className="mb-3 rounded-full bg-green-50 p-3 text-brand-green-dark">
             <Lock className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900">{t('title')}</h1>
+          <h1 className="text-xl font-bold text-ink">{t('title')}</h1>
           <p className="mt-1 text-sm text-gray-600">{t('ticket', { ticket: displayTicket(ticket) })}</p>
         </div>
 
@@ -126,13 +126,13 @@ export function PinScreen({ ticket, token, notice = null, closed = false, onVeri
               aria-invalid={Boolean(failure)}
               aria-describedby={message ? errorId : undefined}
               disabled={verifying}
-              className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-center text-lg tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-green-500"
+              className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-center text-lg tracking-[0.4em] focus:outline-none focus:ring-2 focus:ring-brand-green"
             />
           </>
         ) : null}
 
         {message ? (
-          <p id={errorId} role="alert" className="mt-3 text-sm font-medium text-red-700">
+          <p id={errorId} role="alert" className="mt-3 text-sm font-medium text-danger">
             {message}
           </p>
         ) : null}

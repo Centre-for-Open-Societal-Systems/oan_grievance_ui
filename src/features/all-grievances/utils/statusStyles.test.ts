@@ -13,8 +13,8 @@ describe('statusBadgeClass', () => {
   });
 
   it('falls back to neutral for a status it does not know', () => {
-    expect(statusBadgeClass('Awaiting Vendor')).toBe('bg-gray-100 text-gray-700');
-    expect(statusBadgeClass(undefined)).toBe('bg-gray-100 text-gray-700');
+    expect(statusBadgeClass('Awaiting Vendor')).toBe('bg-gray-100 text-icon-slate border border-icon-slate/25');
+    expect(statusBadgeClass(undefined)).toBe('bg-gray-100 text-icon-slate border border-icon-slate/25');
   });
 
   it("recognises the more-info status however it is spelled", () => {

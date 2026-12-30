@@ -263,7 +263,7 @@ export function AnimatedSelect({
           disabled
             ? "bg-gray-100 border-gray-300 cursor-not-allowed text-gray-700"
             : isOpen
-            ? "bg-white border-[#0b8535] ring-2 ring-[#0b8535]/20"
+            ? "bg-white border-brand-green-bright ring-2 ring-brand-green-bright/20"
             : "bg-white border-gray-300 hover:border-gray-400"
         }`}
       >
@@ -294,9 +294,9 @@ export function AnimatedSelect({
             disabled
               ? "cursor-not-allowed text-gray-700"
               : !searchable
-              ? "cursor-pointer text-gray-800"
-              : "cursor-text text-gray-800"
-          } placeholder:text-[#6B7280]`}
+              ? "cursor-pointer text-ink"
+              : "cursor-text text-ink"
+          } placeholder:text-muted`}
         />
 
         {/* Action buttons (Clear & Chevron) */}
@@ -344,8 +344,8 @@ export function AnimatedSelect({
               <li
                 role="option"
                 aria-selected={!value}
-                className={`px-4 py-2.5 cursor-pointer text-[#4B5563] hover:bg-gray-50 transition-colors border-b border-gray-100 ${
-                  !value ? "bg-[#f4f8f5] text-[#0b8535] font-semibold" : ""
+                className={`px-4 py-2.5 cursor-pointer text-ink-soft hover:bg-gray-50 transition-colors border-b border-gray-100 ${
+                  !value ? "bg-green-hint text-brand-green-bright font-semibold" : ""
                 }`}
                 onClick={() => handleSelect("")}
               >
@@ -354,7 +354,7 @@ export function AnimatedSelect({
             )}
 
             {filteredOptions.length === 0 ? (
-              <li className="px-4 py-3 text-xs text-gray-400 text-center">
+              <li className="px-4 py-3 text-xs text-subtle text-center">
                 {tUi("submitterForms.noMatchingOptionsFound")}
               </li>
             ) : (
@@ -368,12 +368,12 @@ export function AnimatedSelect({
                     role="option"
                     aria-selected={isSelected}
                     data-index={idx}
-                    className={`px-4 py-2.5 cursor-pointer text-[#4B5563] hover:bg-gray-50 transition-colors ${
+                    className={`px-4 py-2.5 cursor-pointer text-ink-soft hover:bg-gray-50 transition-colors ${
                       idx !== filteredOptions.length - 1 ? "border-b border-gray-100" : ""
                     } ${
-                      isSelected ? "bg-[#f4f8f5] text-[#0b8535] font-semibold" : ""
+                      isSelected ? "bg-green-hint text-brand-green-bright font-semibold" : ""
                     } ${
-                      isHighlighted && !isSelected ? "bg-gray-100 text-gray-900" : ""
+                      isHighlighted && !isSelected ? "bg-gray-100 text-ink" : ""
                     }`}
                     onClick={() => handleSelect(option.value)}
                   >

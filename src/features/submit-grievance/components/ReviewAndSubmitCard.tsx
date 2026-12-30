@@ -34,7 +34,7 @@ function VoiceNotePreview({ file, label }: { file: File; label: string }) {
   return (
     <div className="mt-2">
       <p className="flex items-center gap-1.5 text-sm font-medium text-gray-600">
-        <Mic className="w-4 h-4 text-[#0b8535]" aria-hidden="true" />
+        <Mic className="w-4 h-4 text-brand-green-bright" aria-hidden="true" />
         {label}
       </p>
       {url && <audio controls src={url} aria-label={label} className="mt-1.5 h-10 w-full max-w-sm" />}
@@ -196,23 +196,23 @@ export function ReviewAndSubmitCard({
   const identityFields = SI_FIELDS_BY_TYPE[submitterType] || [];
 
   return (
-    <div className="bg-white rounded-xl border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ">
+    <div className="bg-white rounded-xl border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ">
 
 
       {/* Top Card - Review Header */}
       {!compact && (
       <div className="p-6 pb-4 border-b border-gray-200 flex items-start justify-between">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#078930]/10 flex items-center justify-center border border-[#078930]/20 flex-shrink-0">
-            <FileText className="w-6 h-6 text-[#0b8535]" />
+          <div className="w-12 h-12 rounded-xl bg-brand-green-flag/10 flex items-center justify-center border border-brand-green-flag/20 flex-shrink-0">
+            <FileText className="w-6 h-6 text-brand-green-dark" />
           </div>
           <div>
-            <h3 className="text-[17px] font-bold text-gray-900">{t("title")}</h3>
+            <h3 className="text-[17px] font-bold text-ink">{t("title")}</h3>
             <p className="text-sm text-gray-500 mt-0">{tWizard("subtitle")}</p>
           </div>
         </div>
         <div className="flex-shrink-0">
-          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-[#0b8535] border border-green-200">
+          <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-50 text-brand-green-dark border border-brand-green-dark/25">
             {tWizard("stepOf", { step: 3, total: 3 })}
           </span>
         </div>
@@ -223,12 +223,12 @@ export function ReviewAndSubmitCard({
       <div className="p-6 pb-8 space-y-6">
           {!compact && (<>
           {/* Ticket Number Alert */}
-          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 flex items-start gap-4">
-            <div className="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-              <User className="w-4 h-4 text-[#16A34A]" />
+          <div className="bg-surface border border-line-slate rounded-xl p-4 flex items-start gap-4">
+            <div className="w-8 h-8 rounded-full bg-brand-tint flex items-center justify-center flex-shrink-0 mt-0.5">
+              <User className="w-4 h-4 text-brand-green-dark" />
             </div>
             <div>
-              <p className="text-[15px] font-bold text-gray-900 mb-0.5">{t("ticketIssued")}</p>
+              <p className="text-[15px] font-bold text-ink mb-0.5">{t("ticketIssued")}</p>
               <p className="text-sm font-medium text-gray-500">{t("ticketIssuedHelp")}</p>
             </div>
           </div>
@@ -237,12 +237,12 @@ export function ReviewAndSubmitCard({
           <div className="border border-gray-200 rounded-xl p-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("register.profile.submitterTypeLabel")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(submitterTypes, submitterType) || t("notProvided")}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{tRoot("register.profile.submitterTypeLabel")}</p>
+                <p className="text-[15px] font-semibold text-ink">{labelFor(submitterTypes, submitterType) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("common.channel")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(submissionChannels, submissionChannel) || t("notProvided")}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{tRoot("common.channel")}</p>
+                <p className="text-[15px] font-semibold text-ink">{labelFor(submissionChannels, submissionChannel) || t("notProvided")}</p>
               </div>
               {identityFields
                 .filter((field) => field.key !== "phoneCode")
@@ -254,10 +254,10 @@ export function ReviewAndSubmitCard({
                   const revealed = revealedIdFields.has(field.key);
                   return (
                     <div key={field.key}>
-                      <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{field.label}</p>
+                      <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{field.label}</p>
                       {isIdField && value ? (
                         <div className="flex items-center gap-2">
-                          <p className="text-[15px] font-semibold text-gray-900">
+                          <p className="text-[15px] font-semibold text-ink">
                             {revealed ? value : maskIdKeepLast4(value)}
                           </p>
                           <button
@@ -270,50 +270,50 @@ export function ReviewAndSubmitCard({
                           </button>
                         </div>
                       ) : (
-                        <p className="text-[15px] font-semibold text-gray-900">{value || t("notProvided")}</p>
+                        <p className="text-[15px] font-semibold text-ink">{value || t("notProvided")}</p>
                       )}
                     </div>
                   );
                 })}
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("common.serviceCategory")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(serviceCategories, serviceCategory) || t("notProvided")}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{tRoot("common.serviceCategory")}</p>
+                <p className="text-[15px] font-semibold text-ink">{labelFor(serviceCategories, serviceCategory) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("caseDetail.grievanceType")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{labelFor(grievanceTypes, grievanceType) || t("notProvided")}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{tRoot("caseDetail.grievanceType")}</p>
+                <p className="text-[15px] font-semibold text-ink">{labelFor(grievanceTypes, grievanceType) || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t("location")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{location}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{t("location")}</p>
+                <p className="text-[15px] font-semibold text-ink">{location}</p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{tRoot("duplicates.description")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{description || (voiceNote ? t("voiceDescription") : t("notProvided"))}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{tRoot("duplicates.description")}</p>
+                <p className="text-[15px] font-semibold text-ink">{description || (voiceNote ? t("voiceDescription") : t("notProvided"))}</p>
                 {voiceNote && <VoiceNotePreview file={voiceNote.file} label={t("voiceDescription")} />}
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t("serviceProvider")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{serviceProvider?.trim() || t("notProvided")}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{t("serviceProvider")}</p>
+                <p className="text-[15px] font-semibold text-ink">{serviceProvider?.trim() || t("notProvided")}</p>
               </div>
               <div>
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">{t("desiredOutcome")}</p>
-                <p className="text-[15px] font-semibold text-gray-900">{desiredOutcome?.trim() || t("notProvided")}</p>
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">{t("desiredOutcome")}</p>
+                <p className="text-[15px] font-semibold text-ink">{desiredOutcome?.trim() || t("notProvided")}</p>
               </div>
               <div className="md:col-span-2">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-1">
+                <p className="text-[11px] font-bold text-subtle uppercase tracking-wider mb-1">
                   {tx('Attachments ({count})', { count: attachments.length })}
                 </p>
                 {attachments.length > 0 ? (
                   <ul className="space-y-0.5">
                     {attachments.map((a) => (
-                      <li key={a.key} className="text-[15px] font-semibold text-gray-900">
+                      <li key={a.key} className="text-[15px] font-semibold text-ink">
                         {a.fileName}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p className="text-[15px] font-semibold text-gray-900">{t("noFiles")}</p>
+                  <p className="text-[15px] font-semibold text-ink">{t("noFiles")}</p>
                 )}
               </div>
             </div>
@@ -330,7 +330,7 @@ export function ReviewAndSubmitCard({
                 type="checkbox"
                 checked={isAnonymous}
                 onChange={(e) => setIsAnonymous(e.target.checked)}
-                className="mt-0.5 w-5 h-5 flex-shrink-0 accent-[#16A34A] cursor-pointer"
+                className="mt-0.5 w-5 h-5 flex-shrink-0 accent-brand-green cursor-pointer"
               />
               <span className="text-sm font-medium text-gray-600 leading-relaxed">
                 {t('anonymousLabel')}
@@ -338,7 +338,7 @@ export function ReviewAndSubmitCard({
             </label>
             {/* An anonymous case is followed by link and PIN, read-only (STG-518): nothing can be added later. */}
             {isAnonymous && (
-              <p role="note" className="mt-2 ml-8 text-xs text-amber-700">
+              <p role="note" className="mt-2 ml-8 text-xs text-ink">
                 {t('anonymousNoEditNote')}
               </p>
             )}
@@ -352,14 +352,14 @@ export function ReviewAndSubmitCard({
                 type="checkbox"
                 checked={canRequestMoreInfo}
                 onChange={(e) => setCanRequestMoreInfo(e.target.checked)}
-                className="mt-0.5 w-5 h-5 flex-shrink-0 accent-[#16A34A] cursor-pointer"
+                className="mt-0.5 w-5 h-5 flex-shrink-0 accent-brand-green cursor-pointer"
               />
               <label htmlFor="can-request-more-info" className="text-sm font-medium text-gray-600 leading-relaxed cursor-pointer">
                 {t('canRequestMoreInfoLabel')}
               </label>
             </div>
             {!canRequestMoreInfo && (
-              <p role="status" className="mt-2 ml-8 text-xs text-amber-700">
+              <p role="status" className="mt-2 ml-8 text-xs text-ink">
                 {t('canRequestMoreInfoWarning')}
               </p>
             )}
@@ -368,15 +368,15 @@ export function ReviewAndSubmitCard({
           </>)}
 
           {/* Consent Checkbox */}
-          <div 
+          <div
             className="flex items-start gap-3 mt-4 cursor-pointer group"
             onClick={() => setConsentChecked(!consentChecked)}
           >
             <div className="relative mt-0.5 flex-shrink-0">
               <div className={`w-5 h-5 rounded flex items-center justify-center transition-all duration-300 ${
-                consentChecked 
-                  ? 'bg-[#16A34A] border-2 border-[#16A34A] shadow-[0_0_8px_rgba(22,163,74,0.4)]' 
-                  : 'border-2 border-gray-300 bg-white group-hover:border-[#16A34A]'
+                consentChecked
+                  ? 'bg-brand-green border-2 border-brand-green shadow-[0_0_8px_color-mix(in_srgb,var(--color-brand-green)_40%,transparent)]'
+                  : 'border-2 border-gray-300 bg-white group-hover:border-brand-green'
               }`}>
                 <Check className={`w-3.5 h-3.5 text-white transition-all duration-300 ${
                   consentChecked ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
@@ -390,10 +390,10 @@ export function ReviewAndSubmitCard({
         </div>
 
       {/* Footer Actions */}
-      <div className="bg-[#F3F4F8]/50 p-4 border-t border-[#E5E7EB] rounded-b-xl mt-auto">
+      <div className="bg-page-cool/50 p-4 border-t border-line rounded-b-xl mt-auto">
         {submitError && <ErrorAlert id="review-submit-error" className="mb-4">{submitError}</ErrorAlert>}
         {submissionBlockedMessage && (
-          <p id="review-submit-blocked" role="status" className="mb-4 text-sm font-medium text-amber-800">
+          <p id="review-submit-blocked" role="status" className="mb-4 text-sm font-medium text-ink">
             {submissionBlockedMessage}
           </p>
         )}
@@ -412,7 +412,7 @@ export function ReviewAndSubmitCard({
             <button
               onClick={handleSubmit}
               className={`flex items-center gap-2 px-5 py-3 text-white rounded-lg text-sm font-bold transition-colors shadow-sm focus:outline-none focus:ring-2 ${consentChecked && !submissionBlockedMessage
-                ? "bg-[#16A34A] hover:bg-[#10883c] focus:ring-[#0b8535]/50"
+                ? "bg-brand-green hover:bg-brand-green-dark focus:ring-brand-green-bright/50"
                 : "bg-gray-300 cursor-not-allowed text-gray-500"
                 }`}
               disabled={!consentChecked || isSubmitting || Boolean(submissionBlockedMessage)}

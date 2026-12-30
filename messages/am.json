@@ -1213,8 +1213,7 @@
       "resolving": "የሚፈታ",
       "grievances": "ቅሬታዎችን፣",
       "buildingTrust": "እምነትን መገንባት",
-      "aTransparentGrievanceRedressalSystem": "በኢትዮጵያ የግብርና አውታረ መረብ ውስጥ አርሶ አደሮችን፣ የመስክ ወኪሎችን እና አስተዳዳሪዎችን የሚያገናኝ ግልጽ የቅሬታ መፍቻ ሥርዓት።",
-      "activeOfficersHandlingCasesToday": "ዛሬ ጉዳዮችን የሚይዙ ንቁ ባለሙያዎች"
+      "aTransparentGrievanceRedressalSystem": "በኢትዮጵያ የግብርና አውታረ መረብ ውስጥ አርሶ አደሮችን፣ የመስክ ወኪሎችን እና አስተዳዳሪዎችን የሚያገናኝ ግልጽ የቅሬታ መፍቻ ሥርዓት።"
     },
     "restoringYourSession": "ክፍለ ጊዜዎን በማስመለስ ላይ…",
     "forgotPassword": "የይለፍ ቃል ረሳሁ",
@@ -1252,6 +1251,19 @@
     "idleWarning": "ለተወሰነ ጊዜ እንቅስቃሴ አላደረጉም። ገብተው ለመቆየት ካልመረጡ ለደህንነትዎ በ<time>{time}</time> ውስጥ ይወጣሉ።"
   },
   "common": {
+    "toggleMenu": "የአሰሳ ምናሌን ክፈት/ዝጋ",
+    "logoAlt": "የኢትዮጵያ ግብርናና ገጠር ትራንስፎርሜሽን ኢንስቲትዩት",
+    "cancel": "ይቅር",
+    "close": "ዝጋ",
+    "email": "ኢሜይል",
+    "channel": "ቻናል",
+    "department": "መምሪያ",
+    "retry": "እንደገና ይሞክሩ",
+    "next": "ቀጣይ",
+    "serviceCategory": "የአገልግሎት ምድብ",
+    "previous": "ቀዳሚ",
+    "to": "ለ",
+    "closeMenu": "ምናሌ ዝጋ",
     "profile": "መገለጫ",
     "language": "ቋንቋ",
     "countryCode": "የአገር ኮድ",
@@ -1377,6 +1389,7 @@
     "Administration": "አስተዳደር",
     "My_Organisation": "የእኔ ድርጅት",
     "Grievance_Portal": "የቅሬታ ፖርታል",
+    "Access_to_Grievance": "የቅሬታ ተደራሽነት",
     "Grievance_Management": "የቅሬታ አስተዳደር",
     "Not_signed_in": "አልገቡም",
     "Logging_out_more": "በመውጣት ላይ…",

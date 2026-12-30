@@ -37,9 +37,9 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
   const totalStatus = data.reduce((acc, curr) => acc + curr.value, 0);
 
   return (
-    <div className="bg-white rounded-2xl flex flex-col h-[400px] border border-[#F1F3F4] shadow-[0px_4px_6px_-1px_rgba(0,0,0,0.05),0px_2px_4px_-1px_rgba(0,0,0,0.03)] hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl">
+    <div className="bg-white rounded-2xl flex flex-col min-h-[400px] border border-line-soft shadow-card hover:-translate-y-1 hover:shadow-lg transition-all duration-300 rounded-xl">
       <div className="px-6 py-5 border-b border-gray-200">
-        <h3 className="text-[16px] font-semibold text-[#111827] tracking-tight">{t("statusDistribution")}</h3>
+        <h3 className="text-[16px] font-semibold text-ink-strong tracking-tight">{t("statusDistribution")}</h3>
       </div>
 
       {totalStatus === 0 ? (
@@ -48,7 +48,7 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
       <div className="flex-1 flex flex-col items-center p-6 pt-4 pb-6 focus:outline-none">
 
         {/* Chart Area */}
-        <div className="relative w-full flex-1 min-h-0 focus:outline-none">
+        <div className="relative h-[230px] w-full shrink-0 grow focus:outline-none">
           <ResponsiveContainer width="100%" height="100%" className="focus:outline-none" style={{ outline: 'none' }}>
             <PieChart style={{ outline: 'none' }}>
               <Pie
@@ -68,7 +68,7 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
                 ))}
               </Pie>
               <Tooltip
-                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)', padding: '8px 12px' }}
+                contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: 'var(--shadow-card)', padding: '8px 12px' }}
                 itemStyle={{ fontSize: '12px', padding: '2px 0' }}
               />
             </PieChart>
@@ -76,7 +76,7 @@ export function StatusDistributionChart({ data }: { data: StatusDistributionSlic
 
           {/* Perfectly Centered Text overlay */}
           <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-            <span className="text-[36px] font-bold text-gray-900 tracking-tight leading-none mb-1">{format.number(totalStatus)}</span>
+            <span className="text-[36px] font-bold text-ink tracking-tight leading-none mb-1">{format.number(totalStatus)}</span>
             <span className="text-[16px] text-gray-500 font-medium">{t("statusTotal")}</span>
           </div>
         </div>

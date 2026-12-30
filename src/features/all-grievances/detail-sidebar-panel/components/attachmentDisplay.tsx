@@ -16,15 +16,15 @@ export function scanStatusBadge(row: Pick<AttachmentRow, "scan_status">): ReactN
 function ScanStatusBadge({ status }: { status: AttachmentRow["scan_status"] }) {
   const tUi = useTranslations();
   if (status === SCAN_STATUS.CLEAN) {
-    return <span className="text-[11px] font-semibold text-[#16A34A] bg-green-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.clean")}</span>;
+    return <span className="text-[11px] font-semibold text-brand-green-dark border border-brand-green-dark/25 bg-green-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.clean")}</span>;
   }
   if (status === SCAN_STATUS.INFECTED) {
-    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.infected")}</span>;
+    return <span className="text-[11px] font-semibold text-icon-red border border-icon-red/25 bg-red-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.infected")}</span>;
   }
   if (status === SCAN_STATUS.FAILED) {
-    return <span className="text-[11px] font-semibold text-red-600 bg-red-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanFailed")}</span>;
+    return <span className="text-[11px] font-semibold text-icon-red border border-icon-red/25 bg-red-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanFailed")}</span>;
   }
-  return <span className="text-[11px] font-semibold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanning")}</span>;
+  return <span className="text-[11px] font-semibold text-ink bg-amber px-2 py-0.5 rounded-full">{tUi("caseDetailPanel.scanning")}</span>;
 }
 
 /** Marks a file whose content was already attached to the case: the service sends `duplicate_of`. */

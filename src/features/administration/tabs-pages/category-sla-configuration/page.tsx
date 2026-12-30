@@ -122,9 +122,9 @@ export default function CategorySlaConfigurationPage() {
     };
 
     return (
-        <div className="w-full bg-white border border-gray-200 rounded-xl shadow-sm h-[calc(100vh-230px)] flex flex-col overflow-hidden">
+        <div className="w-full bg-white border border-gray-200 rounded-xl shadow-sm lg:h-[calc(100vh-230px)] flex flex-col overflow-hidden">
             {/* Scrollable Content (Global Policy + Per-Category) */}
-            <div className="flex-1 overflow-y-auto p-6 flex flex-col [scrollbar-color:#16A34A_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#16A34A] [&::-webkit-scrollbar-thumb]:rounded-full">
+            <div className="flex-1 overflow-y-auto p-3 sm:p-6 flex flex-col [scrollbar-color:var(--color-brand-green)_transparent] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-brand-green [&::-webkit-scrollbar-thumb]:rounded-full">
 
                 {/* Section 1: Global SLA Policy — GlobalSlaPolicyCard carries its own heading. */}
                 <GlobalSlaPolicyCard canManage={canManage} />
@@ -132,7 +132,7 @@ export default function CategorySlaConfigurationPage() {
                 {notice && (
                     <div
                         role="status"
-                        className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-[#B7ECC9] bg-[#E1F9E8] p-4 text-sm font-medium text-[#1A9F53]"
+                        className="mb-4 flex items-start justify-between gap-3 rounded-xl border border-success-line bg-brand-tint p-4 text-sm font-medium text-success-ink"
                     >
                         <span>{notice}</span>
                         <button type="button" onClick={() => setNotice(null)} className="shrink-0 underline font-semibold">
@@ -144,7 +144,7 @@ export default function CategorySlaConfigurationPage() {
                 {/* Section 2: Per-Category SLA Windows — its own heading, with Add Category here rather than at the page's top. */}
                 <div className="flex items-start justify-between gap-4 pt-2 pb-4 mb-4 border-b border-gray-200">
                     <div>
-                        <h2 className="text-xl font-bold text-gray-900 mb-1">{tUi("admin.ui.categories")}</h2>
+                        <h2 className="text-xl font-bold text-ink mb-1">{tUi("admin.ui.categories")}</h2>
                         <p className="text-sm text-gray-500">
                             {tUi("admin.ui.eachServiceCategoryWithIts")}
                         </p>
@@ -153,7 +153,7 @@ export default function CategorySlaConfigurationPage() {
                         <button
                             type="button"
                             onClick={() => setIsAdding(true)}
-                            className="shrink-0 px-4 py-2.5 bg-[#16A34A] text-white rounded-lg text-sm font-bold hover:bg-[#15803d] transition-colors"
+                            className="shrink-0 px-4 py-2.5 bg-brand-green text-white rounded-lg text-sm font-bold hover:bg-brand-green-hover transition-colors"
                         >
                             {t('addCategoryButton')}
                         </button>

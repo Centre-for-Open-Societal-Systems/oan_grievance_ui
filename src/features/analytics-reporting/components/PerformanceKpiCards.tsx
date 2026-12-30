@@ -7,16 +7,16 @@ import { CheckCircleIcon, StarIcon, TimerIcon, TrendDotsIcon } from "./KPIIcons"
 import { KPICard } from "./KPICard";
 
 const TONE_COLORS: Record<DeltaTone, string> = {
-  good: "#16a34a",
-  bad: "#ef4444",
-  neutral: "#6B7280",
+  good: "var(--color-brand-green)",
+  bad: "var(--color-danger-bright)",
+  neutral: "var(--color-muted)",
 };
 
 const CARD_LOOK: Record<PerformanceMetric, { Icon: ElementType; iconColor: string; iconBgColor: string }> = {
-  avg_resolution_time: { Icon: TimerIcon, iconColor: "#3b82f6", iconBgColor: "#eff6ff" },
-  resolution_rate: { Icon: CheckCircleIcon, iconColor: "#16a34a", iconBgColor: "#f0fdf4" },
-  escalation_rate: { Icon: TrendDotsIcon, iconColor: "#f97316", iconBgColor: "#fff7ed" },
-  satisfaction: { Icon: StarIcon, iconColor: "#facc14", iconBgColor: "#fefce8" },
+  avg_resolution_time: { Icon: TimerIcon, iconColor: "var(--color-icon-cyan)", iconBgColor: "var(--color-tag-sky-wash)" },
+  resolution_rate: { Icon: CheckCircleIcon, iconColor: "var(--color-brand-green-dark)", iconBgColor: "var(--color-brand-wash)" },
+  escalation_rate: { Icon: TrendDotsIcon, iconColor: "var(--color-icon-orange)", iconBgColor: "var(--color-orange-wash)" },
+  satisfaction: { Icon: StarIcon, iconColor: "var(--color-icon-gold)", iconBgColor: "var(--color-yellow-wash)" },
 };
 
 interface PerformanceKpiCardsProps {
@@ -32,7 +32,7 @@ export function PerformanceKpiCards({ data }: PerformanceKpiCardsProps): ReactEl
     format.number(value, { maximumFractionDigits: 1, signDisplay: "exceptZero" });
 
   return (
-    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 gap-6">
       {data.map((kpi) => {
         const look = CARD_LOOK[kpi.metric];
 

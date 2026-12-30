@@ -230,14 +230,14 @@ export function LoginForm({
   return (
     <div className="flex-1 flex flex-col items-center justify-center h-full px-0 sm:px-0 max-w-lg mx-auto w-full">
       <div className="w-full flex flex-col items-center text-center mb-8">
-        <h2 className="text-[28px] sm:text-[32px] font-bold text-[#1F2937] mb-2 tracking-tight">{tx(heading)}</h2>
-        <p className="text-[#6B7280] text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">{tx(subtitle)}</p>
+        <h2 className="text-[28px] sm:text-[32px] font-bold text-ink mb-2 tracking-tight">{tx(heading)}</h2>
+        <p className="text-muted text-[14px] sm:text-[15px] font-medium px-2 sm:px-0 w-full sm:w-auto sm:whitespace-nowrap md:whitespace-normal mx-auto">{tx(subtitle)}</p>
       </div>
 
       {errorMessage && <ErrorAlert className="mb-6">{errorMessage}</ErrorAlert>}
       {noAccess && (
         <div className="w-full mb-6 flex flex-col gap-3">
-          <p className="text-[13px] text-[#6B7280]">{t('switchAccountHint')}</p>
+          <p className="text-[13px] text-muted">{t('switchAccountHint')}</p>
           <Button
             type="button"
             variant="outline"
@@ -252,7 +252,7 @@ export function LoginForm({
         </div>
       )}
       {successMessage && (
-        <p role="status" className="w-full mb-6 text-[14px] font-medium text-[#166534] bg-[#F4FDF7] border border-[#16A34A]/20 rounded-xl px-4 py-3">
+        <p role="status" className="w-full mb-6 text-[14px] font-medium text-success-deep bg-success-wash border border-brand-green/20 rounded-xl px-4 py-3">
           {successMessage}
         </p>
       )}
@@ -267,9 +267,9 @@ export function LoginForm({
           <div className="flex flex-col gap-5">
             <div>
               <label className="flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-[#374151]">{tx(usernameLabel)}</span>
+                <span className="text-[14px] font-semibold text-ink-mid">{tx(usernameLabel)}</span>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9CA3AF]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-subtle">
                     <User size={18} strokeWidth={2} />
                   </div>
                   <input
@@ -283,7 +283,7 @@ export function LoginForm({
                     aria-invalid={fieldErrors.errors.email ? true : undefined}
                     aria-describedby={fieldErrors.errors.email ? errorIdFor('login-email') : undefined}
                     placeholder={tx(usernamePlaceholder)}
-                    className={`w-full pl-10 pr-4 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
+                    className={`w-full pl-10 pr-4 py-3 bg-white border border-line-strong rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green/20 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
                   />
                 </div>
               </label>
@@ -294,9 +294,9 @@ export function LoginForm({
 
             <div>
               <label className="flex flex-col gap-2.5">
-                <span className="text-[14px] font-semibold text-[#374151]">{tUi("auth.password")}</span>
+                <span className="text-[14px] font-semibold text-ink-mid">{tUi("auth.password")}</span>
                 <div className="relative">
-                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#9CA3AF]">
+                  <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-subtle">
                     <Lock size={18} strokeWidth={2} />
                   </div>
                   <input
@@ -310,7 +310,7 @@ export function LoginForm({
                     aria-invalid={fieldErrors.errors.password ? true : undefined}
                     aria-describedby={fieldErrors.errors.password ? errorIdFor('login-password') : undefined}
                     placeholder="••••••••"
-                    className={`w-full pl-10 pr-12 py-3 bg-white border border-[#D1D5DB] rounded-xl text-[14px] text-[#1F2937] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 focus:border-[#16A34A] transition-all placeholder:text-[#9CA3AF] font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
+                    className={`w-full pl-10 pr-12 py-3 bg-white border border-control rounded-xl text-[14px] text-ink focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2 focus:border-brand-green transition-all placeholder:text-subtle font-medium shadow-sm ${INVALID_INPUT_STYLES}`}
                   />
                   <button
                     type="button"
@@ -319,7 +319,7 @@ export function LoginForm({
                       setShowPassword(!showPassword);
                     }}
                     aria-label={showPassword ? tx('Hide password') : tx('Show password')}
-                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#9CA3AF] hover:text-[#4B5563] transition-colors"
+                    className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-subtle hover:text-ink-soft transition-colors"
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -338,7 +338,7 @@ export function LoginForm({
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="peer appearance-none w-5 h-5 border-2 border-[#D1D5DB] rounded-[6px] bg-white checked:bg-[#16A34A] checked:border-[#16A34A] focus:outline-none focus:ring-2 focus:ring-[#16A34A]/20 transition-all duration-300 cursor-pointer hover:border-[#16A34A]/50 active:scale-90 checked:scale-110"
+                  className="peer appearance-none w-5 h-5 border-2 border-control rounded-[6px] bg-white checked:bg-brand-green checked:border-brand-green focus:outline-none focus:ring-2 focus:ring-brand-green focus:ring-offset-2 transition-all duration-300 cursor-pointer hover:border-brand-green active:scale-90 checked:scale-110"
                 />
                 <svg
                   className="absolute w-3.5 h-3.5 text-white pointer-events-none opacity-0 scale-50 peer-checked:opacity-100 peer-checked:scale-100 transition-all duration-300"
@@ -347,14 +347,14 @@ export function LoginForm({
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <span className="text-[14px] font-medium text-[#4B5563] group-hover:text-[#1F2937] transition-colors">
+              <span className="text-[14px] font-medium text-ink-soft group-hover:text-ink transition-colors">
                 {tUi("auth.rememberMe")}
               </span>
             </label>
             <button
               type="button"
               onClick={() => setShowForgotModal(true)}
-              className="text-[14px] font-bold text-[#16A34A] hover:underline bg-transparent border-none p-0 cursor-pointer"
+              className="text-[14px] font-bold text-brand-green hover:underline bg-transparent border-none p-0 cursor-pointer"
             >
               {tUi("auth.forgotPassword2")}
             </button>
@@ -372,19 +372,19 @@ export function LoginForm({
 
           {iamOptions.length > 0 && (
             <>
-              <div className="flex items-center gap-3 text-[13px] font-medium text-[#9CA3AF]" aria-hidden="true">
-                <span className="h-px flex-1 bg-[#E5E7EB]" />
+              <div className="flex items-center gap-3 text-[13px] font-medium text-subtle" aria-hidden="true">
+                <span className="h-px flex-1 bg-line" />
                 {tx('or')}
-                <span className="h-px flex-1 bg-[#E5E7EB]" />
+                <span className="h-px flex-1 bg-line" />
               </div>
               {iamButtons}
             </>
           )}
 
           {showRegisterLink && (
-            <div className="text-center text-[14px] font-medium text-[#6B7280]">
+            <div className="text-center text-[14px] font-medium text-muted">
               {tx('New to the portal?')}{' '}
-              <Link href={registerHref} className="text-[#16A34A] font-bold hover:underline">
+              <Link href={registerHref} className="text-brand-green font-bold hover:underline">
                 {tUi("auth.registerAccount")}
               </Link>
             </div>

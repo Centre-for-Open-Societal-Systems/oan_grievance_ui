@@ -61,36 +61,36 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
     'Grievance Case';
 
   return (
-    <div className="flex items-start justify-between pl-8 pr-6 py-5 bg-white border-b border-gray-200">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-3">
-          <span className="text-sm font-semibold text-gray-500 uppercase tracking-wider">
+    <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-start sm:justify-between pl-4 sm:pl-8 pr-3 sm:pr-6 py-3 sm:py-5 bg-white border-b border-gray-200">
+      <div className="flex min-w-0 flex-col gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="whitespace-nowrap text-sm font-semibold text-gray-500 uppercase tracking-wider">
             {displayTicket}
           </span>
           <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold leading-tight ${statusBadgeClass(status)}`}>
             {tx(status)}
           </span>
           {isEscalated && status.trim().toLowerCase() !== 'escalated' && (
-            <span className="px-2.5 py-1 bg-orange-50 text-orange-700 border border-orange-200/60 text-xs font-bold rounded-full">
+            <span className="px-2.5 py-1 bg-amber text-ink border border-amber text-xs font-bold rounded-full">
               {tUi("dashboard.overview.kpi.escalated")}
             </span>
           )}
           {isSensitive && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-bold text-rose-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-icon-red/25 bg-rose-50 px-2.5 py-1 text-xs font-bold text-icon-red">
               <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {t('sensitiveChip')}
             </span>
           )}
           {isUrgent && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-xs font-bold text-orange-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber bg-amber px-2.5 py-1 text-xs font-bold text-ink">
               <Flame className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               {t('urgentChip')}
             </span>
           )}
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 leading-tight line-clamp-2">{title}</h2>
+        <h2 className="text-lg sm:text-2xl break-words font-bold text-ink leading-tight line-clamp-2">{title}</h2>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2 self-end sm:self-auto">
         {canExport && <ExportMenu ticketNumber={ticketNumber || displayTicket} />}
         {onToggleFullscreen && (
           <button
@@ -105,7 +105,7 @@ export function SidebarHeader({ ticketNumber, timelineData, grievance, onClose, 
         <button
           type="button"
           onClick={onClose}
-          className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all duration-300 hover:rotate-90 hover:scale-110 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-red-500/30"
+          className="p-2 text-subtle hover:text-danger-ink hover:bg-red-50 rounded-full transition-all duration-300 hover:rotate-90 hover:scale-110 active:scale-95 group focus:outline-none focus:ring-2 focus:ring-danger/30"
           title={tUi("common.close")}
         >
           <X className="h-6 w-6" />

@@ -116,7 +116,7 @@ export function ServiceProviderCombobox({ id, value, onChange }: ServiceProvider
           setText('');
         }}
         onKeyDown={onKeyDown}
-        className="w-full bg-white border border-gray-300 text-gray-900 py-2.5 pl-4 pr-16 rounded-lg focus:outline-none focus:border-[#0b8535] focus:ring-2 focus:ring-[#0b8535]/20 transition-all shadow-sm text-sm"
+        className="w-full bg-white border border-gray-300 text-ink py-2.5 pl-4 pr-16 rounded-lg focus:outline-none focus:border-brand-green-bright focus:ring-2 focus:ring-brand-green-bright/20 transition-all shadow-sm text-sm"
       />
       <div className="absolute inset-y-0 right-0 flex items-center">
         {value && (
@@ -129,7 +129,7 @@ export function ServiceProviderCombobox({ id, value, onChange }: ServiceProvider
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         )}
-        <span aria-hidden="true" className="flex w-8 items-center justify-center text-gray-400">
+        <span aria-hidden="true" className="flex w-8 items-center justify-center text-subtle">
           <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
         </span>
       </div>
@@ -146,7 +146,7 @@ export function ServiceProviderCombobox({ id, value, onChange }: ServiceProvider
             </li>
           )}
           {status === 'error' && (
-            <li role="presentation" className="px-4 py-2.5 text-sm text-red-600">
+            <li role="presentation" className="px-4 py-2.5 text-sm text-danger">
               {t('loadError')}
             </li>
           )}
@@ -169,13 +169,13 @@ export function ServiceProviderCombobox({ id, value, onChange }: ServiceProvider
               onMouseEnter={() => setActive(index)}
               className={`cursor-pointer px-4 py-2 transition-colors ${
                 option.id === value?.id
-                  ? 'bg-[#F0FDF4] text-[#16A34A]'
+                  ? 'bg-brand-wash text-brand-green'
                   : index === active
                     ? 'bg-gray-50'
                     : 'hover:bg-gray-50'
               }`}
             >
-              <span className="block text-[15px] font-medium text-gray-800">{option.name}</span>
+              <span className="block text-[15px] font-medium text-ink">{option.name}</span>
               {describe(option) && <span className="block text-xs text-gray-500">{describe(option)}</span>}
             </li>
           ))}

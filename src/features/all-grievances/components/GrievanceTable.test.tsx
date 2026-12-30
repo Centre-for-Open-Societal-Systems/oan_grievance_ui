@@ -138,8 +138,10 @@ describe('GrievanceTable', () => {
 
     expect(view.getByText(/days? left|Due today/)).toBeTruthy();
     expect(view.getByText(/Breached 3 days ago/)).toBeTruthy();
-    expect(view.getByText('T-SOON').closest('tr')?.className).toMatch(/bg-(amber|orange)-50/);
-    expect(view.getByText('T-LATE').closest('tr')?.className).not.toMatch(/bg-(amber|orange|red)-50/);
+    expect(view.getByText('T-SOON').closest('tr')?.className).toMatch(/bg-gold\/40/);
+    expect(view.getByText('T-LATE').closest('tr')?.className).not.toMatch(/bg-gold\/40|bg-(orange|red)-50/);
+    // Small text on the gold wash needs the darker secondary colour (4.5:1).
+    expect(view.getAllByText('Utility Problem')[0]?.className).toMatch(/text-muted/);
   });
 
   it('renders empty state when there are no records', () => {
